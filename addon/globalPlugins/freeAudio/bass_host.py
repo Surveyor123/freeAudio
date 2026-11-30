@@ -89,6 +89,7 @@ _BASS_ACTIVE_STALLED	  = 2
 _BASS_ACTIVE_PAUSED	   = 3
 _BASS_DATA_AVAILABLE	  = 0   # flag for BASS_ChannelGetData — returns buffered bytes
 _BASS_POS_BYTE			= 0   # mode for BASS_ChannelGetPosition — byte position
+_BASS_SAMPLE_FLOAT = 0x100  # Keep headroom through DSP/FX until final playback mixing.
 _BASS_UNICODE			 = 0x80000000  # flag for BASS_StreamCreateFile — file path is a wide string
 
 # Keep timeshift_seek() forward seeks this many seconds short of the
@@ -816,7 +817,7 @@ class _AbcHlsRepackServer:
 
 
 # BASS engine
-_GRAPHIC_EQ_FREQS = (62.0, 125.0, 250.0, 500.0, 1000.0, 2000.0, 4000.0, 8000.0, 12000.0, 16000.0)
+_GRAPHIC_EQ_FREQS = (32.0, 64.0, 125.0, 250.0, 500.0, 1000.0, 2000.0, 4000.0, 8000.0, 12000.0, 16000.0)
 
 # BASS_FX 2.4, bass_fx.h. DWORD handles remain 32-bit on Win64.
 _BASS_FX_BFX_PEAKEQ = 0x10004
@@ -879,7 +880,7 @@ class BassHost:
 		self._weird_lookup = None
 		self._fx_names   = set()   # active effect names
 		self._graphic_eq_enabled = False
-		self._graphic_eq_gains = (0,) * 10
+		self._graphic_eq_gains = (0,) * 11
 		self._fx_handles = {}	  # {fx_name: handle}
 		self._weird_dsp_handle = 0
 		self._weird_dsp_proc_ref = None
@@ -1223,7 +1224,7 @@ class BassHost:
 				ctypes.c_wchar_p(path),
 				ctypes.c_uint64(0),
 				ctypes.c_uint64(0),
-				ctypes.c_uint32(_BASS_UNICODE),
+				ctypes.c_uint32((_BASS_UNICODE) | _BASS_SAMPLE_FLOAT),
 			)
 			if stream:
 				# Store the path for cleanup, but don't cache it
@@ -1266,11 +1267,11 @@ class BassHost:
 		stream = self._dll.BASS_StreamCreateFile(
 			ctypes.c_int32(0), ctypes.c_wchar_p(path),
 			ctypes.c_uint64(0), ctypes.c_uint64(0),
-			ctypes.c_uint32((_BASS_STREAM_DECODE if use_tempo else 0) | _BASS_UNICODE),
+			ctypes.c_uint32(((_BASS_STREAM_DECODE if use_tempo else 0) | _BASS_UNICODE) | _BASS_SAMPLE_FLOAT),
 		)
 		if stream and use_tempo:
 			tempo_stream = self._bass_fx_dll.BASS_FX_TempoCreate(
-				stream, ctypes.c_uint32(_BASS_FX_FREESOURCE)
+				stream, ctypes.c_uint32((_BASS_FX_FREESOURCE) | _BASS_SAMPLE_FLOAT)
 			)
 			if tempo_stream:
 				stream = tempo_stream
@@ -1304,7 +1305,7 @@ class BassHost:
 				stream = self._dll.BASS_StreamCreateFile(
 					ctypes.c_int32(0), ctypes.c_wchar_p(path),
 					ctypes.c_uint64(0), ctypes.c_uint64(0),
-					ctypes.c_uint32(_BASS_UNICODE),
+					ctypes.c_uint32((_BASS_UNICODE) | _BASS_SAMPLE_FLOAT),
 				)
 		if stream:
 			_debug_log("local file stream opened: %s" % path)
@@ -1416,7 +1417,7 @@ class BassHost:
 				return 0
 			stream = self._dll_hls.BASS_HLS_StreamCreateURL(
 				local_url.encode("utf-8"),
-				ctypes.c_uint32(_BASS_STREAM_BLOCK),
+				ctypes.c_uint32((_BASS_STREAM_BLOCK) | _BASS_SAMPLE_FLOAT),
 				ctypes.c_void_p(0),
 				ctypes.c_void_p(0),
 			)
@@ -1479,7 +1480,7 @@ class BassHost:
 				is_https, ssl_host,
 				lambda: self._dll_hls.BASS_HLS_StreamCreateURL(
 					url.encode("utf-8"),
-					ctypes.c_uint32(_BASS_STREAM_BLOCK),
+					ctypes.c_uint32((_BASS_STREAM_BLOCK) | _BASS_SAMPLE_FLOAT),
 					ctypes.c_void_p(0),
 					ctypes.c_void_p(0),
 				),
@@ -1494,7 +1495,7 @@ class BassHost:
 					is_https, ssl_host,
 					lambda: self._dll.BASS_StreamCreateURL(
 						url.encode("utf-8"),
-						ctypes.c_uint32(0), ctypes.c_uint32(_BASS_STREAM_BLOCK),
+						ctypes.c_uint32(0), ctypes.c_uint32((_BASS_STREAM_BLOCK) | _BASS_SAMPLE_FLOAT),
 						ctypes.c_void_p(0), ctypes.c_void_p(0),
 					),
 				)
@@ -1537,14 +1538,14 @@ class BassHost:
 					lambda: self._dll.BASS_StreamCreateURL(
 						url.encode("utf-8"),
 						ctypes.c_uint32(0),
-						ctypes.c_uint32(_BASS_STREAM_DECODE if use_tempo else 0),
+						ctypes.c_uint32((_BASS_STREAM_DECODE if use_tempo else 0) | _BASS_SAMPLE_FLOAT),
 						ctypes.c_void_p(0),
 						ctypes.c_void_p(0),
 					),
 				)
 				if stream and use_tempo:
 					tempo_stream = self._bass_fx_dll.BASS_FX_TempoCreate(
-						stream, ctypes.c_uint32(_BASS_FX_FREESOURCE)
+						stream, ctypes.c_uint32((_BASS_FX_FREESOURCE) | _BASS_SAMPLE_FLOAT)
 					)
 					if tempo_stream:
 						stream = tempo_stream
@@ -1578,7 +1579,7 @@ class BassHost:
 						stream = self._stream_create_url_with_ssl_fallback(
 							is_https, ssl_host,
 							lambda: self._dll.BASS_StreamCreateURL(
-								url.encode("utf-8"), ctypes.c_uint32(0), ctypes.c_uint32(0),
+								url.encode("utf-8"), ctypes.c_uint32(0), ctypes.c_uint32((0) | _BASS_SAMPLE_FLOAT),
 								ctypes.c_void_p(0), ctypes.c_void_p(0),
 							),
 						)
@@ -1601,7 +1602,7 @@ class BassHost:
 						is_https, ssl_host,
 						lambda: self._dll.BASS_StreamCreateURL(
 							url.encode("utf-8"),
-							ctypes.c_uint32(0), ctypes.c_uint32(_flags),
+							ctypes.c_uint32(0), ctypes.c_uint32((_flags) | _BASS_SAMPLE_FLOAT),
 							ctypes.c_void_p(0), ctypes.c_void_p(0),
 						),
 					)
@@ -1618,7 +1619,7 @@ class BassHost:
 							if final_url != url:
 								stream = self._dll.BASS_StreamCreateURL(
 									final_url.encode("utf-8"),
-									ctypes.c_uint32(0), ctypes.c_uint32(0 if seekable else _BASS_STREAM_BLOCK),
+									ctypes.c_uint32(0), ctypes.c_uint32((0 if seekable else _BASS_STREAM_BLOCK) | _BASS_SAMPLE_FLOAT),
 									ctypes.c_void_p(0), ctypes.c_void_p(0),
 								)
 								if stream:
@@ -1976,7 +1977,7 @@ class BassHost:
 		if seekable:
 			stream = self._dll.BASS_StreamCreateURL(
 				local_url.encode("utf-8"),
-				ctypes.c_uint32(0), ctypes.c_uint32(0),
+				ctypes.c_uint32(0), ctypes.c_uint32((0) | _BASS_SAMPLE_FLOAT),
 				ctypes.c_void_p(0), ctypes.c_void_p(0),
 			)
 			if stream:
@@ -1987,7 +1988,7 @@ class BassHost:
 			for _flags in (_BASS_STREAM_BLOCK, 0):
 				stream = self._dll.BASS_StreamCreateURL(
 					local_url.encode("utf-8"),
-					ctypes.c_uint32(0), ctypes.c_uint32(_flags),
+					ctypes.c_uint32(0), ctypes.c_uint32((_flags) | _BASS_SAMPLE_FLOAT),
 					ctypes.c_void_p(0), ctypes.c_void_p(0),
 				)
 				if stream:
@@ -2291,7 +2292,7 @@ class BassHost:
 				ctypes.c_wchar_p(path),
 				ctypes.c_uint64(0),		 # offset
 				ctypes.c_uint64(0),		 # length - 0 means "to end of file"
-				ctypes.c_uint32(_BASS_UNICODE),
+				ctypes.c_uint32((_BASS_UNICODE) | _BASS_SAMPLE_FLOAT),
 			)
 		except Exception as e:
 			_debug_log("play_timeshift_file: FAILED - BASS_StreamCreateFile exception: %s" % e)
@@ -2422,11 +2423,9 @@ class BassHost:
 		  bass_boost=0.0 → no additional gain
 		  bass_boost=1.0 → approximately +12 dB at low frequencies
 
-		Performance: Array module and ctypes memoryview instead of Python loop
-		is used — Processing time per sample is reduced by ~10x.
+		Float buffers retain internal headroom; no gain/shelf stage clips to PCM16.
 		"""
 		import math
-		import array as _array
 
 		DSPPROC = ctypes.CFUNCTYPE(
 			None,
@@ -2451,22 +2450,12 @@ class BassHost:
 			# EXP_BASE=8 → volume=2.0 gain≈8x (+18 dB), volume=1.5'de ≈2.8x
 			EXP_BASE = 8.0
 			gain = EXP_BASE ** (self._gain - 1.0)
-			# Precalculated LUT (Lookup Table): 65536 values, 16-bit integer range.
-			# The DSP callback performs a single table lookup instead of multiplication each time it is called.
-			_lut = _array.array('h', (
-				max(-32768, min(32767, int(s * gain)))
-				for s in range(-32768, 32768)
-			))
-
 			def _dsp_gain(dsp_h, channel, buf, length, user):
 				if not buf or not length:
 					return
-				n_samples = length // 2
-				# Display buffer memory directly as ctypes array
-				arr = (ctypes.c_int16 * n_samples).from_address(buf)
-				for i in range(n_samples):
-					# LUT search: arr[i] unsigned → convert to positive index with offset +32768
-					arr[i] = _lut[arr[i] + 32768]
+				arr = (ctypes.c_float * (length // 4)).from_address(buf)
+				for i in range(len(arr)):
+					arr[i] *= gain
 
 			proc_gain = DSPPROC(_dsp_gain)
 			self._dsp_proc_ref = proc_gain
@@ -2507,8 +2496,8 @@ class BassHost:
 			def _dsp_bass(dsp_h, channel, buf, length, user):
 				if not buf or not length:
 					return
-				n_samples = length // 2
-				arr = (ctypes.c_int16 * n_samples).from_address(buf)
+				n_samples = length // 4
+				arr = (ctypes.c_float * n_samples).from_address(buf)
 				# IIR filter: stereo interleaved — even=left (0), odd=right (1)
 				# The two channels are tracked with separate state vectors.
 				x1L = x1_ref[0]; y1L = y1_ref[0]
@@ -2519,23 +2508,23 @@ class BassHost:
 					x0 = arr[i]
 					y0 = b0 * x0 + b1 * x1L - a1 * y1L
 					x1L = x0; y1L = y0
-					v = int(y0)
-					arr[i] = 32767 if v > 32767 else (-32768 if v < -32768 else v)
+					v = y0
+					arr[i] = v
 					i += 1
 					# Right example
 					x0 = arr[i]
 					y0 = b0 * x0 + b1 * x1R - a1 * y1R
 					x1R = x0; y1R = y0
-					v = int(y0)
-					arr[i] = 32767 if v > 32767 else (-32768 if v < -32768 else v)
+					v = y0
+					arr[i] = v
 					i += 1
 				# Mono or single remaining sample
 				if i < n_samples:
 					x0 = arr[i]
 					y0 = b0 * x0 + b1 * x1L - a1 * y1L
 					x1L = x0; y1L = y0
-					v = int(y0)
-					arr[i] = 32767 if v > 32767 else (-32768 if v < -32768 else v)
+					v = y0
+					arr[i] = v
 				# Write back state vectors
 				x1_ref[0] = x1L; x1_ref[1] = x1R
 				y1_ref[0] = y1L; y1_ref[1] = y1R
@@ -2556,8 +2545,8 @@ class BassHost:
 			self._gain = volume_0_1
 			if self._handle and self._dll:
 				try:
-					# BASS_ATTRIB_VOL only works between 0.0–1.0.
-					# For amplification (>1.0) apply gain with BASS_ChannelSetDSP.
+					# Preserve the existing exponential amplification above 100%.
+					# Keep BASS playback attenuation after the float DSP chain.
 					bass_vol = min(1.0, volume_0_1)
 					self._dll.BASS_ChannelSetAttribute(
 						self._handle, _BASS_ATTRIB_VOL,
@@ -2567,7 +2556,7 @@ class BassHost:
 					pass
 
 	def _apply_weird_dsp(self, handle):
-		"""Install/remove the custom GoldWave-style Weird DSP on 16-bit PCM.
+		"""Install/remove the custom GoldWave-style PCM16 Weird transfer in a float stream.
 
 		Derived from the supplied original/processed WAV pair:
 			y ~= 1.5 * abs(x) - 16384
@@ -2607,10 +2596,12 @@ class BassHost:
 		def _dsp_weird(dsp_h, channel, buf, length, user):
 			if not buf or not length:
 				return
-			n_samples = length // 2
-			arr = (ctypes.c_int16 * n_samples).from_address(buf)
+			arr = (ctypes.c_float * (length // 4)).from_address(buf)
 			for i, value in enumerate(arr):
-				arr[i] = lookup[value]
+				# Weird intentionally retains its original PCM16 nonlinear domain.
+				value = 0.0 if value != value else max(-1.0, min(32767 / 32768.0, value))
+				sample = int(round(value * 32768.0))
+				arr[i] = lookup[sample] / 32768.0
 
 		proc = DSPPROC(_dsp_weird)
 		self._weird_dsp_proc_ref = proc
@@ -2629,10 +2620,10 @@ class BassHost:
 		self._graphic_eq_native_applied = None
 
 	def _apply_media_eq(self, handle):
-		"""Update ten native peaking bands without restarting the stream.
+		"""Update eleven native peaking bands without restarting the stream.
 
 		BASS_FX uses the same RBJ Q=sqrt(2) filters as the fallback. Weird
-		(priority -1) precedes the ten-band equalizer (-3). Band gains affect
+		(priority -1) precedes the eleven-band equalizer (-3). Band gains affect
 		only their peaking filters, with no gain-dependent broadband attenuation.
 		Flat or disabled EQ bypasses the effect, preserving unity gain.
 		"""
@@ -2787,16 +2778,16 @@ class BassHost:
 		)
 
 		def _dsp_media_eq(dsp_h, channel, buf, length, user):
-			if not buf or length < 2:
+			if not buf or length < 4:
 				return
 
 			bands, states, channels = self._graphic_eq_runtime
-			n_samples = length // 2
-			arr = (ctypes.c_int16 * n_samples).from_address(buf)
+			n_samples = length // 4
+			arr = (ctypes.c_float * n_samples).from_address(buf)
 
 			# Independent filter history for every actual channel.
 			for i in range(n_samples):
-				x = float(arr[i]) / 32768.0
+				x = float(arr[i])
 				base = (i % channels) * 4
 
 				for bi, coeff in enumerate(bands):
@@ -2818,11 +2809,7 @@ class BassHost:
 					st[base + 2] = y
 					x = y
 
-				if x > 0.999969:
-					x = 0.999969
-				elif x < -1.0:
-					x = -1.0
-				arr[i] = int(round(x * 32768.0))
+				arr[i] = x
 
 		proc = DSPPROC(_dsp_media_eq)
 		self._media_eq_preamp_dsp_proc_ref = proc
@@ -2839,8 +2826,10 @@ class BassHost:
 		if len(values) == 9:
 			# Older clients send 16 kHz last; insert a flat 12 kHz band.
 			values = values[:8] + (0,) + values[8:]
-		if len(values) != 10:
-			raise ValueError("Equalizer requires ten gains (or a legacy nine-band list)")
+		if len(values) == 10:
+			values = (0,) + values
+		if len(values) != 11:
+			raise ValueError("Equalizer requires eleven gains (or legacy nine/ten gains)")
 		with self._lock:
 			self._graphic_eq_enabled = bool(enabled)
 			self._graphic_eq_gains = values
@@ -3402,7 +3391,7 @@ def main():
 
 		elif cmd == "set_graphic_eq":
 			try:
-				host.set_graphic_eq(cmd_obj.get("enabled", False), cmd_obj.get("gains", [0] * 10))
+				host.set_graphic_eq(cmd_obj.get("enabled", False), cmd_obj.get("gains", [0] * 11))
 			except Exception as error:
 				_err("Could not update graphic equalizer: %s" % error)
 			else:

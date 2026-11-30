@@ -485,7 +485,7 @@ msgstr ""
 msgid "Weird disabled"
 msgstr ""
 
-#. Translators: Name of an NVDA command; turns the ten-band graphic equalizer on/off.
+#. Translators: Name of an NVDA command; turns the eleven-band graphic equalizer on/off.
 #: addon\globalPlugins\freeAudio\audioFxMixin.py:312
 msgid "Toggle Equalizer"
 msgstr ""
@@ -861,7 +861,7 @@ msgstr ""
 msgid "%+d dB"
 msgstr ""
 
-#. Translators: Label of the checkbox that turns the ten-band graphic equalizer on or off.
+#. Translators: Label of the checkbox that turns the eleven-band graphic equalizer on or off.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:30
 msgid "Equalizer On/Off"
 msgstr ""
@@ -880,14 +880,6 @@ msgstr ""
 #. Translators: Label of the equalizer button that saves the equalizer settings to the configuration.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:54
 msgid "Save"
-msgstr ""
-
-#. Explicit unit announcement also covers NVDA versions that use the
-#. native slider value rather than the custom MSAA value.
-#. Translators: Spoken after an equalizer slider is changed. %(frequency)g is the band's centre frequency in hertz and %(gain)+d is the new gain in decibels with an explicit sign, e.g. "1000 Hz, +4 dB". Keep both placeholders.
-#: addon\globalPlugins\freeAudio\graphicEqualizer.py:84
-#, python-format
-msgid "%(frequency)g Hz, %(gain)+d dB"
 msgstr ""
 
 #. Translators: Spoken after the Reset button sets all equalizer bands back to 0 dB.
@@ -5548,4 +5540,221 @@ msgid ""
 "and Project Gutenberg are still excluded).\n"
 "* Audio book search results now offer \"Download Book\" and \"Copy the URL\" "
 "in their context menu.\n"
+msgstr ""
+
+#. Translators: Favourite categories and independent station audio profiles.
+#: addon/globalPlugins/freeAudio/favoriteCategoryUI.py
+#, python-format
+msgid "%(category)s, %(count)d station"
+msgid_plural "%(category)s, %(count)d stations"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Translators: Favourite categories and independent station audio profiles.
+#: addon/globalPlugins/freeAudio/favoriteCategoryUI.py
+#, python-format
+msgid "%(count)d station added to %(category)s"
+msgid_plural "%(count)d stations added to %(category)s"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Translators: Favourite categories and independent station audio profiles.
+#: addon/globalPlugins/freeAudio/favoriteCategoryUI.py
+#, python-format
+msgid "%(count)d station removed from %(category)s"
+msgid_plural "%(count)d stations removed from %(category)s"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Translators: Favourite categories and independent station audio profiles.
+#: addon/globalPlugins/freeAudio/radioDialog.py
+#, python-format
+msgid "%(station)s marked; %(count)d station selected"
+msgid_plural "%(station)s marked; %(count)d stations selected"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Translators: Favourite categories and independent station audio profiles.
+#: addon/globalPlugins/freeAudio/radioDialog.py
+#, python-format
+msgid "%(station)s unmarked; %(count)d station selected"
+msgid_plural "%(station)s unmarked; %(count)d stations selected"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Translators: Favourite categories and independent station audio profiles.
+#: addon/globalPlugins/freeAudio/favoriteCategoryUI.py
+#, python-format
+msgid "%d station copied"
+msgid_plural "%d stations copied"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Translators: Favourite categories and independent station audio profiles.
+#: addon/globalPlugins/freeAudio/favoriteCategoryUI.py
+msgid "&Category"
+msgstr ""
+
+#. Translators: Favourite categories and independent station audio profiles.
+#: addon/globalPlugins/freeAudio/favoriteCategoryUI.py
+msgid "All already contains every favourite station"
+msgstr ""
+
+#. Translators: Favourite categories and independent station audio profiles.
+#: addon/globalPlugins/freeAudio/favoriteCategoryUI.py
+msgid "Categories"
+msgstr ""
+
+#. Translators: Favourite categories and independent station audio profiles.
+#: addon/globalPlugins/freeAudio/favoriteCategoryUI.py
+msgid "Category"
+msgstr ""
+
+#. Translators: Favourite categories and independent station audio profiles.
+#: addon/globalPlugins/freeAudio/favoriteCategoryUI.py
+msgid "Category name:"
+msgstr ""
+
+#. Translators: Favourite categories and independent station audio profiles.
+#: addon/globalPlugins/freeAudio/favoriteCategoryUI.py
+msgid "Copy marked stations (Ctrl+C)"
+msgstr ""
+
+#. Translators: Favourite categories and independent station audio profiles.
+#: addon/globalPlugins/freeAudio/favoriteCategoryUI.py
+#, python-format
+msgid "Could not save categories: %s"
+msgstr ""
+
+#. Translators: Favourite categories and independent station audio profiles.
+#: addon/globalPlugins/freeAudio/playbackCoreMixin.py
+#, python-format
+msgid "Could not save category: %s"
+msgstr ""
+
+#. Translators: Favourite categories and independent station audio profiles.
+#: addon/globalPlugins/freeAudio/radioDialog.py
+#, python-format
+msgid "Could not save station order: %s"
+msgstr ""
+
+#. Translators: Favourite categories and independent station audio profiles.
+#: addon/globalPlugins/freeAudio/favoriteCategoryUI.py
+msgid "Delete category"
+msgstr ""
+
+#. Translators: Favourite categories and independent station audio profiles.
+#: addon/globalPlugins/freeAudio/favoriteCategoryUI.py
+#, python-format
+msgid "Delete category \"%s\"? Stations remain in All."
+msgstr ""
+
+#. Translators: Favourite categories and independent station audio profiles.
+#: addon/globalPlugins/freeAudio/favoriteCategoryUI.py
+msgid "Delete category..."
+msgstr ""
+
+#. Translators: Favourite categories and independent station audio profiles.
+#: addon/globalPlugins/freeAudio/radioDialog.py
+msgid "Equalizer only"
+msgstr ""
+
+#. Translators: Favourite categories and independent station audio profiles.
+#: addon/globalPlugins/freeAudio/favoriteCategoryUI.py
+msgid "Move category down"
+msgstr ""
+
+#. Translators: Favourite categories and independent station audio profiles.
+#: addon/globalPlugins/freeAudio/favoriteCategoryUI.py
+msgid "Move category up"
+msgstr ""
+
+#. Translators: Favourite categories and independent station audio profiles.
+#: addon/globalPlugins/freeAudio/favoriteCategoryUI.py
+msgid "New category"
+msgstr ""
+
+#. Translators: Favourite categories and independent station audio profiles.
+#: addon/globalPlugins/freeAudio/favoriteCategoryUI.py
+msgid "New category..."
+msgstr ""
+
+#. Translators: Favourite categories and independent station audio profiles.
+#: addon/globalPlugins/freeAudio/playbackCoreMixin.py
+msgid "Next favourite category"
+msgstr ""
+
+#. Translators: Favourite categories and independent station audio profiles.
+#: addon/globalPlugins/freeAudio/favoriteCategoryUI.py
+msgid "No stations copied"
+msgstr ""
+
+#. Translators: Favourite categories and independent station audio profiles.
+#: addon/globalPlugins/freeAudio/favoriteCategoryUI.py
+msgid "Paste stations (Ctrl+V)"
+msgstr ""
+
+#. Translators: Favourite categories and independent station audio profiles.
+#: addon/globalPlugins/freeAudio/playbackCoreMixin.py
+msgid "Previous favourite category"
+msgstr ""
+
+#. Translators: Favourite categories and independent station audio profiles.
+#: addon/globalPlugins/freeAudio/favoriteCategoryUI.py
+#, python-format
+msgid "Remove %(count)d station from %(category)s? It remains in All."
+msgid_plural "Remove %(count)d stations from %(category)s? They remain in All."
+msgstr[0] ""
+msgstr[1] ""
+
+#. Translators: Favourite categories and independent station audio profiles.
+#: addon/globalPlugins/freeAudio/favoriteCategoryUI.py
+msgid "Remove from category"
+msgstr ""
+
+#. Translators: Favourite categories and independent station audio profiles.
+#: addon/globalPlugins/freeAudio/favoriteCategoryUI.py
+msgid "Rename category"
+msgstr ""
+
+#. Translators: Favourite categories and independent station audio profiles.
+#: addon/globalPlugins/freeAudio/favoriteCategoryUI.py
+msgid "Rename category..."
+msgstr ""
+
+#. Translators: Favourite categories and independent station audio profiles.
+#: addon/globalPlugins/freeAudio/radioDialog.py
+#, python-format
+msgid "Save Audio Profile – %s"
+msgstr ""
+
+#. Translators: Favourite categories and independent station audio profiles.
+#: addon/globalPlugins/freeAudio/radioDialog.py
+#, python-format
+msgid "Station: %s\n"
+msgstr ""
+
+#. Translators: Favourite categories and independent station audio profiles.
+#: addon/globalPlugins/freeAudio/favoriteCategoryUI.py
+msgid "Use a nonempty, unique category name. All cannot be changed."
+msgstr ""
+
+#. Translators: Favourite categories and independent station audio profiles.
+#: addon/globalPlugins/freeAudio/radioDialog.py
+msgid "Volume and equalizer"
+msgstr ""
+
+#. Translators: Favourite categories and independent station audio profiles.
+#: addon/globalPlugins/freeAudio/radioDialog.py
+msgid "Volume, equalizer and effects"
+msgstr ""
+
+#. Translators: Concise list help, queued after native station reporting.
+#: addon/globalPlugins/freeAudio/favoriteCategoryUI.py
+msgid "Period selects stations. Control+C copies. Comma changes station order."
+msgstr ""
+
+#. Translators: Concise list help, queued after native station reporting.
+#: addon/globalPlugins/freeAudio/favoriteCategoryUI.py
+msgid "Period selects stations. Control+C copies. Control+V adds to a category. Comma changes station order."
 msgstr ""

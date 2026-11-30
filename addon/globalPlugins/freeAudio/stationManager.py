@@ -18,6 +18,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import globalVars
 
 from . import externalSources
+from .favoriteCategories import FavoriteCategories
 
 log = logging.getLogger(__name__)
 
@@ -110,6 +111,9 @@ class StationManager:
 	def __init__(self):
 		self._favorites = []
 		self._load_favorites()
+		self.favorite_categories = FavoriteCategories(
+			os.path.join(globalVars.appArgs.configPath, "favoriteCategories.json"), self.get_favorites,
+			reconcile_on_load=self._favorites_loaded)
 		self._api_base          = None  # working mirror; determined on first request
 		self._api_base_failures = 0     # consecutive failure count for cached mirror
 		self._mirrors           = None  # discovered mirror list; None = not yet fetched
@@ -676,26 +680,42 @@ class StationManager:
 
 	def _load_favorites(self):
 		path = _get_favorites_path()
+		self._favorites_loaded = False
+		self._favorites_load_error = False
 		try:
 			if os.path.exists(path):
-				with open(path, "r", encoding="utf-8") as f:
-					self._favorites = json.load(f)
+				with open(path, "r", encoding="utf-8-sig") as f:
+					favorites = json.load(f)
+				if not isinstance(favorites, list) or any(not isinstance(item, dict) for item in favorites):
+					raise ValueError("Invalid favourites list")
+				self._favorites = favorites
+				self._favorites_loaded = True
 		except Exception:
 			self._favorites = []
+			self._favorites_load_error = True
+			log.error("freeAudio: could not load favourites; existing file is protected from writes", exc_info=True)
 
 	def _save_favorites(self):
+		if getattr(self, "_favorites_load_error", False):
+			log.error("freeAudio: not overwriting favourites after a load error; repair the file and restart first")
+			return
 		path = _get_favorites_path()
 		tmp_path = path + ".tmp"
 		try:
 			with open(tmp_path, "w", encoding="utf-8") as f:
 				json.dump(self._favorites, f, ensure_ascii=False, indent=2)
 			os.replace(tmp_path, path)
+			if hasattr(self, "favorite_categories"):
+				self.favorite_categories.reconcile()
 		except Exception:
 			log.error("freeAudio: failed to save favorites", exc_info=True)
 			try:
 				os.remove(tmp_path)
 			except OSError:
 				pass
+
+	def get_category_favorites(self):
+		return self.favorite_categories.stations()
 
 	def get_favorites(self):
 		return list(self._favorites)

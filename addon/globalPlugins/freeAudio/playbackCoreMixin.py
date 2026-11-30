@@ -31,6 +31,9 @@ _ = _tr
 del _tr
 
 from . import _notify, _notifications_muted
+from .favoriteCategories import station_key
+from .stationAudioProfiles import resolve, apply as apply_station_audio
+import copy
 from . import getem
 from . import gutenberg_audiobooks
 from . import archive_audiobooks
@@ -275,18 +278,20 @@ class PlaybackCoreMixin:
 		gesture="kb:control+windows+rightArrow",
 	)
 	def script_nextStation(self, gesture):
-		favs = self._manager.get_favorites()
+		favs = self._manager.get_category_favorites()
+		if not favs and self._manager.favorite_categories.selected != "all":
+			return
 		if not favs or not self._player.has_media():
 			gesture.send()
 			return
 		
 		current_station = self._nav_current_station()
-		current_uuid = current_station.get("stationuuid", "") if current_station else ""
+		current_uuid = station_key(current_station) if current_station else ""
 		
 		# Find current index by stationuuid
 		if current_uuid:
 			for i, s in enumerate(favs):
-				if s.get("stationuuid", "") == current_uuid:
+				if station_key(s) == current_uuid:
 					self._current_index = i
 					break
 			else:
@@ -306,6 +311,10 @@ class PlaybackCoreMixin:
 		
 		self._current_index = (self._current_index + 1) % len(favs)
 		self._stations = favs
+		try:
+			self._manager.favorite_categories.remember(favs[self._current_index])
+		except OSError:
+			log.warning("Could not save category position", exc_info=True)
 		self._play_station(favs[self._current_index])
 
 	@script(
@@ -315,18 +324,20 @@ class PlaybackCoreMixin:
 		gesture="kb:control+windows+leftArrow",
 	)
 	def script_prevStation(self, gesture):
-		favs = self._manager.get_favorites()
+		favs = self._manager.get_category_favorites()
+		if not favs and self._manager.favorite_categories.selected != "all":
+			return
 		if not favs or not self._player.has_media():
 			gesture.send()
 			return
 		
 		current_station = self._nav_current_station()
-		current_uuid = current_station.get("stationuuid", "") if current_station else ""
+		current_uuid = station_key(current_station) if current_station else ""
 		
 		# Find current index by stationuuid
 		if current_uuid:
 			for i, s in enumerate(favs):
-				if s.get("stationuuid", "") == current_uuid:
+				if station_key(s) == current_uuid:
 					self._current_index = i
 					break
 			else:
@@ -346,9 +357,19 @@ class PlaybackCoreMixin:
 		
 		self._current_index = (self._current_index - 1) % len(favs)
 		self._stations = favs
+		try:
+			self._manager.favorite_categories.remember(favs[self._current_index])
+		except OSError:
+			log.warning("Could not save category position", exc_info=True)
 		self._play_station(favs[self._current_index])
 
 	def _on_station_selected(self, station, stations, index, announce=True):
+		try:
+			categories = self._manager.favorite_categories
+			if any(station_key(s) == station_key(station) for s in categories.stations()):
+				categories.remember(station)
+		except OSError:
+			log.warning("Could not save category position", exc_info=True)
 		self._stations      = stations
 		self._current_index = index
 		self._play_station(station, announce)
@@ -1275,7 +1296,10 @@ class PlaybackCoreMixin:
 				pass
 
 		# Apply station-specific audio profile if one exists, else restore global settings
-		station_audio = station.get("station_audio")
+		station_audio = copy.deepcopy(station.get("station_audio"))
+		profile_state = resolve(station_audio, config.conf["freeAudio"])
+		if not hasattr(self, "_station_profile_lock"):
+			self._station_profile_lock = threading.Lock()
 		# This flag just means "tempo-capable local-ish media that
 		# speed/transpose apply to" - podcast episodes, GETEM/LibriVox
 		# audiobook chapters, and jukebox tracks all qualify. Keyed off
@@ -1312,40 +1336,13 @@ class PlaybackCoreMixin:
 			# starting - it supersedes this one, so do nothing.
 			if token != self._play_token:
 				return
-			if station_audio:
-				vol = station_audio.get("volume", config.conf["freeAudio"]["volume"])
-				fx  = station_audio.get("fx", "none")
-				self._player.set_volume(vol)
-				try:
-					self._player.set_fx(fx)
-				except Exception:
-					pass
-				# Apply station-specific EQ gains if present
-				eq_gains = station_audio.get("eq_gains", {})
-				for band, gain_db in eq_gains.items():
-					try:
-						self._player.set_eq_gain(band, gain_db)
-					except Exception:
-						pass
-				wx.CallAfter(self._sync_dialog_audio, vol, fx, eq_gains=eq_gains)
-			else:
-				# Restore global settings
-				global_vol = config.conf["freeAudio"]["volume"]
-				global_fx  = config.conf["freeAudio"].get("audio_fx", "none")
-				self._player.set_volume(global_vol)
-				try:
-					self._player.set_fx(global_fx)
-				except Exception:
-					pass
-				# Restore global EQ gains
-				_eq_defaults = {"eq_bass": 9, "eq_treble": 9, "eq_vocal": 6}
-				for band, default_db in _eq_defaults.items():
-					gain_db = config.conf["freeAudio"].get("eq_gain_" + band, default_db)
-					try:
-						self._player.set_eq_gain(band, gain_db)
-					except Exception:
-						pass
-				wx.CallAfter(self._sync_dialog_audio, global_vol, global_fx)
+			# Only profile configuration is serialized; this worker lock never
+			# blocks NVDA's UI or the audio processing thread.
+			with self._station_profile_lock:
+				if token != self._play_token:
+					return
+				apply_station_audio(self._player, profile_state)
+			wx.CallAfter(self._sync_station_audio, token, profile_state, station)
 
 			# Playback speed - podcasts/audio books only (pitch-preserving
 			# tempo change, see RadioPlayer.set_playback_rate_value). Handled
@@ -1463,3 +1460,47 @@ class PlaybackCoreMixin:
 			# on it.
 			# Translators: Spoken when actually starting playback of a station/track fails with an exception; %s is the error message.
 			wx.CallAfter(ui.message, _("Could not play station: %s") % str(e))
+
+	def _switch_favorite_category(self, direction):
+		categories = self._manager.favorite_categories
+		dialog = getattr(self, "_dialog", None)
+		inside = bool(dialog and dialog.IsShown() and dialog.IsActive() and dialog._notebook.GetSelection() == 1)
+		if inside:
+			if not dialog.switch_favorite_category(direction):
+				return
+		else:
+			ids = [cid for cid, name in categories.categories()]
+			try:
+				categories.select(ids[(ids.index(categories.selected) + direction) % len(ids)])
+			except OSError as exc:
+				ui.message(_("Could not save category: %s") % exc)
+				return
+			if dialog:
+				from .categoryAnnouncements import quiet_refresh
+				quiet_refresh(dialog)
+				dialog._category_restore = True
+				dialog._category_pending_key = categories.position()
+				dialog._fav_marked.clear()
+				dialog._moving_station_index = -1
+				dialog._fav_filter.ChangeValue("")
+				dialog._refresh_fav_list_no_select()
+				dialog._update_category_choice()
+		ui.message(_("All") if categories.selected == "all" else categories.name())
+		if not inside:
+			stations = categories.stations()
+			if stations:
+				self._stations = stations
+				self._current_index = 0
+				try:
+					categories.remember(stations[0])
+				except OSError:
+					log.warning("Could not save category position", exc_info=True)
+				self._play_station(stations[0], announce=False)
+
+	@script(description=_("Previous favourite category"), category=_("freeAudio"), gesture="kb:control+windows+pageUp")
+	def script_previousFavoriteCategory(self, gesture):
+		wx.CallAfter(self._switch_favorite_category, -1)
+
+	@script(description=_("Next favourite category"), category=_("freeAudio"), gesture="kb:control+windows+pageDown")
+	def script_nextFavoriteCategory(self, gesture):
+		wx.CallAfter(self._switch_favorite_category, 1)

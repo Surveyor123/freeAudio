@@ -19,6 +19,7 @@ import tempfile
 
 from . import timeshift as _timeshift_mod
 from .bookmarkPlayer import BookmarkPlayerMixin
+from .graphicEqConfig import normalize_graphic_eq_gains
 
 log = logging.getLogger()
 
@@ -1478,7 +1479,7 @@ class RadioPlayer(BookmarkPlayerMixin):
 
 		if success:
 			self._backend = self.BACKEND_BASS
-			self._bass_engine.set_graphic_eq(*getattr(self, "_graphic_eq", (False, (0,) * 10)))
+			self._bass_engine.set_graphic_eq(*getattr(self, "_graphic_eq", (False, (0,) * 11)))
 			# Reapply bass boost setting (DSP resets when stream restarts)
 			boost = getattr(self, "_bass_boost", 0.0)
 			if boost > 0.0:
@@ -2545,7 +2546,7 @@ class RadioPlayer(BookmarkPlayerMixin):
 				pass
 
 	def set_graphic_eq(self, enabled, gains):
-		self._graphic_eq = (bool(enabled), tuple(gains))
+		self._graphic_eq = (bool(enabled), normalize_graphic_eq_gains(gains))
 		if self._bass_engine:
 			self._bass_engine.set_graphic_eq(*self._graphic_eq)
 

@@ -106,7 +106,7 @@ class AudioFxMixin:
 			except Exception:
 				pass
 
-	def _sync_dialog_audio(self, vol, fx_str, eq_gains=None):
+	def _sync_dialog_audio(self, vol, fx_str, eq_gains=None, graphic_eq=None):
 		"""Update both the volume SpinCtrl and effects CheckListBox in the browser dialog."""
 		if self._dialog and self._dialog.IsShown():
 			try:
@@ -126,6 +126,8 @@ class AudioFxMixin:
 						self._dialog._eq_spins[band].SetValue(int(gain_db))
 					except Exception:
 						pass
+			if graphic_eq is not None and hasattr(self._dialog, "_graphic_eq_panel"):
+				self._dialog._graphic_eq_panel.sync_from_player()
 			# Update EQ row visibility
 			try:
 				self._dialog._update_eq_row_visibility(list(active))
@@ -308,21 +310,34 @@ class AudioFxMixin:
 		)
 
 	@script(
-		# Translators: Name of an NVDA command; turns the ten-band graphic equalizer on/off.
+		# Translators: Name of an NVDA command; turns the eleven-band graphic equalizer on/off.
 		description=_("Toggle Equalizer"),
 		# Translators: Name of the NVDA Input Gestures category that groups all freeAudio commands; normally the add-on name.
 		category=_("freeAudio"),
 	)
 	def script_toggleGraphicEqualizer(self, gesture):
 		section = config.conf["freeAudio"]
-		enabled = not section["graphic_eq_enabled"]
+		current = getattr(self._player, "_graphic_eq", None)
+		enabled, gains = current if current is not None else (section["graphic_eq_enabled"], get_graphic_eq_gains(section))
+		enabled = not enabled
 		section["graphic_eq_enabled"] = enabled
-		self._player.set_graphic_eq(enabled, get_graphic_eq_gains(section))
+		self._player.set_graphic_eq(enabled, gains)
 		if self._dialog and hasattr(self._dialog, "_graphic_eq_toggle"):
 			self._dialog._graphic_eq_toggle.SetValue(enabled)
+			self._dialog._graphic_eq_panel.sync_from_player()
 		ui.message(
 			# Translators: Spoken when the ten-band graphic equalizer is turned on with its command.
 			_("Equalizer enabled") if enabled else
 			# Translators: Spoken when the ten-band graphic equalizer is turned off with its command.
 			_("Equalizer disabled")
 		)
+
+
+	def _sync_station_audio(self, token, state, station=None):
+		# Deferred UI sync must never display the superseded station's values.
+		if token != self._play_token:
+			return
+		if self._dialog and station is not None:
+			self._dialog._sync_playing_favorite(station)
+		self._sync_dialog_audio(state["volume"], state["fx"],
+			eq_gains=state["eq_gains"], graphic_eq=state["graphic_eq"])

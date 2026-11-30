@@ -243,6 +243,57 @@ Favourites can be played with `Ctrl+Win+→` and `Ctrl+Win+←`; these shortcuts
 
 To delete a station from the favourites list, select it and press the **Delete Station** button or the `Delete` key. After deletion, focus and selection automatically move to the next station in the list. If the deleted station was the last one, focus moves to the previous station. If the list becomes empty, focus moves to the Play button.
 
+### Favourite Categories
+
+**All** is the permanent master Favourites list. New favourites are added only
+to All. Use the **Category** selector and the named New, Rename, Delete and
+Move category buttons to manage custom categories. Deleting a category never
+deletes its stations. A station can belong to several categories; each category
+keeps its own order. Existing Group labels remain separate and are not converted.
+
+In the station list, mark stations with **`.`**, then **Ctrl+C**. Select a custom
+category, return to its station list and press **Ctrl+V**. These operations copy
+references, not station records; duplicates are skipped. Without marks Ctrl+C
+copies the focused station. The Copy/Paste buttons provide the same actions.
+The internal copy buffer survives hiding the window, but not an NVDA restart.
+Existing Left/Right playback, Space, Enter, range marking and comma pick/drop
+reordering remain available. Comma reorders only the current category.
+Delete in a custom category removes membership after confirmation; Delete in
+All deletes the favourite and removes its category memberships after confirmation.
+
+**Ctrl+Win+PageUp / PageDown** cycles categories, including All. Inside the active
+Favourites page this updates the list and restores its cursor without playing.
+Outside it, the first station starts playing; an empty category leaves playback
+unchanged. These shortcuts announce only the category name. Direct browsing of
+the Category selector exposes its name and station count. **Ctrl+Win+Left/Right**
+then navigates within the selected category. Playback navigation synchronizes the
+Favourites selection without moving keyboard focus; a filter hiding that station
+is cleared. The profile-save dialog identifies the selected target station.
+
+After removal from a custom category, focus stays in the station list and the
+next surviving station is selected, or the previous one if there is no next
+station. Bulk removal and filters preserve a surviving cursor anchor. If the
+category becomes empty, focus goes to Play, matching All.
+
+On the first normal list entry in each category per reused window, native NVDA
+list/station reporting runs before short keyboard help. Ordinary navigation,
+refreshes and repeated returns do not repeat the help. Press **Up** without
+modifiers on the first station to request it again without moving selection.
+Up elsewhere retains native behavior. All help omits Paste, which is unavailable
+there. Help uses normal-priority NVDA messages after native item-focus handling,
+without fixed timing delays or replacing the station announcement.
+
+The last category, each cursor and both category/member orders are saved in
+`favoriteCategories.json` beside `freeAudio_favorites.json`. Restoring them does
+not start playback. The original favourites file remains backward compatible.
+Categories reference UUIDs, with a URL hash for legacy stations without UUIDs;
+changing such a legacy URL can require re-adding its memberships. UUIDs must
+identify stations uniquely, as in the existing favourites architecture.
+Missing/deleted references are pruned. Invalid category metadata falls back to
+All and is backed up before the first replacement write. Back up **both** files:
+existing JSON/M3U exports still export All without category metadata. Older
+add-on versions ignore categories. User category names are not translated.
+
 ### Marking and Removing Multiple Items
 
 Favourites, Liked Songs, the Audio Books library, and the Jukebox list all support marking several items and removing them together in one step:
@@ -310,25 +361,51 @@ Two additional buttons are available in this dialog:
 
 ### Station Audio Profile
 
-The Favourites tab includes two buttons for managing per-station audio settings:
+**Save Audio Profile for This Station** identifies the selected target station
+and offers six independently merged choices:
 
-**Save Audio Profile for This Station** — saves the current volume level, active effects (chorus, EQ, etc.), and EQ gain values as a profile tied to that specific station. Whenever that station starts playing, its saved volume, effects and gain settings are automatically applied, overriding the global defaults.
+| Choice | Settings updated |
+| --- | --- |
+| Volume only | Playback volume |
+| Effects only | Active effects and their boost parameters |
+| Volume and effects | Both of the above |
+| Equalizer only | Graphic EQ On/Off and all eleven band gains |
+| Volume and equalizer | Volume and graphic EQ |
+| Volume, equalizer and effects | All three groups |
 
-**Clear Audio Profile** — removes the saved audio profile from the selected station. After clearing, the station reverts to the global volume, effects and EQ gain settings. This button is only active when the selected station already has a saved profile.
+Unselected groups and unknown legacy fields are preserved. On station changes,
+missing groups use the global configuration rather than the previous station's
+overrides. Applying a profile updates the player and displayed values without
+writing those values into global configuration. A station has one profile shared
+by All and every custom category. Other media retain their speed/transpose choices.
 
-Both buttons are located below the favourites list and are only enabled when a station in the list is selected.
+Legacy `volume`, `fx` and `eq_gains` continue to load without destructive migration.
+The old `eq_gains` are Bass/Treble/Vocal Boost effect parameters, **not** the eleven
+graphic bands; they remain in Effects. New `graphic_eq` stores `enabled` and eleven
+ordered `gains`. A legacy profile without it uses global graphic EQ. Older add-on
+versions without station graphic EQ ignore the field but retain the original profile fields. Ten-band profile readers do not understand eleven-gain profiles and fall back to global EQ. Back up station profiles before overwriting them if you may return to an older version. Existing nine- and ten-gain profiles load with the new bands flat, without rewriting the saved data.
 
-## Ten-Band Equalizer
+Manual EQ controls update the corresponding global defaults as before, while
+retaining the other currently displayed station bands. The EQ page's Save
+button stores the entire displayed curve as global configuration, not as a
+station profile. Save Audio Profile captures the current player settings.
+**Clear Audio Profile** removes the whole station profile; the next playback
+uses global defaults. No separate clear-one-group command is introduced.
+Both profile buttons require a selected favourite station.
+
+If the main favourites file cannot be loaded, category references are retained and the file is protected from writes for that session. Check the NVDA log, restore or repair the file, and restart NVDA before saving favourites again. UTF-8 favourites files with a BOM are accepted.
+
+## Eleven-Band Equalizer
 
 The **Equalizer** tab is the last tab in the Station Browser. Use **Equalizer On/Off** to enable or disable it. Disabling it keeps your band settings.
 
-The ten sliders control **62, 125, 250, 500, 1000, 2000, 4000, 8000, 12000 and 16000 Hz**, from **−20 to +20 dB** in 1 dB steps. Use Tab and Shift+Tab to reach a slider, then the arrow keys to adjust it. NVDA announces the frequency and the signed value in dB. Changes take effect during playback.
+The eleven sliders control **32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 12000 and 16000 Hz**, from **−20 to +20 dB** in 1 dB steps. Use Tab and Shift+Tab to reach a slider, then the arrow keys to adjust it. NVDA announces the frequency when a band gains focus, including Tab navigation. Arrow adjustments announce only the signed value in dB through the native accessible slider, without a second queued message. Changes take effect during playback.
 
-**Reset** sets all ten bands to 0 dB. **Save** writes the settings to NVDA's configuration and announces success or a saving error. The settings are restored when NVDA starts. The equalizer applies globally across stations and other media. Existing nine-band settings keep their original values, including the 16000 Hz band. The new 12000 Hz band starts at 0 dB.
+**Reset** sets all eleven bands to 0 dB. **Save** writes the settings to NVDA's configuration and announces success or a saving error. The settings are restored when NVDA starts. The equalizer supplies global defaults across stations and other media; an item with a saved graphic-EQ profile overrides those defaults. Editing or toggling a loaded station curve preserves its other bands. **Save** explicitly stores the currently displayed curve as the global default. Existing gain settings keep their band positions, including 16000 Hz. The old 62 Hz gain now controls 64 Hz. New 32 Hz starts at 0 dB; legacy nine-band settings also receive a flat 12000 Hz band.
 
-With all bands at 0 dB, the equalizer preserves the original volume. Each slider adjusts its peaking filter without changing the overall volume automatically. Large boosts can clip. Reduce the band gains if you hear distortion.
+With all bands at 0 dB, the equalizer preserves the original volume. Each slider adjusts its peaking filter without changing the overall volume automatically. Playback streams and DSP callbacks use 32-bit float, retaining EQ values above full scale until final channel-volume mixing. Lower playback volume therefore prevents avoidable internal PCM16 clipping; sufficiently large boosts can still overload the final output. There is no fixed preamp, automatic normalization or new limiter. Weird retains its original PCM16-domain transfer through an explicit float-buffer conversion.
 
-To toggle the equalizer while the browser is closed, assign a gesture to **Toggle Equalizer** in NVDA Menu → Preferences → Input Gestures → **freeAudio**. This command has no default gesture. The existing Bass, Treble and Vocal Boost effects remain available alongside the ten-band equalizer.
+To toggle the equalizer while the browser is closed, assign a gesture to **Toggle Equalizer** in NVDA Menu → Preferences → Input Gestures → **freeAudio**. This command has no default gesture. The existing Bass, Treble and Vocal Boost effects remain available alongside the eleven-band equalizer.
 
 ## Weird Effect
 
