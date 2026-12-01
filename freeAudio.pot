@@ -5567,22 +5567,6 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. Translators: Favourite categories and independent station audio profiles.
-#: addon/globalPlugins/freeAudio/radioDialog.py
-#, python-format
-msgid "%(station)s marked; %(count)d station selected"
-msgid_plural "%(station)s marked; %(count)d stations selected"
-msgstr[0] ""
-msgstr[1] ""
-
-#. Translators: Favourite categories and independent station audio profiles.
-#: addon/globalPlugins/freeAudio/radioDialog.py
-#, python-format
-msgid "%(station)s unmarked; %(count)d station selected"
-msgid_plural "%(station)s unmarked; %(count)d stations selected"
-msgstr[0] ""
-msgstr[1] ""
-
-#. Translators: Favourite categories and independent station audio profiles.
 #: addon/globalPlugins/freeAudio/favoriteCategoryUI.py
 #, python-format
 msgid "%d station copied"
@@ -5749,12 +5733,28 @@ msgstr ""
 msgid "Volume, equalizer and effects"
 msgstr ""
 
-#. Translators: Concise list help, queued after native station reporting.
+# Translators: All is the fixed master favourite category.
 #: addon/globalPlugins/freeAudio/favoriteCategoryUI.py
-msgid "Period selects stations. Control+C copies. Comma changes station order."
+msgid "All cannot be moved."
 msgstr ""
 
-#. Translators: Concise list help, queued after native station reporting.
+# Translators: Keyboard help for the favourite category list.
 #: addon/globalPlugins/freeAudio/favoriteCategoryUI.py
-msgid "Period selects stations. Control+C copies. Control+V adds to a category. Comma changes station order."
+msgid ""
+"Menu key or Shift+F10 opens category actions. Comma picks a category; use "
+"arrow keys and press comma again to drop. All stays first."
+msgstr ""
+
+# Translators: Short keyboard help in the master All favourites list.
+#: addon/globalPlugins/freeAudio/favoriteCategoryUI.py
+msgid ""
+"Period selects stations. Control+C copies. Comma changes station order. Menu"
+" key opens station actions."
+msgstr ""
+
+# Translators: Short keyboard help in a custom favourite category.
+#: addon/globalPlugins/freeAudio/favoriteCategoryUI.py
+msgid ""
+"Period selects stations. Control+C copies. Control+V adds to a category. "
+"Comma changes station order. Menu key opens station actions."
 msgstr ""

@@ -40,35 +40,94 @@ class FavoriteCategoryUI:
 
     def _build_category_controls(self, sizer):
         self._category_clipboard = []
+        self._moving_category_id = None
         self._category_restore = True
         self._category_pending_key = None
         sizer.Add(wx.StaticText(self._fav_panel, label=_("&Category")), 0, wx.LEFT | wx.TOP, 5)
-        self._category_choice = wx.Choice(self._fav_panel)
+        self._category_choice = wx.ListBox(self._fav_panel, size=(-1, 90))
         self._category_choice.SetName(_("Category"))
+        # Translators: Keyboard help for the favourite category list.
+        self._category_choice.SetHelpText(_("Menu key or Shift+F10 opens category actions. Comma picks a category; use arrow keys and press comma again to drop. All stays first."))
         sizer.Add(self._category_choice, 0, wx.EXPAND | wx.ALL, 5)
-        self._category_choice.Bind(wx.EVT_CHOICE, self._on_category_choice)
-        row = wx.BoxSizer(wx.HORIZONTAL)
-        self._category_buttons = {}
-        for label, action in ((_("New category..."), self._new_category),
-                              (_("Rename category..."), self._rename_category),
-                              (_("Delete category..."), self._delete_category),
-                              (_("Move category up"), lambda e: self._move_category(-1)),
-                              (_("Move category down"), lambda e: self._move_category(1))):
-            button = wx.Button(self._fav_panel, label=label)
-            button.SetName(label)
-            button.Bind(wx.EVT_BUTTON, action)
-            row.Add(button, 0, wx.RIGHT, 4)
-            self._category_buttons[label] = button
-        sizer.Add(row, 0, wx.ALL, 5)
-        actions = wx.BoxSizer(wx.HORIZONTAL)
-        for label, action in ((_("Copy marked stations (Ctrl+C)"), self._copy_category_stations),
-                              (_("Paste stations (Ctrl+V)"), self._paste_category_stations)):
-            button = wx.Button(self._fav_panel, label=label)
-            button.SetName(label)
-            button.Bind(wx.EVT_BUTTON, action)
-            actions.Add(button, 0, wx.RIGHT, 4)
-        sizer.Add(actions, 0, wx.ALL, 5)
+        self._category_choice.Bind(wx.EVT_LISTBOX, self._on_category_choice)
+        self._category_choice.Bind(wx.EVT_CONTEXT_MENU, self._show_category_context_menu)
+        self._category_choice.Bind(wx.EVT_KILL_FOCUS, self._on_category_focus_lost)
         self._update_category_choice()
+
+    def _on_category_focus_lost(self, event):
+        self._cancel_category_move(restore=True)
+        event.Skip()
+
+    def _show_category_context_menu(self, event=None):
+        # A popup ends pick/drop so menu actions always target the highlighted row.
+        self._cancel_category_move()
+        index = self._category_choice.GetSelection()
+        if 0 <= index < len(self._category_ids):
+            if self._category_ids[index] != self._categories.selected:
+                self._set_category(self._category_ids[index])
+        custom = self._categories.selected != ALL
+        index = self._category_ids.index(self._categories.selected)
+        menu = wx.Menu()
+        for label, action, enabled in (
+                (_("New category..."), self._new_category, True),
+                (_("Rename category..."), self._rename_category, custom),
+                (_("Delete category..."), self._delete_category, custom),
+                (_("Move category up"), lambda e: self._move_category(-1), custom and index > 1),
+                (_("Move category down"), lambda e: self._move_category(1), custom and index < len(self._category_ids) - 1)):
+            item = menu.Append(wx.ID_ANY, label)
+            item.Enable(enabled)
+            menu.Bind(wx.EVT_MENU, action, item)
+        try:
+            self._category_choice.PopupMenu(menu)
+        finally:
+            menu.Destroy()
+            self._category_choice.SetFocus()
+
+    def _append_category_station_commands(self, menu):
+        # Also available in an empty custom category, where Paste is useful.
+        menu.AppendSeparator()
+        copy = menu.Append(wx.ID_ANY, _("Copy marked stations (Ctrl+C)"))
+        copy.Enable(bool(self._fav_marked) or self._fav_list.GetSelection() != wx.NOT_FOUND)
+        menu.Bind(wx.EVT_MENU, self._copy_category_stations, copy)
+        paste = menu.Append(wx.ID_ANY, _("Paste stations (Ctrl+V)"))
+        paste.Enable(self._categories.selected != ALL and bool(self._category_clipboard))
+        menu.Bind(wx.EVT_MENU, self._paste_category_stations, paste)
+
+    def _cancel_category_move(self, restore=False):
+        source = getattr(self, "_moving_category_id", None)
+        self._moving_category_id = None
+        if restore and source in getattr(self, "_category_ids", []):
+            self._category_choice.SetSelection(self._category_ids.index(source))
+        return source is not None
+
+    def _handle_category_move(self):
+        index = self._category_choice.GetSelection()
+        if not 0 <= index < len(self._category_ids):
+            return
+        cid = self._category_ids[index]
+        source = getattr(self, "_moving_category_id", None)
+        if source is None:
+            if cid == ALL:
+                # Translators: All is the fixed master favourite category.
+                ui.message(_("All cannot be moved."))
+                return
+            self._moving_category_id = cid
+            # Reuse the station pick/drop instruction and confirmation strings.
+            ui.message(_("%s selected. Navigate to the target position and press comma again to drop.") % self._categories.name(cid))
+            return
+        if cid == ALL:
+            ui.message(_("All cannot be moved."))
+            return
+        if source == cid:
+            self._cancel_category_move(restore=True)
+            ui.message(_("Move cancelled"))
+            return
+        moved = self._category_action(lambda: self._categories.move_category_to(source, cid))
+        self._moving_category_id = None
+        self._update_category_choice()
+        self._category_choice.SetFocus()
+        if moved:
+            ui.message(_("Moved: %s") % self._categories.name(source))
 
     def _category_action(self, action):
         try:
@@ -96,10 +155,6 @@ class FavoriteCategoryUI:
         if choice.GetSelection() != selected:
             choice.SetSelection(selected)
         custom = self._categories.selected != ALL
-        for label in (_("Rename category..."), _("Delete category...")):
-            self._category_buttons[label].Enable(custom)
-        self._category_buttons[_("Move category up")].Enable(custom and selected > 1)
-        self._category_buttons[_("Move category down")].Enable(custom and selected < len(categories) - 1)
         if hasattr(self, "_del_btn") and self._notebook.GetSelection() == 1:
             self._del_btn.SetLabel(_("Remove from category") if custom else _("Delete Station"))
 
@@ -115,6 +170,7 @@ class FavoriteCategoryUI:
                 logging.getLogger(__name__).warning("Could not save category position", exc_info=True)
 
     def _set_category(self, cid, quiet=False):
+        self._cancel_category_move()
         self._save_category_position()
         if quiet:
             quiet_refresh(self)
@@ -147,10 +203,12 @@ class FavoriteCategoryUI:
 
     def _on_category_choice(self, event):
         end_quiet()
+        if getattr(self, "_moving_category_id", None) is not None:
+            return  # Arrow keys choose a drop target without changing stations.
         i = self._category_choice.GetSelection()
         if 0 <= i < len(self._category_ids):
             self._set_category(self._category_ids[i])
-        # Native Choice speech supplies name and count. No ui.message duplicate.
+        # Native list speech supplies name and count. No ui.message duplicate.
 
     def switch_favorite_category(self, direction):
         ids = [cid for cid, name in self._categories.categories()]
@@ -270,9 +328,22 @@ class FavoriteCategoryUI:
 
     def _category_key(self, event):
         end_quiet()
+        focused = wx.Window.FindFocus()
+        key = event.GetKeyCode()
+        if focused == self._category_choice:
+            if key == ord(",") and event.GetModifiers() == wx.MOD_NONE:
+                self._handle_category_move()
+                return True
+            if key == wx.WXK_ESCAPE and self._cancel_category_move(restore=True):
+                ui.message(_("Move cancelled"))
+                return True
+            if key == wx.WXK_WINDOWS_MENU or (key == wx.WXK_F10 and event.ShiftDown()):
+                self._show_category_context_menu()
+                return True
+            if key == wx.WXK_TAB:
+                self._cancel_category_move(restore=True)
         if (self._notebook.GetSelection() == 1 and wx.Window.FindFocus() == self._fav_list
                 and event.ControlDown() and not event.AltDown() and not event.ShiftDown()):
-            key = event.GetKeyCode()
             if key == ord("C"):
                 self._copy_category_stations()
                 return True
@@ -293,10 +364,10 @@ class FavoriteCategoryUI:
             return
         import speech
         # Translators: Short keyboard help in the master All favourites list.
-        text = _("Period selects stations. Control+C copies. Comma changes station order.")
+        text = _("Period selects stations. Control+C copies. Comma changes station order. Menu key opens station actions.")
         if self._categories.selected != ALL:
             # Translators: Short keyboard help in a custom favourite category.
-            text = _("Period selects stations. Control+C copies. Control+V adds to a category. Comma changes station order.")
+            text = _("Period selects stations. Control+C copies. Control+V adds to a category. Comma changes station order. Menu key opens station actions.")
         self._favorite_help_pending = False
         seen = getattr(self, "_favorite_help_seen", set())
         seen.add(self._categories.selected)

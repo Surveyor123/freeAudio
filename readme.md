@@ -246,18 +246,29 @@ To delete a station from the favourites list, select it and press the **Delete S
 ### Favourite Categories
 
 **All** is the permanent master Favourites list. New favourites are added only
-to All. Use the **Category** selector and the named New, Rename, Delete and
-Move category buttons to manage custom categories. Deleting a category never
+to All. Use the **Category** list and its context menu (Menu/Applications key,
+**Shift+F10**, or right-click) for New, Rename, Delete, Move category up and
+Move category down. These actions have no separate buttons. Deleting a category never
 deletes its stations. A station can belong to several categories; each category
 keeps its own order. Existing Group labels remain separate and are not converted.
+
+With focus in the Category list, press **comma** to pick a custom category,
+use the arrow keys to choose its new position, and press **comma** again to
+drop it into that position. The category and its remembered station cursor
+stay active while choosing the target. Escape, leaving the list, or dropping
+at the same position cancels the move. All is fixed first and cannot be picked
+or used as a drop target. The order is saved immediately; category membership
+and each category's station cursor remain unchanged.
 
 In the station list, mark stations with **`.`**, then **Ctrl+C**. Select a custom
 category, return to its station list and press **Ctrl+V**. These operations copy
 references, not station records; duplicates are skipped. Without marks Ctrl+C
-copies the focused station. The Copy/Paste buttons provide the same actions.
+copies the focused station. The Favourites station-list context menu provides
+the same Copy/Paste actions, including Paste in an empty custom category.
+These actions have no separate buttons.
 The internal copy buffer survives hiding the window, but not an NVDA restart.
 Existing Left/Right playback, Space, Enter, range marking and comma pick/drop
-reordering remain available. Comma reorders only the current category.
+reordering remain available. In the station list, comma reorders only the current category.
 Delete in a custom category removes membership after confirmation; Delete in
 All deletes the favourite and removes its category memberships after confirmation.
 
@@ -265,7 +276,7 @@ All deletes the favourite and removes its category memberships after confirmatio
 Favourites page this updates the list and restores its cursor without playing.
 Outside it, the first station starts playing; an empty category leaves playback
 unchanged. These shortcuts announce only the category name. Direct browsing of
-the Category selector exposes its name and station count. **Ctrl+Win+Left/Right**
+the Category list exposes its name and station count. **Ctrl+Win+Left/Right**
 then navigates within the selected category. Playback navigation synchronizes the
 Favourites selection without moving keyboard focus; a filter hiding that station
 is cleared. The profile-save dialog identifies the selected target station.
@@ -298,7 +309,7 @@ add-on versions ignore categories. User category names are not translated.
 
 Favourites, Liked Songs, the Audio Books library, and the Jukebox list all support marking several items and removing them together in one step:
 
-- Press **`.`** (period) on a highlighted item to mark or unmark it. NVDA announces the change, and a marked item's row is labelled "(marked)" so its status stays clear while you keep arrowing through the list.
+- Press **`.`** (period) on a highlighted item to mark or unmark it. Favourite stations use the existing translated "Marked: …" or "Unmarked: …" message once, without an added selection count or a second synthetic reading of the row. A marked item's row is labelled "(marked)" so its status stays clear while you keep arrowing through the list.
 - Press **`Shift+Home`** to mark or unmark every item from the current one up to the first item in the list, or **`Shift+End`** to do the same down to the last item. Whether the range is marked or unmarked is decided by the current item's own state, so the whole range always moves the same way in one action. Focus moves to the far end of the range afterwards, and NVDA announces how many items changed.
 - Press **`Delete`** to remove every marked item at once. If nothing is marked, `Delete` still removes just the currently selected item, as before.
 - The right-click context menu (Applications key / `Shift+F10`) of each list includes a **Remove Selected** command, enabled only when at least one item is marked, that does the same thing.

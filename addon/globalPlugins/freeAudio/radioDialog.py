@@ -4048,6 +4048,13 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 		"""
 		station, _idx = self._get_selected_station()
 		if not station:
+			if self._notebook.GetSelection() == 1:
+				menu = wx.Menu()
+				self._append_category_station_commands(menu)
+				try:
+					self._fav_list.PopupMenu(menu)
+				finally:
+					menu.Destroy()
 			return
 
 		is_fav_tab = (self._notebook.GetSelection() == 1)
@@ -4088,6 +4095,8 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 		item_assign_group = menu.Append(wx.ID_ANY, _("Assign to &Group..."))
 		item_assign_group.Enable(is_fav_tab and is_fav)
 		self.Bind(wx.EVT_MENU, lambda e: self._on_fav_assign_group(station), item_assign_group)
+		if is_fav_tab:
+			self._append_category_station_commands(menu)
 
 		menu.AppendSeparator()
 
@@ -5326,18 +5335,21 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 		if not uuid:
 			return
 		name = _station_label(station)
+		from .categoryAnnouncements import quiet_refresh
+		# Suppress synthetic row-name/selection events, then announce the
+		# original translated mark result once. Normal navigation clears quiet.
+		quiet_refresh(self)
 		if uuid in self._fav_marked:
 			self._fav_marked.discard(uuid)
 			# Translators: Spoken after unmarking a favourite station in the multi-select removal flow; %s is the station name.
-			ui.message(ngettext("%(station)s unmarked; %(count)d station selected", "%(station)s unmarked; %(count)d stations selected", len(self._fav_marked))
-				% {"station": name, "count": len(self._fav_marked)})
+			message = _("Unmarked: %s") % name
 		else:
 			self._fav_marked.add(uuid)
 			# Translators: Spoken after marking a favourite station in the multi-select removal flow; %s is the station name.
-			ui.message(ngettext("%(station)s marked; %(count)d station selected", "%(station)s marked; %(count)d stations selected", len(self._fav_marked))
-				% {"station": name, "count": len(self._fav_marked)})
+			message = _("Marked: %s") % name
 		self._fav_list.SetString(idx, self._fav_display_label(station, uuid in self._fav_marked))
 		self._fav_list.SetSelection(idx)
+		ui.message(message)
 
 	def _on_fav_assign_group(self, station):
 		"""Assign a user-typed folder/group name to every favourite marked

@@ -175,6 +175,19 @@ class FavoriteCategories:
         self._commit(updated)
         return len(members) - before
 
+    def move_category_to(self, cid, target):
+        """Move a custom category to another custom category's visible slot."""
+        self._category(cid)
+        self._category(target)
+        updated = copy.deepcopy(self.data)
+        cats = updated["categories"]
+        source_index = next(i for i, c in enumerate(cats) if c["id"] == cid)
+        target_index = next(i for i, c in enumerate(cats) if c["id"] == target)
+        if source_index != target_index:
+            cats.insert(target_index, cats.pop(source_index))
+            self._commit(updated)
+        return source_index != target_index
+
     def remove(self, cid, keys):
         self._category(cid)
         keys = set(keys)
