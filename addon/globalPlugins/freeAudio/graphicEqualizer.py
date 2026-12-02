@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
-"""Keyboard-accessible ten-band graphic equalizer page."""
+"""Keyboard-accessible eleven-band graphic equalizer page."""
 import wx
 import config
 import ui
 import addonHandler
-from .graphicEqConfig import GRAPHIC_EQ_KEYS, get_graphic_eq_gains
+from .graphicEqConfig import GRAPHIC_EQ_KEYS, normalize_graphic_eq_gains
 addonHandler.initTranslation()
 
-FREQUENCIES = (62, 125, 250, 500, 1000, 2000, 4000, 8000, 12000, 16000)
+FREQUENCIES = (32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 12000, 16000)
 
 
 class GainAccessible(wx.Accessible):
@@ -26,7 +26,7 @@ class EqualizerPanel(wx.Panel):
 		self.player = player
 		section = config.conf["freeAudio"]
 		sizer = wx.BoxSizer(wx.VERTICAL)
-		# Translators: Label of the checkbox that turns the ten-band graphic equalizer on or off.
+		# Translators: Label of the checkbox that turns the eleven-band graphic equalizer on or off.
 		self.toggle = wx.CheckBox(self, label=_("Equalizer On/Off"))
 		self.toggle.SetValue(section["graphic_eq_enabled"])
 		self.toggle.Bind(wx.EVT_CHECKBOX, self.on_toggle)
@@ -34,7 +34,7 @@ class EqualizerPanel(wx.Panel):
 		self.sliders = []
 		for i, freq in enumerate(FREQUENCIES):
 			row = wx.BoxSizer(wx.HORIZONTAL)
-			# Translators: Label (and accessible name) of one equalizer band slider. %g is the band's centre frequency in hertz, e.g. "62 Hz" or "12000 Hz".
+			# Translators: Label (and accessible name) of one equalizer band slider. %g is the band's centre frequency in hertz, e.g. "64 Hz" or "12000 Hz".
 			label = _("%g Hz") % freq
 			row.Add(wx.StaticText(self, label=label), 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 8)
 			slider = wx.Slider(self, value=section.get(GRAPHIC_EQ_KEYS[i], 0), minValue=-20, maxValue=20, style=wx.SL_HORIZONTAL)
@@ -58,10 +58,11 @@ class EqualizerPanel(wx.Panel):
 			buttons.Add(button, 0, wx.ALL, 6)
 		sizer.Add(buttons)
 		self.SetSizer(sizer)
+		self.sync_from_player()
 
 	def apply(self):
-		section = config.conf["freeAudio"]
-		self.player.set_graphic_eq(section["graphic_eq_enabled"], get_graphic_eq_gains(section))
+		self.player.set_graphic_eq(self.toggle.GetValue(), [slider.GetValue() for slider in self.sliders])
+		self.sync_from_player()
 
 	def on_toggle(self, event):
 		enabled = self.toggle.GetValue()
@@ -78,10 +79,8 @@ class EqualizerPanel(wx.Panel):
 		value = self.sliders[band].GetValue()
 		config.conf["freeAudio"][GRAPHIC_EQ_KEYS[band]] = value
 		self.apply()
-		# Explicit unit announcement also covers NVDA versions that use the
-		# native slider value rather than the custom MSAA value.
-		# Translators: Spoken after an equalizer slider is changed. %(frequency)g is the band's centre frequency in hertz and %(gain)+d is the new gain in decibels with an explicit sign, e.g. "1000 Hz, +4 dB". Keep both placeholders.
-		ui.message(_("%(frequency)g Hz, %(gain)+d dB") % {"frequency": FREQUENCIES[band], "gain": value})
+		# The native value event exposes dB through GainAccessible. A separate
+		# ui.message would announce the same adjustment a second time.
 
 	def on_reset(self, event):
 		for i, slider in enumerate(self.sliders):
@@ -92,6 +91,11 @@ class EqualizerPanel(wx.Panel):
 		ui.message(_("Equalizer reset"))
 
 	def on_save(self, event):
+		# Explicit Save commits the curve currently displayed for this station.
+		section = config.conf["freeAudio"]
+		section["graphic_eq_enabled"] = self.toggle.GetValue()
+		for key, slider in zip(GRAPHIC_EQ_KEYS, self.sliders):
+			section[key] = slider.GetValue()
 		try:
 			config.conf.save()
 		except Exception:
@@ -100,3 +104,16 @@ class EqualizerPanel(wx.Panel):
 		else:
 			# Translators: Spoken after the equalizer settings were saved to the configuration.
 			ui.message(_("Equalizer settings saved"))
+
+
+	def sync_from_player(self):
+		"""Display applied station values without writing global config/events."""
+		current = getattr(self.player, "_graphic_eq", None)
+		if current is None:
+			return
+		enabled, gains = current
+		if self.toggle.GetValue() != enabled:
+			self.toggle.SetValue(enabled)
+		for slider, gain in zip(self.sliders, normalize_graphic_eq_gains(gains)):
+			if slider.GetValue() != int(gain):
+				slider.SetValue(int(gain))

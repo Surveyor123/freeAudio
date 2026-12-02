@@ -573,7 +573,11 @@ def _enabled_audiobook_sources():
 	return {s.strip() for s in raw.split(",") if s.strip()}
 
 
-class RadioDialog(wx.Dialog):
+from .favoriteCategoryUI import FavoriteCategoryUI
+from .favoriteCategories import ALL, station_key
+from .stationAudioProfiles import SAVE_OPTIONS, capture, merge
+
+class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 	"""Station browser with Favourites and All Stations tabs.
 
 	The dialog is never destroyed while the plugin is running — closing only
@@ -1103,6 +1107,7 @@ class RadioDialog(wx.Dialog):
 
 	def _build_fav_tab(self):
 		sizer = wx.BoxSizer(wx.VERTICAL)
+		self._build_category_controls(sizer)
 
 		# Filter row: label + text field that narrows the favourites list in real time.
 		sizer.Add(
@@ -1937,13 +1942,19 @@ class RadioDialog(wx.Dialog):
 	def _init_eq_gains(self):
 		"""Apply saved EQ gain values to the player and set initial row visibility."""
 		for band, _label, default_db in self._eq_bands:
-			saved_db = config.conf["freeAudio"].get("eq_gain_" + band, default_db)
+			saved_db = (self._player.get_eq_gain(band) if (self._player.has_media() or hasattr(self._player, "_eq_gains"))
+				else config.conf["freeAudio"].get("eq_gain_" + band, default_db))
+			self._eq_spins[band].SetValue(int(saved_db))
 			try:
 				self._player.set_eq_gain(band, saved_db)
 			except Exception:
 				pass
 		# Set row visibility based on currently saved active effects
-		_saved_fx = config.conf["freeAudio"].get("audio_fx", "none")
+		_saved_fx = self._player.get_fx()
+		self._vol_spin.SetValue(self._player.get_volume())
+		active_keys = set(_saved_fx.split(","))
+		for i, key in enumerate(self._fx_keys):
+			self._fx_choice.Check(i, key in active_keys)
 		active = [x.strip() for x in _saved_fx.split(",") if x.strip() != "none"]
 		self._update_eq_row_visibility(active)
 
@@ -1958,14 +1969,16 @@ class RadioDialog(wx.Dialog):
 		event.Skip()
 
 	def _on_fav_list_focus(self, event):
+		self._prepare_favorite_help()
 		self._play_btn.SetDefault()
 		if self._fav_list.GetSelection() == wx.NOT_FOUND and self._fav_list.GetCount() > 0:
 			pending = getattr(self, "_fav_pending_name", "")
 			idx = self._fav_list.FindString(pending) if pending else wx.NOT_FOUND
+			key = self._category_pending_key or self._categories.position()
+			idx = next((i for i, s in enumerate(self._fav_filtered) if station_key(s) == key), idx)
 			self._fav_list.SetSelection(idx if idx != wx.NOT_FOUND else 0)
-		if not getattr(self, "_tab_just_switched", False):
-			# Translators: Spoken when the favourites list gains focus, reminding the user how the comma-to-reorder command works (see _handle_fav_move_x).
-			ui.message(_("Press comma to pick a station, navigate to the target position, then press comma again to drop."))
+			self._category_pending_key = None
+			self._category_restore = False
 		self._tab_just_switched = False
 		event.Skip()
 
@@ -1976,6 +1989,7 @@ class RadioDialog(wx.Dialog):
 		when the station is still visible after filtering, so the user does not
 		lose their place while editing the query.
 		"""
+		self._moving_station_index = -1
 		self._refresh_fav_list()
 		# Announce how many results remain so screen-reader users get feedback.
 		count = self._fav_list.GetCount()
@@ -2602,12 +2616,17 @@ class RadioDialog(wx.Dialog):
 		prev_sel = self._fav_list.GetSelection()
 		prev_uuid = None
 		if prev_sel != wx.NOT_FOUND and prev_sel < len(getattr(self, "_fav_filtered", [])):
-			prev_uuid = self._fav_filtered[prev_sel].get("stationuuid")
+			prev_uuid = station_key(self._fav_filtered[prev_sel])
+
+		if self._category_restore:
+			prev_uuid = None
+			self._category_pending_key = self._categories.position()
+			self._category_restore = False
 
 		query = getattr(self, "_fav_filter", None)
 		query = query.GetValue().strip() if query else ""
 
-		favs = self._manager.get_favorites()
+		favs = self._manager.get_category_favorites()
 
 		if query:
 			filtered = [s for s in favs if _matches_favorites_query(s, query)]
@@ -2619,7 +2638,7 @@ class RadioDialog(wx.Dialog):
 
 		self._fav_list.Clear()
 		for s in filtered:
-			label = self._fav_display_label(s, s.get("stationuuid") in self._fav_marked)
+			label = self._fav_display_label(s, station_key(s) in self._fav_marked)
 			self._fav_list.Append(label)
 
 		# Restore selection: prefer the previously selected station; fall back to 0.
@@ -2627,11 +2646,15 @@ class RadioDialog(wx.Dialog):
 			restore = 0
 			if prev_uuid:
 				for i, s in enumerate(filtered):
-					if s.get("stationuuid") == prev_uuid:
+					if station_key(s) == prev_uuid:
 						restore = i
 						break
+			if self._category_pending_key:
+				restore = next((i for i, s in enumerate(filtered) if station_key(s) == self._category_pending_key), restore)
+				self._category_pending_key = None
 			self._fav_list.SetSelection(restore)
 
+		self._update_category_choice()
 		self._update_fav_button()
 		self._update_save_audio_btn()
 
@@ -2645,7 +2668,7 @@ class RadioDialog(wx.Dialog):
 		query = getattr(self, "_fav_filter", None)
 		query = query.GetValue().strip() if query else ""
 
-		favs = self._manager.get_favorites()
+		favs = self._manager.get_category_favorites()
 
 		if query:
 			filtered = [s for s in favs if _matches_favorites_query(s, query)]
@@ -2663,7 +2686,7 @@ class RadioDialog(wx.Dialog):
 
 		self._fav_list.Clear()
 		for s in filtered:
-			label = self._fav_display_label(s, s.get("stationuuid") in self._fav_marked)
+			label = self._fav_display_label(s, station_key(s) in self._fav_marked)
 			self._fav_list.Append(label)
 		self._update_fav_button()
 
@@ -3158,6 +3181,8 @@ class RadioDialog(wx.Dialog):
 			return self._stations[idx], idx
 
 	def _on_selection_changed(self, event):
+		if event.GetEventObject() == self._fav_list:
+			self._save_category_position()
 		self._update_fav_button()
 		self._update_save_audio_btn()
 
@@ -3173,7 +3198,7 @@ class RadioDialog(wx.Dialog):
 		self._clear_audio_btn.Enable(is_fav_tab and is_fav and has_profile)
 		self._rename_btn.Enable(is_fav_tab and is_fav)
 
-	def _prompt_and_build_audio_profile(self, existing, allow_speed=False):
+	def _prompt_and_build_audio_profile(self, existing, allow_speed=False, station_name=None):
 		"""Shared "what would you like to save" dialog for audio profiles -
 		used by favourites (_on_save_audio_profile), podcast feeds
 		(_on_save_feed_audio_profile), GETEM/LibriVox library books
@@ -3187,27 +3212,24 @@ class RadioDialog(wx.Dialog):
 		untouched.
 
 		Each entry in *combos* pairs a translated label with the set of
-		fields it saves ("volume", "effects", "speed", and/or
+		fields it saves ("volume", "effects", "equalizer", "speed", and/or
 		"transpose"). "speed" and "transpose" are only offered when
 		*allow_speed* is True, since regular station favourites don't
 		support a saved playback speed or pitch shift - only podcasts,
 		audio books and jukebox tracks do.
 
-		The original options (Volume only / Effects only / Volume and
+		The six station options add independent graphic EQ; legacy boost
+		parameters stay in Effects. The original options (Volume only / Effects only / Volume and
 		effects / ... ) are preserved exactly as before; the pitch-
 		transpose combinations are appended after them so a saved profile
 		can carry transpose alone or alongside any of the other fields.
 
 		Returns the new profile dict, or None if the user cancelled.
 		"""
-		combos = [
-			# Translators: Option in audio profile save dialog: save volume level only
-			(_("Volume only"), {"volume"}),
-			# Translators: Option in audio profile save dialog: save effects (FX/EQ) only
-			(_("Effects only"), {"effects"}),
-			# Translators: Option in audio profile save dialog: save both volume and effects
-			(_("Volume and effects"), {"volume", "effects"}),
-		]
+		combos = list(zip([
+			_("Volume only"), _("Effects only"), _("Volume and effects"),
+			_("Equalizer only"), _("Volume and equalizer"), _("Volume, equalizer and effects"),
+		], [fields for label, fields in SAVE_OPTIONS]))
 		if allow_speed:
 			combos.extend([
 				# Translators: Option in audio profile save dialog: save volume level and the current playback speed
@@ -3241,9 +3263,9 @@ class RadioDialog(wx.Dialog):
 		dlg = wx.SingleChoiceDialog(
 			self,
 			# Translators: Message shown in the audio profile save dialog
-			_("What would you like to save in the audio profile?"),
+			((_("Station: %s\n") % station_name) if station_name else "") + _("What would you like to save in the audio profile?"),
 			# Translators: Title of the audio profile save dialog
-			_("Save Audio Profile"),
+			(_("Save Audio Profile – %s") % station_name) if station_name else _("Save Audio Profile"),
 			choices,
 		)
 		# Pre-select the most complete option (last one) as the default.
@@ -3257,27 +3279,9 @@ class RadioDialog(wx.Dialog):
 
 		fields = combos[sel][1]
 
-		# Read current UI/player values.
-		vol = self._vol_spin.GetValue()
-		checked = self._fx_choice.GetCheckedItems()
-		active = [self._fx_keys[i] for i in checked if 0 <= i < len(self._fx_keys)]
-		fx_str = ",".join(active) if active else "none"
-
-		eq_gains = {}
-		for band, _label, _default in self._eq_bands:
-			eq_gains[band] = self._eq_spins[band].GetValue()
-
-		# Build the profile dict: only the fields covered by the chosen
-		# combo are (re)written; anything else keeps whatever was already
-		# saved in *existing* (e.g. picking "Playback speed only" for a
-		# podcast that already had a volume/effects profile leaves those
-		# untouched).
-		profile = dict(existing or {})
-		if "volume" in fields:
-			profile["volume"] = vol
-		if "effects" in fields:
-			profile["fx"] = fx_str
-			profile["eq_gains"] = eq_gains
+		# Merge only the chosen groups, preserving legacy and unknown fields.
+		state = capture(self._player, config.conf["freeAudio"])
+		profile = merge(existing, fields, state)
 		if "speed" in fields:
 			profile["speed"] = self._player.get_playback_rate()
 		if "transpose" in fields:
@@ -3289,14 +3293,15 @@ class RadioDialog(wx.Dialog):
 
 		Asks the user what to include before saving:
 		  - Volume only
-		  - Effects only (FX + EQ gains)
+		  - Effects only (FX + boost parameters)
 		  - Volume and effects
+		  - Equalizer only / Volume and equalizer / Volume, equalizer and effects
 		"""
 		station, _idx = self._get_selected_station()
 		if not station or not self._manager.is_favorite(station):
 			return
 
-		profile = self._prompt_and_build_audio_profile(station.get("station_audio"), allow_speed=False)
+		profile = self._prompt_and_build_audio_profile(station.get("station_audio"), allow_speed=False, station_name=station.get("name", ""))
 		if profile is None:
 			return
 
@@ -3535,7 +3540,7 @@ class RadioDialog(wx.Dialog):
 		# would wrongly treat two different episodes as "the same paused
 		# item" and just resume the old one instead of loading the newly
 		# selected episode from its own saved position.
-		if self._player.has_media():
+		if (self._player.has_media() or hasattr(self._player, "_eq_gains")):
 			current = self._player.get_current_station() or {}
 			same_item = bool(station.get("url")) and station.get("url") == current.get("url")
 			if same_item:
@@ -3546,7 +3551,7 @@ class RadioDialog(wx.Dialog):
 			# Always pass the full (unfiltered) favourites list and find the
 			# station's real index in it, so next/prev navigation in the plugin
 			# works correctly even when a filter is active.
-			all_favs = self._manager.get_favorites()
+			all_favs = self._manager.get_category_favorites()
 			try:
 				real_idx = next(
 					i for i, s in enumerate(all_favs)
@@ -3562,6 +3567,9 @@ class RadioDialog(wx.Dialog):
 		self._update_fav_button()
 
 	def _on_toggle_favorite(self, event):
+		if self._notebook.GetSelection() == 1 and self._categories.selected != ALL:
+			self._remove_category_stations()
+			return
 		station, _idx = self._get_selected_station()
 		if not station:
 			return
@@ -3939,6 +3947,9 @@ class RadioDialog(wx.Dialog):
 		return result == wx.ID_YES
 
 	def _on_delete_station(self, event):
+		if self._notebook.GetSelection() == 1 and self._categories.selected != ALL:
+			self._remove_category_stations()
+			return
 		station, _idx = self._get_selected_station()
 		if not station or not self._manager.is_favorite(station):
 			return
@@ -3957,7 +3968,7 @@ class RadioDialog(wx.Dialog):
 			# Remember the deleted index so we can restore focus afterwards.
 			deleted_idx = _idx
 			self._manager.remove_favorite(station)
-			self._fav_marked.discard(station.get("stationuuid"))
+			self._fav_marked.discard(station_key(station))
 			# Translators: Spoken after a custom station is deleted.
 			ui.message(_("Station deleted"))
 			self._refresh_fav_list()
@@ -4037,6 +4048,13 @@ class RadioDialog(wx.Dialog):
 		"""
 		station, _idx = self._get_selected_station()
 		if not station:
+			if self._notebook.GetSelection() == 1:
+				menu = wx.Menu()
+				self._append_category_station_commands(menu)
+				try:
+					self._fav_list.PopupMenu(menu)
+				finally:
+					menu.Destroy()
 			return
 
 		is_fav_tab = (self._notebook.GetSelection() == 1)
@@ -4077,6 +4095,8 @@ class RadioDialog(wx.Dialog):
 		item_assign_group = menu.Append(wx.ID_ANY, _("Assign to &Group..."))
 		item_assign_group.Enable(is_fav_tab and is_fav)
 		self.Bind(wx.EVT_MENU, lambda e: self._on_fav_assign_group(station), item_assign_group)
+		if is_fav_tab:
+			self._append_category_station_commands(menu)
 
 		menu.AppendSeparator()
 
@@ -4103,10 +4123,12 @@ class RadioDialog(wx.Dialog):
 		menu.Destroy()
 
 	def _on_close_btn(self, event):
+		self._save_category_position()
 		self.Hide()
 		gui.mainFrame.postPopup()
 
 	def _on_window_close(self, event):
+		self._save_category_position()
 		self.Hide()
 		gui.mainFrame.postPopup()
 
@@ -4258,10 +4280,13 @@ class RadioDialog(wx.Dialog):
 		return True
 
 	def _on_char_hook(self, event):
+		if self._category_key(event):
+			return
 		key     = event.GetKeyCode()
 		focused = wx.Window.FindFocus()
 
 		if key == wx.WXK_ESCAPE or (key == wx.WXK_F4 and event.AltDown()):
+			self._save_category_position()
 			self.Hide()
 			gui.mainFrame.postPopup()
 			return
@@ -4351,7 +4376,7 @@ class RadioDialog(wx.Dialog):
 					stations = self._stations
 					lst = self._all_list
 				else:  # Favourites — navigate the visible (filtered) list
-					stations = getattr(self, "_fav_filtered", None) or self._manager.get_favorites()
+					stations = getattr(self, "_fav_filtered", None) or self._manager.get_category_favorites()
 					lst = self._fav_list
 				count = len(stations)
 				if count > 0:
@@ -4364,7 +4389,7 @@ class RadioDialog(wx.Dialog):
 					s = stations[next_idx]
 					if tab == 1:
 						# Resolve to real index in the full list for the plugin.
-						all_favs = self._manager.get_favorites()
+						all_favs = self._manager.get_category_favorites()
 						try:
 							real_idx = next(i for i, f in enumerate(all_favs) if f.get("stationuuid") == s.get("stationuuid"))
 						except StopIteration:
@@ -4419,7 +4444,7 @@ class RadioDialog(wx.Dialog):
 				# Translators: Spoken when F7 pauses playback from inside the dialog.
 				_notify(_("Paused"))
 			else:
-				if self._player.has_media():
+				if (self._player.has_media() or hasattr(self._player, "_eq_gains")):
 					self._player.resume()
 					# Translators: Spoken when F7 resumes playback from inside the dialog.
 					_notify(_("Playing"))
@@ -4517,7 +4542,7 @@ class RadioDialog(wx.Dialog):
 				station, idx = self._get_selected_station()
 				if station:
 					if self._notebook.GetSelection() == 1:  # Favourites
-						all_favs = self._manager.get_favorites()
+						all_favs = self._manager.get_category_favorites()
 						try:
 							real_idx = next(i for i, f in enumerate(all_favs) if f.get("stationuuid") == station.get("stationuuid"))
 						except StopIteration:
@@ -4853,8 +4878,8 @@ class RadioDialog(wx.Dialog):
 			return
 
 		# The displayed list may be a filtered subset; resolve to the full list.
-		filtered = getattr(self, "_fav_filtered", None) or self._manager.get_favorites()
-		favs     = self._manager.get_favorites()
+		filtered = getattr(self, "_fav_filtered", None) or self._manager.get_category_favorites()
+		favs     = self._manager.get_category_favorites()
 
 		if idx >= len(filtered):
 			return
@@ -4900,8 +4925,15 @@ class RadioDialog(wx.Dialog):
 			insert_at = target_real if target_real <= source_real else target_real - 1
 			favs.insert(insert_at, station)
 
-			self._manager._favorites = favs
-			self._manager._save_favorites()
+			if self._categories.selected == ALL:
+				self._manager._favorites = favs
+				self._manager._save_favorites()
+			else:
+				try:
+					self._categories.reorder(favs)
+				except OSError as exc:
+					ui.message(_("Could not save station order: %s") % exc)
+					return
 			self._refresh_fav_list()
 
 			# Restore selection to the moved station in the (now refreshed) list.
@@ -5020,7 +5052,7 @@ class RadioDialog(wx.Dialog):
 				station, idx = self._get_selected_station()
 				if station:
 					if self._notebook.GetSelection() == 1:  # Favourites
-						all_favs = self._manager.get_favorites()
+						all_favs = self._manager.get_category_favorites()
 						try:
 							real_idx = next(i for i, s in enumerate(all_favs) if s.get("stationuuid") == station.get("stationuuid"))
 						except StopIteration:
@@ -5062,6 +5094,11 @@ class RadioDialog(wx.Dialog):
 		"""Favourites list — Space to play/pause, Left/Right to navigate and play."""
 		key = event.GetKeyCode()
 
+		if (key == wx.WXK_UP and event.GetModifiers() == wx.MOD_NONE
+				and self._fav_list.GetCount() and self._fav_list.GetSelection() == 0):
+			self._speak_favorite_help()
+			return
+
 		if key in (wx.WXK_PAGEUP, wx.WXK_PAGEDOWN):
 			direction = -1 if key == wx.WXK_PAGEUP else 1
 			if not self._move_list_page(self._fav_list, direction):
@@ -5076,7 +5113,7 @@ class RadioDialog(wx.Dialog):
 				if station:
 					# Pass the full favourites list so next/prev in the plugin
 					# navigates all favourites, not just the filtered subset.
-					all_favs = self._manager.get_favorites()
+					all_favs = self._manager.get_category_favorites()
 					try:
 						real_idx = next(
 							i for i, s in enumerate(all_favs)
@@ -5088,7 +5125,7 @@ class RadioDialog(wx.Dialog):
 					self._update_fav_button()
 		elif key == wx.WXK_RIGHT:
 			# Navigate within the currently visible (possibly filtered) list.
-			favs = getattr(self, "_fav_filtered", None) or self._manager.get_favorites()
+			favs = getattr(self, "_fav_filtered", None) or self._manager.get_category_favorites()
 			count = self._fav_list.GetCount()
 			if count == 0:
 				event.Skip()
@@ -5098,7 +5135,7 @@ class RadioDialog(wx.Dialog):
 			self._fav_list.SetSelection(next_idx)
 			if next_idx < len(favs):
 				s = favs[next_idx]
-				all_favs = self._manager.get_favorites()
+				all_favs = self._manager.get_category_favorites()
 				try:
 					real_idx = next(i for i, f in enumerate(all_favs) if f.get("stationuuid") == s.get("stationuuid"))
 				except StopIteration:
@@ -5107,7 +5144,7 @@ class RadioDialog(wx.Dialog):
 			self._update_fav_button()
 			self._update_save_audio_btn()
 		elif key == wx.WXK_LEFT:
-			favs = getattr(self, "_fav_filtered", None) or self._manager.get_favorites()
+			favs = getattr(self, "_fav_filtered", None) or self._manager.get_category_favorites()
 			count = self._fav_list.GetCount()
 			if count == 0:
 				event.Skip()
@@ -5117,7 +5154,7 @@ class RadioDialog(wx.Dialog):
 			self._fav_list.SetSelection(prev_idx)
 			if prev_idx < len(favs):
 				s = favs[prev_idx]
-				all_favs = self._manager.get_favorites()
+				all_favs = self._manager.get_category_favorites()
 				try:
 					real_idx = next(i for i, f in enumerate(all_favs) if f.get("stationuuid") == s.get("stationuuid"))
 				except StopIteration:
@@ -5190,12 +5227,12 @@ class RadioDialog(wx.Dialog):
 		filtered = getattr(self, "_fav_filtered", None) or []
 
 		def identity_of(i):
-			return filtered[i].get("stationuuid") if i < len(filtered) else None
+			return station_key(filtered[i]) if i < len(filtered) else None
 
 		def redraw(i):
 			station = filtered[i]
 			self._fav_list.SetString(
-				i, self._fav_display_label(station, station.get("stationuuid") in self._fav_marked)
+				i, self._fav_display_label(station, station_key(station) in self._fav_marked)
 			)
 
 		result = self._mark_range(self._fav_list, self._fav_marked, identity_of, redraw, toward_end)
@@ -5294,20 +5331,25 @@ class RadioDialog(wx.Dialog):
 		station, idx = self._get_selected_station()
 		if not station or idx < 0:
 			return
-		uuid = station.get("stationuuid")
+		uuid = station_key(station)
 		if not uuid:
 			return
 		name = _station_label(station)
+		from .categoryAnnouncements import quiet_refresh
+		# Suppress synthetic row-name/selection events, then announce the
+		# original translated mark result once. Normal navigation clears quiet.
+		quiet_refresh(self)
 		if uuid in self._fav_marked:
 			self._fav_marked.discard(uuid)
 			# Translators: Spoken after unmarking a favourite station in the multi-select removal flow; %s is the station name.
-			ui.message(_("Unmarked: %s") % name)
+			message = _("Unmarked: %s") % name
 		else:
 			self._fav_marked.add(uuid)
 			# Translators: Spoken after marking a favourite station in the multi-select removal flow; %s is the station name.
-			ui.message(_("Marked: %s") % name)
+			message = _("Marked: %s") % name
 		self._fav_list.SetString(idx, self._fav_display_label(station, uuid in self._fav_marked))
 		self._fav_list.SetSelection(idx)
+		ui.message(message)
 
 	def _on_fav_assign_group(self, station):
 		"""Assign a user-typed folder/group name to every favourite marked
@@ -5319,7 +5361,7 @@ class RadioDialog(wx.Dialog):
 		favs = self._manager.get_favorites()
 		marked = self._fav_marked
 		if marked:
-			targets = [s for s in favs if s.get("stationuuid") in marked]
+			targets = [s for s in favs if station_key(s) in marked]
 		else:
 			targets = [station] if station else []
 		if not targets:
@@ -5582,13 +5624,16 @@ class RadioDialog(wx.Dialog):
 		wx.MessageBox(msg, _("Import Complete"), wx.OK | wx.ICON_INFORMATION, self)
 
 	def _on_fav_remove_selected(self, event=None):
+		if self._notebook.GetSelection() == 1 and self._categories.selected != ALL:
+			self._remove_category_stations()
+			return
 		"""Bulk-remove every favourite station currently marked with '.',
 		asking for confirmation once for the whole batch."""
 		marked = self._fav_marked
 		if not marked:
 			return
 		favs = self._manager.get_favorites()
-		stations = [s for s in favs if s.get("stationuuid") in marked]
+		stations = [s for s in favs if station_key(s) in marked]
 		count = len(stations)
 		if count == 0:
 			self._fav_marked.clear()

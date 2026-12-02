@@ -340,6 +340,7 @@ def _init_config():
 		"graphic_eq_7": "integer(default=0, min=-20, max=20)",
 		"graphic_eq_8": "integer(default=0, min=-20, max=20)",
 		"graphic_eq_9": "integer(default=0, min=-20, max=20)",
+		"graphic_eq_10": "integer(default=0, min=-20, max=20)",
 		"audio_fx":          "string(default='none')",
 		# Comma-separated subset of {"getem","librivox","gutenberg","archive"} - which
 		# audio book sources are actually searched from the Audio Books tab
@@ -458,6 +459,8 @@ class GlobalPlugin(BookmarkMixin, ObligatoMixin, MiscTogglesMixin, TrackInfoMixi
 		"kb:control+windows+p": "pauseResume",
 		"kb:control+windows+s": "stop",
 		"kb:control+windows+rightArrow": "nextStation",
+		"kb:control+windows+pageUp": "previousFavoriteCategory",
+		"kb:control+windows+pageDown": "nextFavoriteCategory",
 		"kb:control+windows+leftArrow": "prevStation",
 		"kb:control+windows+j": "timeshiftRewind",
 		"kb:control+windows+k": "timeshiftForward",
@@ -1465,6 +1468,15 @@ class GlobalPlugin(BookmarkMixin, ObligatoMixin, MiscTogglesMixin, TrackInfoMixi
 			# to None, forcing a fresh Show().
 			self._dialog.Iconize(False)
 		self._dialog.Raise()
+		try:
+			from .stationAudioProfiles import capture
+			state = capture(self._player, config.conf["freeAudio"])
+			self._dialog._sync_playing_favorite(
+				getattr(self, "_pending_station", None) or self._player.get_current_station())
+			self._sync_dialog_audio(state["volume"], state["fx"],
+				eq_gains=state["eq_gains"], graphic_eq=state["graphic_eq"])
+		except Exception:
+			log.debug("freeAudio: audio controls resync failed", exc_info=True)
 		if focus == "favorites":
 			self._dialog.SetFocus()
 		try:
@@ -1801,3 +1813,31 @@ class GlobalPlugin(BookmarkMixin, ObligatoMixin, MiscTogglesMixin, TrackInfoMixi
 				return resp.status in (200, 204)
 		except Exception:
 			return False
+
+	def _category_synthetic_event(self, obj, nextHandler):
+		from .categoryAnnouncements import is_quiet
+		if is_quiet(obj):
+			return False
+		nextHandler()
+		return True
+
+	def event_gainFocus(self, obj, nextHandler):
+		if self._category_synthetic_event(obj, nextHandler):
+			dialog = getattr(self, "_dialog", None)
+			if dialog:
+				dialog._after_favorite_station_focus(obj)
+
+	def event_selection(self, obj, nextHandler):
+		if self._category_synthetic_event(obj, nextHandler):
+			dialog = getattr(self, "_dialog", None)
+			if dialog:
+				dialog._after_favorite_station_focus(obj)
+
+	def event_selectionAdd(self, obj, nextHandler):
+		self._category_synthetic_event(obj, nextHandler)
+
+	def event_valueChange(self, obj, nextHandler):
+		self._category_synthetic_event(obj, nextHandler)
+
+	def event_nameChange(self, obj, nextHandler):
+		self._category_synthetic_event(obj, nextHandler)
