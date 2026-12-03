@@ -243,11 +243,73 @@ Os favoritos podem ser reproduzidos com `Ctrl+Win+→` e `Ctrl+Win+←`; estes a
 
 Para eliminar uma estação da lista de favoritos, selecione-a e prima o botão **Eliminar Estação** ou a tecla `Delete`. Após a eliminação, o foco e a seleção movem-se automaticamente para a estação seguinte. Se a estação eliminada era a última, o foco vai para a estação anterior. Se a lista ficar vazia, o foco vai para o botão Reproduzir.
 
+### Categorias de Favoritos
+
+**Todos** é a lista mestra permanente de Favoritos. Os novos favoritos são adicionados apenas
+a Todos. Use a lista **Categoria** e o seu menu de contexto (tecla Menu/Aplicações,
+**Shift+F10** ou clique com o botão direito) para Nova, Mudar o nome, Eliminar, Mover categoria para cima e
+Mover categoria para baixo. Estas ações não têm botões separados. Eliminar uma categoria nunca
+elimina as suas estações. Uma estação pode pertencer a várias categorias; cada categoria
+mantém a sua própria ordem. As etiquetas de Grupo existentes continuam separadas e não são convertidas.
+
+Com o foco na lista de Categorias, prima **vírgula** para escolher uma categoria personalizada,
+use as teclas de seta para escolher a sua nova posição e prima **vírgula** novamente para
+a largar nessa posição. A categoria e o respetivo cursor de estação memorizado
+permanecem ativos enquanto escolhe o destino. Escape, sair da lista ou largar
+na mesma posição cancela o movimento. Todos é fixa em primeiro lugar e não pode ser escolhida
+nem usada como destino. A ordem é guardada imediatamente; a pertença às categorias
+e o cursor de estação de cada categoria permanecem inalterados.
+
+Na lista de estações, marque estações com **`.`** e depois **Ctrl+C**. Selecione uma categoria
+personalizada, volte à sua lista de estações e prima **Ctrl+V**. Estas operações copiam
+referências, não registos de estações; os duplicados são ignorados. Sem marcas, Ctrl+C
+copia a estação em foco. O menu de contexto da lista de estações de Favoritos oferece
+as mesmas ações de Copiar/Colar, incluindo Colar numa categoria personalizada vazia.
+Estas ações não têm botões separados.
+A memória intermédia de cópia interna sobrevive a ocultar a janela, mas não a um reinício do NVDA.
+A reprodução com Esquerda/Direita, Espaço, Enter, a marcação de intervalos e a reordenação
+com vírgula (escolher/largar) existentes continuam disponíveis. Na lista de estações, a vírgula reordena apenas a categoria atual.
+Eliminar numa categoria personalizada remove a pertença após confirmação; Eliminar em
+Todos elimina o favorito e remove as suas pertenças a categorias após confirmação.
+
+**Ctrl+Win+PageUp / PageDown** percorre as categorias, incluindo Todos. Dentro da página
+de Favoritos ativa, isto atualiza a lista e restaura o seu cursor sem reproduzir.
+Fora dela, a primeira estação começa a ser reproduzida; uma categoria vazia deixa a reprodução
+inalterada. Estes atalhos anunciam apenas o nome da categoria. A navegação direta pela
+lista de Categorias expõe o seu nome e o número de estações. **Ctrl+Win+Esquerda/Direita**
+navega depois dentro da categoria selecionada. A navegação de reprodução sincroniza a
+seleção de Favoritos sem mover o foco do teclado; um filtro que oculte essa estação
+é limpo. A caixa de diálogo de guardar perfil identifica a estação de destino selecionada.
+
+Após a remoção de uma categoria personalizada, o foco permanece na lista de estações e a
+estação sobrevivente seguinte é selecionada, ou a anterior se não houver estação
+seguinte. A remoção em massa e os filtros preservam uma âncora de cursor sobrevivente. Se a
+categoria ficar vazia, o foco vai para Reproduzir, tal como em Todos.
+
+Na primeira entrada normal na lista de cada categoria por janela reutilizada, o anúncio nativo
+do NVDA da lista/estação é executado antes da breve ajuda de teclado. A navegação normal,
+as atualizações e os regressos repetidos não repetem a ajuda. Prima **Cima** sem
+modificadores na primeira estação para a pedir novamente sem mover a seleção.
+Cima noutros locais mantém o comportamento nativo. A ajuda de Todos omite Colar, que não está disponível
+aí. A ajuda usa mensagens do NVDA de prioridade normal após o tratamento nativo do foco do item,
+sem atrasos de tempo fixos nem substituir o anúncio da estação.
+
+A última categoria, cada cursor e ambas as ordens de categorias/membros são guardados em
+`favoriteCategories.json` junto a `freeAudio_favorites.json`. Restaurá-los não
+inicia a reprodução. O ficheiro de favoritos original continua retrocompatível.
+As categorias referenciam UUIDs, com um hash do URL para estações antigas sem UUIDs;
+alterar um URL antigo destes pode exigir voltar a adicionar as suas pertenças. Os UUIDs devem
+identificar as estações de forma única, tal como na arquitetura de favoritos existente.
+As referências em falta/eliminadas são removidas. Metadados de categoria inválidos recorrem
+a Todos e são copiados para segurança antes da primeira escrita de substituição. Faça cópia de segurança de **ambos** os ficheiros:
+as exportações JSON/M3U existentes continuam a exportar Todos sem metadados de categoria.
+As versões anteriores do add-on ignoram as categorias. Os nomes de categorias do utilizador não são traduzidos.
+
 ### Marcar e Remover Vários Itens
 
 Favoritos, Músicas Gostadas, a biblioteca de Audiolivros e a lista do Jukebox suportam marcar vários itens e removê-los juntos num único passo:
 
-- Prima **`.`** (ponto) num item destacado para o marcar ou desmarcar. O NVDA anuncia a alteração, e a linha de um item marcado é rotulada como "(marcado)" para que o seu estado permaneça claro enquanto percorre a lista.
+- Prima **`.`** (ponto) num item destacado para o marcar ou desmarcar. As estações favoritas usam uma única vez a mensagem traduzida existente "Marcado: …" ou "Desmarcado: …", sem contagem de seleção adicional nem uma segunda leitura sintética da linha. A linha de um item marcado é rotulada como "(marcado)" para que o seu estado permaneça claro enquanto percorre a lista.
 - Prima **`Shift+Home`** para marcar ou desmarcar todos os itens desde o atual até ao primeiro da lista, ou **`Shift+End`** para fazer o mesmo até ao último. Se o intervalo é marcado ou desmarcado é decidido pelo estado do próprio item atual, pelo que o intervalo inteiro se move sempre no mesmo sentido numa única ação. O foco passa depois para o extremo oposto do intervalo, e o NVDA anuncia quantos itens mudaram.
 - Prima **`Delete`** para remover todos os itens marcados de uma só vez. Se nada estiver marcado, `Delete` continua a remover apenas o item atualmente selecionado, como antes.
 - O menu de contexto do botão direito (tecla Aplicações / `Shift+F10`) de cada lista inclui um comando **Remover Selecionados**, ativo apenas quando pelo menos um item está marcado, que faz o mesmo.
@@ -310,25 +372,51 @@ Estão disponíveis dois botões adicionais nesta caixa de diálogo:
 
 ### Perfil de Áudio da Estação
 
-O separador Favoritos inclui dois botões para gerir as definições de áudio por estação:
+**Guardar Perfil de Áudio para Esta Estação** identifica a estação de destino selecionada
+e oferece seis opções combinadas de forma independente:
 
-**Guardar Perfil de Áudio para Esta Estação** — guarda o nível de volume atual, os efeitos ativos e os valores de ganho EQ como um perfil associado a essa estação específica. Sempre que essa estação iniciar a reprodução, o volume, efeitos e ganho guardados são automaticamente aplicados, substituindo as predefinições globais.
+| Opção | Definições atualizadas |
+| --- | --- |
+| Apenas volume | Volume de reprodução |
+| Apenas efeitos | Efeitos ativos e os seus parâmetros de reforço |
+| Volume e efeitos | Ambos os anteriores |
+| Apenas equalizador | Equalizador gráfico ligado/desligado e os ganhos das onze bandas |
+| Volume e equalizador | Volume e equalizador gráfico |
+| Volume, equalizador e efeitos | Os três grupos |
 
-**Limpar Perfil de Áudio** — remove o perfil de áudio guardado da estação selecionada. Após limpar, a estação reverte para as definições globais de volume, efeitos e ganho EQ. Este botão só está ativo quando a estação selecionada já tem um perfil guardado.
+Os grupos não selecionados e os campos antigos desconhecidos são preservados. Nas mudanças
+de estação, os grupos em falta usam a configuração global e não as substituições da estação
+anterior. Aplicar um perfil atualiza o leitor e os valores apresentados sem gravar esses
+valores na configuração global. Uma estação tem um único perfil, partilhado por Todos
+e por todas as categorias personalizadas. Os outros conteúdos mantêm as suas escolhas de velocidade/transposição.
 
-Ambos os botões estão localizados abaixo da lista de favoritos e só estão ativos quando uma estação da lista está selecionada.
+Os campos antigos `volume`, `fx` e `eq_gains` continuam a ser carregados sem migração destrutiva.
+Os `eq_gains` antigos são parâmetros dos efeitos Reforço de graves/agudos/voz, **não** as onze
+bandas do equalizador gráfico; permanecem em Efeitos. O novo `graphic_eq` guarda `enabled` e onze
+`gains` ordenados. Um perfil antigo sem ele usa o equalizador gráfico global. As versões anteriores
+do add-on sem equalizador gráfico por estação ignoram o campo, mas mantêm os campos originais do perfil. Os leitores de perfis de dez bandas não compreendem perfis com onze ganhos e recorrem ao equalizador global. Faça uma cópia de segurança dos perfis de estação antes de os substituir se puder voltar a uma versão anterior. Os perfis existentes de nove e dez ganhos são carregados com as novas bandas planas, sem reescrever os dados guardados.
 
-## Equalizador de dez bandas
+Os controlos manuais do equalizador atualizam as predefinições globais correspondentes como antes,
+mantendo as outras bandas da estação atualmente apresentadas. O botão Guardar da página do equalizador
+grava a curva completa apresentada na configuração global, não num perfil de estação.
+Guardar Perfil de Áudio captura as definições atuais do leitor.
+**Limpar Perfil de Áudio** remove todo o perfil da estação; a reprodução seguinte
+usa as predefinições globais. Não é introduzido nenhum comando separado para limpar um só grupo.
+Ambos os botões de perfil requerem uma estação favorita selecionada.
+
+Se o ficheiro principal de favoritos não puder ser carregado, as referências de categorias são mantidas e o ficheiro fica protegido contra escrita durante essa sessão. Verifique o registo do NVDA, restaure ou repare o ficheiro e reinicie o NVDA antes de voltar a guardar favoritos. Os ficheiros de favoritos UTF-8 com BOM são aceites.
+
+## Equalizador de onze bandas
 
 O separador **Equalizador** é o último separador do navegador de estações. Use **Equalizador ligado/desligado** para o ativar ou desativar. Ao desativá-lo, as definições das bandas são mantidas.
 
-Os dez controlos deslizantes comandam **62, 125, 250, 500, 1000, 2000, 4000, 8000, 12000 e 16000 Hz**, de **−20 a +20 dB** em passos de 1 dB. Use Tab e Shift+Tab para chegar a um controlo e as teclas de seta para o ajustar. O NVDA anuncia a frequência e o valor com sinal em dB. As alterações têm efeito durante a reprodução.
+Os onze controlos deslizantes comandam **32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 12000 e 16000 Hz**, de **−20 a +20 dB** em passos de 1 dB. Use Tab e Shift+Tab para chegar a um controlo e as teclas de seta para o ajustar. O NVDA anuncia a frequência quando uma banda recebe o foco, incluindo na navegação com Tab. Os ajustes com as setas anunciam apenas o valor com sinal em dB através do controlo deslizante acessível nativo, sem uma segunda mensagem em fila. As alterações têm efeito durante a reprodução.
 
-**Repor** coloca as dez bandas a 0 dB. **Guardar** grava as definições na configuração do NVDA e anuncia o sucesso ou um erro ao guardar. As definições são restauradas quando o NVDA arranca. O equalizador aplica-se globalmente a todas as estações e outros conteúdos. As definições existentes de nove bandas mantêm os valores originais, incluindo a banda de 16000 Hz. A nova banda de 12000 Hz começa a 0 dB.
+**Repor** coloca as onze bandas a 0 dB. **Guardar** grava as definições na configuração do NVDA e anuncia o sucesso ou um erro ao guardar. As definições são restauradas quando o NVDA arranca. O equalizador fornece predefinições globais a todas as estações e outros conteúdos; um item com um perfil de equalizador gráfico guardado substitui essas predefinições. Editar ou alternar a curva de uma estação carregada preserva as suas outras bandas. **Guardar** grava explicitamente a curva atualmente apresentada como predefinição global. As definições de ganho existentes mantêm as posições das suas bandas, incluindo 16000 Hz. O antigo ganho de 62 Hz passa a controlar 64 Hz. A nova banda de 32 Hz começa a 0 dB; as definições antigas de nove bandas recebem também uma banda de 12000 Hz plana.
 
-Com todas as bandas a 0 dB, o equalizador preserva o volume original. Cada controlo ajusta o seu filtro de pico sem alterar automaticamente o volume global. Reforços grandes podem causar distorção por corte. Reduza o ganho das bandas se ouvir distorção.
+Com todas as bandas a 0 dB, o equalizador preserva o volume original. Cada controlo ajusta o seu filtro de pico sem alterar automaticamente o volume global. Os fluxos de reprodução e as chamadas DSP usam vírgula flutuante de 32 bits, mantendo os valores do equalizador acima da escala máxima até à mistura final do volume dos canais. Por isso, um volume de reprodução mais baixo evita cortes PCM16 internos evitáveis; reforços suficientemente grandes ainda podem sobrecarregar a saída final. Não há pré-amplificação fixa, normalização automática nem novo limitador. O Estranho mantém a sua transferência original no domínio PCM16 através de uma conversão explícita de memória intermédia de vírgula flutuante.
 
-Para alternar o equalizador com o navegador fechado, atribua um gesto a **Ativar/desativar o equalizador** em Menu NVDA → Preferências → Definir comandos → **freeAudio**. Este comando não tem gesto predefinido. Os efeitos existentes de reforço de graves, agudos e voz continuam disponíveis junto com o equalizador de dez bandas.
+Para alternar o equalizador com o navegador fechado, atribua um gesto a **Ativar/desativar o equalizador** em Menu NVDA → Preferências → Definir comandos → **freeAudio**. Este comando não tem gesto predefinido. Os efeitos existentes de reforço de graves, agudos e voz continuam disponíveis junto com o equalizador de onze bandas.
 
 ## Efeito Estranho
 
@@ -1090,4 +1178,4 @@ O freeAudio verifica automaticamente a existência de novas versões através do
 
 ## Licença
 
-GPL v2
+GPL v2

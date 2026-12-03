@@ -243,11 +243,79 @@ Favorieten kunnen worden afgespeeld met `Ctrl+Win+→` en `Ctrl+Win+←`; deze s
 
 Om een station uit de favorietenlijst te verwijderen, selecteer je het en druk je op de knop **Station verwijderen** of de `Delete`-toets. Na verwijdering verplaatst de focus en selectie zich automatisch naar het volgende station in de lijst. Als het verwijderde station het laatste was, verplaatst de focus zich naar het vorige station. Als de lijst leeg wordt, verplaatst de focus zich naar de Afspelen-knop.
 
+### Favoriete categorieën
+
+**Alles** is de permanente hoofdlijst met favorieten. Nieuwe favorieten worden alleen
+aan Alles toegevoegd. Gebruik de lijst **Categorie** en het contextmenu daarvan
+(Menutoets/Toepassingentoets, **Shift+F10** of rechtsklikken) voor Nieuw, Hernoemen,
+Verwijderen, Categorie omhoog verplaatsen en Categorie omlaag verplaatsen. Voor deze
+acties zijn er geen aparte knoppen. Het verwijderen van een categorie verwijdert nooit
+de bijbehorende stations. Een station kan bij meerdere categorieën horen; elke categorie
+houdt haar eigen volgorde bij. Bestaande groepslabels blijven afzonderlijk bestaan en
+worden niet omgezet.
+
+Druk met de focus in de lijst Categorie op **komma** om een eigen categorie op te pakken,
+gebruik de pijltjestoetsen om de nieuwe positie te kiezen en druk nogmaals op **komma**
+om de categorie op die positie neer te zetten. De categorie en de onthouden stationcursor
+blijven actief tijdens het kiezen van het doel. Escape, de lijst verlaten of neerzetten op
+dezelfde positie annuleert de verplaatsing. Alles staat altijd vooraan en kan niet worden
+opgepakt of als doel worden gebruikt. De volgorde wordt direct opgeslagen; het lidmaatschap
+van categorieën en de stationcursor van elke categorie blijven ongewijzigd.
+
+Markeer in de stationslijst stations met **`.`** en druk dan op **Ctrl+C**. Selecteer een
+eigen categorie, ga terug naar de stationslijst daarvan en druk op **Ctrl+V**. Deze
+bewerkingen kopiëren verwijzingen, geen stationsrecords; duplicaten worden overgeslagen.
+Zonder markeringen kopieert Ctrl+C het station met focus. Het contextmenu van de
+stationslijst van Favorieten biedt dezelfde acties Kopiëren/Plakken, inclusief Plakken in
+een lege eigen categorie. Voor deze acties zijn er geen aparte knoppen.
+De interne kopieerbuffer blijft behouden als het venster wordt verborgen, maar niet na een
+herstart van NVDA. Bestaand afspelen met Links/Rechts, Spatie, Enter, bereikmarkering en
+het oppakken/neerzetten met komma om te herordenen blijven beschikbaar. In de stationslijst
+herordent komma alleen de huidige categorie.
+Delete in een eigen categorie verwijdert het lidmaatschap na bevestiging; Delete in
+Alles verwijdert de favoriet en haar categorielidmaatschappen na bevestiging.
+
+**Ctrl+Win+PageUp / PageDown** doorloopt de categorieën, inclusief Alles. Binnen de actieve
+pagina Favorieten werkt dit de lijst bij en herstelt het de cursor zonder af te spelen.
+Daarbuiten begint het eerste station te spelen; een lege categorie laat het afspelen
+ongewijzigd. Deze sneltoetsen kondigen alleen de categorienaam aan. Direct bladeren door
+de lijst Categorie toont de naam en het aantal stations. **Ctrl+Win+Links/Rechts**
+navigeert daarna binnen de geselecteerde categorie. Navigatie tijdens het afspelen
+synchroniseert de selectie in Favorieten zonder de toetsenbordfocus te verplaatsen; een
+filter dat dat station verbergt, wordt gewist. Het dialoogvenster voor het opslaan van
+een profiel geeft het geselecteerde doelstation aan.
+
+Na verwijdering uit een eigen categorie blijft de focus in de stationslijst en wordt het
+eerstvolgende overgebleven station geselecteerd, of het vorige als er geen volgend station
+is. Bij bulkverwijdering en filters blijft een overgebleven cursorankerpunt behouden. Als
+de categorie leeg raakt, gaat de focus naar Afspelen, zoals bij Alles.
+
+Bij de eerste normale lijstinvoer in elke categorie per hergebruikt venster wordt eerst de
+eigen lijst-/stationsaankondiging van NVDA uitgevoerd, vóór de korte toetsenbordhulp.
+Gewone navigatie, verversingen en herhaalde terugkeer herhalen de hulp niet. Druk zonder
+modificatietoetsen op **Omhoog** bij het eerste station om de hulp opnieuw op te vragen
+zonder de selectie te verplaatsen. Omhoog elders behoudt het eigen gedrag. De hulp van
+Alles laat Plakken weg, dat daar niet beschikbaar is. De hulp gebruikt NVDA-berichten met
+normale prioriteit na de eigen itemfocusafhandeling, zonder vaste tijdvertragingen en
+zonder de stationsaankondiging te vervangen.
+
+De laatste categorie, elke cursor en de volgordes van zowel categorieën als leden worden
+opgeslagen in `favoriteCategories.json` naast `freeAudio_favorites.json`. Het herstellen
+ervan start het afspelen niet. Het oorspronkelijke favorietenbestand blijft achterwaarts
+compatibel. Categorieën verwijzen naar UUID's, met een URL-hash voor oudere stations
+zonder UUID's; het wijzigen van zo'n oude URL kan vereisen dat je de lidmaatschappen
+opnieuw toevoegt. UUID's moeten stations uniek identificeren, zoals in de bestaande
+favorietenarchitectuur. Ontbrekende/verwijderde verwijzingen worden opgeschoond. Ongeldige
+categoriemetadata valt terug op Alles en wordt vóór de eerste vervangende schrijfactie
+geback-upt. Maak een back-up van **beide** bestanden: bestaande JSON/M3U-exports exporteren
+nog steeds Alles zonder categoriemetadata. Oudere versies van de add-on negeren categorieën.
+Door de gebruiker gemaakte categorienamen worden niet vertaald.
+
 ### Meerdere items markeren en verwijderen
 
 Favorieten, Gelikete nummers, de Luisterboekenbibliotheek en de Jukeboxlijst ondersteunen allemaal het markeren van meerdere items en het in één stap verwijderen ervan:
 
-- Druk op **`.`** (punt) op een gemarkeerd item om het te markeren of de markering op te heffen. NVDA kondigt de wijziging aan, en de rij van een gemarkeerd item wordt aangeduid als "(gemarkeerd)", zodat de status duidelijk blijft terwijl je door de lijst blijft pijlen.
+- Druk op **`.`** (punt) op een gemarkeerd item om het te markeren of de markering op te heffen. Favoriete stations gebruiken het bestaande vertaalde bericht "Gemarkeerd: …" of "Markering opgeheven: …" één keer, zonder toegevoegd aantal geselecteerde items of een tweede synthetische voorlezing van de rij. De rij van een gemarkeerd item wordt aangeduid als "(gemarkeerd)", zodat de status duidelijk blijft terwijl je door de lijst blijft pijlen.
 - Druk op **`Shift+Home`** om elk item vanaf het huidige tot het eerste item in de lijst te markeren of de markering op te heffen, of **`Shift+End`** om hetzelfde te doen tot het laatste item. Of het bereik wordt gemarkeerd of de markering wordt opgeheven, wordt bepaald door de huidige status van het item, zodat het hele bereik altijd dezelfde kant op beweegt in één actie. De focus verplaatst zich daarna naar het verre einde van het bereik, en NVDA kondigt aan hoeveel items zijn gewijzigd.
 - Druk op **`Delete`** om alle gemarkeerde items in één keer te verwijderen. Als er niets is gemarkeerd, verwijdert `Delete` nog steeds alleen het momenteel geselecteerde item, zoals voorheen.
 - Het contextmenu met rechtermuisknop (Toepassingentoets / `Shift+F10`) van elke lijst bevat een **Geselecteerde verwijderen**-commando, dat alleen is ingeschakeld wanneer ten minste één item is gemarkeerd, en dat hetzelfde doet.
@@ -310,25 +378,57 @@ In dit dialoogvenster zijn twee extra knoppen beschikbaar:
 
 ### Audio-profiel van station
 
-Het tabblad Favorieten bevat twee knoppen voor het beheren van audio-instellingen per station:
+**Audio-profiel voor dit station opslaan** identificeert het geselecteerde doelstation
+en biedt zes keuzes die onafhankelijk worden samengevoegd:
 
-**Audio-profiel voor dit station opslaan** — slaat het huidige volumeniveau, actieve effecten (chorus, EQ, enz.) en EQ-gainwaarden op als een profiel dat gekoppeld is aan dat specifieke station. Telkens wanneer dat station begint te spelen, worden de opgeslagen volume-, effect- en gain-instellingen automatisch toegepast, waarbij de globale standaardwaarden worden overschreven.
+| Keuze | Bijgewerkte instellingen |
+| --- | --- |
+| Alleen volume | Afspeelvolume |
+| Alleen effecten | Actieve effecten en hun versterkingsparameters |
+| Volume en effecten | Beide bovenstaande |
+| Alleen equalizer | Grafische EQ aan/uit en alle elf de bandversterkingen |
+| Volume en equalizer | Volume en grafische EQ |
+| Volume, equalizer en effecten | Alle drie de groepen |
 
-**Audio-profiel wissen** — verwijdert het opgeslagen audioprofiel van het geselecteerde station. Na het wissen valt het station terug op de globale volume-, effect- en EQ-gain-instellingen. Deze knop is alleen actief wanneer het geselecteerde station al een opgeslagen profiel heeft.
+Niet-geselecteerde groepen en onbekende oudere velden blijven behouden. Bij het wisselen
+van station gebruiken ontbrekende groepen de globale configuratie in plaats van de
+overschrijvingen van het vorige station. Het toepassen van een profiel werkt de speler en
+de weergegeven waarden bij zonder die waarden naar de globale configuratie te schrijven.
+Een station heeft één profiel dat wordt gedeeld door Alles en elke eigen categorie.
+Andere media behouden hun keuzes voor snelheid/transponeren.
 
-Beide knoppen bevinden zich onder de favorietenlijst en zijn alleen ingeschakeld wanneer een station in de lijst is geselecteerd.
+De oude `volume`, `fx` en `eq_gains` blijven laden zonder destructieve migratie.
+De oude `eq_gains` zijn de effectparameters Basversterking/Hoogfrequentieversterking/Stemversterking,
+**niet** de elf grafische banden; ze blijven bij Effecten. De nieuwe `graphic_eq` slaat
+`enabled` en elf geordende `gains` op. Een oud profiel zonder dit veld gebruikt de globale
+grafische EQ. Oudere versies van de add-on zonder grafische EQ per station negeren het veld
+maar behouden de oorspronkelijke profielvelden. Lezers van profielen met tien banden begrijpen
+profielen met elf versterkingen niet en vallen terug op de globale EQ. Maak een back-up van
+stationsprofielen voordat je ze overschrijft als je mogelijk terugkeert naar een oudere versie.
+Bestaande profielen met negen en tien versterkingen laden met de nieuwe banden vlak, zonder
+de opgeslagen gegevens te herschrijven.
 
-## Tienbands-equalizer
+Handmatige EQ-bediening werkt de bijbehorende globale standaardwaarden bij zoals voorheen,
+terwijl de andere momenteel weergegeven stationsbanden behouden blijven. De knop Opslaan
+op de EQ-pagina slaat de volledige weergegeven curve op als globale configuratie, niet als
+stationsprofiel. Audio-profiel opslaan legt de huidige spelerinstellingen vast.
+**Audio-profiel wissen** verwijdert het hele stationsprofiel; bij de volgende weergave
+worden de globale standaardwaarden gebruikt. Er is geen apart commando om één groep te wissen.
+Beide profielknoppen vereisen een geselecteerd favoriet station.
+
+Als het hoofdbestand met favorieten niet kan worden geladen, blijven categorieverwijzingen behouden en wordt het bestand voor die sessie tegen schrijven beschermd. Controleer het NVDA-logboek, herstel of repareer het bestand en start NVDA opnieuw voordat je weer favorieten opslaat. UTF-8-favorietenbestanden met een BOM worden geaccepteerd.
+
+## Elfbands-equalizer
 
 Het tabblad **Equalizer** is het laatste tabblad in de stationsverkenner. Gebruik **Equalizer aan/uit** om hem in of uit te schakelen. Uitschakelen behoudt je bandinstellingen.
 
-De tien schuifregelaars bedienen **62, 125, 250, 500, 1000, 2000, 4000, 8000, 12000 en 16000 Hz**, van **−20 tot +20 dB** in stappen van 1 dB. Gebruik Tab en Shift+Tab om een schuifregelaar te bereiken en de pijltjestoetsen om hem aan te passen. NVDA kondigt de frequentie en de waarde met teken in dB aan. Wijzigingen werken direct tijdens het afspelen.
+De elf schuifregelaars bedienen **32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 12000 en 16000 Hz**, van **−20 tot +20 dB** in stappen van 1 dB. Gebruik Tab en Shift+Tab om een schuifregelaar te bereiken en de pijltjestoetsen om hem aan te passen. NVDA kondigt de frequentie aan wanneer een band de focus krijgt, ook bij navigatie met Tab. Aanpassingen met de pijltjestoetsen kondigen alleen de waarde met teken in dB aan via de eigen toegankelijke schuifregelaar, zonder tweede bericht in de wachtrij. Wijzigingen werken direct tijdens het afspelen.
 
-**Opnieuw instellen** zet alle tien de banden op 0 dB. **Opslaan** schrijft de instellingen naar de configuratie van NVDA en meldt succes of een opslagfout. De instellingen worden hersteld wanneer NVDA start. De equalizer geldt globaal voor alle stations en andere media. Bestaande instellingen met negen banden behouden hun oorspronkelijke waarden, inclusief de 16000 Hz-band. De nieuwe 12000 Hz-band begint op 0 dB.
+**Opnieuw instellen** zet alle elf de banden op 0 dB. **Opslaan** schrijft de instellingen naar de configuratie van NVDA en meldt succes of een opslagfout. De instellingen worden hersteld wanneer NVDA start. De equalizer levert globale standaardwaarden voor alle stations en andere media; een item met een opgeslagen profiel voor grafische EQ overschrijft die standaardwaarden. Het bewerken of in-/uitschakelen van de curve van een geladen station behoudt de andere banden. **Opslaan** slaat de momenteel weergegeven curve expliciet op als globale standaardwaarde. Bestaande versterkingsinstellingen behouden hun bandposities, inclusief 16000 Hz. De oude 62 Hz-versterking bestuurt nu 64 Hz. Nieuw 32 Hz begint op 0 dB; oude instellingen met negen banden krijgen ook een vlakke 12000 Hz-band.
 
-Met alle banden op 0 dB behoudt de equalizer het oorspronkelijke volume. Elke schuifregelaar past zijn piekfilter aan zonder automatisch het totale volume te wijzigen. Grote versterkingen kunnen clippen. Verlaag de bandversterking als je vervorming hoort.
+Met alle banden op 0 dB behoudt de equalizer het oorspronkelijke volume. Elke schuifregelaar past zijn piekfilter aan zonder automatisch het totale volume te wijzigen. Afspeelstreams en DSP-callbacks gebruiken 32-bits float, waardoor EQ-waarden boven de volle schaal behouden blijven tot de uiteindelijke kanaalvolumemenging. Een lager afspeelvolume voorkomt daarom vermijdbare interne PCM16-clipping; voldoende grote versterkingen kunnen de uiteindelijke uitvoer nog steeds overbelasten. Er is geen vaste preamp, geen automatische normalisatie en geen nieuwe limiter. Vreemd behoudt zijn oorspronkelijke overdracht in het PCM16-domein via een expliciete conversie van float-buffers.
 
-Om de equalizer te schakelen terwijl de verkenner gesloten is, wijs je een handeling toe aan **Equalizer in- of uitschakelen** in NVDA-menu → Opties → Invoerhandelingen → **freeAudio**. Deze opdracht heeft geen standaardhandeling. De bestaande effecten Basversterking, Hoogfrequentieversterking en Stemversterking blijven beschikbaar naast de tienbands-equalizer.
+Om de equalizer te schakelen terwijl de verkenner gesloten is, wijs je een handeling toe aan **Equalizer in- of uitschakelen** in NVDA-menu → Opties → Invoerhandelingen → **freeAudio**. Deze opdracht heeft geen standaardhandeling. De bestaande effecten Basversterking, Hoogfrequentieversterking en Stemversterking blijven beschikbaar naast de elfbands-equalizer.
 
 ## Effect Vreemd
 
@@ -1090,4 +1190,4 @@ freeAudio controleert automatisch op nieuwe versies via GitHub.
 
 ## Licentie
 
-GPL v2
+GPL v2

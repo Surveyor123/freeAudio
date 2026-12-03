@@ -243,11 +243,73 @@ Oblíbené lze přehrávat pomocí kláves `Ctrl+Win+→` a `Ctrl+Win+←`; tyto
 
 Chcete-li stanici ze seznamu oblíbených odstranit, vyberte ji a stiskněte tlačítko **Odstranit stanici** nebo klávesu `Odstranit`. Po odstranění se zaměření a výběr automaticky přesunou na další stanici v seznamu. Pokud byla odstraněná stanice poslední, přesune se fokus na předchozí stanici. Pokud se seznam vyprázdní, fokus se přesune na tlačítko Play.
 
+### Kategorie oblíbených
+
+**Vše** je trvalý hlavní seznam oblíbených. Nové oblíbené se přidávají pouze
+do seznamu Vše. Použijte seznam **Kategorie** a jeho kontextovou nabídku (klávesa Nabídka/Aplikace,
+**Shift+F10** nebo pravé tlačítko myši) pro příkazy Nová, Přejmenovat, Odstranit, Posunout kategorii nahoru a
+Posunout kategorii dolů. Tyto akce nemají samostatná tlačítka. Odstranění kategorie nikdy
+neodstraní její stanice. Stanice může patřit do několika kategorií; každá kategorie
+si udržuje vlastní pořadí. Stávající štítky skupin zůstávají samostatné a nepřevádějí se.
+
+Se zaměřením v seznamu kategorií stiskněte **čárku** pro výběr vlastní kategorie,
+šipkami zvolte její novou pozici a opětovným stisknutím **čárky** ji
+na tuto pozici umístěte. Kategorie a její zapamatovaný kurzor stanice
+zůstávají aktivní během výběru cíle. Klávesa Escape, opuštění seznamu nebo umístění
+na stejnou pozici přesun zruší. Vše je pevně první a nelze je vybrat
+ani použít jako cíl umístění. Pořadí se uloží okamžitě; členství v kategoriích
+a kurzor stanice každé kategorie zůstávají beze změny.
+
+V seznamu stanic označte stanice klávesou **`.`** a poté stiskněte **Ctrl+C**. Vyberte vlastní
+kategorii, vraťte se do jejího seznamu stanic a stiskněte **Ctrl+V**. Tyto operace kopírují
+odkazy, nikoli záznamy stanic; duplicity se přeskočí. Bez označení Ctrl+C
+zkopíruje stanici se zaměřením. Kontextová nabídka seznamu stanic v Oblíbených nabízí
+stejné akce Kopírovat/Vložit, včetně Vložit v prázdné vlastní kategorii.
+Tyto akce nemají samostatná tlačítka.
+Interní vyrovnávací paměť kopírování přežije skrytí okna, ale ne restart NVDA.
+Stávající přehrávání pomocí Doleva/Doprava, Mezerník, Enter, označování rozsahu a přesun stanic čárkou
+(výběr/umístění) zůstávají k dispozici. V seznamu stanic čárka mění pořadí pouze v aktuální kategorii.
+Delete ve vlastní kategorii po potvrzení odebere členství; Delete ve
+Vše po potvrzení odstraní oblíbenou stanici a její členství v kategoriích.
+
+**Ctrl+Win+PageUp / PageDown** přepíná mezi kategoriemi včetně Vše. Uvnitř aktivní
+stránky Oblíbené to aktualizuje seznam a obnoví jeho kurzor bez přehrávání.
+Mimo ni se začne přehrávat první stanice; prázdná kategorie ponechá přehrávání
+beze změny. Tyto zkratky oznamují pouze název kategorie. Přímé procházení
+seznamu kategorií oznamuje její název a počet stanic. **Ctrl+Win+Doleva/Doprava**
+poté navigují v rámci vybrané kategorie. Navigace přehráváním synchronizuje
+výběr v Oblíbených bez přesunu zaměření klávesnice; filtr, který tuto stanici skrývá,
+se zruší. Dialog uložení profilu identifikuje vybranou cílovou stanici.
+
+Po odebrání z vlastní kategorie zůstane zaměření v seznamu stanic a
+vybere se další zbývající stanice, nebo předchozí, pokud žádná další není.
+Hromadné odebrání a filtry zachovávají kotvu zbývajícího kurzoru. Pokud se
+kategorie vyprázdní, zaměření přejde na Play, stejně jako ve Vše.
+
+Při prvním běžném vstupu do seznamu v každé kategorii v rámci znovu použitého okna
+proběhne nativní hlášení seznamu/stanice NVDA dříve než krátká nápověda ke klávesnici. Běžná navigace,
+obnovení a opakované návraty nápovědu neopakují. Stiskem **Nahoru** bez
+modifikátorů na první stanici ji vyžádáte znovu bez přesunu výběru.
+Nahoru jinde zachovává nativní chování. Nápověda ve Vše vynechává Vložit, které
+tam není k dispozici. Nápověda používá zprávy NVDA s normální prioritou po nativním zpracování
+zaměření položky, bez pevných časových prodlev a bez nahrazení hlášení stanice.
+
+Poslední kategorie, každý kurzor a obě pořadí kategorií/členů se ukládají do
+`favoriteCategories.json` vedle `freeAudio_favorites.json`. Jejich obnovení
+nespouští přehrávání. Původní soubor oblíbených zůstává zpětně kompatibilní.
+Kategorie odkazují na UUID, u starších stanic bez UUID na hash adresy URL;
+změna takové starší adresy URL může vyžadovat opětovné přidání jejích členství. UUID musí
+stanice identifikovat jednoznačně, stejně jako ve stávající architektuře oblíbených.
+Chybějící/odstraněné odkazy se odstraní. Neplatná metadata kategorií se vrátí na
+Vše a před prvním přepisem se zálohují. Zálohujte **oba** soubory:
+stávající exporty JSON/M3U stále exportují Vše bez metadat kategorií. Starší
+verze doplňku kategorie ignorují. Názvy uživatelských kategorií se nepřekládají.
+
 ### Označení a odstranění více položek
 
 Oblíbené, oblíbené skladby, knihovna audioknih a seznam jukeboxu podporují označení několika položek a jejich společné odstranění v jednom kroku:
 
-- Stiskněte **`.`** (tečku) na zvýrazněné položce pro její označení nebo zrušení označení. NVDA oznámí změnu a řádek označené položky je označen jako „(označeno)“, aby byl její stav jasný při procházení seznamu.
+- Stiskněte **`.`** (tečku) na zvýrazněné položce pro její označení nebo zrušení označení. Oblíbené stanice jednou použijí stávající přeloženou zprávu „Označeno: …“ nebo „Označení zrušeno: …“, bez přidaného počtu vybraných položek a bez druhého syntetického přečtení řádku. Řádek označené položky je označen jako „(označeno)“, aby byl její stav jasný při procházení seznamu.
 - Stisknutím **`Shift+Home`** označíte nebo odznačíte všechny položky od aktuální až po první položku v seznamu, nebo **`Shift+End`** totéž dolů po poslední položku. Zda bude rozsah označen nebo odznačen, se rozhoduje podle aktuálního stavu aktuální položky, takže se celý rozsah vždy v jednom kroku pohybuje stejným směrem. Fokus se poté přesune na vzdálenější konec rozsahu a NVDA oznámí, kolik položek se změnilo.
 - Stiskněte **`Delete`** pro odstranění všech označených položek najednou. Pokud není nic označeno, `Delete` stále odstraní pouze aktuálně vybranou položku, jako dříve.
 - Kontextová nabídka pravého tlačítka (klávesa Nabídka / `Shift+F10`) každého seznamu obsahuje příkaz **Odstranit vybrané**, aktivní pouze tehdy, je-li označena alespoň jedna položka, který dělá totéž.
@@ -310,25 +372,51 @@ V tomto dialogovém okně jsou k dispozici dvě další tlačítka:
 
 ### Zvukový profil stanice
 
-Karta Oblíbené obsahuje dvě tlačítka pro správu nastavení zvuku jednotlivých stanic:
+**Uložit zvukový profil pro tuto stanici** identifikuje vybranou cílovou stanici
+a nabízí šest nezávisle slučovaných voleb:
 
-**Uložit zvukový profil pro tuto stanici** - uloží aktuální úroveň hlasitosti, aktivní efekty a hodnoty zesílení EQ jako profil vázaný na danou stanici. Kdykoli tato stanice začne přehrávat, automaticky se použijí její uložené hlasitost, efekty a nastavení zesílení, které jsou nadřazeny globálnímu výchozímu nastavení.
+| Volba | Aktualizovaná nastavení |
+| --- | --- |
+| Pouze hlasitost | Hlasitost přehrávání |
+| Pouze efekty | Aktivní efekty a jejich parametry zesílení |
+| Hlasitost a efekty | Obojí z výše uvedeného |
+| Pouze ekvalizér | Grafický EQ zap./vyp. a všech jedenáct zesílení pásem |
+| Hlasitost a ekvalizér | Hlasitost a grafický EQ |
+| Hlasitost, ekvalizér a efekty | Všechny tři skupiny |
 
-**Vymazat zvukový profil** - odstraní uložený zvukový profil z vybrané stanice. Po vymazání se stanice vrátí ke globálnímu nastavení hlasitosti, efektů a zesílení EQ. Toto tlačítko je aktivní pouze v případě, že vybraná stanice již má uložený profil.
+Nevybrané skupiny a neznámá starší pole se zachovají. Při změně stanice
+se chybějící skupiny řídí globální konfigurací, nikoli přepsáními
+předchozí stanice. Použití profilu aktualizuje přehrávač a zobrazené hodnoty,
+aniž by tyto hodnoty zapisovalo do globální konfigurace. Stanice má jeden profil sdílený
+ve Vše i ve všech vlastních kategoriích. Ostatní média zachovávají své volby rychlosti/transpozice.
 
-Obě tlačítka se nacházejí pod seznamem oblíbených stanic a jsou aktivní pouze v případě, že je vybrána stanice ze seznamu.
+Starší `volume`, `fx` a `eq_gains` se nadále načítají bez destruktivní migrace.
+Staré `eq_gains` jsou parametry efektů zesílení Basy/Výšky/Vokály, **nikoli** jedenáct
+grafických pásem; zůstávají v Efektech. Nové `graphic_eq` ukládá `enabled` a jedenáct
+seřazených `gains`. Starší profil bez něj používá globální grafický EQ. Starší verze
+doplňku bez grafického EQ stanice toto pole ignorují, ale zachovají původní pole profilu. Čtečky desetipásmových profilů jedenáctipásmovým profilům nerozumí a vrátí se ke globálnímu EQ. Pokud se můžete vrátit ke starší verzi, zálohujte profily stanic před jejich přepsáním. Stávající devítipásmové a desetipásmové profily se načtou s novými pásmy na nule, bez přepsání uložených dat.
 
-## Desetipásmový ekvalizér
+Ruční ovládací prvky EQ aktualizují odpovídající globální výchozí hodnoty jako dříve,
+přičemž zachovávají ostatní aktuálně zobrazená pásma stanice. Tlačítko Uložit
+na stránce EQ ukládá celou zobrazenou křivku jako globální konfiguraci, nikoli jako
+profil stanice. Uložit zvukový profil zachytí aktuální nastavení přehrávače.
+**Vymazat zvukový profil** odstraní celý profil stanice; další přehrávání
+použije globální výchozí hodnoty. Není zavedeno žádné samostatné vymazání jedné skupiny.
+Obě tlačítka profilu vyžadují vybranou oblíbenou stanici.
+
+Pokud nelze načíst hlavní soubor oblíbených, odkazy na kategorie se zachovají a soubor je po zbytek relace chráněn proti zápisu. Zkontrolujte protokol NVDA, soubor obnovte nebo opravte a před dalším ukládáním oblíbených restartujte NVDA. Soubory oblíbených v UTF-8 s BOM jsou přijímány.
+
+## Jedenáctipásmový ekvalizér
 
 Karta **Ekvalizér** je poslední kartou v prohlížeči stanic. Pomocí **Ekvalizér zap./vyp.** ho zapnete nebo vypnete. Vypnutím zůstanou nastavení pásem zachována.
 
-Deset posuvníků ovládá **62, 125, 250, 500, 1000, 2000, 4000, 8000, 12000 a 16000 Hz** v rozsahu **−20 až +20 dB** po krocích 1 dB. K posuvníku se dostanete klávesami Tab a Shift+Tab, upravíte ho šipkami. NVDA oznamuje frekvenci a hodnotu se znaménkem v dB. Změny se projeví během přehrávání.
+Jedenáct posuvníků ovládá **32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 12000 a 16000 Hz** v rozsahu **−20 až +20 dB** po krocích 1 dB. K posuvníku se dostanete klávesami Tab a Shift+Tab, upravíte ho šipkami. NVDA oznamuje frekvenci, když pásmo získá zaměření, včetně navigace klávesou Tab. Úpravy šipkami oznamují pouze hodnotu se znaménkem v dB prostřednictvím nativního přístupného posuvníku, bez druhé zařazené zprávy. Změny se projeví během přehrávání.
 
-**Vynulovat** nastaví všech deset pásem na 0 dB. **Uložit** zapíše nastavení do konfigurace NVDA a oznámí úspěch nebo chybu ukládání. Nastavení se obnoví při spuštění NVDA. Ekvalizér platí globálně pro všechny stanice i další média. Stávající devítipásmová nastavení zachovávají původní hodnoty včetně pásma 16000 Hz. Nové pásmo 12000 Hz začíná na 0 dB.
+**Vynulovat** nastaví všech jedenáct pásem na 0 dB. **Uložit** zapíše nastavení do konfigurace NVDA a oznámí úspěch nebo chybu ukládání. Nastavení se obnoví při spuštění NVDA. Ekvalizér poskytuje globální výchozí hodnoty pro všechny stanice i další média; položka s uloženým profilem grafického EQ tyto výchozí hodnoty přepíše. Úprava nebo přepnutí načtené křivky stanice zachovává její ostatní pásma. **Uložit** výslovně uloží aktuálně zobrazenou křivku jako globální výchozí hodnotu. Stávající nastavení zesílení zachovávají pozice svých pásem, včetně 16000 Hz. Staré zesílení 62 Hz nyní ovládá 64 Hz. Nové pásmo 32 Hz začíná na 0 dB; starší devítipásmová nastavení získají také ploché pásmo 12000 Hz.
 
-Při všech pásmech na 0 dB ekvalizér zachovává původní hlasitost. Každý posuvník upravuje svůj zvýrazňovací filtr, aniž by automaticky měnil celkovou hlasitost. Velká zesílení mohou způsobit ořezání. Pokud slyšíte zkreslení, snižte zisk pásem.
+Při všech pásmech na 0 dB ekvalizér zachovává původní hlasitost. Každý posuvník upravuje svůj zvýrazňovací filtr, aniž by automaticky měnil celkovou hlasitost. Přehrávané streamy a DSP callbacky používají 32bitový float, takže hodnoty EQ nad plnou úrovní se zachovají až do závěrného míchání hlasitosti kanálů. Nižší hlasitost přehrávání proto brání zbytečnému vnitřnímu ořezání PCM16; dostatečně velká zesílení však mohou stále přetížit konečný výstup. Neexistuje pevný předzesilovač, automatická normalizace ani nový limiter. Efekt Podivný zachovává svůj původní přenos v doméně PCM16 prostřednictvím explicitního převodu float bufferu.
 
-Chcete-li ekvalizér přepínat při zavřeném prohlížeči, přiřaďte gesto příkazu **Zapnout/vypnout ekvalizér** v nabídce NVDA → Předvolby → Vstupní gesta → **freeAudio**. Tento příkaz nemá výchozí gesto. Stávající efekty zesílení basů, výšek a vokálů zůstávají dostupné vedle desetipásmového ekvalizéru.
+Chcete-li ekvalizér přepínat při zavřeném prohlížeči, přiřaďte gesto příkazu **Zapnout/vypnout ekvalizér** v nabídce NVDA → Předvolby → Vstupní gesta → **freeAudio**. Tento příkaz nemá výchozí gesto. Stávající efekty zesílení basů, výšek a vokálů zůstávají dostupné vedle jedenáctipásmového ekvalizéru.
 
 ## Efekt Podivný
 
@@ -1090,4 +1178,4 @@ freeAudio automaticky kontroluje nové verze prostřednictvím služby GitHub.
 
 ## Licence
 
-GPL v2
+GPL v2

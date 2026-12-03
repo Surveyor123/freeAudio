@@ -243,11 +243,85 @@ Favoriten lassen sich mit `Strg+Windows+→` und `Strg+Windows+←` abspielen; d
 
 Zum Löschen eines Senders aus der Favoritenliste diesen auswählen und die Schaltfläche **Sender löschen** oder die `Entf`-Taste verwenden. Danach rücken Fokus und Auswahl automatisch auf den nächsten Sender der Liste. War es der letzte Eintrag, geht der Fokus auf den vorherigen Sender. Ist die Liste anschließend leer, wandert der Fokus auf die Wiedergabe-Schaltfläche.
 
+### Favoritenkategorien
+
+**Alle** ist die dauerhafte Haupt-Favoritenliste. Neue Favoriten werden nur zu
+Alle hinzugefügt. Verwenden Sie die Liste **Kategorie** und ihr Kontextmenü
+(Menü-/Anwendungstaste, **Umschalt+F10** oder Rechtsklick) für Neu, Umbenennen,
+Löschen, Kategorie nach oben verschieben und Kategorie nach unten verschieben.
+Diese Aktionen haben keine eigenen Schaltflächen. Das Löschen einer Kategorie
+löscht niemals ihre Sender. Ein Sender kann mehreren Kategorien angehören; jede
+Kategorie behält ihre eigene Reihenfolge. Vorhandene Gruppenbezeichnungen bleiben
+davon getrennt und werden nicht umgewandelt.
+
+Drücken Sie bei Fokus in der Kategorieliste das **Komma**, um eine eigene Kategorie
+aufzunehmen, wählen Sie mit den Pfeiltasten ihre neue Position, und drücken Sie
+erneut das **Komma**, um sie an dieser Position abzulegen. Die Kategorie und ihr
+gemerkter Senderzeiger bleiben während der Zielauswahl aktiv. Escape, das Verlassen
+der Liste oder das Ablegen an derselben Position bricht das Verschieben ab. Alle
+steht fest an erster Stelle und kann weder aufgenommen noch als Ablageziel verwendet
+werden. Die Reihenfolge wird sofort gespeichert; die Kategoriezugehörigkeit und der
+Senderzeiger jeder Kategorie bleiben unverändert.
+
+Markieren Sie in der Senderliste Sender mit **`.`** und drücken Sie dann **Strg+C**.
+Wählen Sie eine eigene Kategorie, kehren Sie zu ihrer Senderliste zurück und drücken
+Sie **Strg+V**. Diese Vorgänge kopieren Verweise, keine Senderdatensätze; Duplikate
+werden übersprungen. Ohne Markierungen kopiert Strg+C den fokussierten Sender. Das
+Kontextmenü der Favoriten-Senderliste bietet dieselben Aktionen Kopieren/Einfügen,
+einschließlich Einfügen in einer leeren eigenen Kategorie. Diese Aktionen haben keine
+eigenen Schaltflächen. Der interne Kopierpuffer bleibt beim Ausblenden des Fensters
+erhalten, nicht aber bei einem Neustart von NVDA. Die vorhandene Wiedergabe mit
+Links/Rechts, Leertaste, Eingabetaste, Bereichsmarkierung sowie das Aufnehmen und
+Ablegen per Komma zum Umsortieren bleiben verfügbar. In der Senderliste ordnet das
+Komma nur die aktuelle Kategorie um. Entf in einer eigenen Kategorie entfernt nach
+Bestätigung die Zugehörigkeit; Entf in Alle löscht nach Bestätigung den Favoriten und
+entfernt seine Kategoriezugehörigkeiten.
+
+**Strg+Windows+Bild auf / Bild ab** wechselt zwischen den Kategorien, einschließlich Alle.
+Innerhalb der aktiven Favoritenseite aktualisiert dies die Liste und stellt ihren Zeiger
+ohne Wiedergabe wieder her. Außerhalb davon wird der erste Sender abgespielt; eine
+leere Kategorie lässt die Wiedergabe unverändert. Diese Tastenbefehle sagen nur den
+Kategorienamen an. Beim direkten Durchsuchen der Kategorieliste werden ihr Name und
+die Senderanzahl angesagt. **Strg+Windows+Links/Rechts** navigiert dann innerhalb der
+ausgewählten Kategorie. Die Wiedergabenavigation synchronisiert die Auswahl in den
+Favoriten, ohne den Tastaturfokus zu verschieben; ein Filter, der diesen Sender
+ausblendet, wird aufgehoben. Der Dialog zum Speichern des Profils nennt den
+ausgewählten Zielsender.
+
+Nach dem Entfernen aus einer eigenen Kategorie bleibt der Fokus in der Senderliste,
+und der nächste verbleibende Sender wird ausgewählt, bzw. der vorherige, falls es
+keinen nächsten gibt. Beim Entfernen mehrerer Einträge und bei Filtern bleibt ein
+verbleibender Zeigeranker erhalten. Wird die Kategorie leer, geht der Fokus wie bei
+Alle auf Wiedergabe.
+
+Beim ersten normalen Betreten der Liste in jeder Kategorie je wiederverwendetem Fenster
+läuft die native NVDA-Listen- und Sendermeldung vor der kurzen Tastaturhilfe. Normale
+Navigation, Aktualisierungen und wiederholte Rückkehr wiederholen die Hilfe nicht.
+Drücken Sie **Pfeil auf** ohne Zusatztasten beim ersten Sender, um sie erneut
+anzufordern, ohne die Auswahl zu verschieben. Pfeil auf an anderer Stelle behält das
+native Verhalten bei. Die Hilfe in Alle lässt Einfügen aus, das dort nicht verfügbar
+ist. Die Hilfe nutzt NVDA-Meldungen mit normaler Priorität nach der nativen
+Elementfokus-Behandlung, ohne feste Zeitverzögerungen und ohne die Sendermeldung zu
+ersetzen.
+
+Die zuletzt gewählte Kategorie, alle Zeiger und beide Kategorie-/Mitgliederreihenfolgen
+werden in `favoriteCategories.json` neben `freeAudio_favorites.json` gespeichert. Ihre
+Wiederherstellung startet keine Wiedergabe. Die ursprüngliche Favoritendatei bleibt
+abwärtskompatibel. Kategorien verweisen auf UUIDs, bei älteren Sendern ohne UUID auf
+einen URL-Hash; wird eine solche alte URL geändert, müssen die Zugehörigkeiten unter
+Umständen neu hinzugefügt werden. UUIDs müssen Sender eindeutig identifizieren, wie in
+der bestehenden Favoriten-Architektur. Fehlende oder gelöschte Verweise werden
+entfernt. Ungültige Kategorie-Metadaten fallen auf Alle zurück und werden vor dem
+ersten Ersetzungsschreibvorgang gesichert. Sichern Sie **beide** Dateien: Die
+vorhandenen JSON-/M3U-Exporte exportieren weiterhin Alle ohne Kategorie-Metadaten.
+Ältere Add-on-Versionen ignorieren Kategorien. Benutzerdefinierte Kategorienamen
+werden nicht übersetzt.
+
 ### Mehrere Einträge markieren und entfernen
 
 Favoriten, Lieblingstitel, die Hörbuchbibliothek und die Jukebox-Liste erlauben es, mehrere Einträge zu markieren und in einem Schritt gemeinsam zu entfernen:
 
-- **`.`** (Punkt) auf einem hervorgehobenen Eintrag markiert ihn oder hebt die Markierung auf. NVDA sagt die Änderung an, und die Zeile eines markierten Eintrags trägt den Zusatz „(markiert)“, damit ihr Zustand auch beim Weiterblättern mit den Pfeiltasten erkennbar bleibt.
+- **`.`** (Punkt) auf einem hervorgehobenen Eintrag markiert ihn oder hebt die Markierung auf. Favoritensender verwenden einmal die vorhandene übersetzte Meldung „Markiert: …“ bzw. „Markierung aufgehoben: …“, ohne zusätzliche Auswahlanzahl und ohne ein zweites künstliches Vorlesen der Zeile. Die Zeile eines markierten Eintrags trägt den Zusatz „(markiert)“, damit ihr Zustand auch beim Weiterblättern mit den Pfeiltasten erkennbar bleibt.
 - **`Umschalt+Pos1`** markiert alle Einträge vom aktuellen bis zum ersten der Liste oder hebt ihre Markierung auf, **`Umschalt+Ende`** tut dasselbe bis zum letzten Eintrag. Ob der Bereich markiert oder entmarkiert wird, entscheidet der Zustand des aktuellen Eintrags, sodass sich der ganze Bereich in einem Schritt stets in dieselbe Richtung ändert. Anschließend springt der Fokus ans andere Ende des Bereichs, und NVDA sagt an, wie viele Einträge sich geändert haben.
 - **`Entf`** entfernt alle markierten Einträge auf einmal. Ist nichts markiert, entfernt `Entf` wie bisher nur den gerade ausgewählten Eintrag.
 - Das Kontextmenü jeder Liste (Rechtsklick, Kontextmenütaste oder `Umschalt+F10`) enthält einen Befehl **Markierte entfernen**, der dasselbe tut und nur aktiv ist, wenn mindestens ein Eintrag markiert ist.
@@ -310,25 +384,59 @@ In diesem Dialog stehen zwei weitere Schaltflächen bereit:
 
 ### Audioprofil für einen Sender
 
-Die Registerkarte „Favoriten“ enthält zwei Schaltflächen für senderbezogene Audioeinstellungen:
+**Audioprofil für diesen Sender speichern** erkennt den ausgewählten Zielsender
+und bietet sechs Auswahlmöglichkeiten, die jeweils unabhängig zusammengeführt werden:
 
-**Audioprofil für diesen Sender speichern** — sichert die aktuelle Lautstärke, die aktiven Effekte (Chorus, EQ usw.) und die EQ-Verstärkungswerte als Profil für genau diesen Sender. Startet dieser Sender, greifen die gespeicherten Werte automatisch und setzen die globalen Vorgaben außer Kraft.
+| Auswahl | Aktualisierte Einstellungen |
+| --- | --- |
+| Nur Lautstärke | Wiedergabelautstärke |
+| Nur Effekte | Aktive Effekte und ihre Anhebungsparameter |
+| Lautstärke und Effekte | Beides oben Genannte |
+| Nur Equalizer | Grafischer EQ Ein/Aus und alle elf Bandverstärkungen |
+| Lautstärke und Equalizer | Lautstärke und grafischer EQ |
+| Lautstärke, Equalizer und Effekte | Alle drei Gruppen |
 
-**Audioprofil löschen** — entfernt das gespeicherte Profil vom ausgewählten Sender. Danach gelten wieder die globalen Werte für Lautstärke, Effekte und EQ-Verstärkung. Die Schaltfläche ist nur aktiv, wenn für den ausgewählten Sender bereits ein Profil hinterlegt ist.
+Nicht ausgewählte Gruppen und unbekannte ältere Felder bleiben erhalten. Beim
+Senderwechsel nutzen fehlende Gruppen die globale Konfiguration statt der
+Überschreibungen des vorherigen Senders. Das Anwenden eines Profils aktualisiert
+den Player und die angezeigten Werte, ohne diese Werte in die globale Konfiguration
+zu schreiben. Ein Sender hat ein einziges Profil, das für Alle und jede eigene
+Kategorie gilt. Andere Medien behalten ihre Geschwindigkeits- und Transponierungswahl.
 
-Beide Schaltflächen sitzen unterhalb der Favoritenliste und werden erst aktiv, sobald ein Sender in der Liste ausgewählt ist.
+Die älteren Felder `volume`, `fx` und `eq_gains` werden weiterhin ohne zerstörerische
+Migration geladen. Die alten `eq_gains` sind Parameter der Effekte Bass-, Höhen- und
+Stimmenanhebung, **nicht** die elf grafischen Bänder; sie bleiben bei den Effekten.
+Das neue `graphic_eq` speichert `enabled` und elf geordnete `gains`. Ein älteres
+Profil ohne dieses Feld nutzt den globalen grafischen EQ. Ältere Add-on-Versionen
+ohne grafischen EQ je Sender ignorieren das Feld, behalten aber die ursprünglichen
+Profilfelder bei. Zehnband-Profilleser verstehen Profile mit elf Verstärkungswerten
+nicht und greifen auf den globalen EQ zurück. Sichern Sie Senderprofile, bevor Sie
+sie überschreiben, falls Sie zu einer älteren Version zurückkehren könnten. Vorhandene
+Profile mit neun oder zehn Verstärkungswerten werden mit flachen neuen Bändern
+geladen, ohne dass die gespeicherten Daten neu geschrieben werden.
 
-## Zehnband-Equalizer
+Manuelle EQ-Bedienelemente aktualisieren wie bisher die entsprechenden globalen
+Vorgaben, behalten dabei aber die anderen aktuell angezeigten Senderbänder bei. Die
+Schaltfläche „Speichern“ der EQ-Seite sichert die gesamte angezeigte Kurve als
+globale Konfiguration, nicht als Senderprofil. „Audioprofil speichern“ übernimmt die
+aktuellen Player-Einstellungen. **Audioprofil löschen** entfernt das gesamte
+Senderprofil; die nächste Wiedergabe nutzt die globalen Vorgaben. Es gibt keinen
+eigenen Befehl, um nur eine Gruppe zu löschen. Beide Profilschaltflächen erfordern
+einen ausgewählten Favoritensender.
+
+Kann die Hauptdatei der Favoriten nicht geladen werden, bleiben die Kategorieverweise erhalten, und die Datei wird für diese Sitzung vor Schreibzugriffen geschützt. Prüfen Sie das NVDA-Protokoll, stellen Sie die Datei wieder her oder reparieren Sie sie, und starten Sie NVDA neu, bevor Sie Favoriten erneut speichern. UTF-8-Favoritendateien mit BOM werden akzeptiert.
+
+## Elfband-Equalizer
 
 Die Registerkarte **Equalizer** ist die letzte Registerkarte im Senderbrowser. Mit **Equalizer Ein/Aus** wird er ein- oder ausgeschaltet. Beim Ausschalten bleiben Ihre Bandeinstellungen erhalten.
 
-Die zehn Schieberegler steuern **62, 125, 250, 500, 1000, 2000, 4000, 8000, 12000 und 16000 Hz** von **−20 bis +20 dB** in 1-dB-Schritten. Mit Tab und Umschalt+Tab erreichen Sie einen Regler, mit den Pfeiltasten stellen Sie ihn ein. NVDA sagt die Frequenz und den vorzeichenbehafteten Wert in dB an. Änderungen wirken sich während der Wiedergabe sofort aus.
+Die elf Schieberegler steuern **32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 12000 und 16000 Hz** von **−20 bis +20 dB** in 1-dB-Schritten. Mit Tab und Umschalt+Tab erreichen Sie einen Regler, mit den Pfeiltasten stellen Sie ihn ein. NVDA sagt die Frequenz an, wenn ein Band den Fokus erhält, auch bei der Navigation mit Tab. Pfeiltasten-Änderungen sagen über den nativen barrierefreien Schieberegler nur den vorzeichenbehafteten Wert in dB an, ohne eine zweite eingereihte Meldung. Änderungen wirken sich während der Wiedergabe sofort aus.
 
-**Zurücksetzen** setzt alle zehn Bänder auf 0 dB. **Speichern** schreibt die Einstellungen in die Konfiguration von NVDA und meldet Erfolg oder einen Speicherfehler. Die Einstellungen werden beim Start von NVDA wiederhergestellt. Der Equalizer gilt global für alle Sender und anderen Medien. Vorhandene Neunband-Einstellungen behalten ihre ursprünglichen Werte, einschließlich des 16000-Hz-Bands. Das neue 12000-Hz-Band beginnt bei 0 dB.
+**Zurücksetzen** setzt alle elf Bänder auf 0 dB. **Speichern** schreibt die Einstellungen in die Konfiguration von NVDA und meldet Erfolg oder einen Speicherfehler. Die Einstellungen werden beim Start von NVDA wiederhergestellt. Der Equalizer liefert globale Vorgaben für alle Sender und anderen Medien; ein Element mit gespeichertem Grafik-EQ-Profil überschreibt diese Vorgaben. Das Bearbeiten oder Umschalten der Kurve eines geladenen Senders behält dessen andere Bänder bei. **Speichern** sichert die aktuell angezeigte Kurve ausdrücklich als globale Vorgabe. Vorhandene Verstärkungseinstellungen behalten ihre Bandpositionen, einschließlich 16000 Hz. Die alte 62-Hz-Verstärkung steuert nun 64 Hz. Das neue 32-Hz-Band beginnt bei 0 dB; ältere Neunband-Einstellungen erhalten zusätzlich ein flaches 12000-Hz-Band.
 
-Stehen alle Bänder auf 0 dB, bleibt die ursprüngliche Lautstärke erhalten. Jeder Regler stellt seinen Peaking-Filter ein, ohne die Gesamtlautstärke automatisch zu ändern. Starke Anhebungen können übersteuern. Verringern Sie die Bandverstärkung, wenn Sie Verzerrungen hören.
+Stehen alle Bänder auf 0 dB, bleibt die ursprüngliche Lautstärke erhalten. Jeder Regler stellt seinen Peaking-Filter ein, ohne die Gesamtlautstärke automatisch zu ändern. Wiedergabeströme und DSP-Callbacks arbeiten mit 32-Bit-Float und behalten EQ-Werte über Vollaussteuerung bis zur abschließenden Kanallautstärke-Mischung bei. Eine geringere Wiedergabelautstärke verhindert daher vermeidbares internes PCM16-Übersteuern; ausreichend große Anhebungen können die endgültige Ausgabe dennoch übersteuern. Es gibt keinen festen Vorverstärker, keine automatische Normalisierung und keinen neuen Limiter. „Seltsam“ behält seine ursprüngliche Übertragung im PCM16-Bereich durch eine ausdrückliche Umwandlung in Float-Puffer bei.
 
-Um den Equalizer bei geschlossenem Browser umzuschalten, weisen Sie im NVDA-Menü → Optionen → Tastenzuordnungen → **freeAudio** dem Befehl **Equalizer ein- oder ausschalten** eine Geste zu. Dieser Befehl hat keine Standardgeste. Die vorhandenen Effekte Bass-, Höhen- und Stimmenanhebung bleiben neben dem Zehnband-Equalizer verfügbar.
+Um den Equalizer bei geschlossenem Browser umzuschalten, weisen Sie im NVDA-Menü → Optionen → Tastenzuordnungen → **freeAudio** dem Befehl **Equalizer ein- oder ausschalten** eine Geste zu. Dieser Befehl hat keine Standardgeste. Die vorhandenen Effekte Bass-, Höhen- und Stimmenanhebung bleiben neben dem Elfband-Equalizer verfügbar.
 
 ## Effekt „Seltsam“
 
@@ -1090,4 +1198,4 @@ freeAudio sucht über GitHub automatisch nach neuen Versionen.
 
 ## Lizenz
 
-GPL v2
+GPL v2

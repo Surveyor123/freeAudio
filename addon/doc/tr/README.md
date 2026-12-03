@@ -243,11 +243,27 @@ Favoriler `Ctrl+Win+→` ve `Ctrl+Win+←` ile çalınabilir; bu kısayollar tar
 
 Favoriler listesinden bir istasyonu silmek için istasyonu seçip **İstasyonu Sil** düğmesine veya `Delete` tuşuna basın. Silme işleminin ardından odak ve seçim listedeki bir sonraki istasyona otomatik olarak taşınır. Silinen istasyon listedeki sonuncusuysa odak bir önceki istasyona geçer. Liste tamamen boşalırsa odak Çal düğmesine taşınır.
 
+### Favori Kategorileri
+
+**Tümü**, kalıcı ana Favoriler listesidir. Yeni favoriler yalnızca Tümü'ne eklenir. Yeni, Yeniden Adlandır, Sil, Kategoriyi yukarı taşı ve Kategoriyi aşağı taşı işlemleri için **Kategori** listesini ve bağlam menüsünü (Menü/Uygulamalar tuşu, **Shift+F10** veya sağ tıklama) kullanın. Bu işlemlerin ayrı düğmeleri yoktur. Bir kategoriyi silmek istasyonlarını asla silmez. Bir istasyon birden fazla kategoriye ait olabilir; her kategori kendi sıralamasını korur. Mevcut Grup etiketleri ayrı kalır ve dönüştürülmez.
+
+Odak Kategori listesindeyken özel bir kategoriyi seçmek için **virgül** tuşuna basın, yeni konumunu seçmek için ok tuşlarını kullanın ve o konuma bırakmak için **virgül** tuşuna tekrar basın. Hedef seçilirken kategori ve hatırlanan istasyon imleci etkin kalır. Escape, listeden çıkmak veya aynı konuma bırakmak taşımayı iptal eder. Tümü her zaman en başta sabittir; seçilemez ve bırakma hedefi olarak kullanılamaz. Sıralama hemen kaydedilir; kategori üyeliği ve her kategorinin istasyon imleci değişmez.
+
+İstasyon listesinde istasyonları **`.`** ile işaretleyin, ardından **Ctrl+C** tuşuna basın. Özel bir kategori seçin, istasyon listesine dönün ve **Ctrl+V** tuşuna basın. Bu işlemler istasyon kayıtlarını değil, referansları kopyalar; yinelenenler atlanır. İşaret yoksa Ctrl+C odaklanan istasyonu kopyalar. Favoriler istasyon listesinin bağlam menüsü, boş bir özel kategoride Yapıştır dahil aynı Kopyala/Yapıştır eylemlerini sunar. Bu eylemlerin ayrı düğmeleri yoktur. Dahili kopyalama belleği pencerenin gizlenmesinden etkilenmez, ancak NVDA yeniden başlatıldığında silinir. Mevcut Sol/Sağ ile oynatma, Boşluk, Enter, aralık işaretleme ve virgül ile seç/bırak yeniden sıralaması kullanılabilir kalır. İstasyon listesinde virgül yalnızca geçerli kategoriyi yeniden sıralar. Özel bir kategoride Delete, onaydan sonra üyeliği kaldırır; Tümü'nde Delete, onaydan sonra favoriyi siler ve kategori üyeliklerini kaldırır.
+
+**Ctrl+Win+PageUp / PageDown** Tümü dahil kategoriler arasında geçiş yapar. Etkin Favoriler sayfasının içinde bu, listeyi günceller ve çalmadan imlecini geri yükler. Sayfanın dışında ilk istasyon çalmaya başlar; boş bir kategori oynatmayı değiştirmez. Bu kısayollar yalnızca kategori adını duyurur. Kategori listesinde doğrudan gezinmek adını ve istasyon sayısını bildirir. **Ctrl+Win+Sol/Sağ** ardından seçili kategori içinde gezinir. Oynatma gezinmesi, klavye odağını taşımadan Favoriler seçimini eşitler; o istasyonu gizleyen bir filtre temizlenir. Profil kaydetme iletişim kutusu seçili hedef istasyonu belirtir.
+
+Özel bir kategoriden kaldırıldıktan sonra odak istasyon listesinde kalır ve bir sonraki kalan istasyon seçilir; sonraki yoksa bir önceki seçilir. Toplu kaldırma ve filtreler, kalan bir imleç çapasını korur. Kategori boşalırsa odak Çal düğmesine gider; bu, Tümü'ndeki davranışla aynıdır.
+
+Her kategoride, yeniden kullanılan pencere başına ilk normal liste girişinde, kısa klavye yardımından önce NVDA'nın yerel liste/istasyon bildirimi çalışır. Normal gezinme, yenilemeler ve tekrarlanan dönüşler yardımı tekrarlamaz. Seçimi taşımadan yardımı yeniden istemek için ilk istasyonda değiştirici tuş olmadan **Yukarı** tuşuna basın. Başka yerde Yukarı yerel davranışını korur. Tümü yardımı, orada kullanılamayan Yapıştır'ı içermez. Yardım, yerel öğe odağı işlemesinden sonra normal öncelikli NVDA iletileri kullanır; sabit zamanlama gecikmesi yoktur ve istasyon duyurusunun yerini almaz.
+
+Son kategori, her imleç ve hem kategori hem üye sıralamaları, `freeAudio_favorites.json` dosyasının yanındaki `favoriteCategories.json` dosyasına kaydedilir. Bunların geri yüklenmesi oynatmayı başlatmaz. Özgün favoriler dosyası geriye dönük uyumlu kalır. Kategoriler UUID'lere başvurur; UUID'si olmayan eski istasyonlar için bir URL karması kullanılır. Böyle bir eski URL'nin değiştirilmesi, üyeliklerin yeniden eklenmesini gerektirebilir. UUID'ler, mevcut favoriler mimarisinde olduğu gibi istasyonları benzersiz biçimde tanımlamalıdır. Eksik/silinmiş referanslar ayıklanır. Geçersiz kategori üst verisi Tümü'ne döner ve ilk değiştirme yazımından önce yedeklenir. **Her iki** dosyayı da yedekleyin: mevcut JSON/M3U dışa aktarımları Tümü'nü kategori üst verisi olmadan dışa aktarmaya devam eder. Eski eklenti sürümleri kategorileri yok sayar. Kullanıcı kategori adları çevrilmez.
+
 ### Birden Fazla Öğeyi İşaretleme ve Kaldırma
 
 Favoriler, Beğenilen Şarkılar, Sesli Kitaplar kitaplığı ve Müzik Kutusu listesi, birden fazla öğeyi işaretleyip tek adımda kaldırma özelliğini destekler:
 
-- Vurgulanan bir öğe üzerinde **`.`** (nokta) tuşuna basarak işaretleyin veya işareti kaldırın. NVDA değişikliği bildirir ve işaretli bir öğenin satırı "(işaretli)" olarak etiketlenir; böylece listede gezinirken durumu net kalır.
+- Vurgulanan bir öğe üzerinde **`.`** (nokta) tuşuna basarak işaretleyin veya işareti kaldırın. Favori istasyonlar, eklenmiş bir seçim sayısı veya satırın ikinci bir yapay okunuşu olmadan, mevcut çevrilmiş "İşaretlendi: …" veya "İşaret kaldırıldı: …" iletisini bir kez kullanır. İşaretli bir öğenin satırı "(işaretli)" olarak etiketlenir; böylece listede gezinirken durumu net kalır.
 - Mevcut öğeden listedeki ilk öğeye kadar olan tüm öğeleri işaretlemek veya işaretini kaldırmak için **`Shift+Home`**, son öğeye kadar olanları işaretlemek veya işaretini kaldırmak için **`Shift+End`** tuşlarına basın. Aralığın işaretlenip işaretlenmeyeceği mevcut öğenin kendi durumuna göre belirlenir; böylece tüm aralık tek işlemde aynı yönde hareket eder. Ardından odak aralığın diğer ucuna taşınır ve NVDA kaç öğenin değiştiğini bildirir.
 - **`Delete`** tuşuna basarak işaretli tüm öğeleri tek seferde kaldırın. Hiçbir şey işaretli değilse, `Delete` yine de yalnızca o an seçili öğeyi kaldırır.
 - Her listenin sağ tıklama bağlam menüsünde (Uygulamalar tuşu / `Shift+F10`), yalnızca en az bir öğe işaretliyken etkinleşen ve aynı işlemi yapan bir **Seçilenleri Kaldır** komutu bulunur.
@@ -310,25 +326,60 @@ Bu iletişim kutusunda iki ek düğme daha bulunur:
 
 ### İstasyon Ses Profili
 
-Favoriler sekmesinde per-istasyon ses ayarlarını yönetmek için iki düğme bulunur:
+**Bu İstasyon İçin Ses Profili Kaydet** seçili hedef istasyonu belirtir
+ve birbirinden bağımsız olarak birleştirilen altı seçenek sunar:
 
-**Bu İstasyon İçin Ses Profili Kaydet** — mevcut ses seviyesini, aktif efektleri (chorus, EQ vb.) ve EQ kazanç değerlerini o istasyona özgü bir profil olarak kaydeder. Bu istasyon her çalmaya başladığında kaydedilmiş ses seviyesi, efektler ve kazanç ayarları otomatik olarak uygulanır; global varsayılanların yerine geçer.
+| Seçenek | Güncellenen ayarlar |
+| --- | --- |
+| Yalnızca ses seviyesi | Oynatma ses seviyesi |
+| Yalnızca efektler | Etkin efektler ve güçlendirme parametreleri |
+| Ses seviyesi ve efektler | Yukarıdakilerin ikisi de |
+| Yalnızca ekolayzer | Grafik EQ Açık/Kapalı durumu ve on bir bandın tüm kazançları |
+| Ses seviyesi ve ekolayzer | Ses seviyesi ve grafik EQ |
+| Ses seviyesi, ekolayzer ve efektler | Üç grubun tümü |
 
-**Ses Profilini Temizle** — seçili istasyondaki kayıtlı ses profilini kaldırır. Temizlendikten sonra istasyon global ses seviyesi, efekt ve EQ kazanç ayarlarına geri döner. Bu düğme yalnızca seçili istasyonda kayıtlı bir profil bulunduğunda etkinleşir.
+Seçilmeyen gruplar ve bilinmeyen eski alanlar korunur. İstasyon değişikliklerinde,
+eksik gruplar önceki istasyonun geçersiz kılmalarını değil, genel yapılandırmayı
+kullanır. Bir profil uygulandığında oynatıcı ve görüntülenen değerler güncellenir;
+bu değerler genel yapılandırmaya yazılmaz. Bir istasyonun, Tümü ve tüm özel
+kategoriler tarafından paylaşılan tek bir profili vardır. Diğer medya, hız/transpose
+tercihlerini korur.
 
-Her iki düğme de favoriler listesinin altında yer alır ve yalnızca listeden bir istasyon seçiliyken etkin olur.
+Eski `volume`, `fx` ve `eq_gains` alanları yıkıcı bir geçiş yapılmadan yüklenmeye
+devam eder. Eski `eq_gains`, on bir grafik bant **değil**, Bass/Treble/Vocal Boost
+efekt parametreleridir; Efektler içinde kalırlar. Yeni `graphic_eq` alanı `enabled`
+değerini ve sıralı on bir `gains` değerini saklar. Bu alanı içermeyen eski bir profil
+genel grafik EQ'yu kullanır. İstasyona özel grafik EQ içermeyen eski eklenti sürümleri
+bu alanı yok sayar, ancak özgün profil alanlarını korur. On bantlı profil okuyucuları
+on bir kazançlı profilleri anlamaz ve genel EQ'ya geri döner. Eski bir sürüme dönme
+ihtimaliniz varsa istasyon profillerinin üzerine yazmadan önce yedeğini alın. Mevcut
+dokuz ve on kazançlı profiller yeni bantlar düz (0 dB) olacak şekilde yüklenir; kayıtlı
+veriler yeniden yazılmaz.
 
-## On Bantlı Ekolayzer
+Elle yapılan EQ denetimleri, o an görüntülenen diğer istasyon bantlarını koruyarak
+ilgili genel varsayılanları eskisi gibi günceller. EQ sayfasının Kaydet düğmesi,
+görüntülenen eğrinin tamamını istasyon profili olarak değil, genel yapılandırma
+olarak saklar. Ses Profili Kaydet, oynatıcının mevcut ayarlarını yakalar.
+**Ses Profilini Temizle** istasyonun profilinin tamamını kaldırır; sonraki
+oynatma genel varsayılanları kullanır. Tek bir grubu ayrıca temizleyen bir komut
+eklenmemiştir. Her iki profil düğmesi de seçili bir favori istasyon gerektirir.
+
+Ana favoriler dosyası yüklenemezse kategori başvuruları korunur ve dosya o oturum
+boyunca yazmaya karşı korunur. NVDA günlüğünü kontrol edin, dosyayı geri yükleyin
+veya onarın ve favorileri yeniden kaydetmeden önce NVDA'yı yeniden başlatın. BOM
+içeren UTF-8 favori dosyaları kabul edilir.
+
+## On Bir Bantlı Ekolayzer
 
 **Ekolayzer** sekmesi, İstasyon Tarayıcısı'ndaki son sekmedir. Etkinleştirmek veya devre dışı bırakmak için **Ekolayzer Açma/Kapama** seçeneğini kullanın. Devre dışı bırakmak bant ayarlarınızı korur.
 
-On kaydırıcı **62, 125, 250, 500, 1000, 2000, 4000, 8000, 12000 ve 16000 Hz** frekanslarını **−20 ile +20 dB** arasında 1 dB'lik adımlarla denetler. Bir kaydırıcıya ulaşmak için Tab ve Shift+Tab, ayarlamak için ok tuşlarını kullanın. NVDA frekansı ve dB cinsinden işaretli değeri duyurur. Değişiklikler oynatma sırasında hemen etkili olur.
+On bir kaydırıcı **32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 12000 ve 16000 Hz** frekanslarını **−20 ile +20 dB** arasında 1 dB'lik adımlarla denetler. Bir kaydırıcıya ulaşmak için Tab ve Shift+Tab, ayarlamak için ok tuşlarını kullanın. NVDA, bir banda odaklanıldığında (Tab ile gezinme dahil) frekansı duyurur. Ok tuşuyla yapılan ayarlamalar, ikinci bir kuyruğa alınmış mesaj olmadan, yerel erişilebilir kaydırıcı üzerinden yalnızca dB cinsinden işaretli değeri duyurur. Değişiklikler oynatma sırasında hemen etkili olur.
 
-**Sıfırla** on bandın tamamını 0 dB'ye ayarlar. **Kaydet** ayarları NVDA yapılandırmasına yazar ve başarıyı ya da kaydetme hatasını duyurur. Ayarlar NVDA başlarken geri yüklenir. Ekolayzer, istasyonların ve diğer medyanın tamamına genel olarak uygulanır. Mevcut dokuz bantlı ayarlar, 16000 Hz bandı dahil özgün değerlerini korur. Yeni 12000 Hz bandı 0 dB ile başlar.
+**Sıfırla** on bir bandın tamamını 0 dB'ye ayarlar. **Kaydet** ayarları NVDA yapılandırmasına yazar ve başarıyı ya da kaydetme hatasını duyurur. Ayarlar NVDA başlarken geri yüklenir. Ekolayzer, istasyonlar ve diğer medya için genel varsayılanları sağlar; kayıtlı grafik EQ profili olan bir öğe bu varsayılanları geçersiz kılar. Yüklenmiş bir istasyon eğrisini düzenlemek veya açıp kapatmak diğer bantlarını korur. **Kaydet**, o an görüntülenen eğriyi açıkça genel varsayılan olarak saklar. Mevcut kazanç ayarları, 16000 Hz dahil band konumlarını korur. Eski 62 Hz kazancı artık 64 Hz'i denetler. Yeni 32 Hz bandı 0 dB ile başlar; eski dokuz bantlı ayarlar ayrıca düz bir 12000 Hz bandı alır.
 
-Tüm bantlar 0 dB'deyken ekolayzer özgün ses seviyesini korur. Her kaydırıcı kendi tepe (peaking) filtresini, genel ses seviyesini otomatik olarak değiştirmeden ayarlar. Büyük artışlar kırpılmaya (clipping) yol açabilir. Bozulma duyarsanız bant kazançlarını azaltın.
+Tüm bantlar 0 dB'deyken ekolayzer özgün ses seviyesini korur. Her kaydırıcı kendi tepe (peaking) filtresini, genel ses seviyesini otomatik olarak değiştirmeden ayarlar. Oynatma akışları ve DSP geri çağrıları 32 bit kayan nokta (float) kullanır; bu sayede EQ değerleri, son kanal ses seviyesi karıştırmasına kadar tam ölçeğin üzerinde korunur. Bu nedenle oynatma ses seviyesini düşürmek, kaçınılabilir dahili PCM16 kırpılmasını (clipping) önler; yeterince büyük artışlar yine de nihai çıkışı aşırı yükleyebilir. Sabit bir ön yükseltici (preamp), otomatik normalleştirme veya yeni bir sınırlayıcı (limiter) yoktur. Tuhaf (Weird) efekti, açık bir float-tampon dönüşümüyle özgün PCM16 alanındaki aktarımını korur.
 
-Tarayıcı kapalıyken ekolayzeri açıp kapatmak için NVDA Menüsü → Tercihler → Girdi Hareketleri → **freeAudio** altında **Ekolayzırı Aç/Kapa** komutuna bir hareket atayın. Bu komutun varsayılan bir hareketi yoktur. Mevcut Bass, Treble ve Vocal Boost efektleri, on bantlı ekolayzerin yanında kullanılabilir kalır.
+Tarayıcı kapalıyken ekolayzeri açıp kapatmak için NVDA Menüsü → Tercihler → Girdi Hareketleri → **freeAudio** altında **Ekolayzırı Aç/Kapa** komutuna bir hareket atayın. Bu komutun varsayılan bir hareketi yoktur. Mevcut Bass, Treble ve Vocal Boost efektleri, on bir bantlı ekolayzerin yanında kullanılabilir kalır.
 
 ## Tuhaf (Weird) Efekti
 
@@ -1090,4 +1141,4 @@ freeAudio, yeni sürüm olup olmadığını GitHub üzerinden otomatik olarak ko
 
 ## Lisans
 
-GPL v2
+GPL v2

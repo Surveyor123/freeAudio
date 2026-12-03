@@ -243,11 +243,74 @@ Ulubione można odtwarzać skrótami `Ctrl+Win+→` i `Ctrl+Win+←`; działają
 
 Aby usunąć stację z listy ulubionych, zaznacz ją i naciśnij przycisk **Usuń stację** albo klawisz `Delete`. Po usunięciu fokus i zaznaczenie automatycznie przechodzą na następną stację na liście. Jeśli usunięto ostatnią stację, fokus przechodzi na poprzednią. Jeśli lista stanie się pusta, fokus przechodzi na przycisk Odtwórz.
 
+### Kategorie ulubionych
+
+**Wszystkie** to stała główna lista Ulubionych. Nowe ulubione są dodawane tylko
+do Wszystkich. Użyj listy **Kategoria** i jej menu kontekstowego (klawisz Menu
+kontekstowe, **Shift+F10** lub kliknięcie prawym przyciskiem), aby wybrać Nowa, Zmień nazwę, Usuń,
+Przenieś kategorię w górę i Przenieś kategorię w dół. Te akcje nie mają osobnych przycisków.
+Usunięcie kategorii nigdy nie usuwa jej stacji. Stacja może należeć do kilku kategorii;
+każda kategoria zachowuje własną kolejność. Istniejące etykiety Grupy pozostają
+oddzielne i nie są konwertowane.
+
+Gdy fokus jest na liście Kategoria, naciśnij **przecinek**, aby podnieść własną kategorię,
+strzałkami wybierz jej nową pozycję i ponownie naciśnij **przecinek**, aby
+upuścić ją na tej pozycji. Kategoria i zapamiętany kursor jej stacji
+pozostają aktywne podczas wybierania celu. Klawisz Escape, opuszczenie listy lub upuszczenie
+na tej samej pozycji anuluje przeniesienie. Wszystkie są zawsze pierwsze i nie można ich podnieść
+ani użyć jako celu upuszczenia. Kolejność jest zapisywana natychmiast; przynależność do kategorii
+i kursor stacji każdej kategorii pozostają bez zmian.
+
+Na liście stacji zaznacz stacje klawiszem **`.`**, a następnie naciśnij **Ctrl+C**. Wybierz własną
+kategorię, wróć do jej listy stacji i naciśnij **Ctrl+V**. Te operacje kopiują
+odwołania, a nie rekordy stacji; duplikaty są pomijane. Bez zaznaczenia Ctrl+C
+kopiuje stację z fokusem. Menu kontekstowe listy stacji Ulubionych udostępnia
+te same akcje Kopiuj/Wklej, w tym Wklej w pustej własnej kategorii.
+Te akcje nie mają osobnych przycisków.
+Wewnętrzny bufor kopiowania przetrwa ukrycie okna, ale nie ponowne uruchomienie NVDA.
+Dotychczasowe odtwarzanie strzałkami w lewo/prawo, Spacja, Enter, zaznaczanie zakresów oraz zmiana kolejności
+przecinkiem (podnieś/upuść) pozostają dostępne. Na liście stacji przecinek zmienia kolejność tylko w bieżącej kategorii.
+Delete we własnej kategorii usuwa przynależność po potwierdzeniu; Delete we
+Wszystkich usuwa ulubioną i jej przynależność do kategorii po potwierdzeniu.
+
+**Ctrl+Win+PageUp / PageDown** przełącza kategorie, w tym Wszystkie. Na aktywnej
+stronie Ulubionych aktualizuje to listę i przywraca jej kursor bez odtwarzania.
+Poza nią zaczyna grać pierwsza stacja; pusta kategoria nie zmienia
+odtwarzania. Te skróty ogłaszają tylko nazwę kategorii. Bezpośrednie przeglądanie
+listy Kategoria udostępnia jej nazwę i liczbę stacji. **Ctrl+Win+Left/Right**
+nawiguje następnie w obrębie wybranej kategorii. Nawigacja odtwarzania synchronizuje
+zaznaczenie w Ulubionych bez przenoszenia fokusu klawiatury; filtr ukrywający tę stację
+jest czyszczony. Okno zapisu profilu wskazuje wybraną stację docelową.
+
+Po usunięciu z własnej kategorii fokus pozostaje na liście stacji, a zaznaczana jest
+następna ocalała stacja albo poprzednia, jeśli nie ma następnej.
+Usuwanie zbiorcze i filtry zachowują ocalały punkt kotwiczenia kursora. Jeśli
+kategoria stanie się pusta, fokus przechodzi na Odtwórz, tak jak we Wszystkich.
+
+Przy pierwszym zwykłym wejściu na listę w każdej kategorii na ponownie użyte okno
+natywne ogłaszanie listy/stacji przez NVDA odbywa się przed krótką pomocą klawiaturową. Zwykła nawigacja,
+odświeżanie i powtórne powroty nie powtarzają pomocy. Naciśnij **Strzałkę w górę** bez
+modyfikatorów na pierwszej stacji, aby zażądać jej ponownie bez zmiany zaznaczenia.
+Strzałka w górę w innych miejscach zachowuje natywne działanie. Pomoc we Wszystkich pomija Wklej, które
+jest tam niedostępne. Pomoc używa komunikatów NVDA o normalnym priorytecie po natywnej obsłudze fokusu elementu,
+bez stałych opóźnień czasowych i bez zastępowania ogłoszenia stacji.
+
+Ostatnia kategoria, każdy kursor i obie kolejności kategorii/elementów są zapisywane w
+`favoriteCategories.json` obok `freeAudio_favorites.json`. Ich przywrócenie
+nie uruchamia odtwarzania. Oryginalny plik ulubionych pozostaje wstecznie zgodny.
+Kategorie odwołują się do UUID, a dla starszych stacji bez UUID do skrótu adresu URL;
+zmiana takiego starszego adresu może wymagać ponownego dodania przynależności. UUID muszą
+jednoznacznie identyfikować stacje, tak jak w istniejącej architekturze ulubionych.
+Brakujące/usunięte odwołania są usuwane. Nieprawidłowe metadane kategorii wracają do
+Wszystkich i są kopiowane przed pierwszym zapisem zastępującym. Wykonaj kopię **obu** plików:
+istniejące eksporty JSON/M3U nadal eksportują Wszystkie bez metadanych kategorii. Starsze
+wersje dodatku ignorują kategorie. Nazwy kategorii użytkownika nie są tłumaczone.
+
 ### Zaznaczanie i usuwanie wielu elementów
 
 Ulubione, Polubione utwory, biblioteka Audiobooków i lista Jukeboksa umożliwiają zaznaczenie kilku elementów i usunięcie ich razem jednym krokiem:
 
-- Naciśnij **`.`** (kropka) na wyróżnionym elemencie, aby go zaznaczyć lub odznaczyć. NVDA ogłasza zmianę, a wiersz zaznaczonego elementu jest oznaczany jako „(zaznaczony)”, dzięki czemu jego stan pozostaje czytelny, gdy poruszasz się dalej po liście.
+- Naciśnij **`.`** (kropka) na wyróżnionym elemencie, aby go zaznaczyć lub odznaczyć. Ulubione stacje używają istniejącego przetłumaczonego komunikatu „Zaznaczono: …” lub „Odznaczono: …” jeden raz, bez dodanej liczby zaznaczonych i bez drugiego sztucznego odczytu wiersza. Wiersz zaznaczonego elementu jest oznaczany jako „(zaznaczony)”, dzięki czemu jego stan pozostaje czytelny, gdy poruszasz się dalej po liście.
 - Naciśnij **`Shift+Home`**, aby zaznaczyć lub odznaczyć wszystkie elementy od bieżącego do pierwszego na liście, albo **`Shift+End`**, aby zrobić to samo do ostatniego elementu. To, czy zakres zostanie zaznaczony, czy odznaczony, zależy od stanu bieżącego elementu, więc cały zakres zawsze zmienia się w jedną stronę w jednej akcji. Po wykonaniu fokus przechodzi na dalszy koniec zakresu, a NVDA ogłasza, ile elementów się zmieniło.
 - Naciśnij **`Delete`**, aby usunąć wszystkie zaznaczone elementy naraz. Jeśli nic nie jest zaznaczone, `Delete` nadal usuwa tylko aktualnie wybrany element, tak jak dotychczas.
 - Menu kontekstowe każdej listy (klawisz Menu kontekstowe / `Shift+F10`) zawiera polecenie **Usuń zaznaczone**, aktywne tylko wtedy, gdy zaznaczony jest co najmniej jeden element, które robi to samo.
@@ -310,25 +373,52 @@ W tym oknie dialogowym dostępne są dwa dodatkowe przyciski:
 
 ### Profil audio stacji
 
-Karta Ulubione zawiera dwa przyciski do zarządzania ustawieniami audio dla konkretnej stacji:
+**Zapisz profil audio dla tej stacji** wskazuje wybraną stację docelową
+i oferuje sześć niezależnie scalanych wariantów:
 
-**Zapisz profil audio dla tej stacji** — zapisuje bieżący poziom głośności, aktywne efekty (chorus, EQ itd.) oraz wartości wzmocnienia EQ jako profil przypisany do konkretnej stacji. Za każdym razem, gdy ta stacja zacznie grać, zapisane ustawienia głośności, efektów i wzmocnień zostaną zastosowane automatycznie, zastępując ustawienia globalne.
+| Wariant | Aktualizowane ustawienia |
+| --- | --- |
+| Tylko głośność | Głośność odtwarzania |
+| Tylko efekty | Aktywne efekty i ich parametry wzmocnienia |
+| Głośność i efekty | Oba powyższe |
+| Tylko korektor | Włączenie/wyłączenie korektora graficznego i wzmocnienia wszystkich jedenastu pasm |
+| Głośność i korektor | Głośność i korektor graficzny |
+| Głośność, korektor i efekty | Wszystkie trzy grupy |
 
-**Wyczyść profil audio** — usuwa zapisany profil audio zaznaczonej stacji. Po wyczyszczeniu stacja wraca do globalnych ustawień głośności, efektów i wzmocnień EQ. Przycisk jest aktywny tylko wtedy, gdy zaznaczona stacja ma zapisany profil.
+Niewybrane grupy i nieznane starsze pola są zachowywane. Przy zmianie stacji
+brakujące grupy korzystają z konfiguracji globalnej, a nie z nadpisań
+poprzedniej stacji. Zastosowanie profilu aktualizuje odtwarzacz i wyświetlane
+wartości, nie zapisując ich w konfiguracji globalnej. Stacja ma jeden profil
+wspólny dla Wszystkich i każdej własnej kategorii. Pozostałe media zachowują
+swoje wybory prędkości/transpozycji.
 
-Oba przyciski znajdują się pod listą ulubionych i są aktywne tylko po zaznaczeniu stacji na liście.
+Starsze pola `volume`, `fx` i `eq_gains` nadal się wczytują bez destrukcyjnej migracji.
+Dawne `eq_gains` to parametry efektów Wzmocnienie basów/sopranów/wokalu, **a nie** jedenaście
+pasm korektora graficznego; pozostają w Efektach. Nowe `graphic_eq` przechowuje `enabled` i jedenaście
+uporządkowanych wartości `gains`. Starszy profil bez niego używa globalnego korektora graficznego. Starsze wersje dodatku
+bez graficznego korektora stacji ignorują to pole, ale zachowują pierwotne pola profilu. Czytniki profili dziesięciopasmowych nie rozumieją profili z jedenastoma wzmocnieniami i wracają do globalnego korektora. Jeśli możesz wrócić do starszej wersji, wykonaj kopię zapasową profili stacji przed ich nadpisaniem. Istniejące profile z dziewięcioma i dziesięcioma wzmocnieniami wczytują się z nowymi pasmami płaskimi, bez przepisywania zapisanych danych.
 
-## Dziesięciopasmowy korektor
+Ręczne kontrolki korektora aktualizują odpowiednie globalne wartości domyślne jak dotąd,
+zachowując pozostałe aktualnie wyświetlane pasma stacji. Przycisk Zapisz na stronie
+korektora zapisuje całą wyświetlaną krzywą jako konfigurację globalną, a nie jako
+profil stacji. Zapisz profil audio przechwytuje bieżące ustawienia odtwarzacza.
+**Wyczyść profil audio** usuwa cały profil stacji; następne odtwarzanie
+używa wartości globalnych. Nie wprowadzono osobnego polecenia czyszczenia jednej grupy.
+Oba przyciski profilu wymagają zaznaczonej ulubionej stacji.
+
+Jeśli nie można wczytać głównego pliku ulubionych, odwołania do kategorii są zachowywane, a plik jest chroniony przed zapisem do końca sesji. Sprawdź dziennik NVDA, przywróć lub napraw plik i uruchom ponownie NVDA, zanim ponownie zapiszesz ulubione. Pliki ulubionych UTF-8 z BOM są akceptowane.
+
+## Jedenastopasmowy korektor
 
 Karta **Korektor** jest ostatnią kartą w przeglądarce stacji. Użyj **Korektor wł./wył.**, aby go włączyć lub wyłączyć. Wyłączenie zachowuje ustawienia pasm.
 
-Dziesięć suwaków steruje pasmami **62, 125, 250, 500, 1000, 2000, 4000, 8000, 12000 i 16000 Hz** w zakresie od **−20 do +20 dB** z krokiem 1 dB. Do suwaka dojdziesz klawiszami Tab i Shift+Tab, a ustawisz go strzałkami. NVDA ogłasza częstotliwość i wartość ze znakiem w dB. Zmiany działają podczas odtwarzania.
+Jedenaście suwaków steruje pasmami **32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 12000 i 16000 Hz** w zakresie od **−20 do +20 dB** z krokiem 1 dB. Do suwaka dojdziesz klawiszami Tab i Shift+Tab, a ustawisz go strzałkami. NVDA ogłasza częstotliwość, gdy pasmo otrzymuje fokus, także podczas nawigacji klawiszem Tab. Zmiany strzałkami ogłaszają tylko wartość ze znakiem w dB przez natywny dostępny suwak, bez drugiego komunikatu w kolejce. Zmiany działają podczas odtwarzania.
 
-**Resetuj** ustawia wszystkie dziesięć pasm na 0 dB. **Zapisz** zapisuje ustawienia w konfiguracji NVDA i ogłasza powodzenie lub błąd zapisu. Ustawienia są przywracane przy uruchomieniu NVDA. Korektor działa globalnie dla wszystkich stacji i innych multimediów. Istniejące ustawienia dziewięciopasmowe zachowują pierwotne wartości, w tym pasmo 16000 Hz. Nowe pasmo 12000 Hz zaczyna od 0 dB.
+**Resetuj** ustawia wszystkie jedenaście pasm na 0 dB. **Zapisz** zapisuje ustawienia w konfiguracji NVDA i ogłasza powodzenie lub błąd zapisu. Ustawienia są przywracane przy uruchomieniu NVDA. Korektor dostarcza globalne wartości domyślne dla wszystkich stacji i innych multimediów; element z zapisanym profilem korektora graficznego nadpisuje te wartości domyślne. Edycja lub przełączenie wczytanej krzywej stacji zachowuje jej pozostałe pasma. **Zapisz** jawnie zapisuje aktualnie wyświetlaną krzywą jako globalną wartość domyślną. Istniejące ustawienia wzmocnienia zachowują położenie pasm, w tym 16000 Hz. Dawne wzmocnienie 62 Hz steruje teraz pasmem 64 Hz. Nowe pasmo 32 Hz zaczyna od 0 dB; starsze ustawienia dziewięciopasmowe otrzymują także płaskie pasmo 12000 Hz.
 
-Gdy wszystkie pasma są na 0 dB, korektor zachowuje pierwotną głośność. Każdy suwak reguluje swój filtr szczytowy bez automatycznej zmiany ogólnej głośności. Duże podbicia mogą powodować przesterowanie. Jeśli słyszysz zniekształcenia, zmniejsz wzmocnienie pasm.
+Gdy wszystkie pasma są na 0 dB, korektor zachowuje pierwotną głośność. Każdy suwak reguluje swój filtr szczytowy bez automatycznej zmiany ogólnej głośności. Strumienie odtwarzania i wywołania zwrotne DSP używają 32-bitowych liczb zmiennoprzecinkowych, zachowując wartości korektora powyżej pełnej skali aż do końcowego miksowania głośności kanałów. Niższa głośność odtwarzania zapobiega więc możliwemu do uniknięcia wewnętrznemu przesterowaniu PCM16; wystarczająco duże podbicia nadal mogą przeciążyć wyjście końcowe. Nie ma stałego przedwzmacniacza, automatycznej normalizacji ani nowego limitera. Efekt Dziwny zachowuje swoją pierwotną charakterystykę w dziedzinie PCM16 dzięki jawnej konwersji bufora zmiennoprzecinkowego.
 
-Aby przełączać korektor przy zamkniętej przeglądarce, przypisz gest do polecenia **Włącz lub wyłącz korektor** w menu NVDA → Preferencje → Zdarzenia wejścia → **freeAudio**. To polecenie nie ma domyślnego gestu. Istniejące efekty wzmocnienia basów, wysokich tonów i wokalu pozostają dostępne obok dziesięciopasmowego korektora.
+Aby przełączać korektor przy zamkniętej przeglądarce, przypisz gest do polecenia **Włącz lub wyłącz korektor** w menu NVDA → Preferencje → Zdarzenia wejścia → **freeAudio**. To polecenie nie ma domyślnego gestu. Istniejące efekty wzmocnienia basów, wysokich tonów i wokalu pozostają dostępne obok jedenastopasmowego korektora.
 
 ## Efekt Dziwny
 
@@ -1090,4 +1180,4 @@ freeAudio automatycznie sprawdza nowe wersje przez GitHuba.
 
 ## Licencja
 
-GPL v2
+GPL v2
