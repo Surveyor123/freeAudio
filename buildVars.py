@@ -33,6 +33,16 @@ addon_info = AddonInfo(
 - **Eleven-band equalizer**: Bands are 32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 12000 and 16000 Hz. Adds a 32 Hz band and replaces 62 Hz with 64 Hz. Existing nine/ten-band settings are retained through compatibility mapping.
 - **Floating-point audio headroom**: Playback and DSP paths stay in floating point so boosted audio is not clipped before final volume is applied. No automatic limiter, compressor, normalisation or fixed attenuation is added; large boosts can still clip the final output.
 
+* New: "Go to time" command (Ctrl+Win+G). While a podcast, audio book or jukebox file is playing, it asks for a time (H:MM:SS, M:SS or seconds) and jumps straight to it.
+  - The dialog starts with the current position and shows the file's length.
+  - Invalid times, or times past the end of the file, are explained and can be corrected without retyping.
+  - The new position is announced as elapsed and remaining time.
+
+* New: "Save the time-shift buffer to the recordings folder when switching stations or stopping" option in the freeAudio settings (off by default). When enabled, the buffer of the station you are leaving is kept as a normal recording instead of being deleted.
+  - Saved files use the same folder, file naming and output format settings as instant recordings.
+  - Requires the time-shift buffer to be enabled. Buffers shorter than 10 seconds are not saved.
+  - Automatic stops (such as a lost connection) and closing NVDA do not save the buffer.
+
 ### Improvements
 
 - Copy/Paste station commands can be found in the favourites list context menu (including Paste into an empty category); Ctrl+C/Ctrl+V and multi-station copying are available as well.

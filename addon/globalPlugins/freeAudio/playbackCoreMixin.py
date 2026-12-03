@@ -251,7 +251,7 @@ class PlaybackCoreMixin:
 						self._recorder.stop(self._player)
 					self._recorder.stop_active_scheduled()
 					if self._player.has_media():
-						self._player.stop()
+						self._player.stop(save_buffer=True)
 					self._stations      = []
 					self._current_index = -1
 					# Translators: Spoken after confirming the stop when active recordings were involved.
@@ -265,7 +265,7 @@ class PlaybackCoreMixin:
 			return
 		self._pending_station = None
 		self._play_token += 1
-		self._player.stop()
+		self._player.stop(save_buffer=True)
 		self._stations      = []
 		self._current_index = -1
 		# Translators: Spoken when the stop command is used and there were no active recordings to confirm about.

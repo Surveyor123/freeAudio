@@ -385,6 +385,7 @@ def _init_config():
 		"result_limit":           "integer(default=1000, min=100, max=100000)",
 		"timeshift_enabled":      "boolean(default=False)",
 		"timeshift_buffer_seconds": "integer(default=600, min=600, max=18000)",
+		"timeshift_save_on_switch": "boolean(default=False)",
 		# Obligato mode - a favourite station played quietly in the
 		# background, independent of whatever is on the main player, until
 		# toggled off. See obligatoMixin.py.
@@ -623,6 +624,17 @@ class GlobalPlugin(BookmarkMixin, ObligatoMixin, MiscTogglesMixin, TrackInfoMixi
 			_notify,
 			# Translators: Spoken when a recording never actually started because the stream connection failed for its whole scheduled window; %s is the station name.
 			_("Recording failed: could not connect to %s") % rec.station.get("name", ""),
+		)
+		self._recorder._notify_buffer_saved = lambda path: wx.CallAfter(
+			_notify,
+			# Translators: Spoken after the time-shift buffer of the previous station was saved to the recordings folder because the "save the time-shift buffer when switching stations or stopping" option is on; %s is the saved filename.
+			_("Time-shift buffer saved: %s") % os.path.basename(path or ""),
+		)
+		# Keep the time-shift buffer instead of deleting it when the station
+		# changes, if the user turned that option on in Settings.
+		self._player.set_timeshift_save_callback(self._recorder.save_timeshift_buffer)
+		self._player.set_timeshift_save_on_switch(
+			config.conf["freeAudio"].get("timeshift_save_on_switch", False)
 		)
 		self._recorder._notify_conversion_error = lambda path, error: wx.CallAfter(
 			_notify,

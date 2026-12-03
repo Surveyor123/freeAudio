@@ -1112,6 +1112,10 @@ class RadioPlayer(BookmarkPlayerMixin):
 		# buffer stays fixed at _LIGHT_BUFFER_SECONDS regardless.
 		self._timeshift_capacity_seconds = 600
 		self._timeshift_buffer  = _timeshift_mod.TimeShiftBuffer()
+		# When True (and the time-shift feature is enabled), the buffer is
+		# handed to the save hook instead of being deleted when playback
+		# switches to another station - see set_timeshift_save_on_switch().
+		self._timeshift_save_on_switch = False
 		# _play_gen value for which _timeshift_buffer currently holds the
 		# right station's capture session. _timeshift_active is reset to
 		# False as soon as _bg_launch starts (see below), well before the
@@ -2101,7 +2105,7 @@ class RadioPlayer(BookmarkPlayerMixin):
 							# previous (live) station instead of starting or
 							# keeping one for this one.
 							try:
-								self._timeshift_buffer.stop()
+								self._timeshift_buffer.stop(save=self._save_buffer_on_switch())
 							except Exception:
 								pass
 							self._timeshift_buffer_gen = None
@@ -2134,13 +2138,13 @@ class RadioPlayer(BookmarkPlayerMixin):
 										  "not a switch)", capture_url)
 							else:
 								try:
-									self._timeshift_buffer.stop()
+									self._timeshift_buffer.stop(save=self._save_buffer_on_switch())
 								except Exception:
 									pass
 								try:
 									log.info("freeAudio TimeShift: starting capture for %s (resolved from %s)",
 											  capture_url, stream_url)
-									self._timeshift_buffer.start(capture_url)
+									self._timeshift_buffer.start(capture_url, label=name)
 								except Exception as e:
 									log.info("freeAudio TimeShift: could not start capture: %s", e, exc_info=True)
 							# Whether reused or freshly started, this buffer instance
@@ -2331,12 +2335,17 @@ class RadioPlayer(BookmarkPlayerMixin):
 
 		threading.Thread(target=_bg_resume, daemon=True, name="freeAudio-resume").start()
 
-	def stop(self, keep_mirror=False):
+	def stop(self, keep_mirror=False, save_buffer=False):
 		"""Stop the current stream. *keep_mirror*, if True, leaves the
 		Audio Mirror output (self._mirror_engine/_mirror_device_index)
 		untouched instead of tearing it down - used only by
 		_on_bass_stall()'s "track finished on its own" handling, never by
 		a real user-requested stop.
+
+		*save_buffer*, if True, lets the time-shift buffer be kept (see
+		set_timeshift_save_on_switch()) instead of deleted. Only the
+		user-requested stop commands pass it - an automatic stop (lost
+		connection, track finished) or NVDA shutting down does not.
 
 		Why: for a jukebox folder track or audio-book chapter,
 		self.on_podcast_finished (wired to
@@ -2392,7 +2401,7 @@ class RadioPlayer(BookmarkPlayerMixin):
 		# This always runs now regardless of the rewind toggle - see
 		# _LIGHT_BUFFER_SECONDS above.
 		try:
-			self._timeshift_buffer.stop()
+			self._timeshift_buffer.stop(save=save_buffer and self._save_buffer_on_switch())
 		except Exception:
 			pass
 		self._timeshift_active = False
@@ -2894,6 +2903,20 @@ class RadioPlayer(BookmarkPlayerMixin):
 		space is available, live playback is never affected."""
 		self._timeshift_buffer._notify_disk_full = callback
 
+	def set_timeshift_save_on_switch(self, enabled):
+		"""Turn "save the time-shift buffer when switching station or
+		stopping" on or off. Only has an effect while the time-shift
+		feature itself is enabled."""
+		self._timeshift_save_on_switch = bool(enabled)
+
+	def set_timeshift_save_callback(self, callback):
+		"""Register the callback that keeps a buffer file on a station switch.
+		See TimeShiftBuffer.set_save_hook() for its signature."""
+		self._timeshift_buffer.set_save_hook(callback)
+
+	def _save_buffer_on_switch(self):
+		return bool(self._timeshift_enabled and self._timeshift_save_on_switch)
+
 	def set_timeshift_enabled(self, enabled):
 		"""Enable or disable the time-shift buffer feature.
 
@@ -2968,7 +2991,7 @@ class RadioPlayer(BookmarkPlayerMixin):
 							try:
 								log.info("freeAudio TimeShift: starting capture for %s (resolved from %s)",
 										  resolved_for_capture, url)
-								self._timeshift_buffer.start(resolved_for_capture)
+								self._timeshift_buffer.start(resolved_for_capture, label=self._current_name)
 							except Exception as e:
 								log.info("freeAudio TimeShift: could not start capture: %s", e, exc_info=True)
 						# Whether reused or freshly started, sync the buffer
@@ -3433,7 +3456,7 @@ class RadioPlayer(BookmarkPlayerMixin):
 		stream_url = self._current_url_resolved or self._current_url
 		resolved_for_capture = _resolve_playlist_url(stream_url)
 		try:
-			self._timeshift_buffer.start(resolved_for_capture)
+			self._timeshift_buffer.start(resolved_for_capture, label=self._current_name)
 		except Exception:
 			pass
 

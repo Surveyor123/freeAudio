@@ -111,6 +111,10 @@ class TimeShiftBuffer:
 	# to one that also carries video (see _run_hls). Keeps a multi-hour
 	# buffer setting from growing an unbounded video-inclusive capture.
 	_VIDEO_FALLBACK_CAP_SECONDS = 1800  # 30 minutes
+	# A buffer holding less audio than this is not worth keeping when the
+	# "save on station switch" option is on (avoids a pile of tiny files
+	# while channel-surfing).
+	_SAVE_MIN_SECONDS = 10
 
 	def __init__(self, tmp_dir=None):
 		self._tmp_dir = tmp_dir or tempfile.gettempdir()
@@ -153,6 +157,11 @@ class TimeShiftBuffer:
 		# _VIDEO_FALLBACK_CAP_SECONDS) since such a buffer can be far
 		# larger per second of audio than a normal one.
 		self._hls_is_video = False
+		# Station name this capture belongs to (set by start()), and an
+		# optional hook that may take over the buffer file instead of it
+		# being deleted - see stop(save=True) and set_save_hook().
+		self._label = ""
+		self._save_hook = None
 		self._ffmpeg_proc = None  # Popen handle when a video-inclusive HLS
 		                          # station's audio is being extracted via
 		                          # ffmpeg (see _run_hls_via_ffmpeg) — kept
@@ -160,9 +169,18 @@ class TimeShiftBuffer:
 
 	# -- Public API ---------------------------------------------------------
 
-	def start(self, url):
-		"""Begin capturing *url* into a fresh buffer file."""
+	def set_save_hook(self, hook):
+		"""Register hook(path, label, container, url, seconds) -> bool, called
+		by stop(save=True) just before the buffer file would be deleted. It
+		returns True if it took over the file (the buffer then leaves it
+		alone), False to let the file be deleted as usual."""
+		self._save_hook = hook
+
+	def start(self, url, label=""):
+		"""Begin capturing *url* into a fresh buffer file. *label* is the
+		station name, kept so the buffer can be saved under it later."""
 		self.stop()
+		self._label = label or ""
 
 		self._generation += 1
 		my_gen = self._generation
@@ -204,8 +222,10 @@ class TimeShiftBuffer:
 		)
 		self._thread.start()
 
-	def stop(self):
-		"""Stop capturing and remove the buffer file."""
+	def stop(self, save=False):
+		"""Stop capturing and remove the buffer file. With *save* True the
+		save hook (if any, and if enough audio was captured) gets the chance
+		to keep the file first."""
 		self._stop_event.set()
 		proc = self._ffmpeg_proc
 		if proc:
@@ -220,8 +240,18 @@ class TimeShiftBuffer:
 		self._active = False
 		self._close_file_handle()
 		path = self._file_path
+		taken = False
+		if path and save and self._save_hook:
+			try:
+				seconds = self.buffered_seconds()
+				if seconds >= self._SAVE_MIN_SECONDS and os.path.getsize(path) > 0:
+					taken = bool(self._save_hook(
+						path, self._label, self.get_container_hint(), self._url, seconds))
+			except Exception:
+				log.info("freeAudio TimeShift: save hook failed", exc_info=True)
+				taken = False
 		self._file_path = None
-		if path:
+		if path and not taken:
 			try:
 				os.remove(path)
 			except OSError:

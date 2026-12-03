@@ -120,6 +120,22 @@ class freeAudioSettingsPanel(gui.settingsDialogs.SettingsPanel):
 		self._timeshift_duration_hint.SetForegroundColour(wx.SystemSettings.GetColour(wx.SYS_COLOUR_GRAYTEXT))
 		sHelper.addItem(self._timeshift_duration_hint)
 
+		# --- Save the buffer when switching station ---
+		# Off by default. When on, the buffer of the station being left (or
+		# stopped) is saved to the recordings folder (like an instant
+		# recording) instead of being deleted.
+		self._timeshift_save_on_switch = wx.CheckBox(
+			self,
+			# Translators: Checkbox label; when ticked, the time-shift buffer is saved to the recordings folder whenever the station is changed or playback is stopped, instead of being deleted.
+			label=_("&Save the time-shift buffer to the recordings folder when switching stations or stopping")
+		)
+		self._timeshift_save_on_switch.SetValue(
+			config.conf["freeAudio"].get("timeshift_save_on_switch", False)
+		)
+		sHelper.addItem(self._timeshift_save_on_switch)
+		self._timeshift_enabled.Bind(wx.EVT_CHECKBOX, self._on_timeshift_enabled_toggled)
+		self._on_timeshift_enabled_toggled()
+
 		# --- Audio output device (BASS only) ---
 		self._audio_devices = []   # (index, name) list — populated from BASS
 		# Translators: Label for the main output-device choice in Settings (same purpose as the in-dialog device picker, but persisted here).
@@ -814,6 +830,12 @@ class freeAudioSettingsPanel(gui.settingsDialogs.SettingsPanel):
 		finally:
 			dlg.Destroy()
 
+	def _on_timeshift_enabled_toggled(self, evt=None):
+		"""Saving the buffer only makes sense with the time-shift buffer on."""
+		self._timeshift_save_on_switch.Enable(self._timeshift_enabled.GetValue())
+		if evt is not None:
+			evt.Skip()
+
 	def onSave(self):
 		if getattr(self, "_settings_were_reset", False):
 			return
@@ -953,6 +975,8 @@ class freeAudioSettingsPanel(gui.settingsDialogs.SettingsPanel):
 			if 0 <= _duration_sel < len(self._timeshift_duration_seconds) else 600
 		)
 		config.conf["freeAudio"]["timeshift_buffer_seconds"] = new_timeshift_seconds
+		new_timeshift_save_on_switch = self._timeshift_save_on_switch.GetValue()
+		config.conf["freeAudio"]["timeshift_save_on_switch"] = new_timeshift_save_on_switch
 
 		plugin = _get_freeAudio_plugin()
 		if plugin:
@@ -965,6 +989,7 @@ class freeAudioSettingsPanel(gui.settingsDialogs.SettingsPanel):
 			plugin._player.set_volume(vol)
 			plugin._player.set_timeshift_enabled(new_timeshift_enabled)
 			plugin._player.set_timeshift_capacity_seconds(new_timeshift_seconds)
+			plugin._player.set_timeshift_save_on_switch(new_timeshift_save_on_switch)
 			
 			# Apply new audio output device immediately if changed
 			if new_device_index != old_device_index or new_device_name != old_device_name:

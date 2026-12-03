@@ -13,6 +13,7 @@ import hashlib
 import logging
 import os
 import re
+import shutil
 import ssl
 import struct
 import subprocess
@@ -2087,6 +2088,9 @@ class Recorder:
 		# Serialises complete snapshot-and-save operations.  Without this,
 		# overlapping recordings can write the same JSON file concurrently.
 		self._schedule_persist_lock = threading.Lock()
+		# Time-shift buffer saving (see save_timeshift_buffer()).
+		self._buffer_save_lock = threading.Lock()
+		self._notify_buffer_saved = None
 		if self._scheduled:
 			self._ensure_scheduler()
 
@@ -2178,6 +2182,74 @@ class Recorder:
 			if start < rec_end and end > rec.start_time:
 				result.append(rec)
 		return result
+
+	@staticmethod
+	def _buffer_extension(src_path, container, url):
+		"""File extension for a time-shift buffer file, from the sniffed
+		container, falling back to the stream URL when the start of the file
+		(possibly trimmed mid-frame) could not be identified."""
+		ext = {"mp3": "mp3", "ts": "ts", "mp4": "m4a", "flac": "flac", "ogg": "ogg"}.get(container)
+		if ext == "mp3":
+			# ADTS AAC (what the ffmpeg audio extraction produces) also passes
+			# the MPEG sync-word check; its layer bits are 00, MP3's are not.
+			try:
+				with open(src_path, "rb") as f:
+					head = f.read(2)
+				if len(head) == 2 and (head[1] & 0xF6) == 0xF0:
+					ext = "aac"
+			except OSError:
+				pass
+		return ext or _guess_ext(url or "")
+
+	def save_timeshift_buffer(self, src_path, station_name, container, url, seconds):
+		"""Keep a time-shift buffer file that is about to be deleted (the
+		listener switched station) as a normal recording: same folder, file
+		name scheme and output conversion as an instant recording.
+
+		Called by TimeShiftBuffer.stop(save=True), so it must return quickly:
+		it only reserves the destination name, and the move/copy and any
+		ffmpeg conversion happen on a background thread. Returns True once
+		this method owns *src_path* (it deletes it when done), False if the
+		file could not be taken over and the caller should delete it."""
+		try:
+			ext = self._buffer_extension(src_path, container, url)
+			with self._buffer_save_lock:
+				# _unique_path() only looks at what exists on disk, so create
+				# an empty placeholder to keep two saves from picking one name.
+				dest = _unique_path(_make_output_path(station_name or "Time-shift", ext))
+				with open(dest, "xb"):
+					pass
+		except Exception as e:
+			log.warning("freeAudio Recorder: could not reserve a file for the time-shift buffer: %s", e)
+			return False
+
+		def _worker():
+			try:
+				try:
+					os.replace(src_path, dest)
+				except OSError:
+					# Different drive, or the file is still open elsewhere.
+					shutil.copyfile(src_path, dest)
+				final = self._postprocess_recording(dest)
+				log.info("freeAudio Recorder: saved time-shift buffer (%.0f s) -> %s", seconds, final)
+				notify = self._notify_buffer_saved
+				if notify:
+					notify(final)
+			except Exception:
+				log.warning("freeAudio Recorder: saving the time-shift buffer failed", exc_info=True)
+				try:
+					if os.path.getsize(dest) == 0:
+						os.remove(dest)
+				except OSError:
+					pass
+			finally:
+				try:
+					os.remove(src_path)
+				except OSError:
+					pass
+
+		threading.Thread(target=_worker, daemon=True, name="freeAudio-SaveTimeshiftBuffer").start()
+		return True
 
 	def start(self, player, station_name, timeshift_buffer=None):
 		"""Start instant recording. Playback keeps going; Python writes the stream
