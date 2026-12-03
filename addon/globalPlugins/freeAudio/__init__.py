@@ -467,6 +467,7 @@ class GlobalPlugin(BookmarkMixin, ObligatoMixin, MiscTogglesMixin, TrackInfoMixi
 		"kb:control+windows+alt+j": "timeshiftRewindFine",
 		"kb:control+windows+alt+k": "timeshiftForwardFine",
 		"kb:control+windows+t": "toggleTimeshift",
+		"kb:control+windows+g": "goToTime",
 		"kb:control+windows+upArrow": "volumeUp",
 		"kb:control+windows+downArrow": "volumeDown",
 		"kb:control+windows+shift+k": "playbackRateUp",

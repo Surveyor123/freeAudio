@@ -19,21 +19,25 @@ addon_info = AddonInfo(
 	addon_description=_("""freeAudio is an internet radio, podcast, audio-book, and local music add-on for NVDA that provides seamless access to thousands of internet radio stations via the Radio Browser open directory, RSS/Atom podcast feeds, the libriVox + GETEM digital library for the visually impaired, and your own local audio files and folders through its built-in jukebox. It features a fully accessible station browser with search, country filter, favourites management, and per-station, per-podcast, per-audio-book, and per-jukebox-track audio profiles. Podcast episodes, audio book chapters, and jukebox tracks resume automatically from where you left off - jukebox folders even pick up on the last track you were playing - with adjustable pitch-preserving playback speed and independent pitch-shift (semitone transpose). Playback is handled by BASS, with support for volume control, audio effects, output device selection, and simultaneous audio mirroring to a second device. Additional features include instant and scheduled recording, time-shift rewind of live radio, sleep and alarm timers, automatic ICY metadata announcements, Shazam-based music recognition, and a liked-songs log with lyrics lookup. All controls and shortcuts are designed for NVDA accessibility."""),
 	
 	# version
-	addon_version="2026.25.6",
+	addon_version="2026.25.7",
 	
 	# Brief changelog for this version
 	# Translators: what's new content for the add-on version
 	addon_changelog=_("""
-## Changelog for 2026.25.6
+# Release Notes for 2026.25.7
 
-* Music recognition now samples the audio you are actually hearing: the rewound point when you have gone back in a live station, and the current position in podcasts, audio books and jukebox tracks.
-* Fixed time-shift failing on some HTTPS stations (for example Radio Navahang): if switching to the buffer fails, the live stream now resumes instead of leaving silence, and redirect or error pages are no longer captured into the buffer.
-* Station details now include a "Now playing" row with the track being broadcast. It is also filled in for stations that are not playing.
-* The Station Details button was removed. Press Alt+Enter on a station in All Stations or Favourites to open its details (the context menu item remains).
-* Shift+Enter on a station in All Stations or Favourites announces the track it is broadcasting, without starting playback.
-* Shift+Enter on the audio book library and on the jukebox entries and tracks lists announces where playback would resume, with elapsed and remaining time.
-* Internet Archive audio book search now also finds audio items tagged with audiobook or podcast-style subjects, or in the Podcasts collection (LibriVox and Project Gutenberg are still excluded).
-* Audio book search results now offer "Download Book" and "Copy the URL" in their context menu.
+### New Features
+
+- **Favourite categories**: Organise stations into custom categories without duplicating station records. A station can belong to several categories, and deleting a category does not delete its stations. Categories keep their own order and cursor positions, support copying multiple marked stations, and can be managed from the category list context menu (New, Rename, Delete, Move up, Move down). The comma key reorganises the category list.
+- **Per-station audio profiles**: Save volume, effects and EQ independently for each station, with six save combinations. Unsaved groups use global defaults. The EQ page's Save stores global defaults; Save Audio Profile stores the station profile.
+- **Eleven-band equalizer**: Bands are 32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 12000 and 16000 Hz. Adds a 32 Hz band and replaces 62 Hz with 64 Hz. Existing nine/ten-band settings are retained through compatibility mapping.
+- **Floating-point audio headroom**: Playback and DSP paths stay in floating point so boosted audio is not clipped before final volume is applied. No automatic limiter, compressor, normalisation or fixed attenuation is added; large boosts can still clip the final output.
+
+### Improvements
+
+- Copy/Paste station commands can be found in the favourites list context menu (including Paste into an empty category); Ctrl+C/Ctrl+V and multi-station copying are available as well.
+- Shorter period-key marking announcement, reusing existing "Marked"/"Unmarked" strings and suppressing redundant selection speech.
+- Favourites/category data protected after a master-file load error; UTF-8 BOM favourites files accepted.
 """),
 	
 	# Author(s)

@@ -11,8 +11,10 @@
 # comment there for why).
 
 import logging
+import re
 import time
 import config
+import gui
 import ui
 import wx
 from scriptHandler import script
@@ -70,6 +72,26 @@ _BOUNDARY_JUMP_WINDOW_S = 10.0  # seconds
 
 # Step of the fine seek commands (Ctrl+Win+Alt+J/K, Alt+Left/Right in the dialog).
 _FINE_SEEK_AMOUNT = 1  # seconds
+
+
+# Accepted "go to" input: plain seconds ("90"), M:SS ("1:30") or H:MM:SS
+# ("1:02:03"). The leading number may exceed 59 (e.g. "90:00" for a long
+# audio book); minutes/seconds after it must not.
+_GOTO_TIME_RE = re.compile(r"^\d+(?::\d{1,2}){0,2}$")
+
+
+def _parse_goto_time(text):
+	"""Parse the user's "go to" input into seconds, or None if invalid."""
+	text = (text or "").strip().replace(" ", "")
+	if not _GOTO_TIME_RE.match(text):
+		return None
+	parts = [int(p) for p in text.split(":")]
+	if any(p >= 60 for p in parts[1:]):
+		return None
+	total = 0
+	for p in parts:
+		total = total * 60 + p
+	return float(total)
 
 
 class TimeshiftMixin:
@@ -418,6 +440,94 @@ class TimeshiftMixin:
 			self._seek_and_announce(_FINE_SEEK_AMOUNT)
 			return
 		self._live_forward(_FINE_SEEK_AMOUNT)
+
+	def _show_goto_dialog(self):
+		"""Ask for a target time and jump there. Runs via wx.CallAfter from
+		script_goToTime(); re-prompts (with the reason) on invalid input
+		instead of discarding what the user typed."""
+		try:
+			ok, pos, length = self._player.get_playback_position()
+			if not ok:
+				# Translators: Spoken if the playback position can't be read when the "go to time" command is used.
+				_notify(_("Could not seek"))
+				return
+			value = _format_duration(pos)
+			error = ""
+			while True:
+				# Translators: Prompt of the "go to time" dialog (Ctrl+Win+G).
+				prompt = _("Go to time (H:MM:SS, M:SS or seconds):")
+				if length > 0:
+					# Translators: Appended to the "go to time" prompt; %s is the total length of the file, e.g. 1:02:03.
+					prompt += " " + _("Length: %s") % _format_duration(length)
+				if error:
+					prompt = error + "\n" + prompt
+				gui.mainFrame.prePopup()
+				dlg = wx.TextEntryDialog(
+					gui.mainFrame,
+					prompt,
+					# Translators: Title of the "go to time" dialog.
+					_("Go to time"),
+					value,
+				)
+				try:
+					result = dlg.ShowModal()
+					value = dlg.GetValue()
+				finally:
+					dlg.Destroy()
+					gui.mainFrame.postPopup()
+				if result != wx.ID_OK:
+					return
+				target = _parse_goto_time(value)
+				if target is None:
+					# Translators: Shown in the "go to time" dialog when the typed time can't be understood.
+					error = _("Invalid time. Use hours:minutes:seconds, minutes:seconds or seconds.")
+					continue
+				if length > 0 and target >= length:
+					# Translators: Shown in the "go to time" dialog when the time is at or past the end; %s is the file's length.
+					error = _("That is past the end of the file, which is %s long.") % _format_duration(length)
+					continue
+				break
+			self._goto_seek(target)
+		finally:
+			self._goto_dialog_open = False
+
+	def _goto_seek(self, target):
+		"""Seek to the absolute position *target* (seconds) and announce it.
+		The position is re-read here because playback kept running while the
+		dialog was open; the engine only offers a relative seek."""
+		ok, pos, _length = self._player.get_playback_position()
+		if not ok:
+			# Translators: Spoken if the playback position can't be read when the "go to time" command is used.
+			_notify(_("Could not seek"))
+			return
+		# Any pending "rewind past the start" state no longer applies.
+		self._seek_rew_boundary_time = None
+		seek_ok, _new_pos = self._player.seek_relative(target - pos)
+		if not seek_ok:
+			# Translators: Spoken if a plain (non-boundary) podcast/audiobook seek fails.
+			_notify(_("Could not seek"))
+			return
+		_notify(self._announce_seek_position() or _format_duration(target))
+
+	@script(
+		# Translators: Name of an NVDA command (Ctrl+Win+G); asks for a time and jumps to it in the current podcast, audio book or jukebox file.
+		description=_("Go to a specific time in the current podcast, audio book or jukebox file"),
+		category=_("freeAudio"),
+		gesture="kb:control+windows+g",
+	)
+	def script_goToTime(self, gesture):
+		player = self._player
+		station = player.get_current_station() if player is not None else None
+		if player is None or not player.has_media() or not _is_seekable_media(station):
+			# Translators: Spoken when the "go to time" command (Ctrl+Win+G) is used while no podcast, audio book or jukebox file is playing.
+			_notify(_("Go to time is only available for podcasts, audio books and jukebox files"))
+			return
+		if getattr(self, "_goto_dialog_open", False):
+			return
+		self._goto_dialog_open = True
+		# Run after this script returns so the modal dialog doesn't block
+		# NVDA's script thread.
+		wx.CallAfter(self._show_goto_dialog)
 
 	@script(
 		# Translators: Name of an NVDA command (Ctrl+Win+T); toggles the time-shift buffer feature on/off.
