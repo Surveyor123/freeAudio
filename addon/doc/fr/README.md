@@ -10,7 +10,7 @@ freeAudio est une extension complète pour le lecteur d'écran NVDA, comprenant 
 - **Jukebox Local** — Recherchez des fichiers audio stockés sur n'importe quel disque connecté par leur nom, ou créez une bibliothèque personnelle de fichiers et de dossiers, et écoutez-les avec les mêmes outils de reprise, de recherche, de vitesse et de tonalité que les podcasts et les livres audio utilisent — consultez la section [Jukebox Local](#local-jukebox).
 - **Signets** — Placez un signet à l'endroit où vous vous trouvez dans un livre audio, un épisode de podcast ou un morceau du jukebox, puis reprenez la lecture plus tard. Un signet peut contenir une note textuelle ou vocale qui sera lue lorsque la lecture l'atteindra. Vous pouvez utiliser deux signets pour répéter la section qui les sépare ou de l'enregistrer comme extrait audio — consultez la section [Signets](#bookmarks).
 - **Enregistrement** — Enregistrez instantanément ce qui est diffusé, enregistrez un seul morceau du début à la fin, enregistrez chaque morceau d'une station dans son propre fichier jusqu'à ce que vous arrêtiez, ou planifiez des enregistrements ponctuels ou récurrents — le tout sans interrompre la lecture — consultez la section [Enregistrement](#recording).
-- **Décalage temporel (retour en arrière sur la radio en direct)** — Mettez en pause et revenez en arrière sur une chaîne en direct comme avec un enregistreur numérique, puis reprenez le direct quand vous le souhaitez — consultez la section [Décalage temporel (retour en arrière sur la radio en direct)](#time-shift-rewind-live-radio).
+- **Décalage temporel (retour en arrière sur la radio en direct)** — Mettez en pause et revenez en arrière sur une chaîne en direct comme avec un enregistreur numérique, puis reprenez le direct quand vous le souhaitez, et conservez si vous le voulez la mémoire tampon sous forme d'enregistrement lorsque vous changez de station ou arrêtez la lecture — consultez la section [Décalage temporel (retour en arrière sur la radio en direct)](#time-shift-rewind-live-radio).
 - **Reconnaissance musicale et morceaux aimés** — Identifiez les morceaux sans métadonnées à l'aide de Shazam basée sur la reconnaissance, enregistrez les morceaux aimés dans un fichier texte et consultez leurs paroles — consultez les sections [Reconnaissance Musicale](#music-recognition) et [Morceaux aimés](#liked-songs).
 - **Profils audio et effets** — Enregistrez des réglages distincts de volume, d'effets, d'égalisation et de vitesse de lecture par station, par podcast, par livre audio ou par morceau du jukebox, et appliquez des effets en temps réel (Chœur, Réverbération, EQ boosts, et plus encore) à travers du BASS backend — consultez la section [Profil Audio de la Station](#station-audio-profile).
 - **Transposition (changement de la hauteur)** — Modifiez la hauteur des podcasts, des livres audio et des morceaux du jukebox vers le haut ou vers le bas sans changer leur vitesse, en utilisant le composant `bass_fx` intégré — consultez la section [Transposition (Changement de la Hauteur)](#transpose-pitch-shift).
@@ -64,7 +64,7 @@ Certains de ces raccourcis sont identiques à ceux utilisés par Windows lui-mê
 | `Ctrl+Win+L` | Ouvrir l'onglet Livres audio | Ouvre le navigateur de stations (s'il est fermé) ou le met au premier plan, et bascule directement vers l'onglet **Livres audio**. |
 | `Ctrl+Win+U` | Ouvrir l'onglet Jukebox | Ouvre le navigateur de stations (s'il est fermé) ou le met au premier plan, et bascule directement vers l'onglet **Jukebox**, focalisé sur la boîte de recherche d'appareils. |
 | `Ctrl+Win+P` | Mettre en pause / reprendre | Met en pause la station actuelle si elle est en cours de lecture ; reprend en cas de pause. Si rien ne joue, démarre la dernière station ou ouvre la liste des favoris en fonction de votre réglage. En appuyant deux fois de suite, vous accédez directement à un onglet de votre choix. Appuyer trois fois peut déclencher une action distincte en fonction de votre réglage. |
-| `Ctrl+Win+S` | Arrêter | Arrête complètement la station actuelle et réinitialise le lecteur. |
+| `Ctrl+Win+S` | Arrêter | Arrête complètement la station actuelle et réinitialise le lecteur. Si l'[enregistrement de la mémoire tampon de décalage temporel](#saving-the-buffer-when-you-switch-station-or-stop) est activé dans les Paramètres, la mémoire tampon de la station est d'abord enregistrée dans le dossier d'enregistrements. |
 | `Ctrl+Win+→` | Suivant favori | Passe à la station suivante dans la liste des favoris. Revient  au début et à la fin de la liste. |
 | `Ctrl+Win+←` | Favoris précédent | Passe à la station précédente dans la liste des favoris. Saute à la fin quand on est au début. |
 | `Ctrl+Win+F3` | Élément précédent | La touche du Navigateur de stations `F3`, disponible avec la fenêtre fermée. Ce qu'ils font dépend de ce qui est en cours de lecture: **radio** — station précédente; **podcast** — épisode précédent; **livre audio** — livre précédent; **jukebox** — morceau précédent dans le dossier. Annonce "Déjà au premier …" au début d'une liste. Si aucune lecture n'est en cours, la touche est transmise sans modification. Consultez la section [Passer Les Éléments Avec Le Navigateur De Stations Fermé](#skipping-items-with-the-station-browser-closed). |
@@ -88,6 +88,7 @@ Certains de ces raccourcis sont identiques à ceux utilisés par Windows lui-mê
 | `Ctrl+Win+K` | Avance rapide du décalage temporel / podcast, livre audio & jukebox chercher en avant | Pour la radio en direct: avance de 15 secondes en mode décalage temporel. Une fois le bord du direct atteint, la lecture revient automatiquement au direct et cette commande est sans effet jusqu'au prochain retour en arrière. Pour un podcast, un livre audio ou un morceau du jukebox, cette touche permet de faire défiler le fichier en utilisant la même échelle de pulsation/maintien que `Ctrl+Win+J` ci-dessus (maintien = 5 secondes par répétition ; 1 pulsation = 12 secondes ; 2 pulsations = 1 minute ; 3 pulsations ou plus = 5 minutes). Une seule recherche est effectuée par séquence de pulsations, dimensionnée en fonction du nombre de pulsations effectués (les pulsations ne s'additionnent pas). Fonctionne quel que soit le réglage du décalage temporel. |
 | `Ctrl+Win+Alt+J` | Retour pas à pas (1 seconde) | Recule exactement 1 seconde, pour les petites corrections. Dans un podcast, un livre audio ou un morceau du jukebox il effectue une recherche en arrière de 1 seconde dans le fichier; dans la radio en direct il recule de 1 seconde dans la mémoire tampon de décalage temporel (la mémoire tampon de décalage temporel doit être activée, et la première pulsation active le mode de décalage temporel comme `Ctrl+Win+J`). Consultez la section [Recherche Précise (1 Seconde)](#fine-seeking-1-second). |
 | `Ctrl+Win+Alt+K` | Avance pas à pas (1 seconde) | Avance d'exactement 1 seconde. Dans un podcast, un livre audio ou un morceau du jukebox il effectue une recherche en avant de 1 seconde dans le fichier; dans la radio en direct il avance de 1 seconde lors du décalage temporel. Consultez la section [Recherche Précise (1 Seconde)](#fine-seeking-1-second). |
+| `Ctrl+Win+G` | Aller au temps | Dans un épisode de podcast, une partie de livre audio ou un morceau du jukebox, ouvre une petite boîte de dialogue où vous saisissez le temps auquel aller: heures:minutes:secondes (`1:02:03`), minutes:secondes (`23:45`) ou simplement des secondes (`90`). Le champ commence par la position actuelle, et la durée du fichier est affichée lorsqu'elle est connue. Appuyez sur `Entrée` pour y aller; NVDA annonce le nouveau temps écoulé et restant. Un temps incompréhensible, ou situé à la fin du fichier ou au-delà, est expliqué dans la boîte de dialogue et peut être corrigé sans tout retaper. Non disponible pour la radio en direct. Consultez la section [Aller au temps](#go-to-time). |
 | `Ctrl+Win+T` | Basculer la mémoire tampon de décalage temporel | Active ou désactive la mémoire tampon de décalage temporel instantanément, reflétant la case à cocher dans les Paramètres. La désactiver renvoie immédiatement au direct si vous étiez en mode décalage et arrête la capture en arrière-plan. Aucun effet sur la lecture de podcasts, de livres audio ou du jukebox. |
 | *(non assigné)* | Sélectionner le périphérique de sortie | Ouvre une liste à la demande des principaux périphériques de sortie disponibles. La liste s'affiche uniquement lorsque le BASS détecte plus d'un périphérique de sortie physique. Assigner une combinaison de touches via NVDA Menu → Préférences → Gestes de commandes → freeAudio. |
 | *(non assigné)* | Activer/désactiver les notifications muettes | Active/désactive le paramètre Muet des notifications à la volée. Assigner une combinaison de touches via NVDA Menu → Préférences → Gestes de commandes → freeAudio. |
@@ -243,11 +244,73 @@ Les favoris peuvent être lus avec `Ctrl+Win+→` et `Ctrl+Win+←`; ces raccour
 
 Pour supprimer une station de la liste des favoris, sélectionnez-la et appuyez sur le bouton **Supprimer la station** ou sur la touche `Supprimer`. Après la suppression, le focus et la sélection passent automatiquement à la station suivante dans la liste. Si la station supprimée était la dernière, le focus se déplace sur la station précédente. Si la liste devient vide, le focus se déplace vers le bouton Lecture.
 
+### Catégories de Favoris
+
+**Tous** est la liste maître permanente des Favoris. Les nouveaux favoris sont ajoutés
+uniquement à Tous. Utilisez la liste **Catégorie** et son menu contextuel (touche Menu/Applications,
+**Maj+F10** ou clic droit) pour Nouvelle, Renommer, Supprimer, Monter la catégorie et
+Descendre la catégorie. Ces actions n'ont pas de boutons distincts. Supprimer une catégorie ne
+supprime jamais ses stations. Une station peut appartenir à plusieurs catégories; chaque catégorie
+conserve son propre ordre. Les étiquettes de Groupe existantes restent distinctes et ne sont pas converties.
+
+Avec le focus dans la liste des catégories, appuyez sur **virgule** pour saisir une catégorie personnalisée,
+utilisez les flèches pour choisir sa nouvelle position, puis appuyez de nouveau sur **virgule** pour
+la déposer à cette position. La catégorie et son curseur de station mémorisé
+restent actifs pendant le choix de la cible. Échap, quitter la liste ou déposer
+à la même position annule le déplacement. Tous est fixé en premier et ne peut être ni saisi
+ni utilisé comme cible. L'ordre est enregistré immédiatement; l'appartenance aux catégories
+et le curseur de station de chaque catégorie restent inchangés.
+
+Dans la liste des stations, marquez des stations avec **`.`**, puis appuyez sur **Ctrl+C**. Sélectionnez une catégorie
+personnalisée, revenez à sa liste de stations et appuyez sur **Ctrl+V**. Ces opérations copient
+des références, pas des enregistrements de stations; les doublons sont ignorés. Sans marque, Ctrl+C
+copie la station ayant le focus. Le menu contextuel de la liste des stations des Favoris propose
+les mêmes actions Copier/Coller, y compris Coller dans une catégorie personnalisée vide.
+Ces actions n'ont pas de boutons distincts.
+La mémoire tampon de copie interne survit au masquage de la fenêtre, mais pas à un redémarrage de NVDA.
+Restent disponibles: Gauche/Droite pour la lecture, Espace, Entrée, le marquage de plage et le réordonnancement
+par virgule (saisir/déposer). Dans la liste des stations, la virgule ne réordonne que la catégorie actuelle.
+Supprimer dans une catégorie personnalisée retire l'appartenance après confirmation; Supprimer dans
+Tous supprime le favori et retire ses appartenances aux catégories après confirmation.
+
+**Ctrl+Win+Page précédente / Page suivante** parcourt les catégories, y compris Tous. Dans la page
+Favoris active, cela met à jour la liste et restaure son curseur sans lancer la lecture.
+En dehors, la première station est lue; une catégorie vide laisse la lecture
+inchangée. Ces raccourcis n'annoncent que le nom de la catégorie. En parcourant directement
+la liste des catégories, son nom et son nombre de stations sont indiqués. **Ctrl+Win+Gauche/Droite**
+navigue ensuite dans la catégorie sélectionnée. La navigation de lecture synchronise la
+sélection des Favoris sans déplacer le focus du clavier; un filtre masquant cette station
+est effacé. La boîte de dialogue d'enregistrement du profil identifie la station cible sélectionnée.
+
+Après le retrait d'une station d'une catégorie personnalisée, le focus reste dans la liste des stations et la
+station suivante restante est sélectionnée, ou la précédente s'il n'y a pas de suivante. Le retrait
+groupé et les filtres conservent un ancrage de curseur survivant. Si la catégorie
+devient vide, le focus passe à Lecture, comme dans Tous.
+
+À la première entrée normale dans la liste de chaque catégorie, par fenêtre réutilisée, l'annonce native de NVDA
+de la liste/station s'exécute avant la courte aide au clavier. La navigation ordinaire,
+les actualisations et les retours répétés ne répètent pas l'aide. Appuyez sur **Flèche haut** sans
+modificateurs sur la première station pour la redemander sans déplacer la sélection.
+Flèche haut ailleurs conserve le comportement natif. L'aide de Tous omet Coller, qui n'y est pas
+disponible. L'aide utilise des messages NVDA de priorité normale après la gestion native du focus de l'élément,
+sans délais fixes ni remplacement de l'annonce de la station.
+
+La dernière catégorie, chaque curseur et les ordres des catégories et des membres sont enregistrés dans
+`favoriteCategories.json`, à côté de `freeAudio_favorites.json`. Leur restauration ne
+lance pas la lecture. Le fichier de favoris d'origine reste rétrocompatible.
+Les catégories référencent des UUID, avec un hachage d'URL pour les anciennes stations sans UUID;
+modifier l'URL d'une telle ancienne station peut nécessiter de rajouter ses appartenances. Les UUID doivent
+identifier les stations de façon unique, comme dans l'architecture existante des favoris.
+Les références manquantes ou supprimées sont éliminées. Des métadonnées de catégorie non valides reviennent à
+Tous et sont sauvegardées avant la première écriture de remplacement. Sauvegardez **les deux** fichiers:
+les exports JSON/M3U existants exportent toujours Tous sans métadonnées de catégorie. Les anciennes
+versions du module complémentaire ignorent les catégories. Les noms de catégories de l'utilisateur ne sont pas traduits.
+
 ### Marquage et Suppression de Plusieurs Éléments
 
 Dans la liste des Favoris, des Morceaux aimés, de la bibliothèque de Livres audio et de la du Jukebox permettent tous de sélectionner plusieurs éléments et de les supprimer ensemble en une seule étape:
 
-- Appuyez sur le **`.`** (point) sur un élément sélectionné pour le marquer ou le désélectionner. NVDA annonce le changement, et la ligne d'un élément marqué est étiquetée  "(marqué)" son statut reste donc clair pendant que vous parcourez la liste.
+- Appuyez sur le **`.`** (point) sur un élément sélectionné pour le marquer ou le désélectionner. Pour les stations favorites, NVDA utilise une seule fois le message déjà traduit "Marqué: …" ou "Non marqué: …", sans nombre de sélection ajouté ni seconde lecture synthétique de la ligne. La ligne d'un élément marqué est étiquetée "(marqué)", son statut reste donc clair pendant que vous parcourez la liste.
 - Appuyez sur **`Shift+Début`** pour marquer ou démarquer chaque élément depuis l'élément actuel jusqu'au premier élément de la liste, ou **`Shift+Fin`** pour faire de même jusqu'au dernier élément. Le fait que la plage soit marquée ou non dépend de l'état de l'élément courant ; ainsi, en une seule action, toute la plage se déplace de la même manière. Le focus se déplace ensuite à l'extrémité de la plage, et NVDA annonce le nombre d'éléments modifiés.
 - Appuyez sur **`Supprimer`** pour supprimer tous les éléments marqués en une seule fois. Si rien n'est marqué, `Supprimer` supprime toujours uniquement l'élément actuellement sélectionné, comme auparavant.
 - Le menu contextuel accessible par clic droit (Touche Applications / `Shift+F10`) de chaque liste comprend une commande **Supprimer la sélection**, activé uniquement lorsqu'au moins un élément est marqué, qui fait la même chose.
@@ -310,25 +373,51 @@ Deux boutons supplémentaires sont disponibles dans cette boîte de dialogue:
 
 ### Profil Audio de la Station
 
-L'onglet Favoris comprend deux boutons pour gérer les paramètres audio par station:
+**Enregistrer le profil audio de cette station** identifie la station cible sélectionnée
+et propose six choix fusionnés indépendamment:
 
-**Enregistrer le profil audio de cette station** — enregistre le niveau de volume actuel et les effets actifs (chœur, EQ, etc.), et les valeurs de gain EQ en tant que profil lié à cette station spécifique. Chaque fois que cette station commence à jouer, ses paramètres de volume, d'effets et de gain enregistrés sont automatiquement appliqués, remplaçant les valeurs par défaut globales.
+| Choix | Paramètres mis à jour |
+| --- | --- |
+| Volume uniquement | Volume de lecture |
+| Effets uniquement | Effets actifs et leurs paramètres d'amplification |
+| Volume et effets | Les deux précédents |
+| Égaliseur uniquement | Égaliseur graphique activé/désactivé et les onze gains de bande |
+| Volume et égaliseur | Volume et égaliseur graphique |
+| Volume, égaliseur et effets | Les trois groupes |
 
-**Effacer le profil audio** — supprime le profil audio enregistré de la station sélectionnée. Après l'effacement, la station revient aux paramètres globaux de volume, d'effets et gain EQ. Ce bouton n'est actif que lorsque la station sélectionnée possède déjà un profil enregistré.
+Les groupes non sélectionnés et les champs hérités inconnus sont conservés. Lors des changements de station,
+les groupes manquants utilisent la configuration globale plutôt que les valeurs
+de la station précédente. L'application d'un profil met à jour le lecteur et les valeurs affichées sans
+écrire ces valeurs dans la configuration globale. Une station a un seul profil partagé
+par Tous et par chaque catégorie personnalisée. Les autres médias conservent leurs choix de vitesse/transposition.
 
-Les deux boutons sont situés sous la liste des favoris et ne sont activés que lorsqu'une station de la liste est sélectionnée.
+Les champs hérités `volume`, `fx` et `eq_gains` continuent de se charger sans migration destructive.
+Les anciens `eq_gains` sont des paramètres des effets Bass/Treble/Vocal Boost, **et non** les onze
+bandes de l'égaliseur graphique; ils restent dans Effets. Le nouveau `graphic_eq` stocke `enabled` et onze
+`gains` ordonnés. Un profil hérité qui en est dépourvu utilise l'égaliseur graphique global. Les anciennes
+versions du module complémentaire sans égaliseur graphique par station ignorent ce champ mais conservent les champs d'origine du profil. Les lecteurs de profils à dix bandes ne comprennent pas les profils à onze gains et reviennent à l'égaliseur global. Sauvegardez les profils de station avant de les écraser si vous pouvez revenir à une version antérieure. Les profils existants à neuf et dix gains se chargent avec les nouvelles bandes à plat, sans réécriture des données enregistrées.
 
-## Égaliseur à Dix Bandes
+Les commandes manuelles de l'égaliseur mettent à jour les valeurs globales par défaut correspondantes comme auparavant,
+tout en conservant les autres bandes de la station actuellement affichées. Le bouton
+Enregistrer de la page de l'égaliseur stocke toute la courbe affichée comme configuration globale, et non comme
+profil de station. Enregistrer le profil audio capture les paramètres actuels du lecteur.
+**Effacer le profil audio** supprime tout le profil de la station; la lecture suivante
+utilise les valeurs globales par défaut. Aucune commande pour effacer un seul groupe n'est introduite.
+Les deux boutons de profil nécessitent une station favorite sélectionnée.
+
+Si le fichier principal des favoris ne peut pas être chargé, les références de catégories sont conservées et le fichier est protégé contre l'écriture pour cette session. Consultez le journal de NVDA, restaurez ou réparez le fichier, puis redémarrez NVDA avant d'enregistrer de nouveau les favoris. Les fichiers de favoris UTF-8 avec BOM sont acceptés.
+
+## Égaliseur à Onze Bandes
 
 L'onglet **Égaliseur** est le dernier onglet du Navigateur de stations. Utilisez **Égaliseur activé/désactivé** pour l'activer ou le désactiver. Le désactiver conserve les réglages de vos bandes.
 
-Les dix curseurs contrôlent **62, 125, 250, 500, 1000, 2000, 4000, 8000, 12000 et 16000 Hz**, de **−20 à +20 dB** par pas de 1 dB. Utilisez Tab et Shift+Tab pour atteindre un curseur, puis les touches fléchées pour l'ajuster. NVDA annonce la fréquence et la valeur signée en dB. Les modifications prennent effet pendant la lecture.
+Les onze curseurs contrôlent **32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 12000 et 16000 Hz**, de **−20 à +20 dB** par pas de 1 dB. Utilisez Tab et Shift+Tab pour atteindre un curseur, puis les touches fléchées pour l'ajuster. NVDA annonce la fréquence lorsqu'une bande reçoit le focus, y compris avec la navigation par Tab. Les ajustements aux flèches n'annoncent que la valeur signée en dB via le curseur accessible natif, sans second message en file d'attente. Les modifications prennent effet pendant la lecture.
 
-**Réinitialiser** règle les dix bandes sur 0 dB. **Enregistrer** écrit les paramètres dans la configuration de NVDA et annonce la réussite ou une erreur d'enregistrement. Les paramètres sont restaurés au démarrage de NVDA. L'égaliseur s'applique globalement à l'ensemble des stations et des autres médias. Les paramètres existants à neuf bandes conservent leurs valeurs d'origine, y compris la bande 16000 Hz. La nouvelle bande 12000 Hz démarre à 0 dB.
+**Réinitialiser** règle les onze bandes sur 0 dB. **Enregistrer** écrit les paramètres dans la configuration de NVDA et annonce la réussite ou une erreur d'enregistrement. Les paramètres sont restaurés au démarrage de NVDA. L'égaliseur fournit des valeurs globales par défaut pour l'ensemble des stations et des autres médias; un élément ayant un profil d'égaliseur graphique enregistré remplace ces valeurs par défaut. Modifier ou activer/désactiver la courbe d'une station chargée conserve ses autres bandes. **Enregistrer** stocke explicitement la courbe actuellement affichée comme valeur globale par défaut. Les réglages de gain existants conservent la position de leurs bandes, y compris 16000 Hz. L'ancien gain de 62 Hz contrôle désormais 64 Hz. La nouvelle bande de 32 Hz démarre à 0 dB; les anciens réglages à neuf bandes reçoivent également une bande de 12000 Hz à plat.
 
-Avec toutes les bandes à 0 dB, l'égaliseur préserve le volume d'origine. Chaque curseur ajuste son filtre de crête sans modifier automatiquement le volume global. De fortes augmentations peuvent provoquer un écrêtage. Réduisez les gains des bandes si vous entendez de la distorsion.
+Avec toutes les bandes à 0 dB, l'égaliseur préserve le volume d'origine. Chaque curseur ajuste son filtre de crête sans modifier automatiquement le volume global. Les flux de lecture et les rappels DSP utilisent des flottants 32 bits, conservant les valeurs de l'égaliseur supérieures à la pleine échelle jusqu'au mélange final du volume des canaux. Un volume de lecture plus bas évite donc un écrêtage PCM16 interne évitable; des amplifications suffisamment fortes peuvent encore surcharger la sortie finale. Il n'y a pas de préampli fixe, de normalisation automatique ni de nouveau limiteur. Weird conserve son transfert d'origine dans le domaine PCM16 via une conversion explicite de tampon en virgule flottante.
 
-Pour activer ou désactiver l'égaliseur lorsque le navigateur est fermé, assignez un geste à **Activer/désactiver l'Égaliseur** dans NVDA Menu → Préférences → Gestes de commandes → **freeAudio**. Cette commande n'a pas de geste par défaut. Les effets existants Bass, Treble et Vocal Boost sont toujours disponibles, tout comme l'égaliseur à dix bandes.
+Pour activer ou désactiver l'égaliseur lorsque le navigateur est fermé, assignez un geste à **Activer/désactiver l'Égaliseur** dans NVDA Menu → Préférences → Gestes de commandes → **freeAudio**. Cette commande n'a pas de geste par défaut. Les effets existants Bass, Treble et Vocal Boost sont toujours disponibles, tout comme l'égaliseur à onze bandes.
 
 ## Effet Étrange
 
@@ -429,6 +518,8 @@ NVDA annonce quand un enregistrement commence et quand il se termine. Si NVDA es
 
 **Comment les enregistrements se connectent:** Les enregistrements instantanés, les enregistrements de morceaux et les enregistrements de tous les morceaux établissent leur propre connexion à la station au lieu de copier ce que vous entendez. Ainsi, un enregistrement instantané ou un enregistrement de tous les morceaux continue de se dérouler lorsque vous mettez la lecture en pause ou que vous changez de station ; il reprend sur la station où il a commencé. Si vous arrêtez la lecture avec `Ctrl+Win+S` pendant un enregistrement, une confirmation vous sera demandée au préalable, car l'enregistrement s'arrête également. L'inconvénient de cette connexion séparée est qu'une station qui diffuse une courte publicité à chaque nouvelle connexion peut placer cette publicité au début du fichier.
 
+**Conserver la mémoire tampon de décalage temporel:** outre les modes d'enregistrement ci-dessus, freeAudio peut enregistrer la mémoire tampon de décalage temporel d'une station comme un enregistrement normal lorsque vous passez à une autre station ou arrêtez la lecture. Cette option est désactivée par défaut — consultez la section [Enregistrer la Mémoire Tampon lors d'un Changement de Station ou d'un Arrêt](#saving-the-buffer-when-you-switch-station-or-stop).
+
 ## Décalage temporel (retour en arrière sur la radio en direct)
 
 Le décalage temporel vous permet de rembobiner la station que vous écoutez, comme un DVR ou une cassette : suspendez le moment, revenez quelques minutes en arrière et rattrapez le direct quand vous le souhaitez. La lecture n'a pas besoin de s'arrêter : le retour en arrière et l'avance rapide se font instantanément sur le même flux audio.
@@ -452,7 +543,7 @@ La capture en arrière-plan continue de fonctionner tout le temps que vous êtes
 
 La mémoire tampon commence à se remplir dès qu'une station commence à jouer (une fois la fonctionnalité activée) ou au moment où vous activez la fonctionnalité tout en écoutant déjà une station. Pour cette raison, le retour en arrière n'est possible qu'une fois que quelques secondes d'audio ont réellement été capturées — si vous appuyez sur `Ctrl+Win+J` immédiatement après avoir changé de station, NVDA vous indique qu'il n'y a pas encore assez d'audio dans la mémoire tampon. Attendez simplement quelques secondes et réessayez.
 
-Passer à une station différente redémarre toujours la mémoire tampon pour la nouvelle station ; l'audio de la station précédente est écarté.
+Passer à une station différente redémarre toujours la mémoire tampon pour la nouvelle station; l'audio de la station précédente est écarté, sauf si vous avez activé l'[enregistrement de la mémoire tampon](#saving-the-buffer-when-you-switch-station-or-stop).
 
 ### Flux pris en charge
 
@@ -463,12 +554,26 @@ Le décalage temporel fonctionne avec la même gamme de flux déjà prise en cha
 
 Dans le cas rare où la liste de lecture d'une station ne peut pas du tout être lue (par exemple un manifeste `.m3u8` cassé ou inaccessible), NVDA vous indique que le retour en arrière n'est pas disponible pour cette station particulière.
 
+### Enregistrer la Mémoire Tampon lors d'un Changement de Station ou d'un Arrêt
+
+Par défaut, la mémoire tampon est supprimée lorsque vous quittez une station. Si vous préférez conserver son contenu, activez **Enregistrer la mémoire tampon de décalage temporel dans le dossier d'enregistrements lors d'un changement de station ou d'un arrêt** dans NVDA Menu → Préférences → Paramètres → freeAudio. L'option est **désactivée par défaut** et ne peut être utilisée que si la mémoire tampon de décalage temporel elle-même est activée (la case est sinon grisée).
+
+Lorsqu'elle est activée:
+
+- Chaque fois que vous passez à une autre station, ou arrêtez la lecture avec `Ctrl+Win+S`, freeAudio enregistre la mémoire tampon de la station que vous quittez au lieu de la supprimer. Passer d'une station en direct à un épisode de podcast, un livre audio ou un morceau du jukebox compte aussi comme un changement. Une fois le fichier en place, NVDA annonce "Mémoire tampon de décalage temporel enregistrée:" suivi de son nom.
+- Le fichier est placé dans votre dossier d'enregistrements (`Documents\freeAudio Recordings\` par défaut, ou le dossier défini dans les Paramètres) et nommé comme un enregistrement instantané: le nom de la station, ainsi que la date et l'heure de l'enregistrement. Si un fichier de ce nom existe déjà, un numéro est ajouté, par exemple `(2)`.
+- Le paramètre **Format de sortie d'enregistrement** s'applique exactement comme pour les enregistrements instantanés: le flux d'origine, l'audio extrait ou le MP3. La conversion se fait en arrière-plan, de sorte que le changement de station n'est jamais retardé.
+- Seul l'audio encore présent dans la mémoire tampon est enregistré — au maximum la durée définie par **Durée de la mémoire tampon de décalage temporel**, car l'audio plus ancien a déjà été écarté.
+- Une mémoire tampon contenant moins de 10 secondes d'audio n'est pas enregistrée, afin que le zapping rapide entre stations ne remplisse pas votre dossier d'enregistrements de minuscules fichiers.
+
+La mémoire tampon n'est **pas** enregistrée lorsque la lecture se termine sans que vous l'ayez demandé — par exemple lorsque la connexion à la station est définitivement perdue — ni lorsque NVDA est fermé ou redémarré. La pause et la reprise, ou la reconnexion à la même station, ne l'enregistrent pas non plus, car la mémoire tampon se poursuit dans ces cas.
+
 ### Exigences et limitations
 
 - **Nécessite le BASS backend**, que freeAudio utilise toujours pour la lecture (consultez la section [Lecture](#playback)).
 - La longueur du tampon est définie par le paramètre **Durée de la mémoire tampon de décalage temporel** — consultez la section [Paramètres](#settings).
-- La mémoire tampon est par station : changer de station, arrêter la lecture ou redémarrer NVDA l'efface et repart de zéro.
-- La lecture en décalage temporel utilise son propre fichier de mémoire tampon local et ne produit pas d'enregistrement sauvegardé — si vous souhaitez conserver l'audio de façon permanente, utilisez également l'Enregistrement instantané (`Ctrl+Win+E`).
+- La mémoire tampon est par station: changer de station, arrêter la lecture ou redémarrer NVDA l'efface et repart de zéro, sauf si l'[enregistrement de la mémoire tampon](#saving-the-buffer-when-you-switch-station-or-stop) est activé (elle est alors conservée lorsque vous changez de station ou arrêtez, mais jamais après un redémarrage de NVDA).
+- La lecture en décalage temporel utilise son propre fichier de mémoire tampon local temporaire. Par défaut, elle ne produit pas d'enregistrement — activez l'[enregistrement de la mémoire tampon](#saving-the-buffer-when-you-switch-station-or-stop) pour la conserver lorsque vous changez de station ou arrêtez, ou utilisez l'Enregistrement instantané (`Ctrl+Win+E`) pour enregistrer pendant que vous écoutez.
 
 ## Minuterie
 
@@ -605,6 +710,17 @@ Dans une station de radio en direct, le déplacement s'effectue par 1 seconde da
 **Transposition (changement de la hauteur):** Indépendamment de la vitesse de lecture, vous pouvez modifier la hauteur d'un épisode de podcast, d'un livre audio ou d'un morceau du jukebox vers le haut ou vers le bas avec `Shift+Win+K` / `Shift+Win+J` — consultez la section [Transposition (Changement de la Hauteur)](#transpose-pitch-shift).
 
 **Reprise de l'effet sonore:** Lorsqu'un épisode reprend à partir d'une position enregistrée, freeAudio diffuse brièvement un léger bruitage de chargement de cassette sur un canal séparé pendant qu'il retourne à l'emplacement enregistré, au lieu de laisser l'audio de l'épisode se poursuivre normalement depuis 0:00. Ce comportement est indépendant du paramètre **Transition de changement de station** — ce paramètre uniquement affecte le passage entre les stations de radio en direct, et non la reprise des podcasts ou des livres audio.
+
+### Aller au Temps
+
+Pour aller directement à une position connue au lieu d'avancer avec les touches de recherche, appuyez sur **`Ctrl+Win+G`** lorsqu'un épisode de podcast, une partie de livre audio ou un morceau du jukebox est chargé. Une petite boîte de dialogue **Aller au temps** s'ouvre avec la position actuelle déjà saisie.
+
+- Saisissez le temps sous la forme `H:MM:SS`, `M:SS` ou simplement en secondes — par exemple `1:02:03`, `23:45` ou `90`. Le premier nombre peut dépasser 59, donc `90:00` signifie quatre-vingt-dix minutes, ce qui est pratique pour les longs livres audio.
+- Lorsque la durée du fichier est connue, elle est affichée dans la boîte de dialogue. Si ce que vous avez saisi est incompréhensible, ou se situe à la fin du fichier ou au-delà, la boîte de dialogue en explique la raison et reste ouverte avec votre texte dans le champ pour que vous puissiez le corriger.
+- Appuyez sur `Entrée` pour y aller, ou sur `Échap` pour quitter sans bouger. NVDA annonce alors le temps écoulé et restant obtenu, comme après toute autre recherche.
+- La lecture continue pendant que la boîte de dialogue est ouverte. Le saut va exactement au temps que vous avez saisi, quelle que soit la progression de la lecture entre-temps.
+- Contrairement aux touches de recherche, `Ctrl+Win+G` ne passe jamais à la partie de livre audio ou au morceau du jukebox précédent ou suivant — il reste toujours dans le fichier actuel. La nouvelle position est mémorisée pour la reprise, comme toute autre recherche.
+- Sur une station de radio en direct, ou lorsque rien n'est en cours de lecture, NVDA indique que Aller au temps n'est disponible que pour les podcasts, les livres audio et les fichiers jukebox.
 
 ### Profil Audio du Podcast
 
@@ -803,6 +919,7 @@ Chaque morceau lue  depuis le Jukebox bénéficie d'un traitement du médias loc
 - **Reprendre:** freeAudio mémorise votre position dans chaque morceau, la sauvegarde lors de la pause et périodiquement pendant la lecture, et reprend à partir de ce point quand vous y rejouez — même après le redémarrage de NVDA.
 - **Morceau suivant automatique:** lorsqu'un morceau lu dans un dossier se termine, le morceau suivant dans ce dossier démarre automatiquement, que le navigateur de stations soit ouvert ou non, et ce, même si vous passez au morceau suivant avec  `F3` / `F4` ou `Ctrl+Win+F3` / `Ctrl+Win+F4`. Une fois le dernier morceau terminé, la position enregistrée dans le dossier est effacée et la lecture reprendra au premier morceau lors de la prochaine écoute. Appuyer manuellement sur suivant sur le dernier morceau ne réinitialise pas cette position.
 - **Recherche par niveaux:** `Ctrl+Win+J` / `Ctrl+Win+K` permet de rechercher dans le morceau en utilisant la même échelle de pulsation/maintenir enfoncée comme pour les podcasts et les livres audio — maintenir pour 5 secondes par répétition, une pulsation pour 12 secondes, deux pulsations pour 1 minute, trois pulsations ou plus pour 5 minutes. `Ctrl+Win+Alt+J` / `Ctrl+Win+Alt+K` recherche exactement 1 seconde — consultez la section [Recherche Précise (1 Seconde)](#fine-seeking-1-second).
+- **Aller au temps:** `Ctrl+Win+G` demande un temps (`H:MM:SS`, `M:SS` ou secondes) et y va directement dans le morceau actuel — consultez la section [Aller au Temps](#go-to-time).
 - **Vitesse de lecture:** `Ctrl+Win+Shift+J` / `Ctrl+Win+Shift+K` ajuste la vitesse par incréments de 0.1x depuis 0.5x à 2.0x, en conservant la hauteur.
 - **Transposition:** `Shift+Win+J` / `Shift+Win+K` modifie la hauteur sans changer la vitesse — consultez la section [Transposition (Changement de la Hauteur)](#transpose-pitch-shift).
 
@@ -994,6 +1111,7 @@ Les options suivantes peuvent être configurées à partir de NVDA Menu → Pré
 | Enregistrer les morceaux aimés dans un fichier texte | Lorsqu'il est activé, les informations de piste sont copiées dans le presse-papiers en appuyant sur `Ctrl+Win+I` trois fois est également ajouté à `Documents\freeAudio Recordings\likedSongs.txt`. Si aucune métadonnée ICY n'est disponible, le résultat de la reconnaissance Shazam est enregistré dans le même fichier. Désactivé par défaut. |
 | Lorsque Ctrl+Win+P est appuyé sans lecture active | Détermine ce qui se passe lorsque ce raccourci est appuyé et que rien n'est joué: démarrer la dernière station ou ouvrir la liste des favoris. |
 | Durée de la mémoire tampon de décalage temporel | Définit la longueur maximale du tampon de rembobinage. Les options vont de  10 minutes à 5 heures. Les tampons plus longs consomment plus d'espace disque temporaire. |
+| Enregistrer la mémoire tampon de décalage temporel dans le dossier d'enregistrements lors d'un changement de station ou d'un arrêt | Lorsqu'il est activé, la mémoire tampon de décalage temporel de la station que vous quittez est enregistrée dans votre dossier d'enregistrements, nommée comme un enregistrement instantané et utilisant le **Format de sortie d'enregistrement**, au lieu d'être supprimée. S'applique lorsque vous changez de station ou arrêtez la lecture avec `Ctrl+Win+S`, et n'est disponible que si la mémoire tampon de décalage temporel est activée. Les mémoires tampons de moins de 10 secondes ne sont pas enregistrées. Désactivé par défaut — consultez la section [Enregistrer la Mémoire Tampon lors d'un Changement de Station ou d'un Arrêt](#saving-the-buffer-when-you-switch-station-or-stop). |
 | Lorsque Ctrl+Win+P est appuyé deux fois | Sélectionne ce qui se passe lorsque le raccourci est appuyé deux fois de suite rapidement: ne rien faire, ouvrir la liste des favoris, ouvrir l'onglet d'enregistrement ou ouvrir l'onglet minuterie. Lorsque "Ne rien faire " est sélectionné, la première pulsation répond instantanément sans délai. |
 | Lorsque Ctrl+Win+P est appuyé trois fois | Sélectionne ce qui se passe lorsque le raccourci est appuyé trois fois de suite rapidement: ne rien faire, ouvrir la liste des favoris, ouvrir la recherche de stations, ouvrir l'onglet d'enregistrement ou ouvrir l'onglet minuterie. |
 | Rechercher automatiquement les mises à jour au démarrage | Lorsqu'elle est activée, une vérification de mise à jour en arrière-plan s'exécute à chaque démarrage de NVDA; vous êtes averti si une nouvelle version est trouvée. Lorsqu'il est désactivé, les contrôles automatiques s'arrêtent mais les contrôles manuels restent disponibles. |

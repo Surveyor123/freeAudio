@@ -10,7 +10,7 @@ freeAudio to pełnowartościowy dodatek do czytnika ekranu NVDA, łączący radi
 - **Lokalny Jukebox** — wyszukuj pliki audio zapisane na dowolnym podłączonym dysku według nazwy pliku albo zbuduj osobistą bibliotekę plików i folderów i odtwarzaj je z tymi samymi narzędziami wznawiania, przewijania, prędkości i wysokości dźwięku, których używają podcasty i audiobooki — zobacz [Lokalny Jukebox](#lokalny-jukebox).
 - **Zakładki** — Wstaw zakładkę w bieżącym miejscu dowolnej części audiobooka, odcinka podcastu lub utworu z jukeboksa, a później wróć do niej w każdej chwili. Zakładka może zawierać notatkę tekstową lub nagraną notatkę głosową, odtwarzaną, gdy odtwarzanie dojdzie do tego miejsca; można też powtarzać fragment między dwiema zakładkami lub zapisać go jako plik audio — zob. [Zakładki](#zakładki).
 - **Nagrywanie** — Nagrywaj to, co gra, natychmiast, nagraj pojedynczy utwór od początku do końca, nagrywaj każdy utwór ze stacji do osobnego pliku, dopóki nie zatrzymasz nagrywania, albo zaplanuj nagrania jednorazowe i cykliczne — a wszystko to bez przerywania odtwarzania — zob. [Nagrywanie](#nagrywanie).
-- **Time-shift (cofanie radia na żywo)** — wstrzymuj i cofaj stację na żywo jak w DVR, a następnie wracaj do transmisji na żywo, kiedy chcesz — zobacz [Time-shift (cofanie radia na żywo)](#time-shift-cofanie-radia-na-żywo).
+- **Time-shift (cofanie radia na żywo)** — wstrzymuj i cofaj stację na żywo jak w DVR, a następnie wracaj do transmisji na żywo, kiedy chcesz — zobacz [Time-shift (cofanie radia na żywo)](#time-shift-cofanie-radia-na-żywo). Bufor możesz opcjonalnie zachować jako nagranie przy zmianie stacji lub zatrzymaniu.
 - **Rozpoznawanie muzyki i polubione utwory** — rozpoznawaj utwory bez metadanych za pomocą rozpoznawania opartego na Shazam, zapisuj polubione utwory do pliku tekstowego i wyszukuj ich teksty — zobacz [Rozpoznawanie muzyki](#rozpoznawanie-muzyki) i [Polubione utwory](#polubione-utwory).
 - **Profile audio i efekty** — zapisuj osobne ustawienia głośności, efektów, EQ i prędkości odtwarzania dla każdej stacji, podcastu, audiobooka lub utworu z jukeboksa oraz stosuj efekty w czasie rzeczywistym (Chorus, Pogłos, wzmocnienia EQ i inne) przez backend BASS — zobacz [Profil audio stacji](#profil-audio-stacji).
 - **Transpozycja (zmiana wysokości dźwięku)** — podwyższaj lub obniżaj wysokość dźwięku podcastów, audiobooków i utworów z jukeboksa bez zmiany ich prędkości, za pomocą dołączonego komponentu `bass_fx` — zobacz [Transpozycja (zmiana wysokości dźwięku)](#transpozycja-zmiana-wysokości-dźwięku).
@@ -64,7 +64,7 @@ Niektóre z tych skrótów pokrywają się ze skrótami używanymi przez sam sys
 | `Ctrl+Win+L` | Otwórz kartę Audiobooki | Otwiera przeglądarkę stacji (jeśli jest zamknięta) albo przenosi ją na wierzch i przełącza bezpośrednio na kartę **Audiobooki**. |
 | `Ctrl+Win+U` | Otwórz kartę Jukebox | Otwiera przeglądarkę stacji (jeśli jest zamknięta) albo przenosi ją na wierzch i przełącza bezpośrednio na kartę **Jukebox**, z fokusem w polu wyszukiwania na urządzeniach. |
 | `Ctrl+Win+P` | Wstrzymaj / wznów | Wstrzymuje aktualną stację, jeśli gra; wznawia ją, jeśli jest wstrzymana. Jeśli nic nie gra, uruchamia ostatnią stację albo otwiera listę ulubionych, zależnie od ustawienia. Dwukrotne szybkie naciśnięcie przechodzi bezpośrednio do wybranej karty. Trzykrotne naciśnięcie może wywołać osobną akcję, zależnie od ustawienia. |
-| `Ctrl+Win+S` | Stop | Całkowicie zatrzymuje aktualną stację i resetuje odtwarzacz. |
+| `Ctrl+Win+S` | Stop | Całkowicie zatrzymuje aktualną stację i resetuje odtwarzacz. Jeśli w Ustawieniach włączono zapisywanie bufora (zob. [Zapisywanie bufora przy zmianie stacji lub zatrzymaniu](#zapisywanie-bufora-przy-zmianie-stacji-lub-zatrzymaniu)), bufor stacji jest najpierw zapisywany w folderze nagrań. |
 | `Ctrl+Win+→` | Następna ulubiona | Przechodzi do następnej stacji na liście ulubionych. Po dojściu do końca wraca na początek listy. |
 | `Ctrl+Win+←` | Poprzednia ulubiona | Przechodzi do poprzedniej stacji na liście ulubionych. Na początku listy skacze na jej koniec. |
 | `Ctrl+Win+F3` | Poprzedni element | Klawisz `F3` z przeglądarki stacji, dostępny także przy zamkniętym oknie. Jego działanie zależy od tego, co jest odtwarzane: **radio** — poprzednia stacja; **podcast** — poprzedni odcinek; **audiobook** — poprzedni audiobook; **jukebox** — poprzedni utwór w folderze. Na początku listy komunikuje „To już pierwszy …”. Jeśli nic nie jest odtwarzane, klawisz jest przekazywany dalej bez zmian. Zobacz [Przeskakiwanie elementów przy zamkniętej przeglądarce stacji](#przeskakiwanie-elementów-przy-zamkniętej-przeglądarce-stacji). |
@@ -88,6 +88,7 @@ Niektóre z tych skrótów pokrywają się ze skrótami używanymi przez sam sys
 | `Ctrl+Win+K` | Przewijanie do przodu time-shift / przewijanie do przodu w podcaście, audiobooku i jukeboksie | W radiu na żywo: przewija o 15 sekund do przodu w trybie time-shift. Po osiągnięciu krawędzi na żywo odtwarzanie automatycznie wraca do live i polecenie nie działa, dopóki ponownie nie cofniesz. W podcaście, audiobooku lub utworze z jukeboksa ten klawisz przewija do przodu w obrębie pliku, z tym samym skalowaniem naciśnięć i przytrzymania co `Ctrl+Win+J` powyżej (przytrzymanie = 5 sekund na powtórzenie; 1 naciśnięcie = 12 sekund; 2 naciśnięcia = 1 minuta; 3 i więcej = 5 minut). Działa niezależnie od ustawienia time-shift. |
 | `Ctrl+Win+Alt+J` | Dokładne przewijanie wstecz (1 sekunda) | Przewija wstecz dokładnie o 1 sekundę, do drobnych poprawek. W podcaście, audiobooku lub utworze z jukeboksa przesuwa o 1 sekundę wstecz w pliku; w radiu na żywo cofa o 1 sekundę w buforze time-shift (bufor time-shift musi być włączony, a pierwsze naciśnięcie wchodzi w tryb time-shift, tak jak `Ctrl+Win+J`). Zob. [Dokładne przewijanie (1 sekunda)](#dokładne-przewijanie-1-sekunda). |
 | `Ctrl+Win+Alt+K` | Dokładne przewijanie do przodu (1 sekunda) | Przewija do przodu dokładnie o 1 sekundę. W podcaście, audiobooku lub utworze z jukeboksa przesuwa o 1 sekundę do przodu w pliku; w radiu na żywo przesuwa o 1 sekundę do przodu w trybie time-shift. Zob. [Dokładne przewijanie (1 sekunda)](#dokładne-przewijanie-1-sekunda). |
+| `Ctrl+Win+G` | Przejdź do czasu | W odcinku podcastu, części audiobooka lub utworze z jukeboksa otwiera małe okno, w którym wpisujesz czas docelowy: godziny:minuty:sekundy (`1:02:03`), minuty:sekundy (`23:45`) lub same sekundy (`90`). Pole zawiera od razu bieżącą pozycję, już zaznaczoną, więc możesz ją po prostu nadpisać, a długość pliku jest pokazywana, jeśli jest znana. Przycisk **Przejdź na początek** przechodzi od razu na początek pliku. Naciśnij `Enter`, aby przejść; NVDA ogłosi nowy czas, który upłynął, i pozostały. Czas, który nie jest zrozumiały lub wypada na końcu pliku albo za nim, zostanie wyjaśniony w oknie i można go poprawić bez ponownego wpisywania. Niedostępne w radiu na żywo. Zob. [Przejście do wybranego czasu](#przejście-do-wybranego-czasu). |
 | `Ctrl+Win+T` | Przełącz bufor time-shift | Włącza lub wyłącza bufor time-shift na bieżąco, odzwierciedlając pole wyboru w Ustawieniach. Wyłączenie natychmiast wraca do live (jeśli w trybie time-shift) i zatrzymuje przechwytywanie w tle. Nie wpływa na odtwarzanie podcastów, audiobooków ani jukeboksa. |
 | *(nieprzypisane)* | Wybierz urządzenie wyjściowe | Otwiera na żądanie listę dostępnych głównych urządzeń wyjściowych. Lista pojawia się tylko wtedy, gdy BASS wykryje więcej niż jedno fizyczne urządzenie wyjściowe. Skrót można przypisać w menu NVDA → Preferencje → Zdarzenia wejścia → freeAudio. |
 | *(nieprzypisane)* | Przełącz wyciszenie powiadomień | Przełącza ustawienie Wycisz powiadomienia w locie. Przypisz skrót w menu NVDA → Preferencje → Zdarzenia wejścia → freeAudio. |
@@ -519,6 +520,8 @@ NVDA ogłasza rozpoczęcie i zakończenie nagrywania. Jeśli NVDA zostanie uruch
 
 **Jak łączą się nagrania:** Nagrania natychmiastowe, utworów i każdego utworu otwierają własne połączenie ze stacją zamiast kopiować to, czego słuchasz, więc nagranie natychmiastowe lub każdego utworu trwa dalej, gdy wstrzymasz odtwarzanie lub przełączysz się na inną stację — kontynuuje ze stacją, od której się zaczęło. Zatrzymanie odtwarzania przez `Ctrl+Win+S` podczas nagrywania najpierw prosi o potwierdzenie, ponieważ kończy to również nagrywanie. Ceną osobnego połączenia jest to, że stacja serwująca krótką reklamę każdemu nowemu połączeniu może umieścić tę reklamę na początku pliku.
 
+**Zachowywanie bufora time-shift:** oprócz opisanych wyżej trybów nagrywania freeAudio może zapisać bufor time-shift stacji jako zwykłe nagranie, gdy przełączasz się na inną stację lub zatrzymujesz odtwarzanie. Domyślnie ta opcja jest wyłączona — zob. [Zapisywanie bufora przy zmianie stacji lub zatrzymaniu](#zapisywanie-bufora-przy-zmianie-stacji-lub-zatrzymaniu).
+
 ## Time-shift (cofanie radia na żywo)
 
 Time-shift pozwala cofnąć aktualnie słuchaną stację jak DVR lub kaseta magnetofonowa — zatrzymaj chwilę, cofnij się o kilka minut i dogoń transmisję na żywo, kiedy chcesz. Odtwarzanie nie musi się zatrzymywać: cofanie i przewijanie do przodu odbywają się natychmiast na tym samym strumieniu audio.
@@ -542,7 +545,7 @@ Przechwytywanie w tle działa przez cały czas, gdy jesteś w time-shifcie, wię
 
 Bufor zaczyna się wypełniać, gdy tylko stacja zaczyna grać (po włączeniu funkcji) lub w momencie, gdy włączasz funkcję już podczas słuchania stacji. Dlatego cofanie jest możliwe dopiero po rzeczywistym przechwyceniu kilku sekund audio — jeśli naciśniesz `Ctrl+Win+J` natychmiast po przełączeniu stacji, NVDA poinformuje, że w buforze nie ma jeszcze wystarczająco dużo audio. Poczekaj kilka sekund i spróbuj ponownie.
 
-Przełączenie na inną stację zawsze restartuje bufor dla nowej stacji; zbuforowane audio poprzedniej stacji jest odrzucane.
+Przełączenie na inną stację zawsze restartuje bufor dla nowej stacji; zbuforowane audio poprzedniej stacji jest odrzucane. Jeśli włączono zapisywanie bufora, dźwięk poprzedniej stacji nie jest odrzucany, lecz zachowywany — zob. [Zapisywanie bufora przy zmianie stacji lub zatrzymaniu](#zapisywanie-bufora-przy-zmianie-stacji-lub-zatrzymaniu).
 
 ### Obsługiwane strumienie
 
@@ -553,12 +556,26 @@ Time-shift działa z tą samą gamą strumieni, które freeAudio już obsługuje
 
 W rzadkim przypadku, gdy playlista stacji nie może zostać w ogóle odczytana (np. uszkodzony lub niedostępny manifest `.m3u8`), NVDA poinformuje, że cofanie nie jest dostępne dla tej konkretnej stacji.
 
+### Zapisywanie bufora przy zmianie stacji lub zatrzymaniu
+
+Domyślnie bufor jest usuwany, gdy opuszczasz stację. Jeśli chcesz zachować jego zawartość, włącz opcję **Zapisuj bufor time-shift w folderze nagrań przy zmianie stacji lub zatrzymaniu** w menu NVDA → Preferencje → Ustawienia → freeAudio. Opcja jest **domyślnie wyłączona** i można z niej korzystać tylko wtedy, gdy sam bufor time-shift jest włączony (w przeciwnym razie pole wyboru jest wyszarzone).
+
+Gdy jest włączona:
+
+- Gdy przełączasz się na inną stację lub zatrzymujesz odtwarzanie skrótem `Ctrl+Win+S`, freeAudio zapisuje bufor opuszczanej stacji zamiast go usuwać. Przejście ze stacji na żywo do odcinka podcastu, audiobooka lub utworu z jukeboksa również liczy się jako przełączenie. Gdy plik trafi na miejsce, NVDA ogłasza „Bufor time-shift zapisany:” i nazwę pliku.
+- Plik trafia do folderu nagrań (domyślnie `Documents\freeAudio Recordings\` lub folder ustawiony w Ustawieniach) i jest nazywany jak nagranie natychmiastowe: nazwa stacji oraz data i godzina zapisu. Jeśli plik o takiej nazwie już istnieje, dodawany jest numer, na przykład `(2)`.
+- Ustawienie **Format zapisu nagrań** działa dokładnie tak jak przy nagraniach natychmiastowych: oryginalny strumień, wyodrębniony dźwięk lub MP3. Konwersja odbywa się w tle, więc zmiana stacji nigdy nie jest opóźniana.
+- Zapisywany jest tylko dźwięk, który nadal znajduje się w buforze — co najwyżej tyle, ile wynosi **Czas trwania bufora time-shift**, bo starszy dźwięk został już odrzucony.
+- Bufor zawierający mniej niż 10 sekund dźwięku nie jest zapisywany, aby szybkie przełączanie stacji nie zapełniało folderu nagrań maleńkimi plikami.
+
+Bufor **nie** jest zapisywany, gdy odtwarzanie kończy się bez Twojego udziału — na przykład po trwałej utracie połączenia ze stacją — ani gdy NVDA jest zamykany lub uruchamiany ponownie. Wstrzymanie i wznowienie albo ponowne połączenie z tą samą stacją również niczego nie zapisują, ponieważ bufor działa wtedy dalej.
+
 ### Wymagania i ograniczenia
 
 - **Wymaga backendu BASS**, którego freeAudio zawsze używa do odtwarzania (zobacz [Odtwarzanie](#odtwarzanie)).
 - Długość bufora jest ustawiana w opcji **Czas trwania bufora time-shift** — zob. [Ustawienia](#ustawienia).
-- Bufor jest przypisany do stacji: zmiana stacji, zatrzymanie odtwarzania lub restart NVDA czyści go i zaczyna od nowa.
-- Odtwarzanie z time-shiftem używa własnego lokalnego pliku bufora i nie tworzy zapisanego nagrania — jeśli chcesz trwale zachować audio, użyj również Nagrywania natychmiastowego (`Ctrl+Win+E`).
+- Bufor jest przypisany do stacji: zmiana stacji, zatrzymanie odtwarzania lub restart NVDA czyści go i zaczyna od nowa. Wyjątkiem jest włączone zapisywanie bufora (zob. [Zapisywanie bufora przy zmianie stacji lub zatrzymaniu](#zapisywanie-bufora-przy-zmianie-stacji-lub-zatrzymaniu)): wtedy bufor jest zachowywany przy zmianie stacji lub zatrzymaniu, ale nie przy ponownym uruchomieniu NVDA.
+- Odtwarzanie z time-shiftem używa własnego tymczasowego lokalnego pliku bufora. Domyślnie nie tworzy zapisanego nagrania — włącz zapisywanie bufora (zob. [Zapisywanie bufora przy zmianie stacji lub zatrzymaniu](#zapisywanie-bufora-przy-zmianie-stacji-lub-zatrzymaniu)), aby zachowywać go przy zmianie stacji lub zatrzymaniu, albo użyj Nagrywania natychmiastowego (`Ctrl+Win+E`), aby nagrywać w trakcie słuchania.
 
 ## Timer
 
@@ -695,6 +712,18 @@ W stacji radiowej na żywo przesuwają o 1 sekundę w buforze time-shift. Tak ja
 **Transpozycja (zmiana wysokości dźwięku):** niezależnie od prędkości odtwarzania możesz podwyższać lub obniżać wysokość dźwięku odcinka podcastu, audiobooka lub utworu z jukeboksa skrótami `Shift+Win+K` / `Shift+Win+J` — zobacz [Transpozycja (zmiana wysokości dźwięku)](#transpozycja-zmiana-wysokości-dźwięku).
 
 **Dźwięk wznowienia:** za każdym razem, gdy odcinek jest wznawiany od zapisanej pozycji, freeAudio na krótko odtwarza na osobnym kanale cichy dźwięk wkładanej kasety, podczas gdy przewija do zapisanego miejsca, zamiast pozwalać, aby własne audio odcinka było w międzyczasie słyszalnie odtwarzane od 0:00. Jest to niezależne od ustawienia **Sposób przełączania stacji** — to ustawienie dotyczy tylko przełączania między stacjami radiowymi na żywo, a nie wznawiania podcastów lub audiobooków.
+
+### Przejście do wybranego czasu
+
+Aby od razu przejść do znanej pozycji zamiast przewijać krok po kroku, naciśnij **`Ctrl+Win+G`**, gdy załadowany jest odcinek podcastu, część audiobooka lub utwór z jukeboksa. Otworzy się małe okno **Przejdź do czasu** z wpisaną i zaznaczoną bieżącą pozycją — wystarczy ją nadpisać.
+
+- Wpisz czas jako godziny:minuty:sekundy, minuty:sekundy lub same sekundy — na przykład `1:02:03`, `23:45` lub `90`. Pierwsza liczba może być większa niż 59, więc `90:00` oznacza dziewięćdziesiąt minut, co przydaje się przy długich audiobookach.
+- Jeśli długość pliku jest znana, jest pokazywana w oknie. Gdy wpisany czas jest niezrozumiały albo wypada na końcu pliku lub za nim, okno wyjaśnia powód i pozostaje otwarte z Twoim tekstem w polu, abyś mógł go poprawić.
+- Naciśnij `Enter`, aby przejść, lub `Escape`, aby zamknąć okno bez przesuwania. NVDA ogłosi wtedy czas, który upłynął, i pozostały, tak jak po każdym innym przewinięciu.
+- Przycisk **Przejdź na początek** przechodzi od razu na początek bieżącego pliku, bez wpisywania czasu.
+- Odtwarzanie trwa przy otwartym oknie. Przejście prowadzi dokładnie do wpisanego czasu, niezależnie od tego, jak daleko odtwarzanie zdążyło tymczasem dojść.
+- W przeciwieństwie do klawiszy przewijania `Ctrl+Win+G` nigdy nie przechodzi do poprzedniej ani następnej części audiobooka czy utworu z jukeboksa — zawsze pozostaje w bieżącym pliku. Nowa pozycja jest zapamiętywana na potrzeby wznowienia, jak po każdym przewinięciu.
+- W radiu na żywo lub gdy nic nie gra, NVDA informuje, że przejście do czasu jest dostępne tylko dla podcastów, audiobooków i plików jukeboksa.
 
 ### Profil audio podcastu
 
@@ -893,6 +922,7 @@ Każdy utwór odtwarzany z Jukeboksa otrzymuje pełne traktowanie lokalnych medi
 - **Wznawianie:** freeAudio zapamiętuje Twoją pozycję w każdym utworze, zapisuje ją przy pauzie i okresowo podczas odtwarzania, a następnie wznawia od tego miejsca przy ponownym odtwarzaniu — nawet po restarcie NVDA.
 - **Automatyczny następny utwór:** gdy utwór odtwarzany jako część folderu się kończy, następny utwór w tym folderze uruchamia się sam — niezależnie od tego, czy przeglądarka stacji jest otwarta — i robi to także po przeskakiwaniu utworów za pomocą `F3` / `F4` lub `Ctrl+Win+F3` / `Ctrl+Win+F4`. Po zakończeniu ostatniego utworu zapisana pozycja folderu jest czyszczona i następnym razem folder zaczyna się od pierwszego utworu. Ręczne naciśnięcie „następny” na ostatnim utworze jej nie czyści.
 - **Przewijanie stopniowane:** `Ctrl+Win+J` / `Ctrl+Win+K` przewijają w obrębie utworu z tym samym skalowaniem naciśnięć/przytrzymania co w podcastach i audiobookach — przytrzymanie: 5 sekund na powtórzenie, jedno naciśnięcie: 12 sekund, dwa naciśnięcia: 1 minuta, trzy lub więcej: 5 minut. `Ctrl+Win+Alt+J` / `Ctrl+Win+Alt+K` przewijają dokładnie o 1 sekundę — zob. [Dokładne przewijanie (1 sekunda)](#dokładne-przewijanie-1-sekunda).
+- **Przejście do czasu:** `Ctrl+Win+G` prosi o czas (godziny:minuty:sekundy, minuty:sekundy lub sekundy) i przechodzi bezpośrednio do niego w bieżącym utworze — zob. [Przejście do wybranego czasu](#przejście-do-wybranego-czasu).
 - **Prędkość odtwarzania:** `Ctrl+Win+Shift+J` / `Ctrl+Win+Shift+K` zmieniają prędkość co 0,1x od 0,5x do 2,0x, z zachowaniem wysokości dźwięku.
 - **Transpozycja:** `Shift+Win+J` / `Shift+Win+K` zmieniają wysokość dźwięku bez zmiany prędkości — zobacz [Transpozycja (zmiana wysokości dźwięku)](#transpozycja-zmiana-wysokości-dźwięku).
 
@@ -1082,6 +1112,7 @@ Poniższe opcje można skonfigurować w menu NVDA → Preferencje → Ustawienia
 | Pokazuj komunikaty freeAudio na monitorze brajlowskim | Gdy włączone, freeAudio wysyła swoje powiadomienia także bezpośrednio na linijkę brajlowską. Przydaje się to przy tytułach utworów, zmianach stacji, stanie odtwarzania i zmianach głośności. Domyślnie wyłączone. |
 | Włącz bufor time-shift (cofanie radia na żywo) | Włącza lub wyłącza sterowanie cofaniem (`Ctrl+Win+J`/`Ctrl+Win+K`) i powiększa przechwytywanie w tle z ok. 45 sekund do wartości **Czas trwania bufora time-shift**. Niewielkie przechwytywanie w tle aktualnie odtwarzanej stacji działa zawsze, nawet gdy ta opcja jest wyłączona — zob. uwagę w sekcji **Time-shift (cofanie radia na żywo)** powyżej. Można też przełączać ją natychmiast za pomocą `Ctrl+Win+T`. Domyślnie wyłączone — pełne szczegóły w sekcji **Time-shift (cofanie radia na żywo)** powyżej. Nie ma wpływu na podcasty ani audiobooki. |
 | Czas trwania bufora time-shift | Ustawia maksymalną długość bufora cofania. Dostępne opcje sięgają od 10 minut do 5 godzin. Dłuższe bufory zajmują więcej tymczasowego miejsca na dysku. |
+| Zapisuj bufor time-shift w folderze nagrań przy zmianie stacji lub zatrzymaniu | Gdy bufor time-shift jest włączony, zapisuje bufor opuszczanej stacji w folderze nagrań zamiast go usuwać; plik jest nazywany jak nagranie natychmiastowe i obowiązuje **Format zapisu nagrań**. Działa przy zmianie stacji i zatrzymaniu skrótem `Ctrl+Win+S` oraz jest dostępne tylko przy włączonym buforze time-shift. Bufory krótsze niż 10 sekund nie są zapisywane. Domyślnie wyłączone — zob. [Zapisywanie bufora przy zmianie stacji lub zatrzymaniu](#zapisywanie-bufora-przy-zmianie-stacji-lub-zatrzymaniu). |
 | Zapisuj polubione utwory do pliku tekstowego | Gdy włączone, informacje o utworze skopiowane do schowka trzykrotnym naciśnięciem `Ctrl+Win+I` są też dopisywane do `Documents\freeAudio Recordings\likedSongs.txt`. Jeśli metadane ICY nie są dostępne, do tego samego pliku zapisany zostaje wynik rozpoznawania przez Shazam. Domyślnie wyłączone. |
 | Gdy Ctrl+Win+P zostanie naciśnięty bez aktywnego odtwarzania | Określa, co stanie się po naciśnięciu skrótu, gdy nic nie gra: uruchomienie ostatniej stacji albo otwarcie listy ulubionych. |
 | Gdy Ctrl+Win+P zostanie naciśnięty dwa razy | Wybiera akcję po dwukrotnym szybkim naciśnięciu skrótu: nic nie rób, otwórz listę ulubionych, otwórz kartę nagrywania albo otwórz kartę timera. Gdy wybrane jest „nic nie rób”, pierwsze naciśnięcie reaguje natychmiast, bez opóźnienia. |

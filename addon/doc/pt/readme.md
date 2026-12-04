@@ -10,7 +10,7 @@ freeAudio é um complemento completo de rádio pela Internet, podcasts, audioliv
 - **Jukebox local** — Pesquise ficheiros de áudio armazenados em qualquer unidade ligada pelo nome do ficheiro, ou construa uma biblioteca pessoal de ficheiros e pastas, e reproduza-os com as mesmas ferramentas de retoma, procura, velocidade e transposição que os podcasts e audiolivros usam — veja [Jukebox local](#jukebox-local).
 - **Marcadores** — Coloque um marcador na posição atual de qualquer parte de um audiolivro, episódio de podcast ou faixa do jukebox e volte a ela quando quiser. Um marcador pode ter uma nota de texto ou uma nota de voz gravada, reproduzida quando a reprodução chega a esse ponto, e a secção entre dois marcadores pode ser repetida ou guardada como excerto de áudio — veja [Marcadores](#marcadores).
 - **Gravação** — Grave de imediato o que está a tocar, grave uma única música do princípio ao fim, grave todas as músicas de uma estação, cada uma no seu próprio ficheiro, até parar, ou agende gravações únicas e recorrentes — tudo sem interromper a reprodução — veja [Gravação](#gravação).
-- **Time-Shift (recuar na rádio em direto)** — Pause e recue numa estação em direto como um DVR, e depois volte ao direto sempre que quiser — veja [Time-Shift (Recuar na Rádio em Direto)](#time-shift-recuar-na-rádio-em-direto).
+- **Time-Shift (recuar na rádio em direto)** — Pause e recue numa estação em direto como um DVR, e depois volte ao direto sempre que quiser — veja [Time-Shift (Recuar na Rádio em Direto)](#time-shift-recuar-na-rádio-em-direto). Pode, opcionalmente, guardar o buffer como gravação ao mudar de estação ou parar.
 - **Reconhecimento musical e músicas gostadas** — Identifique faixas sem metadados usando reconhecimento baseado em Shazam, guarde músicas gostadas num ficheiro de texto e consulte as suas letras — veja [Reconhecimento Musical](#reconhecimento-musical) e [Músicas Gostadas](#músicas-gostadas).
 - **Perfis e efeitos de áudio** — Guarde definições separadas de volume, efeitos, equalizador e velocidade de reprodução por estação, por podcast, por audiolivro ou por faixa de jukebox, e aplique efeitos em tempo real (Chorus, Reverb, reforços de equalizador e mais) através do motor BASS — veja [Perfil de Áudio da Estação](#perfil-de-áudio-da-estação).
 - **Transposição (alteração de tom)** — Desloque o tom de podcasts, audiolivros e faixas de jukebox para cima ou para baixo sem alterar a sua velocidade, usando o componente `bass_fx` incluído — veja [Transposição (Alteração de Tom)](#transposição-alteração-de-tom).
@@ -64,7 +64,7 @@ Alguns destes atalhos sobrepõem-se a atalhos que o próprio Windows usa. Se pre
 | `Ctrl+Win+L` | Abrir separador Audiolivros | Abre o navegador de estações (se fechado) ou traz-o para primeiro plano, e muda diretamente para o separador **Audiolivros**. |
 | `Ctrl+Win+U` | Abrir separador Jukebox | Abre o navegador de estações (se fechado) ou traz-o para primeiro plano, e muda diretamente para o separador **Jukebox**, focado na caixa de pesquisa de disco. |
 | `Ctrl+Win+P` | Pausar / retomar | Pausa a estação atual se estiver a reproduzir; retoma se estiver em pausa. Se nada estiver a reproduzir, inicia a última estação ou abre a lista de favoritos conforme a definição. Premir duas vezes rapidamente salta diretamente para um separador à escolha. Premir três vezes pode desencadear uma ação separada conforme a definição. |
-| `Ctrl+Win+S` | Parar | Para completamente a estação atual e reinicia o leitor. |
+| `Ctrl+Win+S` | Parar | Para completamente a estação atual e reinicia o leitor. Se a opção de guardar o buffer estiver ativada nas Definições (veja [Guardar o Buffer ao Mudar de Estação ou Parar](#guardar-o-buffer-ao-mudar-de-estação-ou-parar)), o buffer da estação é primeiro guardado na pasta de gravações. |
 | `Ctrl+Win+→` | Próximo favorito | Avança para a próxima estação na lista de favoritos. Volta ao início no final da lista. |
 | `Ctrl+Win+←` | Favorito anterior | Recua para a estação anterior na lista de favoritos. Salta para o fim quando está no início. |
 | `Ctrl+Win+F3` | Item anterior | A tecla `F3` do Navegador de Estações, disponível com a janela fechada. O que faz depende do que está a ser reproduzido: **rádio** — estação anterior; **podcast** — episódio anterior; **audiolivro** — livro anterior; **jukebox** — faixa anterior na pasta. Anuncia «Já está no primeiro …» no início de uma lista. Se nada estiver a ser reproduzido, a tecla é passada sem alterações. Consulte [Saltar Itens com o Navegador de Estações Fechado](#saltar-itens-com-o-navegador-de-estações-fechado). |
@@ -88,6 +88,7 @@ Alguns destes atalhos sobrepõem-se a atalhos que o próprio Windows usa. Se pre
 | `Ctrl+Win+K` | Time-shift avançar / procurar à frente em podcast, audiolivro e jukebox | Para rádio em direto: avança 15 segundos enquanto em time-shift. Ao atingir a margem do direto, a reprodução regressa automaticamente ao direto e este comando não tem efeito até retroceder novamente. Para um episódio de podcast, audiolivro ou faixa de jukebox, esta tecla procura à frente dentro do ficheiro usando a mesma escala de toque/manter premido que `Ctrl+Win+J` acima (manter = 5 segundos por repetição; 1 toque = 12 segundos; 2 toques = 1 minuto; 3+ toques = 5 minutos). Funciona independentemente da definição de time-shift. |
 | `Ctrl+Win+Alt+J` | Retrocesso fino (1 segundo) | Retrocede exatamente 1 segundo, para pequenas correções. Num podcast, audiolivro ou faixa do jukebox recua 1 segundo no ficheiro; na rádio em direto recua 1 segundo no buffer de time-shift (o buffer de time-shift tem de estar ativo e a primeira pressão entra no modo de time-shift, como `Ctrl+Win+J`). Veja [Busca Precisa (1 Segundo)](#busca-precisa-1-segundo). |
 | `Ctrl+Win+Alt+K` | Avanço fino (1 segundo) | Avança exatamente 1 segundo. Num podcast, audiolivro ou faixa do jukebox avança 1 segundo no ficheiro; na rádio em direto avança 1 segundo enquanto está em time-shift. Veja [Busca Precisa (1 Segundo)](#busca-precisa-1-segundo). |
+| `Ctrl+Win+G` | Ir para um instante | Num episódio de podcast, parte de audiolivro ou faixa do jukebox, abre uma pequena janela onde escreve o instante de destino: horas:minutos:segundos (`1:02:03`), minutos:segundos (`23:45`) ou apenas segundos (`90`). O campo já traz a posição atual, já selecionada, para que possa simplesmente escrever por cima, e a duração do ficheiro é mostrada quando conhecida. O botão **Ir para o início** salta diretamente para o início do ficheiro. Prima `Enter` para saltar; o NVDA anuncia o novo tempo decorrido e restante. Um instante que não seja compreendido, ou que esteja no fim do ficheiro ou depois dele, é explicado na janela e pode ser corrigido sem voltar a escrever. Não disponível na rádio em direto. Veja [Ir para um Instante](#ir-para-um-instante). |
 | `Ctrl+Win+T` | Alternar buffer de time-shift | Ativa ou desativa o buffer de time-shift instantaneamente, refletindo a caixa de verificação nas Definições. Ao desativar, regressa imediatamente ao direto se estiver em modo time-shift e interrompe a captura em segundo plano. Sem efeito na reprodução de podcasts, audiolivros ou jukebox. |
 | *(não atribuído)* | Selecionar dispositivo de saída | Abre uma lista a pedido dos principais dispositivos de saída disponíveis. A lista só é apresentada quando o BASS deteta mais do que um dispositivo de saída físico. Atribua uma combinação de teclas em Menu NVDA → Preferências → Definir comandos → freeAudio. |
 | *(não atribuído)* | Alternar silenciamento de notificações | Ativa ou desativa o silenciamento de notificações em tempo real. Atribua uma combinação de teclas em Menu NVDA → Preferências → Definir comandos → freeAudio. |
@@ -517,6 +518,8 @@ O NVDA anuncia quando uma gravação inicia e quando termina. Se o NVDA for rein
 
 **Como se ligam as gravações:** As gravações instantâneas, de música e de todas as músicas abrem a sua própria ligação à estação, em vez de copiarem o que está a ouvir; por isso, uma gravação instantânea ou de todas as músicas continua se colocar a reprodução em pausa ou mudar para outra estação — prossegue com a estação em que começou. Parar a reprodução com `Ctrl+Win+S` durante uma gravação pede primeiro confirmação, porque isso também termina a gravação. O preço da ligação separada é que uma estação que passa um breve anúncio a cada nova ligação pode colocar esse anúncio no início do ficheiro.
 
+**Conservar o buffer de time-shift:** além dos modos de gravação acima, o freeAudio pode guardar o buffer de time-shift de uma estação como gravação normal quando muda para outra estação ou para a reprodução. Está desativado por predefinição — veja [Guardar o Buffer ao Mudar de Estação ou Parar](#guardar-o-buffer-ao-mudar-de-estação-ou-parar).
+
 ## Time-Shift (Recuar na Rádio em Direto)
 
 O time-shift permite recuar na estação que está a ouvir, como um DVR ou uma cassete — pause o momento, volte uns minutos atrás e recupere o direto quando quiser. A reprodução nunca precisa de parar: recuar e avançar acontecem instantaneamente no mesmo fluxo de áudio.
@@ -540,7 +543,7 @@ A captura em segundo plano continua a funcionar todo o tempo que está em time-s
 
 O buffer começa a preencher-se assim que uma estação começa a reproduzir (após ativar a funcionalidade) ou no momento em que ativa a funcionalidade enquanto já ouve uma estação. Por isso, recuar só é possível depois de alguns segundos de áudio terem sido realmente capturados — se premir `Ctrl+Win+J` imediatamente após mudar de estação, o NVDA avisará que ainda não há áudio suficiente no buffer. Aguarde alguns segundos e tente novamente.
 
-Mudar para uma estação diferente reinicia sempre o buffer para a nova estação; o áudio da estação anterior é descartado.
+Mudar para uma estação diferente reinicia sempre o buffer para a nova estação; o áudio da estação anterior é descartado. Se a opção de guardar o buffer estiver ativada, o áudio da estação anterior não é descartado, mas conservado — veja [Guardar o Buffer ao Mudar de Estação ou Parar](#guardar-o-buffer-ao-mudar-de-estação-ou-parar).
 
 ### Streams suportados
 
@@ -551,12 +554,26 @@ O time-shift funciona com a mesma gama de streams que o freeAudio já suporta:
 
 No caso raro de a playlist de uma estação não poder ser lida de todo (por exemplo, um manifesto `.m3u8` danificado ou inacessível), o NVDA indicará que recuar não está disponível para essa estação em particular.
 
+### Guardar o Buffer ao Mudar de Estação ou Parar
+
+Por predefinição, o buffer é eliminado quando sai de uma estação. Se preferir conservar o que ele continha, ative a opção **Guardar o buffer de time-shift na pasta de gravações ao mudar de estação ou parar** em Menu NVDA → Preferências → Definições → freeAudio. A opção está **desativada por predefinição** e só pode ser usada enquanto o próprio buffer de time-shift estiver ativado (caso contrário, a caixa de verificação fica esbatida).
+
+Quando está ativada:
+
+- Sempre que muda para outra estação, ou para a reprodução com `Ctrl+Win+S`, o freeAudio guarda o buffer da estação que está a deixar em vez de o eliminar. Passar de uma estação em direto para um episódio de podcast, audiolivro ou faixa do jukebox também conta como mudar. Quando o ficheiro estiver no sítio, o NVDA anuncia «Buffer de time-shift guardado:» seguido do nome.
+- O ficheiro vai para a sua pasta de gravações (por predefinição `Documents\freeAudio Recordings\`, ou a pasta definida nas Definições) e tem um nome como o de uma gravação instantânea: o nome da estação e a data e hora em que foi guardado. Se já existir um ficheiro com esse nome, é acrescentado um número, por exemplo `(2)`.
+- A definição **Formato de saída da gravação** aplica-se exatamente como nas gravações instantâneas: fluxo original, áudio extraído ou MP3. A conversão é feita em segundo plano, por isso mudar de estação nunca é atrasado.
+- Só é guardado o áudio que ainda está no buffer — no máximo o comprimento definido em **Duração do buffer de time-shift**, porque o áudio mais antigo já foi descartado.
+- Um buffer com menos de 10 segundos de áudio não é guardado, para que passar rapidamente pelas estações não encha a pasta de gravações com ficheiros minúsculos.
+
+O buffer **não** é guardado quando a reprodução termina sem que o peça — por exemplo, quando a ligação à estação se perde definitivamente — nem quando o NVDA é fechado ou reiniciado. Pausar e retomar, ou voltar a ligar à mesma estação, também não guardam nada, pois o buffer continua nesses casos.
+
 ### Requisitos e limitações
 
 - **Requer o backend BASS**, que o freeAudio usa sempre para reprodução (ver [Reprodução](#reprodução)).
 - O comprimento do buffer é determinado pela definição **Duração do buffer de time-shift** — veja [Definições](#definições).
-- O buffer é por estação: mudar de estação, parar a reprodução ou reiniciar o NVDA limpa-o e começa de novo.
-- A reprodução com time-shift usa o seu próprio ficheiro de buffer local e não produz uma gravação guardada — se quiser conservar o áudio permanentemente, use também a Gravação instantânea (`Ctrl+Win+E`).
+- O buffer é por estação: mudar de estação, parar a reprodução ou reiniciar o NVDA limpa-o e começa de novo. Uma exceção é ter a opção de guardar o buffer ativada (veja [Guardar o Buffer ao Mudar de Estação ou Parar](#guardar-o-buffer-ao-mudar-de-estação-ou-parar)): nesse caso, o buffer é conservado ao mudar de estação ou parar, mas não ao reiniciar o NVDA.
+- A reprodução com time-shift usa o seu próprio ficheiro de buffer local e temporário. Por predefinição, não produz uma gravação guardada — ative a opção de guardar o buffer (veja [Guardar o Buffer ao Mudar de Estação ou Parar](#guardar-o-buffer-ao-mudar-de-estação-ou-parar)) para o conservar ao mudar de estação ou parar, ou use a Gravação instantânea (`Ctrl+Win+E`) para gravar enquanto ouve.
 
 ## Temporizador
 
@@ -693,6 +710,18 @@ Numa estação de rádio em direto movem-se 1 segundo no buffer de time-shift. T
 **Transposição (alteração de tom):** Independentemente da velocidade de reprodução, pode deslocar o tom de um episódio de podcast, audiolivro ou faixa de jukebox para cima ou para baixo com `Shift+Win+K` / `Shift+Win+J` — veja [Transposição (Alteração de Tom)](#transposição-alteração-de-tom).
 
 **Efeito sonoro ao retomar:** Sempre que um episódio retoma de uma posição guardada, o freeAudio reproduz brevemente um suave efeito sonoro de carregamento de cassete num canal separado enquanto navega de volta ao seu ponto guardado, em vez de deixar o áudio do próprio episódio tocar audivelmente a partir de 0:00 entretanto. Isto é independente da definição **Transição ao mudar de estação** — essa definição afeta apenas a mudança entre estações de rádio em direto, não a retoma de podcasts ou audiolivros.
+
+### Ir para um Instante
+
+Para saltar diretamente para uma posição conhecida, em vez de avançar por passos com as teclas de navegação, prima **`Ctrl+Win+G`** enquanto um episódio de podcast, parte de audiolivro ou faixa do jukebox estiver carregado. Abre-se uma pequena janela **Ir para um instante** com a posição atual já preenchida e selecionada — basta escrever por cima.
+
+- Escreva o instante como horas:minutos:segundos, minutos:segundos ou apenas segundos — por exemplo `1:02:03`, `23:45` ou `90`. O primeiro número pode ser superior a 59, pelo que `90:00` significa noventa minutos, o que é útil em audiolivros longos.
+- Quando a duração do ficheiro é conhecida, é mostrada na janela. Se o que escreveu não for compreendido, ou estiver no fim do ficheiro ou depois dele, a janela explica o motivo e permanece aberta com o seu texto no campo, para o poder corrigir.
+- Prima `Enter` para saltar, ou `Escape` para sair sem mover. O NVDA anuncia então o tempo decorrido e restante, como depois de qualquer outra navegação.
+- O botão **Ir para o início** salta diretamente para o início do ficheiro atual, sem ter de escrever um instante.
+- A reprodução continua enquanto a janela está aberta. O salto vai exatamente para o instante escrito, por mais que a reprodução tenha avançado entretanto.
+- Ao contrário das teclas de navegação, `Ctrl+Win+G` nunca passa para a parte anterior ou seguinte do audiolivro nem para outra faixa do jukebox — fica sempre no ficheiro atual. A nova posição é memorizada para retomar, como em qualquer navegação.
+- Na rádio em direto, ou quando nada está a tocar, o NVDA informa que Ir para um instante só está disponível para podcasts, audiolivros e ficheiros do jukebox.
 
 ### Perfil de Áudio do Podcast
 
@@ -891,6 +920,7 @@ Cada faixa reproduzida a partir do Jukebox recebe o tratamento completo de médi
 - **Retoma:** O freeAudio lembra-se da sua posição em cada faixa, guarda-a ao pausar e periodicamente durante a reprodução, e retoma a partir desse ponto quando a reproduz novamente — mesmo após um reinício do NVDA.
 - **Faixa seguinte automática:** quando uma faixa reproduzida como parte de uma pasta termina, a faixa seguinte dessa pasta arranca sozinha, com o Navegador de Estações aberto ou fechado, e continua a fazê-lo depois de saltar faixas com `F3` / `F4` ou `Ctrl+Win+F3` / `Ctrl+Win+F4`. Quando a última faixa termina, a posição guardada da pasta é limpa e, da próxima vez, recomeça na primeira faixa. Premir «seguinte» manualmente na última faixa não a limpa.
 - **Navegação escalonada:** `Ctrl+Win+J` / `Ctrl+Win+K` navegam dentro da faixa usando a mesma escala de toque/manter premido que os podcasts e audiolivros — manter premido para 5 segundos por repetição, um toque para 12 segundos, dois toques para 1 minuto, três ou mais toques para 5 minutos. `Ctrl+Win+Alt+J` / `Ctrl+Win+Alt+K` procuram exatamente 1 segundo — veja [Busca Precisa (1 Segundo)](#busca-precisa-1-segundo).
+- **Ir para um instante:** `Ctrl+Win+G` pede um instante (horas:minutos:segundos, minutos:segundos ou segundos) e salta diretamente para ele dentro da faixa atual — veja [Ir para um Instante](#ir-para-um-instante).
 - **Velocidade de reprodução:** `Ctrl+Win+Shift+J` / `Ctrl+Win+Shift+K` ajustam a velocidade em passos de 0,1× de 0,5× a 2,0×, com o tom preservado.
 - **Transposição:** `Shift+Win+J` / `Shift+Win+K` alteram o tom sem mudar a velocidade — veja [Transposição (Alteração de Tom)](#transposição-alteração-de-tom).
 
@@ -1080,6 +1110,7 @@ As seguintes opções podem ser configuradas em Menu NVDA → Preferências → 
 | Mostrar mensagens do freeAudio na linha braille | Quando ativado, o freeAudio também envia as suas notificações diretamente para o visor braille. Isto é útil para títulos de faixas, mudanças de estação, estado de reprodução e alterações de volume. Desativado por predefinição. |
 | Ativar buffer de time-shift (recuar na rádio em direto) | Ativa ou desativa os controlos de retrocesso (`Ctrl+Win+J`/`Ctrl+Win+K`) e alarga a captura em segundo plano de cerca de 45 segundos até ao valor de **Duração do buffer de time-shift**. Uma pequena captura em segundo plano da estação que está a tocar corre sempre, mesmo com esta opção desativada — veja a nota na secção **Time-Shift (Recuar na Rádio em Direto)** acima. Também pode ser alternada instantaneamente com `Ctrl+Win+T`. Desativado por predefinição — veja a secção **Time-Shift (Recuar na Rádio em Direto)** acima para todos os pormenores. Não afeta podcasts nem audiolivros. |
 | Duração do buffer de time-shift | Define o comprimento máximo do buffer de recuo. As opções variam de 10 minutos até 5 horas. Buffers mais longos consomem mais espaço temporário em disco. |
+| Guardar o buffer de time-shift na pasta de gravações ao mudar de estação ou parar | Com o buffer de time-shift ativado, guarda o buffer da estação que deixa na pasta de gravações em vez de o eliminar; o ficheiro tem um nome como o de uma gravação instantânea e aplica-se **Formato de saída da gravação**. Aplica-se ao mudar de estação e ao parar com `Ctrl+Win+S`, e só está disponível enquanto o buffer de time-shift estiver ativado. Buffers com menos de 10 segundos não são guardados. Desativada por predefinição — veja [Guardar o Buffer ao Mudar de Estação ou Parar](#guardar-o-buffer-ao-mudar-de-estação-ou-parar). |
 | Guardar músicas gostadas em ficheiro de texto | Quando ativado, as informações de faixa copiadas para a área de transferência ao premir `Ctrl+Win+I` três vezes são também adicionadas a `Documents\freeAudio Recordings\likedSongs.txt`. Se não existirem metadados ICY, o resultado do reconhecimento Shazam é guardado no mesmo ficheiro. Desativado por predefinição. |
 | Quando Ctrl+Win+P é premido sem reprodução ativa | Determina o que acontece quando este atalho é premido e nada está a reproduzir: iniciar a última estação ou abrir a lista de favoritos. |
 | Quando Ctrl+Win+P é premido duas vezes | Seleciona o que acontece quando o atalho é premido duas vezes rapidamente: não fazer nada, abrir a lista de favoritos, abrir o separador de gravação ou abrir o separador do temporizador. Quando "não fazer nada" está selecionado, a primeira pressão responde instantaneamente sem atraso. |

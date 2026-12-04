@@ -10,7 +10,7 @@ freeAudio, ekran okuyucu NVDA için geliştirilmiş, tüm özellikleriyle donan�
 - **Yerel Müzik Kutusu** — Bilgisayarınıza bağlı herhangi bir sürücüdeki ses dosyalarını dosya adına göre arayın veya dosya ve klasörlerden kişisel bir kitaplık oluşturun; çalınan parçalar podcastler ve sesli kitaplarla aynı devam etme, atlama, hız ve perde araçlarına sahip olur — bkz. [Yerel Müzik Kutusu](#yerel-müzik-kutusu).
 - **Yer imleri** — Herhangi bir sesli kitap bölümünün, podcast bölümünün veya müzik kutusu parçasının geçerli konumuna yer imi koyun, sonra istediğiniz zaman oraya geri dönün. Bir yer imine metin notu veya kaydedilmiş bir ses notu eklenebilir; oynatma o noktaya geldiğinde not çalınır. İki yer imi arasındaki bölümü tekrar etmek veya ses alıntısı olarak kaydetmek de mümkündür — bkz. [Yer İmleri](#yer-i̇mleri).
 - **Kayıt** — Çalan içeriği anında, tek bir şarkıyı başından sonuna kadar, bir istasyondaki her şarkıyı siz durdurana kadar ayrı bir dosyaya kaydedin veya tek seferlik ve tekrarlanan kayıtlar planlayın — tüm bunlar oynatmayı kesintiye uğratmadan yapılır — bkz. [Kayıt](#kayıt).
-- **Zaman kaydırma (canlı radyoyu geri sarma)** — Canlı bir istasyonu bir DVR gibi duraklatın ve geri sarın, ardından istediğinizde canlıya tekrar yetişin — bkz. [Zaman Kaydırma (Canlı Radyoyu Geri Sarma)](#zaman-kaydırma-canlı-radyoyu-geri-sarma).
+- **Zaman kaydırma (canlı radyoyu geri sarma)** — Canlı bir istasyonu bir DVR gibi duraklatın ve geri sarın, ardından istediğinizde canlıya tekrar yetişin — bkz. [Zaman Kaydırma (Canlı Radyoyu Geri Sarma)](#zaman-kaydırma-canlı-radyoyu-geri-sarma). Tamponu, istasyon değiştirirken veya durdururken isteğe bağlı olarak kayıt olarak saklayabilirsiniz.
 - **Müzik tanıma ve beğenilen şarkılar** — istasyonun hakkında bilgi yayınlamadığı parçaları Shazam tabanlı tanıma ile belirleyin, beğendiğiniz şarkıları bir metin dosyasına kaydedin ve sözlerini bulun — bkz. [Müzik Tanıma](#müzik-tanıma) ve [Beğenilen Şarkılar](#beğenilen-şarkılar).
 - **Ses profilleri ve efektler** — Her bir istasyon, podcast, sesli kitap veya müzik kutusu parçası için ayrı ses seviyesi, efekt, EQ ve oynatma hızı ayarları kaydedin; BASS arka ucu üzerinden gerçek zamanlı efektler (Chorus, Reverb, EQ güçlendireleri ve daha fazlası) uygulayın — bkz. [İstasyon Ses Profili](#i̇stasyon-ses-profili).
 - **Transpose (perde kaydırma)** — Podcast, sesli kitap ve müzik kutusu parçalarının perdesini, hızını değiştirmeden yukarı veya aşağı kaydırın; eklentiyle birlikte gelen `bass_fx` bileşenini kullanır — bkz. [Transpose (Perde Kaydırma)](#transpose-perde-kaydırma).
@@ -64,7 +64,7 @@ Bu kısayolların bazıları Windows'un kendi kullandığı kısayollarla çakı
 | `Ctrl+Win+L` | Sesli Kitaplar sekmesini aç | İstasyon tarayıcısını (kapalıysa) açar veya öne getirir ve doğrudan **Sesli Kitaplar** sekmesine geçer. |
 | `Ctrl+Win+U` | Müzik Kutusu sekmesini aç | İstasyon tarayıcısını (kapalıysa) açar veya öne getirir ve doğrudan **Müzik Kutusu** sekmesine, disk arama kutusu odaklanmış olarak geçer. |
 | `Ctrl+Win+P` | Duraklat / devam et | Çalan istasyon varsa duraklatır; duraklatılmışsa devam ettirir. Hiçbir şey çalmıyorsa ayarınıza bağlı olarak son istasyonu başlatır veya favoriler listesini açar. Hızlıca iki kez basıldığında seçtiğiniz bir sekmeye doğrudan atlar. Üç kez basıldığında ayarınıza bağlı olarak ayrı bir işlemi tetikleyebilir. |
-| `Ctrl+Win+S` | Durdur | Çalan istasyonu tamamen durdurur ve oynatıcıyı sıfırlar. |
+| `Ctrl+Win+S` | Durdur | Çalan istasyonu tamamen durdurur ve oynatıcıyı sıfırlar. Ayarlar'daki tampon kaydetme seçeneği açıksa (bkz. [İstasyon Değiştirirken veya Durdururken Tamponu Kaydetme](#i̇stasyon-değiştirirken-veya-durdururken-tamponu-kaydetme)) istasyonun tamponu önce kayıt klasörüne kaydedilir. |
 | `Ctrl+Win+→` | Sonraki favori | Favoriler listesindeki bir sonraki istasyona geçer. Liste sonuna gelindiğinde başa döner. |
 | `Ctrl+Win+←` | Önceki favori | Favoriler listesindeki bir önceki istasyona geçer. Listenin başındayken sona atlar. |
 | `Ctrl+Win+F3` | Önceki öğe | İstasyon Tarayıcısı'ndaki `F3` tuşu, pencere kapalıyken de kullanılabilir. Ne yaptığı, o an çalan şeye bağlıdır: **radyo** — önceki istasyon; **podcast** — önceki bölüm; **sesli kitap** — önceki kitap; **müzik kutusu** — klasördeki önceki parça. Bir listenin başındayken başta olduğunuzu bildirir. Hiçbir şey çalmıyorsa tuş değiştirilmeden Windows'a iletilir. Bkz. [Tarayıcı Kapalıyken Öğeleri Atlama](#tarayıcı-kapalıyken-öğeleri-atlama). |
@@ -88,6 +88,7 @@ Bu kısayolların bazıları Windows'un kendi kullandığı kısayollarla çakı
 | `Ctrl+Win+K` | Zaman kaydırma ileri sarma / podcast, sesli kitap ve müzik kutusu'nda ileri atlama | Canlı radyoda: zaman kaydırma modundayken 15 saniye ileri sarar. Canlı yayın kenarına ulaşıldığında oynatma otomatik olarak canlıya döner ve yeniden geri sarılana kadar bu komut işlevsiz kalır. Podcast, sesli kitap veya müzik kutusu parçasında ise bu tuş yukarıdaki `Ctrl+Win+J` ile aynı dokunuş/basılı-tutma ölçeklemesini kullanarak dosya içinde ileri atlar (basılı tutma = tekrar başına 5 saniye; 1 dokunuş = 12 saniye; 2 dokunuş = 1 dakika; 3+ dokunuş = 5 dakika). Zaman kaydırma ayarından bağımsız çalışır. |
 | `Ctrl+Win+Alt+J` | Hassas geri sarma (1 saniye) | Küçük düzeltmeler için tam olarak 1 saniye geri sarar. Bir podcast, sesli kitap veya müzik kutusu parçasında dosyada 1 saniye geri gider; canlı radyoda zaman kaydırma tamponunda 1 saniye geri gider (zaman kaydırma tamponu etkin olmalıdır ve ilk basış `Ctrl+Win+J` gibi zaman kaydırma kipine geçirir). Bkz. [Hassas Sarma (1 Saniye)](#hassas-sarma-1-saniye). |
 | `Ctrl+Win+Alt+K` | Hassas ileri sarma (1 saniye) | Tam olarak 1 saniye ileri gider. Bir podcast, sesli kitap veya müzik kutusu parçasında dosyada 1 saniye ileri gider; canlı radyoda zaman kaydırma sırasında 1 saniye ileri gider. Bkz. [Hassas Sarma (1 Saniye)](#hassas-sarma-1-saniye). |
+| `Ctrl+Win+G` | Zamana git | Bir podcast bölümünde, sesli kitap bölümünde veya müzik kutusu parçasında, gidilecek zamanı yazabileceğiniz küçük bir pencere açar: saat:dakika:saniye (`1:02:03`), dakika:saniye (`23:45`) veya yalnızca saniye (`90`). Alan geçerli konum seçili olarak gelir, böylece doğrudan yazarak yerine yeni zamanı koyabilirsiniz; dosyanın uzunluğu biliniyorsa gösterilir. **Başa git** düğmesi doğrudan dosyanın başına atlar. Atlamak için `Enter` tuşuna basın; NVDA yeni geçen ve kalan süreyi bildirir. Anlaşılamayan ya da dosyanın sonuna eşit veya sonrasında olan bir zaman pencerede açıklanır ve yeniden yazmadan düzeltilebilir. Canlı radyoda kullanılamaz. Bkz. [Belirli Bir Zamana Gitme](#belirli-bir-zamana-gitme). |
 | `Ctrl+Win+T` | Zaman kaydırma tamponunu aç/kapat | Zaman kaydırma tamponunu anında etkinleştirir veya devre dışı bırakır; Ayarlar'daki onay kutusunu yansıtır. Devre dışı bırakıldığında zaman kaydırma modundaysa hemen canlıya döner ve arka plan yakalamayı durdurur. Podcast, sesli kitap veya müzik kutusu oynatmasında etkisi yoktur. |
 | *(atanmamış)* | Çıkış aygıtı seç | Kullanılabilir ana çıkış aygıtlarının bir listesini isteğe bağlı olarak açar. Liste yalnızca BASS birden fazla fiziksel çıkış aygıtı algıladığında gösterilir. NVDA Menüsü → Tercihler → Girdi Hareketleri → freeAudio bölümünden bir tuş kombinasyonu atanabilir. |
 | *(atanmamış)* | Bildirimleri sessize al / aç | Bildirim sessize alma ayarını anlık olarak değiştirir. NVDA Menüsü → Tercihler → Girdi Hareketleri → freeAudio bölümünden bir tuş kombinasyonu atanabilir. |
@@ -480,6 +481,8 @@ NVDA kayıt başladığında ve bittiğinde bildirim verir. Zamanlanmış bir ka
 
 **Kayıtlar nasıl bağlanır:** Anlık, şarkı ve her-şarkı kayıtları, duyduğunuzu kopyalamak yerine istasyona kendi bağlantılarını açar; bu yüzden anlık veya her-şarkı kaydı, oynatmayı duraklattığınızda ya da başka bir istasyona geçtiğinizde de sürer — başladığı istasyonla devam eder. Bir kayıt sürerken `Ctrl+Win+S` ile oynatmayı durdurmak önce onay ister, çünkü bu aynı zamanda kaydı da bitirir. Ayrı bağlantının bedeli, her yeni bağlantıya kısa bir reklam sunan bir istasyonun bu reklamı dosyanın başına koyabilmesidir.
 
+**Zaman kaydırma tamponunu saklama:** Yukarıdaki kayıt modlarına ek olarak freeAudio, başka bir istasyona geçtiğinizde veya oynatmayı durdurduğunuzda bir istasyonun zaman kaydırma tamponunu normal bir kayıt olarak kaydedebilir. Bu özellik varsayılan olarak kapalıdır — bkz. [İstasyon Değiştirirken veya Durdururken Tamponu Kaydetme](#i̇stasyon-değiştirirken-veya-durdururken-tamponu-kaydetme).
+
 ## Zaman Kaydırma (Canlı Radyoyu Geri Sarma)
 
 Zaman kaydırma, o an dinlediğiniz istasyonu bir DVR veya kaset gibi geri sarmanızı sağlar — anı durdurun, birkaç dakika geri gidin ve istediğinizde canlıya tekrar yetişin. Oynatmanın durması gerekmez: geri ve ileri sarma aynı ses akışında anında gerçekleşir.
@@ -503,7 +506,7 @@ Arka plan yakalama zaman kaydırma sırasında çalışmaya devam eder; canlı k
 
 Tampon, özellik etkinken bir istasyon çalmaya başlar başlamaz ya da bir istasyonu dinlerken özelliği etkinleştirdiğiniz anda dolmaya başlar. Bu nedenle geri sarma yalnızca birkaç saniyelik ses yakalandıktan sonra mümkündür — istasyon değiştirdikten hemen sonra `Ctrl+Win+J` tuşuna basarsanız NVDA henüz yeterli tamponlanmış ses olmadığını bildirir. Birkaç saniye bekleyip tekrar deneyin.
 
-Farklı bir istasyona geçmek yeni istasyon için tamponu her zaman sıfırlar; önceki istasyonun tamponlanmış sesi silinir.
+Farklı bir istasyona geçmek yeni istasyon için tamponu her zaman sıfırlar; önceki istasyonun tamponlanmış sesi silinir. Tamponu kaydetme seçeneğini açtıysanız önceki istasyonun sesi silinmek yerine saklanır — bkz. [İstasyon Değiştirirken veya Durdururken Tamponu Kaydetme](#i̇stasyon-değiştirirken-veya-durdururken-tamponu-kaydetme).
 
 ### Desteklenen Akışlar
 
@@ -514,12 +517,26 @@ Zaman kaydırma, freeAudio'nun zaten desteklediği akış türleriyle çalışı
 
 Bir istasyonun çalma listesi hiç okunamazsa (örneğin bozuk veya erişilemeyen bir `.m3u8` manifestosu) NVDA, o istasyon için geri sarmanın mevcut olmadığını bildirir.
 
+### İstasyon Değiştirirken veya Durdururken Tamponu Kaydetme
+
+Varsayılan olarak tampon, bir istasyondan ayrıldığınızda silinir. İçindekileri saklamak isterseniz NVDA Menüsü → Tercihler → Ayarlar → freeAudio altında **Zaman kaydırma tamponunu, istasyon değiştirirken veya durdururken kayıt klasörüne kaydet** seçeneğini açın. Seçenek **varsayılan olarak kapalıdır** ve yalnızca zaman kaydırma tamponunun kendisi etkinken kullanılabilir (aksi halde onay kutusu devre dışı görünür).
+
+Açıkken:
+
+- Başka bir istasyona geçtiğinizde veya `Ctrl+Win+S` ile oynatmayı durdurduğunuzda freeAudio, ayrıldığınız istasyonun tamponunu silmek yerine kaydeder. Canlı bir istasyondan podcast bölümüne, sesli kitaba veya müzik kutusu parçasına geçmek de istasyon değiştirmek sayılır. Dosya yerine konduğunda NVDA "Zaman kaydırma tamponu kaydedildi:" ifadesini ve ardından dosya adını duyurur.
+- Dosya kayıt klasörünüze (varsayılan olarak `Belgeler\freeAudio Recordings\` ya da Ayarlar'da belirlediğiniz klasör) kaydedilir ve anlık kayıt gibi adlandırılır: istasyon adı ile kaydedildiği tarih ve saat. Aynı adda bir dosya varsa `(2)` gibi bir numara eklenir.
+- **Kayıt çıkış formatı** ayarı anlık kayıtlardaki gibi aynen uygulanır: özgün akış, ayıklanmış ses veya MP3. Dönüştürme arka planda yapılır; bu yüzden istasyon değiştirmek hiçbir zaman gecikmez.
+- Yalnızca tamponda hâlâ bulunan ses kaydedilir — en fazla **Zaman kaydırma tamponu süresi** ayarındaki uzunlukta, çünkü daha eski ses zaten atılmıştır.
+- 10 saniyeden kısa sesi olan tampon kaydedilmez; böylece istasyonlar arasında hızla gezinmek kayıt klasörünüzü küçük dosyalarla doldurmaz.
+
+Oynatma siz istemeden sona erdiğinde — örneğin istasyonla bağlantı kalıcı olarak koptuğunda — ya da NVDA kapatıldığında veya yeniden başlatıldığında tampon **kaydedilmez**. Duraklatıp sürdürmek ya da aynı istasyona yeniden bağlanmak da kaydetmez, çünkü bu durumlarda tampon kaldığı yerden devam eder.
+
 ### Gereksinimler ve Sınırlamalar
 
 - **BASS arka ucunu gerektirir**; freeAudio, [Oynatma](#oynatma) bölümünde açıklandığı gibi çalma için her zaman bu arka ucu kullanır.
 - Tamponun uzunluğu **Zaman kaydırma tamponu süresi** ayarıyla belirlenir — bkz. [Ayarlar](#ayarlar).
-- Tampon istasyona özgüdür: istasyon değiştirme, oynatmayı durdurma veya NVDA'yı yeniden başlatma tamponu sıfırlar ve baştan başlatır.
-- Zaman kaydırmalı oynatma kendi yerel tampon dosyasını kullanır ve kayıtlı bir dosya üretmez — sesi kalıcı olarak saklamak istiyorsanız Anlık Kayıt (`Ctrl+Win+E`) özelliğini de kullanın.
+- Tampon istasyona özgüdür: istasyon değiştirme, oynatmayı durdurma veya NVDA'yı yeniden başlatma tamponu sıfırlar ve baştan başlatır. Bunun istisnası, tamponu kaydetme seçeneğinin açık olmasıdır (bkz. [İstasyon Değiştirirken veya Durdururken Tamponu Kaydetme](#i̇stasyon-değiştirirken-veya-durdururken-tamponu-kaydetme)): bu durumda tampon istasyon değiştirdiğinizde veya durdurduğunuzda saklanır, ancak NVDA yeniden başlatılırken yine saklanmaz.
+- Zaman kaydırmalı oynatma geçici bir yerel tampon dosyası kullanır. Varsayılan olarak kayıtlı bir dosya üretmez — istasyon değiştirirken veya durdururken saklamak için tamponu kaydetmeyi açın (bkz. [İstasyon Değiştirirken veya Durdururken Tamponu Kaydetme](#i̇stasyon-değiştirirken-veya-durdururken-tamponu-kaydetme)) ya da dinlerken kaydetmek için Anlık Kayıt'ı (`Ctrl+Win+E`) kullanın.
 
 ## Zamanlayıcı
 
@@ -656,6 +673,18 @@ Canlı bir radyo istasyonunda zaman kaydırma tamponunda 1 saniye ilerlerler. `C
 **Transpose (perde kaydırma):** Oynatma hızından bağımsız olarak, bir podcast bölümünün, sesli kitabın veya müzik kutusu parçasının perdesini `Shift+Win+K` / `Shift+Win+J` ile yukarı veya aşağı kaydırabilirsiniz — bkz. [Transpose (Perde Kaydırma)](#transpose-perde-kaydırma).
 
 **Devam ettirme ses efekti:** Bir bölüm kaydedilmiş konumundan devam ederken freeAudio, kaydedilen noktaya atlarken ayrı bir kanalda kısa bir kaset yükleme sesi çalar; böylece bu sırada bölümün kendi sesi 0:00'dan itibaren duyulur şekilde çalmaz. Bu, **İstasyon geçiş efekti** ayarından bağımsızdır — o ayar yalnızca canlı radyo istasyonları arasında geçişi etkiler, podcast, sesli kitap veya müzik kutusu parçalarının devam ettirilmesini değil.
+
+### Belirli Bir Zamana Gitme
+
+Arama tuşlarıyla adım adım ilerlemek yerine bilinen bir konuma doğrudan atlamak için bir podcast bölümü, sesli kitap bölümü veya müzik kutusu parçası yüklüyken **`Ctrl+Win+G`** tuşlarına basın. Geçerli konumun seçili olarak yazılı geldiği küçük bir **Zamana git** penceresi açılır; üzerine yazmanız yeterlidir.
+
+- Zamanı saat:dakika:saniye, dakika:saniye veya yalnızca saniye olarak yazın — örneğin `1:02:03`, `23:45` veya `90`. İlk sayı 59'dan büyük olabilir; bu nedenle `90:00` doksan dakika demektir, uzun sesli kitaplar için kullanışlıdır.
+- Dosyanın uzunluğu biliniyorsa pencerede gösterilir. Yazdığınız zaman anlaşılamıyorsa ya da dosyanın sonuna eşit veya sonrasındaysa pencere nedenini açıklar ve yazdığınız metin alanda kalmış olarak açık kalır; düzeltebilirsiniz.
+- Atlamak için `Enter`, yerinizden kıpırdamadan çıkmak için `Escape` tuşuna basın. NVDA ardından, diğer sarma işlemlerinden sonra olduğu gibi, geçen ve kalan süreyi bildirir.
+- **Başa git** düğmesi, bir zaman yazmadan doğrudan geçerli dosyanın başına atlar.
+- Pencere açıkken oynatma sürer. Atlama, bu arada oynatma ne kadar ilerlemiş olursa olsun tam olarak yazdığınız zamana gider.
+- Arama tuşlarından farklı olarak `Ctrl+Win+G` hiçbir zaman önceki ya da sonraki sesli kitap bölümüne veya müzik kutusu parçasına geçmez — her zaman geçerli dosyanın içinde kalır. Yeni konum, her sarma işleminde olduğu gibi, devam etmek için hatırlanır.
+- Canlı radyoda veya hiçbir şey çalmıyorken NVDA, Zamana git'in yalnızca podcast, sesli kitap ve müzik kutusu dosyaları için kullanılabildiğini söyler.
 
 ### Podcast Ses Profili
 
@@ -854,6 +883,7 @@ Müzik Kutusu'ndan çalınan her parça, tam yerel-medya davranışına sahiptir
 - **Devam etme:** freeAudio her parçadaki konumunuzu hatırlar; duraklattığınızda ve çalma sırasında düzenli aralıklarla kaydeder ve aynı parçayı yeniden çaldığınızda oradan devam eder — NVDA'yı yeniden başlatsanız bile.
 - **Otomatik sonraki parça:** Klasörün bir parçası olarak çalınan bir parça bittiğinde, İstasyon Tarayıcısı açık olsun ya da olmasın, o klasördeki sonraki parça kendiliğinden başlar; parçaları `F3` / `F4` veya `Ctrl+Win+F3` / `Ctrl+Win+F4` ile atladıktan sonra da böyle devam eder. Son parça bittiğinde klasörün kayıtlı konumu temizlenir ve klasör bir sonraki sefer ilk parçadan başlar. Son parçada elle "sonraki"ne basmak bunu temizlemez.
 - **Kademeli atlama:** `Ctrl+Win+J` / `Ctrl+Win+K`, parça içinde podcast ve sesli kitaplardakiyle aynı dokunuş/basılı-tutma ölçeklemesiyle atlar — basılı tutma tekrar başına 5 saniye, bir dokunuş 12 saniye, iki dokunuş 1 dakika, üç veya daha fazla dokunuş 5 dakika. `Ctrl+Win+Alt+J` / `Ctrl+Win+Alt+K` tam olarak 1 saniye sarar — bkz. [Hassas Sarma (1 Saniye)](#hassas-sarma-1-saniye).
+- **Zamana git:** `Ctrl+Win+G` bir zaman ister (saat:dakika:saniye, dakika:saniye veya saniye) ve geçerli parça içinde doğrudan oraya atlar — bkz. [Belirli Bir Zamana Gitme](#belirli-bir-zamana-gitme).
 - **Oynatma hızı:** `Ctrl+Win+Shift+J` / `Ctrl+Win+Shift+K`, hızı 0.5x ile 2.0x arasında 0.1x adımlarla, perde korunarak ayarlar.
 - **Transpose:** `Shift+Win+J` / `Shift+Win+K`, hızı değiştirmeden perdeyi kaydırır — bkz. [Transpose (Perde Kaydırma)](#transpose-perde-kaydırma).
 
@@ -1043,6 +1073,7 @@ NVDA Menüsü → Tercihler → Ayarlar → freeAudio bölümünden aşağıdaki
 | freeAudio mesajlarını braille ekranda göster | Etkinleştirildiğinde, freeAudio bildirimlerini doğrudan braille ekrana da gönderir. Bu, parça başlıkları, istasyon değişiklikleri, oynatma durumu ve ses seviyesi değişiklikleri için kullanışlıdır. Varsayılan olarak kapalıdır. |
 | Zaman kaydırma tamponunu etkinleştir (canlı radyoyu geri sar) | Geri sarma denetimlerini (`Ctrl+Win+J`/`Ctrl+Win+K`) açar veya kapatır ve arka plan kaydını yaklaşık 45 saniyeden **Zaman kaydırma tamponu süresi** ayarına kadar büyütür. Şu anda çalan istasyonun küçük bir arka plan kaydı, bu kapalıyken bile her zaman çalışır — yukarıdaki **Zaman Kaydırma (Canlı Radyoyu Geri Sarma)** bölümündeki nota bakın. `Ctrl+Win+T` ile anında da açılıp kapatılabilir. Varsayılan olarak devre dışıdır — ayrıntılar için yukarıdaki **Zaman Kaydırma (Canlı Radyoyu Geri Sarma)** bölümüne bakın. Podcastleri ve sesli kitapları etkilemez. |
 | Zaman kaydırma tamponu süresi | Geri sarma tamponunun maksimum uzunluğunu belirler. Seçenekler 10 dakikadan 5 saate kadar değişir. Daha uzun tamponlar daha fazla geçici disk alanı tüketir. |
+| Zaman kaydırma tamponunu, istasyon değiştirirken veya durdururken kayıt klasörüne kaydet | Zaman kaydırma tamponu etkinken, ayrıldığınız istasyonun tamponunu silmek yerine kayıt klasörünüze kaydeder; dosya anlık kayıt gibi adlandırılır ve **Kayıt çıkış formatı** ayarı uygulanır. İstasyon değiştirdiğinizde veya `Ctrl+Win+S` ile oynatmayı durdurduğunuzda geçerlidir; yalnızca zaman kaydırma tamponu etkinken kullanılabilir. 10 saniyeden kısa tamponlar kaydedilmez. Varsayılan olarak kapalıdır — bkz. [İstasyon Değiştirirken veya Durdururken Tamponu Kaydetme](#i̇stasyon-değiştirirken-veya-durdururken-tamponu-kaydetme). |
 | Beğenilen şarkıları metin dosyasına kaydet | Açıksa `Ctrl+Win+İ` üç kez basıldığında panoya kopyalanan parça bilgisi, `Belgeler\freeAudio Recordings\likedSongs.txt` dosyasına da eklenir. ICY metadata yoksa Shazam tanıma sonucu da aynı dosyaya kaydedilir. Varsayılan olarak kapalıdır. |
 | Ctrl+Win+P hiçbir şey çalmıyorken basıldığında | Bu kısayola basıldığında ve hiçbir şey çalmıyorken ne yapılacağını belirler: son istasyonu başlat veya favoriler listesini aç. |
 | Ctrl+Win+P iki kez basıldığında | Kısayola art arda iki kez basıldığında gerçekleşecek işlemi seçer: hiçbir şey yapma, favoriler listesini aç, kayıt sekmesini aç veya zamanlayıcı sekmesini aç. "Hiçbir şey yapma" seçiliyken ilk basışta gecikme uygulanmaz ve yanıt anında gerçekleşir. |

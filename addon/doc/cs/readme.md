@@ -10,7 +10,7 @@ freeAudio je plnohodnotný doplněk internetového rádia, podcastů, audioknih 
 - **Místní jukebox** - Prohledávejte zvukové soubory uložené na jakémkoli připojeném disku podle názvu, nebo si vytvořte osobní knihovnu souborů a složek, a přehrávejte je se stejnými nástroji pro pokračování, posouvání, rychlost a transpozici, jaké používají podcasty a audioknihy - viz [Místní jukebox](#místní-jukebox).
 - **Záložky** — Vložte záložku na aktuální pozici libovolné části audioknihy, epizody podcastu nebo skladby v jukeboxu a později se k ní vraťte. Záložka může nést textovou poznámku nebo nahranou hlasovou poznámku, která se přehraje, když přehrávání na záložku dorazí, a úsek mezi dvěma záložkami lze opakovat nebo uložit jako zvukový úryvek — viz [Záložky](#záložky).
 - **Nahrávání** — Okamžitě nahrávejte, co právě hraje, nahrajte jednu skladbu od začátku do konce, nahrávejte každou skladbu stanice do vlastního souboru, dokud nahrávání nezastavíte, nebo naplánujte jednorázová a opakující se nahrávání — to vše bez přerušení přehrávání — viz [Nahrávání](#nahrávání).
-- **Časový posun (přetočení živého rádia)** - Pozastavte a přetočte živou stanici jako DVR, a poté se kdykoli vraťte zpět k živému vysílání - viz [Časový posun (přetočení živého rádia)](#časový-posun-přetočení-živého-rádia).
+- **Časový posun (přetočení živého rádia)** - Pozastavte a přetočte živou stanici jako DVR, a poté se kdykoli vraťte zpět k živému vysílání - viz [Časový posun (přetočení živého rádia)](#časový-posun-přetočení-živého-rádia). Vyrovnávací paměť si můžete volitelně ponechat jako nahrávku při přepnutí stanice nebo zastavení.
 - **Rozpoznávání hudby a oblíbené skladby** - Rozpoznávejte skladby bez metadat pomocí technologie Shazam, ukládejte oblíbené skladby do textového souboru a vyhledávejte jejich texty - viz [Rozpoznávání hudby](#rozpoznávání-hudby) a [Oblíbené skladby](#oblíbené-skladby).
 - **Zvukové profily a efekty** - Ukládejte samostatná nastavení hlasitosti, efektů, ekvalizéru a rychlosti přehrávání pro každou stanici, podcast, audioknihu nebo skladbu jukeboxu, a používejte efekty v reálném čase (Chorus, Reverb, zesílení ekvalizéru a další) prostřednictvím backendu BASS - viz [Zvukový profil stanice](#zvukový-profil-stanice).
 - **Transpozice (posun výšky tónu)** - Posuňte výšku tónu podcastů, audioknih a skladeb jukeboxu nahoru nebo dolů bez změny jejich rychlosti pomocí přibalené komponenty `bass_fx` - viz [Transpozice (posun výšky tónu)](#transpozice-posun-výšky-tónu).
@@ -64,7 +64,7 @@ Některé z těchto zkratek se překrývají se zkratkami, které používá sá
 | `Ctrl+Win+L` | Otevřít kartu Audioknihy | Otevře prohlížeč stanic (pokud je zavřený) nebo jej přenese do popředí a přepne přímo na kartu **Audioknihy**. |
 | `Ctrl+Win+U` | Otevřít kartu Jukebox | Otevře prohlížeč stanic (pokud je zavřený) nebo jej přenese do popředí a přepne přímo na kartu **Jukebox**, zaměřenou na vyhledávací pole disku. |
 | `Ctrl+Win+P` | Pozastavit / obnovit | Pozastaví aktuální stanici, pokud se přehrává; obnoví, pokud je pozastavena. Pokud nic nepřehrává, spustí poslední stanici nebo otevře seznam oblíbených stanic v závislosti na vašem nastavení. Dvěma rychlými stisky za sebou přejdete přímo na zvolenou kartu. Třikrát stisknout tlačítko může v závislosti na nastavení spustit samostatnou akci. |
-| `Ctrl+Win+S` | Stop | Úplně zastaví aktuální stanici a resetuje přehrávač. |
+| `Ctrl+Win+S` | Stop | Úplně zastaví aktuální stanici a resetuje přehrávač. Pokud je v Nastavení zapnuto ukládání vyrovnávací paměti (viz [Ukládání vyrovnávací paměti při přepnutí stanice nebo zastavení](#ukládání-vyrovnávací-paměti-při-přepnutí-stanice-nebo-zastavení)), uloží se vyrovnávací paměť stanice nejprve do složky nahrávek. |
 | `Ctrl+Win+→` | Další oblíbená stanice | Přesune na další stanici v seznamu oblíbených. Na konci seznamu se vrátí na začátek. |
 | `Ctrl+Win+←` | Předchozí oblíbená stanice | Přesune na předchozí stanici v seznamu oblíbených. Přeskočí na konec, když je na začátku. |
 | `Ctrl+Win+F3` | Předchozí položka | Klávesa `F3` z prohlížeče stanic, dostupná i při zavřeném okně. Co dělá, závisí na tom, co se právě přehrává: **rádio** — předchozí stanice; **podcast** — předchozí epizoda; **audiokniha** — předchozí kniha; **jukebox** — předchozí skladba ve složce. Na začátku seznamu oznámí „Již na první …“. Pokud se nic nepřehrává, klávesa se beze změny předá dál. Viz [Přeskakování položek při zavřeném prohlížeči stanic](#přeskakování-položek-při-zavřeném-prohlížeči-stanic). |
@@ -88,6 +88,7 @@ Některé z těchto zkratek se překrývají se zkratkami, které používá sá
 | `Ctrl+Win+K` | Časový posun vpřed / posun vpřed v podcastu, audioknize a jukeboxu | Pro živé rádio: posune o 15 sekund vpřed v režimu časového posunu. Po dosažení živého vysílání se přehrávání automaticky vrátí na přímý přenos a tento příkaz nebude mít žádný efekt, dokud znovu nepřetočíte zpět. Pro epizodu podcastu, audioknihu nebo skladbu jukeboxu tento klíč posouvá vpřed v rámci souboru se stejným škálováním stisknutí/podržení jako `Ctrl+Win+J` výše (podržení = 5 sekund za opakování; 1 stisknutí = 12 sekund; 2 stisknutí = 1 minuta; 3+ stisknutí = 5 minut). Funguje bez ohledu na nastavení časového posunu. |
 | `Ctrl+Win+Alt+J` | Jemné přetočení zpět (1 sekunda) | Přetočí zpět přesně o 1 sekundu, pro drobné korekce. U podcastu, audioknihy nebo skladby v jukeboxu se posune o 1 sekundu zpět v souboru; u živého rádia se posune o 1 sekundu zpět ve vyrovnávací paměti časového posunu (vyrovnávací paměť časového posunu musí být zapnutá a první stisknutí vstoupí do režimu časového posunu jako `Ctrl+Win+J`). Viz [Jemné přetáčení (1 sekunda)](#jemné-přetáčení-1-sekunda). |
 | `Ctrl+Win+Alt+K` | Jemné přetočení vpřed (1 sekunda) | Přetočí vpřed přesně o 1 sekundu. U podcastu, audioknihy nebo skladby v jukeboxu se posune o 1 sekundu vpřed v souboru; u živého rádia se posune o 1 sekundu vpřed v režimu časového posunu. Viz [Jemné přetáčení (1 sekunda)](#jemné-přetáčení-1-sekunda). |
+| `Ctrl+Win+G` | Přejít na čas | U epizody podcastu, části audioknihy nebo skladby v jukeboxu otevře malé okno, kam zadáte cílový čas: hodiny:minuty:sekundy (`1:02:03`), minuty:sekundy (`23:45`) nebo jen sekundy (`90`). Pole obsahuje hned aktuální pozici, už označenou, takže ji stačí přepsat, a délka souboru se zobrazí, pokud je známa. Tlačítko **Přejít na začátek** skočí rovnou na začátek souboru. Přechod provedete klávesou `Enter`; NVDA oznámí nový uplynulý a zbývající čas. Čas, kterému nelze porozumět nebo který leží na konci souboru či za ním, okno vysvětlí a lze ho opravit bez nového psaní. U živého rádia není k dispozici. Viz [Přechod na zadaný čas](#přechod-na-zadaný-čas). |
 | `Ctrl+Win+T` | Přepnout vyrovnávací paměť časového posunu | Okamžitě zapne nebo vypne vyrovnávací paměť časového posunu, v souladu se zaškrtávacím políčkem v Nastavení. Vypnutí okamžitě vrátí zpět na živé vysílání a zastaví zachytávání na pozadí. Nemá vliv na přehrávání podcastů, audioknih nebo jukeboxu. |
 | *(nepřiřazeno)* | Vybrat výstupní zařízení | Otevře na vyžádání seznam dostupných hlavních výstupních zařízení. Seznam se zobrazí pouze v případě, že BASS rozpozná více než jedno fyzické výstupní zařízení. Přiřazení kombinace kláves pomocí NVDA Menu → Předvolby → Vstupní gesta → freeAudio. |
 | *(nepřiřazeno)* | Přepnout oznámení o ztlumení | Přepíná nastavení oznámení o ztlumení za chodu. Přiřazení kombinace kláves pomocí NVDA Menu → Předvolby → Vstupní gesta → freeAudio. |
@@ -517,6 +518,8 @@ NVDA oznámí, kdy nahrávání začne a kdy skončí. Pokud je NVDA restartová
 
 **Jak se nahrávání připojují:** Okamžité nahrávání, nahrávání skladby a nahrávání každé skladby otevírají vlastní připojení ke stanici místo kopírování toho, co posloucháte, takže okamžité nahrávání nebo nahrávání každé skladby pokračuje, i když přehrávání pozastavíte nebo přepnete na jinou stanici — pokračuje se stanicí, na které začalo. Zastavení přehrávání pomocí `Ctrl+Win+S` během nahrávání se nejprve zeptá na potvrzení, protože tím se ukončí i nahrávání. Daní za samostatné připojení je, že stanice, která každému novému připojení pustí krátkou reklamu, může tuto reklamu umístit na začátek souboru.
 
+**Zachování vyrovnávací paměti časového posunu:** kromě výše popsaných režimů nahrávání umí freeAudio uložit vyrovnávací paměť časového posunu stanice jako běžnou nahrávku, když přepnete na jinou stanici nebo zastavíte přehrávání. Ve výchozím stavu je to vypnuto — viz [Ukládání vyrovnávací paměti při přepnutí stanice nebo zastavení](#ukládání-vyrovnávací-paměti-při-přepnutí-stanice-nebo-zastavení).
+
 ## Časový posun (přetočení živého rádia)
 
 Časový posun umožňuje přetočit aktuálně poslouchanou stanici jako DVR nebo kazetový přehrávač — zastavte okamžik, vraťte se o několik minut zpět a dožeňte živé vysílání, kdy chcete. Přehrávání se přitom nemusí zastavit: přetočení zpět i dopředu probíhá okamžitě na stejném zvukovém streamu.
@@ -540,7 +543,7 @@ Zachytávání na pozadí běží celou dobu, kdy je aktivní časový posun, ta
 
 Vyrovnávací paměť se začne plnit, jakmile stanice začne hrát (pokud je funkce zapnuta), nebo v okamžiku, kdy funkci zapnete za poslechu stanice. Proto je přetočení možné teprve po skutečném zachycení několika sekund zvuku — pokud stisknete `Ctrl+Win+J` ihned po přepnutí stanic, NVDA vás upozorní, že ve vyrovnávací paměti zatím není dostatek zvuku. Stačí chvíli počkat a zkusit znovu.
 
-Přepnutí na jinou stanici vždy restartuje vyrovnávací paměť pro novou stanici; zvuk předchozí stanice je zahozen.
+Přepnutí na jinou stanici vždy restartuje vyrovnávací paměť pro novou stanici; zvuk předchozí stanice je zahozen. Pokud je zapnuto ukládání vyrovnávací paměti, zvuk předchozí stanice se nezahodí, ale zachová se — viz [Ukládání vyrovnávací paměti při přepnutí stanice nebo zastavení](#ukládání-vyrovnávací-paměti-při-přepnutí-stanice-nebo-zastavení).
 
 ### Podporované streamy
 
@@ -551,12 +554,26 @@ Přepnutí na jinou stanici vždy restartuje vyrovnávací paměť pro novou sta
 
 V ojedinělém případě, kdy playlist stanice vůbec nelze přečíst (například poškozený nebo nedostupný manifest `.m3u8`), NVDA sdělí, že přetočení pro danou stanici není k dispozici.
 
+### Ukládání vyrovnávací paměti při přepnutí stanice nebo zastavení
+
+Ve výchozím nastavení se vyrovnávací paměť po opuštění stanice smaže. Pokud chcete její obsah zachovat, zapněte v nabídce NVDA → Předvolby → Nastavení → freeAudio volbu **Při přepnutí stanice nebo zastavení uložit vyrovnávací paměť časového posunu do složky nahrávek**. Volba je **ve výchozím stavu vypnutá** a lze ji použít jen tehdy, když je zapnuta samotná vyrovnávací paměť časového posunu (jinak je zaškrtávací políčko zešedlé).
+
+Když je zapnutá:
+
+- Když přepnete na jinou stanici nebo zastavíte přehrávání pomocí `Ctrl+Win+S`, freeAudio uloží vyrovnávací paměť opouštěné stanice, místo aby ji smazalo. Za přepnutí se počítá i přechod z živé stanice na epizodu podcastu, audioknihu nebo skladbu v jukeboxu. Jakmile je soubor na místě, NVDA oznámí „Vyrovnávací paměť časového posunu uložena:“ a název souboru.
+- Soubor se uloží do složky nahrávek (ve výchozím stavu `Dokumenty\freeAudio Recordings\` nebo složka nastavená v Nastavení) a pojmenuje se jako okamžitá nahrávka: název stanice a datum a čas uložení. Pokud soubor se stejným názvem už existuje, přidá se číslo, například `(2)`.
+- Nastavení **Výstupní formát nahrávky** se uplatní stejně jako u okamžitých nahrávek: původní stream, extrahovaný zvuk nebo MP3. Převod probíhá na pozadí, takže přepnutí stanice se nikdy nezdrží.
+- Uloží se jen zvuk, který je ještě ve vyrovnávací paměti — nejvýše tolik, kolik určuje **Trvání vyrovnávací paměti časového posunu**, protože starší zvuk byl již zahozen.
+- Vyrovnávací paměť s méně než 10 sekundami zvuku se neukládá, aby rychlé projíždění stanic nezaplnilo složku nahrávek drobnými soubory.
+
+Vyrovnávací paměť se **neukládá**, když přehrávání skončí bez vašeho přičinění — například při trvalé ztrátě spojení se stanicí — ani když se NVDA zavře nebo restartuje. Neukládá se ani při pozastavení a obnovení či při opětovném připojení ke stejné stanici, protože vyrovnávací paměť v těchto případech pokračuje.
+
 ### Požadavky a omezení
 
 - **Vyžaduje backend BASS**, který freeAudio vždy používá pro přehrávání (viz [Přehrávání](#přehrávání)).
 - Délka vyrovnávací paměti se nastavuje volbou **Trvání vyrovnávací paměti časového posunu** — viz [Nastavení](#nastavení).
-- Vyrovnávací paměť je na každou stanici zvlášť: přepnutí stanic, zastavení přehrávání nebo restart NVDA ji vynuluje.
-- Přehrávání s časovým posunem používá vlastní místní soubor vyrovnávací paměti a nevytváří uloženou nahrávku — pokud chcete zvuk trvale uchovat, použijte zároveň Okamžité nahrávání (`Ctrl+Win+E`).
+- Vyrovnávací paměť je na každou stanici zvlášť: přepnutí stanic, zastavení přehrávání nebo restart NVDA ji vynuluje. Výjimkou je zapnuté ukládání vyrovnávací paměti (viz [Ukládání vyrovnávací paměti při přepnutí stanice nebo zastavení](#ukládání-vyrovnávací-paměti-při-přepnutí-stanice-nebo-zastavení)): pak se vyrovnávací paměť zachová při přepnutí stanice nebo zastavení, ne však při restartu NVDA.
+- Přehrávání s časovým posunem používá vlastní dočasný místní soubor vyrovnávací paměti. Ve výchozím stavu nevytváří uloženou nahrávku — zapněte ukládání vyrovnávací paměti (viz [Ukládání vyrovnávací paměti při přepnutí stanice nebo zastavení](#ukládání-vyrovnávací-paměti-při-přepnutí-stanice-nebo-zastavení)), aby se zachovala při přepnutí stanice nebo zastavení, nebo použijte Okamžité nahrávání (`Ctrl+Win+E`) a nahrávejte při poslechu.
 
 ## Časovač
 
@@ -693,6 +710,18 @@ U živé rádiové stanice se posunou o 1 sekundu ve vyrovnávací paměti časo
 **Transpozice (posun výšky tónu):** Nezávisle na rychlosti přehrávání můžete posunout výšku tónu epizody podcastu, audioknihy nebo skladby jukeboxu nahoru nebo dolů pomocí `Shift+Win+K` / `Shift+Win+J` — viz [Transpozice (posun výšky tónu)](#transpozice-posun-výšky-tónu).
 
 **Zvukový efekt při pokračování:** Kdykoli epizoda pokračuje z uložené pozice, freeAudio krátce přehraje na samostatném kanálu jemný zvukový efekt připomínající zavádění kazety, zatímco se posouvá zpět na vaše uložené místo, místo aby nechalo mezitím slyšitelně hrát vlastní zvuk epizody od 0:00. To je nezávislé na nastavení **Přechod při přepnutí stanice** - to nastavení ovlivňuje pouze přepínání mezi živými rozhlasovými stanicemi, nikoli pokračování podcastů nebo audioknih.
+
+### Přechod na zadaný čas
+
+Chcete-li skočit přímo na známou pozici místo posouvání po krocích, stiskněte **`Ctrl+Win+G`**, když je načtena epizoda podcastu, část audioknihy nebo skladba v jukeboxu. Otevře se malé okno **Přejít na čas** s předvyplněnou a označenou aktuální pozicí — stačí ji přepsat.
+
+- Zadejte čas jako hodiny:minuty:sekundy, minuty:sekundy nebo jen sekundy — například `1:02:03`, `23:45` nebo `90`. První číslo může být větší než 59, takže `90:00` znamená devadesát minut, což se hodí u dlouhých audioknih.
+- Je-li délka souboru známa, zobrazí se v okně. Pokud zadanému času nelze porozumět nebo leží na konci souboru či za ním, okno vysvětlí důvod a zůstane otevřené s vaším textem v poli, abyste ho mohli opravit.
+- Klávesou `Enter` přejdete, klávesou `Escape` okno zavřete bez posunu. NVDA poté oznámí uplynulý a zbývající čas, stejně jako po jakémkoli jiném přetočení.
+- Tlačítko **Přejít na začátek** skočí rovnou na začátek aktuálního souboru, bez zadávání času.
+- Přehrávání při otevřeném okně pokračuje. Skok míří přesně na zadaný čas, ať se přehrávání mezitím posunulo kamkoli.
+- Na rozdíl od kláves pro přetáčení `Ctrl+Win+G` nikdy nepřejde na předchozí nebo další část audioknihy či skladbu v jukeboxu — vždy zůstane v aktuálním souboru. Nová pozice se pro obnovení přehrávání zapamatuje jako po každém přetočení.
+- U živého rádia nebo když nic nehraje, NVDA oznámí, že přechod na čas je dostupný jen pro podcasty, audioknihy a soubory v jukeboxu.
 
 ### Zvukový profil podcastu
 
@@ -891,6 +920,7 @@ Každá skladba přehraná z jukeboxu dostane plné zacházení místního médi
 - **Pokračování:** freeAudio si pamatuje vaši pozici v každé skladbě, ukládá ji při pozastavení a pravidelně během přehrávání, a při dalším přehrání z ní pokračuje — dokonce i po restartu NVDA.
 - **Automatická další skladba:** Když skončí skladba přehrávaná jako součást složky, další skladba v této složce se spustí sama, ať je prohlížeč stanic otevřený, nebo zavřený, a dělá to i po přeskočení skladeb pomocí `F3` / `F4` nebo `Ctrl+Win+F3` / `Ctrl+Win+F4`. Když skončí poslední skladba, uložená pozice složky se vymaže a příště začne znovu od první skladby. Ruční stisknutí „další“ na poslední skladbě ji nevymaže.
 - **Odstupňované posouvání:** `Ctrl+Win+J` / `Ctrl+Win+K` posouvají v rámci skladby se stejným škálováním stisknutí/podržení jako podcasty a audioknihy — podržení na 5 sekund za opakování, jedno stisknutí na 12 sekund, dvě stisknutí na 1 minutu, tři nebo více stisknutí na 5 minut. `Ctrl+Win+Alt+J` / `Ctrl+Win+Alt+K` přetáčejí přesně o 1 sekundu — viz [Jemné přetáčení (1 sekunda)](#jemné-přetáčení-1-sekunda).
+- **Přechod na čas:** `Ctrl+Win+G` se zeptá na čas (hodiny:minuty:sekundy, minuty:sekundy nebo sekundy) a skočí přímo na něj v aktuální skladbě — viz [Přechod na zadaný čas](#přechod-na-zadaný-čas).
 - **Rychlost přehrávání:** `Ctrl+Win+Shift+J` / `Ctrl+Win+Shift+K` upravují rychlost v krocích po 0,1× od 0,5× do 2,0×, se zachováním výšky tónu.
 - **Transpozice:** `Shift+Win+J` / `Shift+Win+K` mění výšku tónu bez změny rychlosti — viz [Transpozice (posun výšky tónu)](#transpozice-posun-výšky-tónu).
 
@@ -1080,6 +1110,7 @@ Následující možnosti lze konfigurovat v nabídce NVDA → Předvolby → Nas
 | Zobrazovat zprávy freeAudio na brailleském řádku | Je-li povoleno, freeAudio také odesílá svá oznámení přímo na braillský displej. To je užitečné pro názvy skladeb, změny stanic, stav přehrávání a změny hlasitosti. Ve výchozím nastavení vypnuto. |
 | Zapnout vyrovnávací paměť časového posunu (přetočení živého rádia) | Zapíná nebo vypíná ovládací prvky přetáčení (`Ctrl+Win+J`/`Ctrl+Win+K`) a zvětšuje záznam na pozadí z přibližně 45 sekund až na hodnotu **Trvání vyrovnávací paměti časového posunu**. Malý záznam právě přehrávané stanice na pozadí běží vždy, i když je tato volba vypnutá — viz poznámka v části **Časový posun (přetočení živého rádia)** výše. Lze ji také okamžitě přepnout pomocí `Ctrl+Win+T`. Ve výchozím nastavení je vypnuto — úplné podrobnosti viz část **Časový posun (přetočení živého rádia)** výše. Nemá vliv na podcasty a audioknihy. |
 | Trvání vyrovnávací paměti časového posunu | Nastavuje maximální délku vyrovnávací paměti pro přetáčení. Možnosti se pohybují od 10 minut do 5 hodin. Delší vyrovnávací paměti spotřebovávají více dočasného místa na disku. |
+| Při přepnutí stanice nebo zastavení uložit vyrovnávací paměť časového posunu do složky nahrávek | Při zapnuté vyrovnávací paměti časového posunu uloží vyrovnávací paměť opouštěné stanice do složky nahrávek místo jejího smazání; soubor se pojmenuje jako okamžitá nahrávka a uplatní se **Výstupní formát nahrávky**. Platí při přepnutí stanice a při zastavení pomocí `Ctrl+Win+S` a je dostupné jen při zapnuté vyrovnávací paměti časového posunu. Vyrovnávací paměti kratší než 10 sekund se neukládají. Ve výchozím stavu vypnuto — viz [Ukládání vyrovnávací paměti při přepnutí stanice nebo zastavení](#ukládání-vyrovnávací-paměti-při-přepnutí-stanice-nebo-zastavení). |
 | Uložení oblíbených skladeb do textového souboru | Pokud je tato funkce povolena, informace o skladbě zkopírované do schránky trojím stisknutím kláves `Ctrl+Win+I` se také připojí do souboru `Dokumenty\freeAudio Recordings\likedSongs.txt`. Pokud nejsou k dispozici žádná metadata ICY, uloží se výsledek rozpoznání Shazam do stejného souboru. Ve výchozím nastavení vypnuto. |
 | Při stisknutí klávesové zkratky Ctrl+Win+P bez aktivního přehrávání | Určuje, co se stane, když je tato klávesová zkratka stisknuta a nic se nepřehrává: spustí poslední stanici nebo otevře seznam oblíbených. |
 | Při dvojím stisknutí klávesové zkratky Ctrl+Win+P | Určuje, co se stane, když je tato klávesová zkratka stisknuta dvakrát za sebou: nic nedělat, otevřít seznam oblíbených položek, otevřít kartu nahrávání nebo otevřít kartu časovače. Pokud je vybrána možnost "nedělat nic", první stisknutí reaguje okamžitě bez zpoždění. |

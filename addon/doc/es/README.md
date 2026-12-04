@@ -10,7 +10,7 @@ freeAudio es un complemento completo para el lector de pantalla NVDA que incluye
 - **Jukebox Local** — Busca archivos de audio almacenados en cualquier unidad conectada por nombre de archivo, o cree una biblioteca personal de archivos y carpetas, y reprodúzcalos con las mismas herramientas de reanudación, búsqueda, velocidad y tono que utilizan los podcasts y audiolibros — consulta la sección [Jukebox Local](#local-jukebox).
 - **Marcadores** — Coloca un marcador en la posición actual de cualquier parte de un audiolibro, episodio de un podcast o pista del jukebox, luego, puedes volver a él más tarde. Un marcador puede contener una nota de texto o una nota de voz grabada que se reproduce cuando la reproducción llega a él, y se pueden usar dos marcadores para repetir la sección entre ellos o guardarlo como un fragmento de audio — consulta  la sección [Marcadores](#bookmarks).
 - **Grabación** — Graba al instante lo que se está reproduciendo, graba una sola canción desde el principio hasta el final, graba todas las canciones de una emisora ​​en su propio archivo hasta que lo detengas, o programa grabaciones únicas y recurrentes — todo ello sin interrumpir la reproducción — consulta la sección [Grabación](#recording).
-- **Desplazamiento temporal (rebobinar radio en directo)** — Pausa y rebobina una emisora en directo como si fuera un grabador de vídeo digital, y luego vuelve a verla en directo cuando quieras — consulta la sección [Desplazamiento temporal (rebobinar radio en directo)](#time-shift-rewind-live-radio).
+- **Desplazamiento temporal (rebobinar radio en directo)** — Pausa y rebobina una emisora en directo como si fuera un grabador de vídeo digital, vuelve al directo cuando quieras y, si lo deseas, conserva el búfer como una grabación al cambiar de emisora o detener la reproducción — consulta la sección [Desplazamiento temporal (rebobinar radio en directo)](#time-shift-rewind-live-radio).
 - **Reconocimiento de música y canciones favoritas** — Identifica pistas sin metadatos mediante el reconocimiento basado en Shazam, guarda las canciones favoritas en un archivo de texto y busca sus letras — consulta las secciones [Reconocimiento de Música](#music-recognition) y [Canciones favoritas](#liked-songs).
 - **Perfiles de audio y efectos** — Guarda por separado los ajustes de volumen, de los efectos, de los ecualizadores y  de la velocidad de reproducción por estación, por podcast, por audiolibro o por pista del jukebox, y aplica efectos en tiempo real (Coro, Reverberación, EQ boosts, y más) a través del BASS backend — consulta la sección [Perfil de Audio de la Estación](#station-audio-profile).
 - **Transposición (cambio de tono)** — Modifica el tono de podcasts, audiolibros y pistas del jukebox hacia arriba o hacia abajo sin cambiar su velocidad, utilizando el componente `bass_fx` incluido — consulta la sección [Transposición (Cambio de Tono)](#transpose-pitch-shift).
@@ -64,7 +64,7 @@ Algunos de estos atajos coinciden con los que usa Windows. Si prefieres conserva
 | `Ctrl+Win+L` | Abrir la pestaña Audiolibros | Abre el navegador de estaciones (si está cerrado) o lo trae al primer plano y cambia directamente a la pestaña **Audiolibros**. |
 | `Ctrl+Win+U` | Abrir la pestaña Jukebox | Abre el navegador de estaciones (si está cerrado) o lo trae al primer plano y cambia directamente a la pestaña **Jukebox**, enfocado en el cuadro de búsqueda de dispositivos. |
 | `Ctrl+Win+P` | Pausar / reanudar | Pausa la estación actual si se está reproduciendo; se reanuda cuando está en pausa. Si no se reproduce nada, inicia la última estación o abre la lista de favoritos según su configuración. Al pulsar dos veces en sucesión rápida, irás directamente a la pestaña que elijas. Pulsar tres veces puede activar una acción separada dependiendo de su configuración. |
-| `Ctrl+Win+S` | Detener | Detiene completamente la estación actual y reinicia el reproductor. |
+| `Ctrl+Win+S` | Detener | Detiene completamente la estación actual y reinicia el reproductor. Si en Ajustes está activada la opción de [guardar el búfer de desplazamiento temporal](#saving-the-buffer-when-you-switch-station-or-stop), el búfer de la estación se guarda primero en la carpeta de grabaciones. |
 | `Ctrl+Win+→` | Siguiente favorito | Salta  a la siguiente estación en la lista de favoritos. Vuelve al principio y al final de la lista. |
 | `Ctrl+Win+←` | Favorito anterior | Salta a la estación anterior en la lista de favoritos. Salta al final cuando está al principio. |
 | `Ctrl+Win+F3` | Elemento anterior | La tecla del Navegador de estaciones `F3`, disponible con la ventana cerrada. Lo que hace depende de lo que se esté reproduciendo: **radio** — estación anterior; **podcast** — episodio anterior; **audiolibro** — libro anterior; **jukebox** — pista anterior en la carpeta. Anuncia "Ya en el primer …" al inicio de una lista. Si no se está reproduciendo nada, la tecla se pasa sin cambios. Consulta la sección [Saltar Elementos Con El Navegador De Estaciones Cerrado](#skipping-items-with-the-station-browser-closed). |
@@ -88,6 +88,7 @@ Algunos de estos atajos coinciden con los que usa Windows. Si prefieres conserva
 | `Ctrl+Win+K` | Avance rápido del desplazamiento temporal / podcast, audiolibro & jukebox buscar hacia adelante | Para la radio en directo: avanza 15 segundos mientras se está en modo de desplazamiento temporal. Una vez alcanzado el borde del directo, la reproducción vuelve automáticamente al directo y este comando no tiene efecto hasta que se retroceda de nuevo. Para un podcast, un audiolibro o una pista del jukebox, esta tecla avanza en el archivo usando la misma escala de pulsación prolongada que `Ctrl+Win+J` (mantener pulsado = 5 segundos por repetición; 1 pulsación = 12 segundos; 2 pulsaciones = 1 minuto; 3 o más pulsaciones = 5 minutos). Funciona independientemente de la configuración de desplazamiento temporal. |
 | `Ctrl+Win+Alt+J` | Retroceso paso a paso (1 segundo) | Retrocede exactamente 1 segundo para pequeñas correcciones. En un podcast, audiolibro o pista del jukebox realiza una búsqueda hacia atrás de 1 segundo en el archivo; en la radio en directo se desplaza 1 segundo hacia atrás en el búfer de desplazamiento temporal (el búfer de desplazamiento temporal debe estar habilitado y la primera pulsación entra en el modo de desplazamiento temporal como `Ctrl+Win+J`). Consulta la sección [Búsqueda Precisa (1 Segundo)](#fine-seeking-1-second). |
 | `Ctrl+Win+Alt+K` | Avance paso a paso (1 segundo) | Avanza exactamente 1 segundo. En un podcast, audiolibro o pista de jukebox realiza una búsqueda hacia adelante de 1 segundo en el archivo; en la radio en directo avanza 1 segundo mientra está en desplazamiento temporal. Consulta la sección [Búsqueda Precisa (1 Segundo)](#fine-seeking-1-second). |
+| `Ctrl+Win+G` | Ir al tiempo | En un episodio de podcast, una parte de audiolibro o una pista de jukebox, abre un pequeño cuadro de diálogo donde se escribe el tiempo al que saltar: horas:minutos:segundos (`1:02:03`), minutos:segundos (`23:45`) o simplemente segundos (`90`). El campo empieza con la posición actual y se muestra la duración del archivo cuando se conoce. Pulsa `Intro` para saltar; NVDA anuncia el nuevo tiempo transcurrido y restante. Un tiempo que no se entiende, o que coincide con el final del archivo o lo supera, se explica en el cuadro de diálogo y se puede corregir sin volver a escribir. No disponible para la radio en directo. Consulta la sección [Ir al tiempo](#go-to-time). |
 | `Ctrl+Win+T` | Alternar búfer de desplazamiento temporal | Habilita o deshabilita el búfer de desplazamiento temporal al instante, reflejando la casilla de Ajustes. Al deshabilitarlo, vuelve inmediatamente al directo si estaba en modo de desplazamiento temporal y detiene la captura en segundo plano. No afecta a la reproducción de podcasts, audiolibros ni jukebox.  |
 | *(no asignado)* | Seleccionar dispositivo de salida | Abre una lista bajo demanda de los principales dispositivos de salida disponibles. La lista se muestra solo cuando el BASS detecta más de un dispositivo de salida físico. Asignar una combinación de teclas a través del Menú NVDA → Preferencias → Gestos de Entrada → freeAudio. |
 | *((no asignado)* | Alternar notificaciones silenciosas | Alternar la configuración de Silenciar notificaciones sobre la marcha. Asignar una combinación de teclas a través del Menú NVDA → Preferencias → Gestos de Entrada → freeAudio. |
@@ -243,11 +244,73 @@ Los favoritos se pueden jugar con `Ctrl+Win+→` y `Ctrl+Win+←`; estos atajos 
 
 Para eliminar una emisora de la lista de favoritos, selecciónela y pulse el botón **Eliminar estación** o la tecla `Suprimir`. Después de la eliminación, el foco y la selección pasan automáticamente a la siguiente estación de la lista. Si la estación eliminada fue la última, el foco se mueve a la estación anterior. Si la lista queda vacía, el foco se mueve al botón Reproducir.
 
+### Categorías de Favoritos
+
+**Todo** es la lista maestra permanente de Favoritos. Los nuevos favoritos se añaden
+solo a Todo. Use la lista **Categoría** y su menú contextual (tecla Menú/Aplicaciones,
+**Mayús+F10** o clic derecho) para Nueva, Cambiar nombre, Eliminar, Mover categoría hacia arriba y
+Mover categoría hacia abajo. Estas acciones no tienen botones independientes. Eliminar una categoría nunca
+elimina sus estaciones. Una estación puede pertenecer a varias categorías; cada categoría
+conserva su propio orden. Las etiquetas de Grupo existentes siguen siendo independientes y no se convierten.
+
+Con el foco en la lista de categorías, pulse **coma** para seleccionar una categoría personalizada,
+use las flechas para elegir su nueva posición y pulse **coma** otra vez para
+soltarla en esa posición. La categoría y el cursor de estaciones que recuerda
+permanecen activos mientras se elige el destino. Escape, salir de la lista o soltarla
+en la misma posición cancela el movimiento. Todo está fija en primer lugar y no se puede seleccionar
+ni usar como destino. El orden se guarda de inmediato; la pertenencia a categorías
+y el cursor de estaciones de cada categoría no cambian.
+
+En la lista de estaciones, marque estaciones con **`.`** y luego pulse **Ctrl+C**. Seleccione una categoría
+personalizada, vuelva a su lista de estaciones y pulse **Ctrl+V**. Estas operaciones copian
+referencias, no registros de estaciones; los duplicados se omiten. Sin marcas, Ctrl+C
+copia la estación con el foco. El menú contextual de la lista de estaciones de Favoritos ofrece
+las mismas acciones Copiar/Pegar, incluido Pegar en una categoría personalizada vacía.
+Estas acciones no tienen botones independientes.
+El búfer de copia interno sobrevive al ocultar la ventana, pero no a un reinicio de NVDA.
+Siguen disponibles las funciones existentes: Izquierda/Derecha para reproducir, Espacio, Intro, marcado de rango y reordenación
+con coma (tomar/soltar). En la lista de estaciones, la coma reordena solo la categoría actual.
+Suprimir en una categoría personalizada quita la pertenencia tras confirmación; Suprimir en
+Todo elimina el favorito y quita sus pertenencias a categorías tras confirmación.
+
+**Ctrl+Win+AvPág / RePág** recorre las categorías, incluida Todo. Dentro de la página
+Favoritos activa, esto actualiza la lista y restaura su cursor sin reproducir.
+Fuera de ella, empieza a reproducirse la primera estación; una categoría vacía deja la reproducción
+sin cambios. Estos atajos solo anuncian el nombre de la categoría. Al explorar directamente
+la lista de categorías se muestra su nombre y su número de estaciones. **Ctrl+Win+Izquierda/Derecha**
+navega después dentro de la categoría seleccionada. La navegación de reproducción sincroniza la
+selección de Favoritos sin mover el foco del teclado; se borra un filtro que oculte esa estación.
+El cuadro de diálogo de guardado de perfil identifica la estación de destino seleccionada.
+
+Tras quitar una estación de una categoría personalizada, el foco permanece en la lista de estaciones y se selecciona la
+siguiente estación que sigue en la categoría, o la anterior si no hay siguiente. La eliminación
+múltiple y los filtros conservan un ancla de cursor superviviente. Si la categoría queda vacía, el foco pasa a
+Reproducir, igual que en Todo.
+
+En la primera entrada normal a la lista de cada categoría por ventana reutilizada, la lectura nativa de NVDA
+de la lista/estación se ejecuta antes de la breve ayuda de teclado. La navegación ordinaria,
+las actualizaciones y los regresos repetidos no repiten la ayuda. Pulse **Flecha arriba** sin
+modificadores en la primera estación para solicitarla de nuevo sin mover la selección.
+Flecha arriba en otro lugar conserva el comportamiento nativo. La ayuda de Todo omite Pegar, que no está disponible
+allí. La ayuda usa mensajes de NVDA de prioridad normal después del manejo nativo del foco del elemento,
+sin retrasos de temporización fijos ni sustituir el anuncio de la estación.
+
+La última categoría, cada cursor y los órdenes de categorías y miembros se guardan en
+`favoriteCategories.json`, junto a `freeAudio_favorites.json`. Restaurarlos no
+inicia la reproducción. El archivo original de favoritos sigue siendo compatible con versiones anteriores.
+Las categorías hacen referencia a UUID, con un hash de URL para las estaciones antiguas sin UUID;
+cambiar la URL de una estación antigua así puede obligar a volver a añadir sus pertenencias. Los UUID deben
+identificar las estaciones de forma única, como en la arquitectura de favoritos existente.
+Las referencias que faltan o se eliminaron se depuran. Los metadatos de categoría no válidos vuelven a
+Todo y se respaldan antes de la primera escritura de reemplazo. Haga una copia de seguridad de **ambos** archivos:
+las exportaciones JSON/M3U existentes siguen exportando Todo sin metadatos de categoría. Las versiones
+anteriores del complemento ignoran las categorías. Los nombres de categoría del usuario no se traducen.
+
 ### Marcado y Eliminación de Varios Elementos
 
 En las lista de Favoritos, de Canciones favoritas, de la biblioteca de Audiolibros y de la del Jukebox permiten seleccionar varios elementos y eliminarlos juntos en un solo paso:
 
-- Pulsa el **`.`** (punto) sobre un elemento resaltado para marcarlo o desmarcarlo. NVDA anuncia el cambio y la fila del elemento marcado se etiqueta como "(marcado)" para que su estado permanezca visible mientras sigues desplazándote por la lista.
+- Pulsa el **`.`** (punto) sobre un elemento resaltado para marcarlo o desmarcarlo. Para las estaciones favoritas, NVDA usa una sola vez el mensaje ya traducido "Marcado: …" o "Sin marcar: …", sin un recuento de selección añadido ni una segunda lectura sintética de la fila. La fila de un elemento marcado se etiqueta como "(marcado)" para que su estado permanezca visible mientras sigues desplazándote por la lista.
 - Pulsa **`Shift+Inicio`** para marcar o desmarcar cada elemento desde el elemento actual hasta el primero de la lista, o **`Shift+Fin`** para hacer lo mismo hasta el último elemento. Que el rango esté marcado o no lo está depende del estado del elemento actual, por lo que todo el rango siempre se mueve de la misma manera en una sola acción. A continuación, el foco se desplaza al extremo opuesto del rango y NVDA anuncia cuántos elementos han cambiado.
 - Pulsa **`Suprimir`** para eliminar todos los elementos marcados a la vez. Si no hay nada marcado, `Suprimir` seguirá eliminando solo el elemento seleccionado, como antes.
 - El menú contextual accesible haciendo clic derecho (Tecla Aplicaciones / `Shift+F10`) de cada lista incluye un comando **Eliminar seleccionado**, habilitado solo cuando al menos un elemento está marcado, que hace lo mismo.
@@ -310,25 +373,51 @@ Dos botones adicionales están disponibles en este cuadro de diálogo:
 
 ### Perfil de Audio de la Estación
 
-La pestaña Favoritos incluye dos botones para administrar los ajustes de audio por estación:
+**Guardar perfil de audio para esta estación** identifica la estación de destino seleccionada
+y ofrece seis opciones que se combinan de forma independiente:
 
-**Guardar perfil de audio para esta estación** — guarda el nivel de volumen actual y los efectos activos (coro, EQ, etc.), y valores de ganancia de EQ como un perfil vinculado a esa estación específica. Cada vez que esa estación comienza a reproducirse, sus ajustes de volumen, efectos y ganancia guardadas se aplican automáticamente, anulando los valores predeterminados globales.
+| Opción | Ajustes actualizados |
+| --- | --- |
+| Solo volumen | Volumen de reproducción |
+| Solo efectos | Efectos activos y sus parámetros de realce |
+| Volumen y efectos | Ambos anteriores |
+| Solo ecualizador | Ecualizador gráfico activado/desactivado y las once ganancias de banda |
+| Volumen y ecualizador | Volumen y ecualizador gráfico |
+| Volumen, ecualizador y efectos | Los tres grupos |
 
-**Borrar perfil de audio** — elimina el perfil de audio guardado de la estación seleccionada. Después de borrar, la estación vuelve a los ajustes globales de volumen,  efectos y ganancia de EQ. Este botón solo está activo cuando la estación seleccionada ya tiene un perfil guardado.
+Los grupos no seleccionados y los campos antiguos desconocidos se conservan. Al cambiar de estación,
+los grupos que faltan usan la configuración global en lugar de los valores
+de la estación anterior. Aplicar un perfil actualiza el reproductor y los valores mostrados sin
+escribir esos valores en la configuración global. Una estación tiene un único perfil compartido
+por Todo y por todas las categorías personalizadas. Otros medios conservan sus opciones de velocidad/transposición.
 
-Los dos botones están ubicados debajo de la lista de favoritos y solo se activan cuando se selecciona una estación de la lista.
+Los campos antiguos `volume`, `fx` y `eq_gains` se siguen cargando sin migración destructiva.
+Los antiguos `eq_gains` son parámetros de los efectos Bass/Treble/Vocal Boost, **no** las once
+bandas gráficas; permanecen en Efectos. El nuevo `graphic_eq` almacena `enabled` y once
+`gains` ordenadas. Un perfil antiguo sin él usa el ecualizador gráfico global. Las versiones
+anteriores del complemento sin ecualizador gráfico por estación ignoran el campo pero conservan los campos originales del perfil. Los lectores de perfiles de diez bandas no entienden los perfiles de once ganancias y recurren al ecualizador global. Haga una copia de seguridad de los perfiles de estación antes de sobrescribirlos si puede volver a una versión anterior. Los perfiles existentes de nueve y diez ganancias se cargan con las nuevas bandas planas, sin reescribir los datos guardados.
 
-## Ecualizador de Diez Bandas
+Los controles manuales del ecualizador actualizan los valores globales predeterminados correspondientes como antes,
+conservando las demás bandas de la estación que se muestran actualmente. El botón
+Guardar de la página del ecualizador almacena toda la curva mostrada como configuración global, no como
+perfil de estación. Guardar perfil de audio captura los ajustes actuales del reproductor.
+**Borrar perfil de audio** elimina todo el perfil de la estación; la siguiente reproducción
+usa los valores globales predeterminados. No se introduce ningún comando para borrar un solo grupo.
+Ambos botones de perfil requieren una estación favorita seleccionada.
 
-La pestaña **Ecualizador ** es la última pestaña en el Navegador de estaciones. Usa **Ecualizador activado/desactivado** para activarlo o desactivarlo. Desactivarlo conserva la configuración de tus bandas.
+Si no se puede cargar el archivo principal de favoritos, se conservan las referencias de categorías y el archivo queda protegido contra escritura durante esa sesión. Compruebe el registro de NVDA, restaure o repare el archivo y reinicie NVDA antes de volver a guardar favoritos. Se aceptan archivos de favoritos UTF-8 con BOM.
 
-Los diez controles deslizantes controlan **62, 125, 250, 500, 1000, 2000, 4000, 8000, 12000 y 16000 Hz**, desde **−20 hasta +20 dB** en pasos de 1 dB. Usa Tab y Shift+Tab para llegar a un control deslizante, y luego las teclas de flecha para ajustarlo. NVDA anuncia la frecuencia y el valor con signo en dB. Los cambios surten efecto durante la reproducción.
+## Ecualizador de Once Bandas
 
-**Restablecer** ajusta las diez bandas a 0 dB. **Guardar** escribe la configuración en la configuración de NVDA y anuncia el éxito o un error al guardar. La configuración se restaura cuando se inicia NVDA. El ecualizador se aplica de forma global en todas las estaciones y otros medios. Las configuraciones existentes de nueve bandas conservan sus valores originales, incluida la banda de 16000 Hz. La nueva banda de 12000 Hz comienza en 0 dB.
+La pestaña **Ecualizador** es la última pestaña en el Navegador de estaciones. Usa **Ecualizador activado/desactivado** para activarlo o desactivarlo. Desactivarlo conserva la configuración de tus bandas.
 
-Con todas las bandas en 0 dB, el ecualizador conserva el volumen original. Cada control deslizante ajusta su filtro de pico sin cambiar el volumen general automáticamente. Los realces grandes pueden producir saturación. Reduce las ganancias de las bandas si escuchas distorsión.
+Los once controles deslizantes controlan **32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 12000 y 16000 Hz**, desde **−20 hasta +20 dB** en pasos de 1 dB. Usa Tab y Shift+Tab para llegar a un control deslizante, y luego las teclas de flecha para ajustarlo. NVDA anuncia la frecuencia cuando una banda recibe el foco, incluida la navegación con Tab. Los ajustes con las flechas anuncian solo el valor con signo en dB mediante el control deslizante accesible nativo, sin un segundo mensaje en cola. Los cambios surten efecto durante la reproducción.
 
-Para activar/desactivar el ecualizador mientras el navegador está cerrado, asigna un gesto a **Activar/desactivar Ecualizador** en Menú NVDA → Preferencias → Gestos de Entrada → **freeAudio**. Esta orden no tiene un gesto predeterminado. Los efectos existentes Bass, Treble y Vocal Boost siguen disponibles junto con el ecualizador de diez bandas.
+**Restablecer** ajusta las once bandas a 0 dB. **Guardar** escribe la configuración en la configuración de NVDA y anuncia el éxito o un error al guardar. La configuración se restaura cuando se inicia NVDA. El ecualizador proporciona valores globales predeterminados para todas las estaciones y otros medios; un elemento con un perfil de ecualizador gráfico guardado anula esos valores predeterminados. Editar o activar/desactivar la curva de una estación cargada conserva sus otras bandas. **Guardar** almacena explícitamente la curva mostrada actualmente como valor global predeterminado. Los ajustes de ganancia existentes conservan la posición de sus bandas, incluida la de 16000 Hz. La antigua ganancia de 62 Hz ahora controla 64 Hz. La nueva banda de 32 Hz comienza en 0 dB; los ajustes antiguos de nueve bandas también reciben una banda de 12000 Hz plana.
+
+Con todas las bandas en 0 dB, el ecualizador conserva el volumen original. Cada control deslizante ajusta su filtro de pico sin cambiar el volumen general automáticamente. Los flujos de reproducción y las funciones de retorno DSP usan coma flotante de 32 bits, conservando los valores del ecualizador por encima de la escala completa hasta la mezcla final del volumen del canal. Por ello, un volumen de reproducción más bajo evita saturaciones PCM16 internas evitables; los realces suficientemente grandes aún pueden sobrecargar la salida final. No hay preamplificación fija, normalización automática ni un nuevo limitador. Raro conserva su transferencia original en el dominio PCM16 mediante una conversión explícita de búfer de coma flotante.
+
+Para activar/desactivar el ecualizador mientras el navegador está cerrado, asigna un gesto a **Activar/desactivar Ecualizador** en Menú NVDA → Preferencias → Gestos de Entrada → **freeAudio**. Esta orden no tiene un gesto predeterminado. Los efectos existentes Bass, Treble y Vocal Boost siguen disponibles junto con el ecualizador de once bandas.
 
 ## Efecto Raro
 
@@ -429,6 +518,8 @@ NVDA anuncia cuándo comienza y cuándo termina una grabación. Si NVDA se reini
 
 **Cómo se conectan las grabaciones:** Las grabaciones instantáneas, de canciones y de todas las canciones establecen su propia conexión con la emisora en lugar de copiar lo que estás escuchando. Por lo tanto, una grabación instantánea o de todas las canciones continúa cuando pausas la reproducción o cambias de emisora; sigue reproduciéndose con la emisora en la que comenzó. Si detienes la reproducción con `Ctrl+Win+S` mientras se está grabando, te pedirá confirmación, ya que también finaliza la grabación. La desventaja de una conexión independiente es que una emisora que emite un breve anuncio publicitario para cada nueva conexión puede colocar ese anuncio publicitario al principio del archivo.
 
+**Conservar el búfer de desplazamiento temporal:** además de los modos de grabación anteriores, freeAudio puede guardar el búfer de desplazamiento temporal de una emisora como una grabación normal cuando cambias a otra emisora o detienes la reproducción. Está desactivado de forma predeterminada — consulta la sección [Guardar el Búfer al Cambiar de Emisora o Detener](#saving-the-buffer-when-you-switch-station-or-stop).
+
 ## Desplazamiento temporal (rebobinar radio en directo)
 
 El desplazamiento temporal permite rebobinar la emisora que estás escuchando, como un DVR o una cinta de casete: pausa el momento, retrocede unos minutos y vuelve al directo cuando quieras. La reproducción no tiene que detenerse: rebobinar y avanzar ocurren al instante en el mismo flujo de audio.
@@ -452,7 +543,7 @@ La captura en segundo plano sigue funcionando todo el tiempo que se está en mod
 
 El búfer empieza a llenarse tan pronto como una emisora comienza a reproducirse (una vez habilitada la función), o en el momento en que habilitas la función mientras ya escuchas una emisora. Por ello, el retroceso solo es posible una vez que se hayan capturado realmente unos segundos de audio. Si pulsas `Ctrl+Win+J` inmediatamente después de cambiar de emisora, NVDA te avisará de que todavía no hay suficiente audio en el búfer. Espera unos segundos e inténtalo de nuevo.
 
-Cambiar a una emisora diferente siempre reinicia el búfer para la nueva emisora; el audio almacenado de la emisora anterior se descarta.
+Cambiar a una emisora diferente siempre reinicia el búfer para la nueva emisora; el audio almacenado de la emisora anterior se descarta, a menos que hayas activado [guardar el búfer](#saving-the-buffer-when-you-switch-station-or-stop).
 
 ### Flujos compatibles
 
@@ -463,12 +554,26 @@ El desplazamiento temporal funciona con la misma gama de flujos que freeAudio ya
 
 En el raro caso de que la lista de reproducción de una emisora no pueda leerse en absoluto (por ejemplo, un manifiesto `.m3u8` roto o inalcanzable), NVDA te indicará que el retroceso no está disponible para esa emisora concreta.
 
+### Guardar el Búfer al Cambiar de Emisora o Detener
+
+De forma predeterminada, el búfer se elimina al abandonar una emisora. Si prefieres conservar su contenido, activa **Guardar el búfer de desplazamiento temporal en la carpeta de grabaciones al cambiar de estación o detener** en Menú NVDA → Preferencias → Opciones → freeAudio. La opción está **desactivada de forma predeterminada** y solo se puede usar mientras el propio búfer de desplazamiento temporal está habilitado (en caso contrario la casilla aparece atenuada).
+
+Cuando está activada:
+
+- Siempre que cambies a otra emisora, o detengas la reproducción con `Ctrl+Win+S`, freeAudio guarda el búfer de la emisora que abandonas en lugar de eliminarlo. Pasar de una emisora en directo a un episodio de podcast, un audiolibro o una pista de jukebox también cuenta como un cambio. Cuando el archivo está listo, NVDA anuncia "Búfer de desplazamiento temporal guardado:" seguido de su nombre.
+- El archivo va a tu carpeta de grabaciones (`Documentos\freeAudio Recordings\` de forma predeterminada, o la carpeta establecida en Ajustes) y se nombra como una grabación instantánea: el nombre de la emisora y la fecha y hora en que se guardó. Si ya existe un archivo con ese nombre, se añade un número, por ejemplo `(2)`.
+- El ajuste **Formato de salida de grabación** se aplica exactamente igual que a las grabaciones instantáneas: el flujo original, el audio extraído o MP3. La conversión se realiza en segundo plano, por lo que cambiar de emisora nunca se retrasa.
+- Solo se guarda el audio que aún está en el búfer — como máximo la duración establecida en **Duración del búfer de desplazamiento temporal**, porque el audio más antiguo ya se ha descartado.
+- Un búfer con menos de 10 segundos de audio no se guarda, de modo que pasar rápidamente por las emisoras no llena tu carpeta de grabaciones de archivos diminutos.
+
+El búfer **no** se guarda cuando la reproducción termina sin que lo hayas pedido — por ejemplo, cuando se pierde definitivamente la conexión con la emisora — ni cuando NVDA se cierra o se reinicia. Pausar y reanudar, o reconectar con la misma emisora, tampoco lo guardan, porque en esos casos el búfer continúa.
+
 ### Requisitos y limitaciones
 
 - **Requiere el BASS backend**, que freeAudio siempre utiliza para la reproducción (consulta la sección [Reproducción](#playback)).
 - La longitud del búfer se establece  en el ajuste **Duración del búfer de desplazamiento temporal** — consulta la sección [Opciones](#settings).
-- El búfer es por emisora: cambiar de emisora, detener la reproducción o reiniciar NVDA lo borra y empieza de nuevo.
-- La reproducción con desplazamiento temporal usa su propio archivo de búfer local y no produce una grabación guardada. Si quieres conservar el audio de forma permanente, usa también la Grabación instantánea (`Ctrl+Win+E`).
+- El búfer es por emisora: cambiar de emisora, detener la reproducción o reiniciar NVDA lo borra y empieza de nuevo, a menos que esté activado [guardar el búfer](#saving-the-buffer-when-you-switch-station-or-stop) (entonces se conserva al cambiar de emisora o detener, pero nunca tras reiniciar NVDA).
+- La reproducción con desplazamiento temporal usa su propio archivo de búfer local temporal. De forma predeterminada no produce una grabación guardada — activa [guardar el búfer](#saving-the-buffer-when-you-switch-station-or-stop) para conservarlo al cambiar de emisora o detener, o usa la Grabación instantánea (`Ctrl+Win+E`) para grabar mientras escuchas.
 
 ## Temporizador
 
@@ -605,6 +710,17 @@ En una emisora de radio en directo, se mueven 1 segundo en el búfer de desplaza
 **Transposición (cambio de tono):** Independientemente de la velocidad de reproducción, puede cambiar el tono de un episodio de podcast, audiolibro o pista del jukebox hacia arriba o hacia abajo con `Shift+Win+K` / `Shift+Win+J` — consulta la sección [Transposición (Cambio de Tono)](#transpose-pitch-shift).
 
 **Reanudar efecto de sonido:** Siempre que un episodio se reanuda desde una posición guardada, freeAudio reproduce brevemente un suave efecto de sonido de carga de casete en un canal separado mientras regresa a la ubicación guardada, en lugar de dejar que el audio del episodio se reproduzca audiblemente desde 0:00 mientras tanto. Esto es independiente del ajuste de la **Transición de cambio de estación** — ese ajuste solo afecta al cambio entre emisoras de radio en directo, y no la reanudación de podcasts o audiolibros.
+
+### Ir al Tiempo
+
+Para saltar directamente a una posición conocida en lugar de avanzar con las teclas de búsqueda, pulsa **`Ctrl+Win+G`** mientras hay cargado un episodio de podcast, una parte de audiolibro o una pista de jukebox. Se abre un pequeño cuadro de diálogo **Ir al tiempo** con la posición actual ya escrita.
+
+- Escribe el tiempo como `H:MM:SS`, `M:SS` o simplemente segundos — por ejemplo `1:02:03`, `23:45` o `90`. El primer número puede ser mayor que 59, así que `90:00` significa noventa minutos, algo práctico en audiolibros largos.
+- Cuando se conoce la duración del archivo, se muestra en el cuadro de diálogo. Si lo que escribiste no se entiende, o coincide con el final del archivo o lo supera, el cuadro de diálogo explica el motivo y permanece abierto con tu texto en el campo para que puedas corregirlo.
+- Pulsa `Intro` para saltar, o `Escape` para salir sin moverte. NVDA anuncia entonces el tiempo transcurrido y restante resultante, igual que tras cualquier otra búsqueda.
+- La reproducción sigue mientras el cuadro de diálogo está abierto. El salto va exactamente al tiempo que escribiste, por mucho que haya avanzado la reproducción entretanto.
+- A diferencia de las teclas de búsqueda, `Ctrl+Win+G` nunca pasa a la parte de audiolibro o pista de jukebox anterior o siguiente — siempre permanece dentro del archivo actual. La nueva posición se recuerda para reanudar, como cualquier otra búsqueda.
+- En una emisora de radio en directo, o cuando no se está reproduciendo nada, NVDA indica que Ir al tiempo solo está disponible para podcasts, audiolibros y archivos de jukebox.
 
 ### Perfil de Audio del Podcast
 
@@ -803,6 +919,7 @@ Cada pista reproducida desde el Jukebox recibe el tratamiento completo de los me
 - **Reanudar:** freeAudio recuerda tu posición en cada pista , la guarda al pausarla y periódicamente durante la reproducción, y reanuda la reproducción desde ese punto cuando la reproduces de nuevo — incluso después de reiniciar NVDA.
 - **Pista siguiente automática:** cuando una pista de una carpeta termina de reproducirse, la siguiente pista de esa carpeta comienza automáticamente, si el Navegador de estaciones está abierto o no, y continúa haciéndolo después de saltar pistas con `F3` / `F4` o `Ctrl+Win+F3` / `Ctrl+Win+F4`. Cuando termina la última pista, se borra la posición guardada de la carpeta y la reproducción se reanudará desde la primera pista en la siguiente escucha. Si se pulsa manualmente siguiente en la última pista, esta posición no se restablecerá.
 - **Búsqueda por niveles:** `Ctrl+Win+J` / `Ctrl+Win+K` permite buscar dentro de la pista con la misma escala  de pulsación/mantener pulsado que los podcasts y audiolibros — mantén pulsado para 5 segundos por repetición, una pulsación para 12 segundos, dos pulsaciones para 1 minuto, tres o más pulsaciones para 5 minutos. `Ctrl+Win+Alt+J` / `Ctrl+Win+Alt+K` busca exactamente 1 segundo — consulta la sección [Búsqueda Precisa (1 Segundo)](#fine-seeking-1-second).
+- **Ir al tiempo:** `Ctrl+Win+G` solicita un tiempo (`H:MM:SS`, `M:SS` o segundos) y salta directamente a él dentro de la pista actual — consulta la sección [Ir al Tiempo](#go-to-time).
 - **Velocidad de reproducción:** `Ctrl+Win+Shift+J` / `Ctrl+Win+Shift+K` ajusta la velocidad en pasos de 0.1x desde 0.5x hasta 2.0x, conservando el tono.
 - **Transposición:** `Shift+Win+J` / `Shift+Win+K` cambia el tono sin modificar la velocidad — consulta la sección [Transposición (Cambio de Tono)](#transpose-pitch-shift).
 
@@ -994,6 +1111,7 @@ Las siguientes opciones se pueden configurar desde el Menú NVDA → Preferencia
 | Guardar las canciones favoritas en un archivo de texto | Cuando está habilitado, la información de la pista se copia al portapapeles pulsando `Ctrl+Win+I` tres veces y también se añade a `Documentos\freeAudio Recordings\likedSongs.txt`. Si no hay metadatos ICY disponibles, el resultado del reconocimiento de Shazam se guarda en el mismo archivo. Deshabilitado por defecto. |
 | Cuando Ctrl+Win+P se pulsa sin reproducción activa | Determina qué sucede cuando se pulsa este atajo y no hay nada  en reproducción: iniciar la última estación o abrir la lista de favoritos. |
 | Duración del búfer de desplazamiento temporal | Establece la longitud máxima del búfer de rebobinado. Las opciones van desde 10 minutos hasta 5 horas. Los buffers más largos consumen más espacio temporal en el disco. |
+| Guardar el búfer de desplazamiento temporal en la carpeta de grabaciones al cambiar de estación o detener | Cuando está habilitado, el búfer de desplazamiento temporal de la estación que abandonas se guarda en tu carpeta de grabaciones, con nombre como una grabación instantánea y usando el **Formato de salida de grabación**, en lugar de eliminarse. Se aplica al cambiar de estación o detener la reproducción con `Ctrl+Win+S`, y solo está disponible mientras el búfer de desplazamiento temporal está habilitado. Los búferes de menos de 10 segundos no se guardan. Deshabilitado por defecto — consulta la sección [Guardar el Búfer al Cambiar de Emisora o Detener](#saving-the-buffer-when-you-switch-station-or-stop). |
 | Cuando Ctrl+Win+P se pulsa dos veces | Selecciona lo que sucede cuando se pulsa el atajo dos veces en sucesión rápida: no hacer nada, abrir la lista de favoritos, abrir la pestaña de grabación o abrir la pestaña del temporizador. Cuando "No hacer nada" es seleccionado, la primera pulsación responde instantáneamente sin demora. |
 | Cuando Ctrl+Win+P se pulsa tres veces | Selecciona lo que sucede cuando se pulsa el atajo tres veces en sucesión rápida: no hacer nada, abrir la lista de favoritos, abrir búsqueda de emisoras, abrir la pestaña de grabación o abrir la pestaña del temporizador. |
 | Buscar actualizaciones automáticamente al iniciar | Cuando está habilitado, una verificación de actualización en segundo plano se ejecuta cada vez que se inicia NVDA; se le notificará si se encuentra una nueva versión. Cuando está deshabilitado, los controles automáticos se detienen pero los controles manuales permanecen disponibles. |

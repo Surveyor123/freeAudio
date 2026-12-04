@@ -17,6 +17,7 @@ import config
 import gui
 import ui
 import wx
+from gui import guiHelper
 from scriptHandler import script
 
 import addonHandler
@@ -92,6 +93,39 @@ def _parse_goto_time(text):
 	for p in parts:
 		total = total * 60 + p
 	return float(total)
+
+
+class _GoToTimeDialog(wx.Dialog):
+	"""Small modal dialog for the "go to time" command (Ctrl+Win+G).
+
+	The time field starts out holding the current position, already
+	selected, so typing replaces it at once. Besides OK and Cancel there is a
+	"Go to start" button that jumps to the very beginning of the file.
+	"""
+
+	# Returned by ShowModal() when the "Go to start" button is pressed.
+	ID_START = wx.ID_HIGHEST + 1
+
+	def __init__(self, parent, prompt, value):
+		# Translators: Title of the "go to time" dialog.
+		super().__init__(parent, title=_("Go to time"))
+		mainSizer = wx.BoxSizer(wx.VERTICAL)
+		helper = guiHelper.BoxSizerHelper(self, orientation=wx.VERTICAL)
+		self._text = helper.addLabeledControl(prompt, wx.TextCtrl, value=value)
+		# Translators: Button in the "go to time" dialog that jumps to the very beginning of the current file.
+		startButton = wx.Button(self, label=_("Go to &start"))
+		startButton.Bind(wx.EVT_BUTTON, lambda evt: self.EndModal(self.ID_START))
+		helper.addItem(startButton)
+		helper.addDialogDismissButtons(wx.OK | wx.CANCEL)
+		mainSizer.Add(helper.sizer, border=guiHelper.BORDER_FOR_DIALOGS, flag=wx.ALL)
+		mainSizer.Fit(self)
+		self.SetSizer(mainSizer)
+		self.CentreOnScreen()
+		self._text.SetFocus()
+		self._text.SelectAll()
+
+	def GetValue(self):
+		return self._text.GetValue()
 
 
 class TimeshiftMixin:
@@ -462,19 +496,16 @@ class TimeshiftMixin:
 				if error:
 					prompt = error + "\n" + prompt
 				gui.mainFrame.prePopup()
-				dlg = wx.TextEntryDialog(
-					gui.mainFrame,
-					prompt,
-					# Translators: Title of the "go to time" dialog.
-					_("Go to time"),
-					value,
-				)
+				dlg = _GoToTimeDialog(gui.mainFrame, prompt, value)
 				try:
 					result = dlg.ShowModal()
 					value = dlg.GetValue()
 				finally:
 					dlg.Destroy()
 					gui.mainFrame.postPopup()
+				if result == _GoToTimeDialog.ID_START:
+					target = 0.0
+					break
 				if result != wx.ID_OK:
 					return
 				target = _parse_goto_time(value)

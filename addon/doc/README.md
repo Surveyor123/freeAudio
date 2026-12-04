@@ -10,7 +10,7 @@ freeAudio is a full-featured internet radio, podcast, audio-book, and local-juke
 - **Local Jukebox** — Search audio files stored on any attached drive by filename, or build a personal library of files and folders, and play them back with the same resume, seek, speed and pitch tools podcasts and audio books use — see [Local Jukebox](#local-jukebox).
 - **Bookmarks** — Drop a bookmark at the current position of any audio book part, podcast episode or jukebox track, then jump back to it later. A bookmark can carry a text note or a recorded voice note that plays when playback reaches it, and two bookmarks can be used to repeat the section between them or to save it as an audio excerpt — see [Bookmarks](#bookmarks).
 - **Recording** — Record what's playing instantly, record a single song from its start to its end, record every song on a station to its own file until you stop, or schedule one-off and recurring recordings — all without interrupting playback — see [Recording](#recording).
-- **Time-shift (rewind live radio)** — Pause and rewind a live station like a DVR, then catch back up to live whenever you want — see [Time-Shift (Rewind Live Radio)](#time-shift-rewind-live-radio).
+- **Time-shift (rewind live radio)** — Pause and rewind a live station like a DVR, then catch back up to live whenever you want, and optionally keep the buffer as a recording when you switch station or stop — see [Time-Shift (Rewind Live Radio)](#time-shift-rewind-live-radio).
 - **Music recognition and liked songs** — Identify tracks with no metadata using Shazam-based recognition, save liked songs to a text file, and look up their lyrics — see [Music Recognition](#music-recognition) and [Liked Songs](#liked-songs).
 - **Audio profiles and effects** — Save separate volume, effects, EQ, and playback-speed settings per station, per podcast, per audio book, or per jukebox track, and apply real-time effects (Chorus, Reverb, EQ boosts, and more) through the BASS backend — see [Station Audio Profile](#station-audio-profile).
 - **Transpose (pitch shift)** — Shift the pitch of podcasts, audio books and jukebox tracks up or down without changing their speed, using the bundled `bass_fx` component — see [Transpose (Pitch Shift)](#transpose-pitch-shift).
@@ -64,7 +64,7 @@ Some of these shortcuts overlap with ones Windows itself uses. If you'd rather k
 | `Ctrl+Win+L` | Open Audio Books tab | Opens the station browser (if closed) or brings it to the foreground, and switches directly to the **Audio Books** tab. |
 | `Ctrl+Win+U` | Open Jukebox tab | Opens the station browser (if closed) or brings it to the foreground, and switches directly to the **Jukebox** tab, focused on the devices search box. |
 | `Ctrl+Win+P` | Pause / resume | Pauses the current station if playing; resumes if paused. If nothing is playing, starts the last station or opens the favourites list depending on your setting. Pressing twice in quick succession jumps directly to a tab of your choice. Pressing three times can trigger a separate action depending on your setting. |
-| `Ctrl+Win+S` | Stop | Fully stops the current station and resets the player. |
+| `Ctrl+Win+S` | Stop | Fully stops the current station and resets the player. If [saving the time-shift buffer](#saving-the-buffer-when-you-switch-station-or-stop) is turned on in Settings, the station's buffer is saved to the recordings folder first. |
 | `Ctrl+Win+→` | Next favourite | Moves to the next station in the favourites list. Wraps around to the beginning at the end of the list. |
 | `Ctrl+Win+←` | Previous favourite | Moves to the previous station in the favourites list. Jumps to the end when at the beginning. |
 | `Ctrl+Win+F3` | Previous item | The Station Browser's `F3` key, available with the window closed. What it does depends on what is playing: **radio** — previous station; **podcast** — previous episode; **audio book** — previous book; **jukebox** — previous track in the folder. Announces "Already at first …" at the start of a list. If nothing is playing, the key is passed through unchanged. See [Skipping Items With the Station Browser Closed](#skipping-items-with-the-station-browser-closed). |
@@ -88,6 +88,7 @@ Some of these shortcuts overlap with ones Windows itself uses. If you'd rather k
 | `Ctrl+Win+K` | Time-shift fast-forward / podcast, audio book & jukebox seek forward | For live radio: moves forward 15 seconds while time-shifted. Once the live edge is reached, playback automatically returns to live and this becomes a no-op until you rewind again. For a podcast, audio book, or jukebox track, this key seeks forward within the file using the same tap/hold scaling as `Ctrl+Win+J` above (hold = 5 seconds per repeat; 1 tap = 12 seconds; 2 taps = 1 minute; 3+ taps = 5 minutes). Works regardless of the time-shift setting. |
 | `Ctrl+Win+Alt+J` | Fine rewind (1 second) | Rewinds by exactly 1 second, for small corrections. On a podcast, audio book or jukebox track it seeks 1 second back in the file; on live radio it moves 1 second back in the time-shift buffer (the time-shift buffer must be enabled, and the first press enters time-shift mode like `Ctrl+Win+J`). See [Fine Seeking (1 Second)](#fine-seeking-1-second). |
 | `Ctrl+Win+Alt+K` | Fine forward (1 second) | Moves forward by exactly 1 second. On a podcast, audio book or jukebox track it seeks 1 second forward in the file; on live radio it moves 1 second forward while time-shifted. See [Fine Seeking (1 Second)](#fine-seeking-1-second). |
+| `Ctrl+Win+G` | Go to time | On a podcast episode, audio book part or jukebox track, opens a small dialog where you type the time to jump to: hours:minutes:seconds (`1:02:03`), minutes:seconds (`23:45`) or plain seconds (`90`). The field starts with the current position already selected, so typing replaces it, and the length of the file is shown when known. A **Go to start** button jumps straight to the beginning of the file. Press `Enter` to jump; NVDA announces the new elapsed and remaining time. A time that can't be understood, or that is at or past the end of the file, is explained in the dialog and can be corrected without retyping. Not available for live radio. See [Go to Time](#go-to-time). |
 | `Ctrl+Win+T` | Toggle time-shift buffer | Enables or disables the time-shift buffer on the fly, mirroring the Settings checkbox. Disabling immediately returns to live playback if time-shifted and stops the background capture. No effect on podcast, audio book or jukebox playbacks. |
 | *(unassigned)* | Select output device | Opens an on-demand list of the available main output devices. The list is shown only when BASS detects more than one physical output device. Assign a key combination via NVDA Menu → Preferences → Input Gestures → freeAudio. |
 | *(unassigned)* | Toggle mute notifications | Toggles the Mute Notifications setting on the fly. Assign a key combination via NVDA Menu → Preferences → Input Gestures → freeAudio. |
@@ -517,6 +518,8 @@ NVDA announces when a recording starts and when it finishes. If NVDA is restarte
 
 **How recordings connect:** Instant, song and every-song recordings open their own connection to the station instead of copying what you are hearing, so an instant or every-song recording keeps going when you pause playback or switch to another station — it carries on with the station it started on. Stopping playback with `Ctrl+Win+S` while a recording is running asks you to confirm first, because it also ends the recording. The trade-off of a separate connection is that a station which serves a short advertisement to every brand-new connection may put that advertisement at the start of the file.
 
+**Keeping the time-shift buffer:** besides the recording modes above, freeAudio can save the time-shift buffer of a station as a normal recording when you switch to another station or stop playback. This is off by default — see [Saving the Buffer When You Switch Station or Stop](#saving-the-buffer-when-you-switch-station-or-stop).
+
 ## Time-Shift (Rewind Live Radio)
 
 Time-shift lets you rewind the station you're currently listening to, like a DVR or a cassette tape — pause the moment, go back a few minutes, and catch up to live again whenever you want. Playback never has to stop for this: rewinding and fast-forwarding both happen instantly on the same audio stream.
@@ -540,7 +543,7 @@ Background capture keeps running the entire time you're time-shifted, so the liv
 
 The buffer starts filling as soon as a station starts playing (once the feature is enabled) or the moment you enable the feature while already listening to a station. Because of this, rewinding is only possible once a few seconds of audio have actually been captured — if you press `Ctrl+Win+J` immediately after switching stations, NVDA will let you know there isn't enough buffered audio yet. Simply wait a few seconds and try again.
 
-Switching to a different station always restarts the buffer for the new station; the previous station's buffered audio is discarded.
+Switching to a different station always restarts the buffer for the new station; the previous station's buffered audio is discarded, unless you have turned on [saving the buffer](#saving-the-buffer-when-you-switch-station-or-stop).
 
 ### Supported Streams
 
@@ -551,12 +554,26 @@ Time-shift works with the same range of streams freeAudio already supports:
 
 In the rare case that a station's playlist cannot be read at all (for example, a broken or unreachable `.m3u8` manifest), NVDA will tell you rewinding isn't available for that particular station.
 
+### Saving the Buffer When You Switch Station or Stop
+
+By default the buffer is deleted when you leave a station. If you would rather keep what was in it, turn on **Save the time-shift buffer to the recordings folder when switching stations or stopping** in NVDA Menu → Preferences → Settings → freeAudio. The option is **off by default**, and it can only be used while the time-shift buffer itself is enabled (the check box is dimmed otherwise).
+
+When it is on:
+
+- Whenever you switch to another station, or stop playback with `Ctrl+Win+S`, freeAudio saves the buffer of the station you are leaving instead of deleting it. Switching from a live station to a podcast episode, audio book or jukebox track counts as switching too. Once the file is in place NVDA announces "Time-shift buffer saved:" followed by its name.
+- The file goes to your recordings folder (`Documents\freeAudio Recordings\` by default, or the folder set in Settings) and is named like an instant recording: the station name and the date and time it was saved. If a file with that name already exists, a number is added, for example `(2)`.
+- The **Recording output format** setting applies exactly as it does to instant recordings: the original stream, extracted audio, or MP3. Conversion happens in the background, so changing station is never delayed.
+- Only the audio still in the buffer is saved — at most the length set by **Time-shift buffer duration**, because older audio has already been discarded.
+- A buffer holding less than 10 seconds of audio is not saved, so quickly flicking through stations does not fill your recordings folder with tiny files.
+
+The buffer is **not** saved when playback ends without you asking for it — for example when the connection to the station is lost for good — or when NVDA is closed or restarted. Pausing and resuming, or reconnecting to the same station, do not save it either, because the buffer carries on in those cases.
+
 ### Requirements and Limitations
 
 - **Requires the BASS backend**, which freeAudio always uses for playback (see [Playback](#playback)).
 - The length of the buffer is set by the **Time-shift buffer duration** setting — see [Settings](#settings).
-- The buffer is per-station: switching stations, stopping playback, or restarting NVDA clears it and starts fresh.
-- Time-shifted playback uses its own local buffer file and does not produce a saved recording — if you want to keep the audio permanently, use Instant Recording (`Ctrl+Win+E`) as well.
+- The buffer is per-station: switching stations, stopping playback, or restarting NVDA clears it and starts fresh, unless [saving the buffer](#saving-the-buffer-when-you-switch-station-or-stop) is turned on (it is then kept when you switch station or stop, but never across an NVDA restart).
+- Time-shifted playback uses its own temporary local buffer file. By default it does not produce a saved recording — turn on [saving the buffer](#saving-the-buffer-when-you-switch-station-or-stop) to keep it when you switch station or stop, or use Instant Recording (`Ctrl+Win+E`) to record as you listen.
 
 ## Timer
 
@@ -693,6 +710,18 @@ On a live radio station they move by 1 second in the time-shift buffer. As with 
 **Transpose (pitch shift):** Independent of playback speed, you can shift the pitch of a podcast episode, audio book, or jukebox track up or down with `Shift+Win+K` / `Shift+Win+J` — see [Transpose (Pitch Shift)](#transpose-pitch-shift).
 
 **Resume sound effect:** Whenever an episode resumes from a saved position, freeAudio briefly plays a soft cassette-loading sound effect on a separate channel while it seeks back to your saved spot, instead of letting the episode's own audio play audibly from 0:00 in the meantime. This is independent of the **Station switch transition** setting — that setting only affects switching between live radio stations, not resuming podcasts or audio books.
+
+### Go to Time
+
+To jump straight to a known position instead of stepping with the seek keys, press **`Ctrl+Win+G`** while a podcast episode, audio book part or jukebox track is loaded. A small **Go to time** dialog opens with the current position filled in and selected, so you can simply type over it.
+
+- Type the time as `H:MM:SS`, `M:SS` or plain seconds — for example `1:02:03`, `23:45` or `90`. The first number may be larger than 59, so `90:00` means ninety minutes, which is handy for long audio books.
+- When the length of the file is known, it is shown in the dialog. If what you typed cannot be understood, or is at or past the end of the file, the dialog explains why and stays open with your text still in the field so you can correct it.
+- Press `Enter` to jump, or `Escape` to leave without moving. NVDA then announces the resulting elapsed and remaining time, the same as after any other seek.
+- The **Go to start** button (`Alt+S`) jumps straight to the beginning of the current file without typing a time.
+- Playback keeps running while the dialog is open. The jump goes to exactly the time you typed, however far playback has moved in the meantime.
+- Unlike the seek keys, `Ctrl+Win+G` never moves on to the previous or next audio book part or jukebox track — it always stays inside the current file. The new position is remembered for resuming, like any other seek.
+- On a live radio station, or when nothing is playing, NVDA says that Go to time is only available for podcasts, audio books and jukebox files.
 
 ### Podcast Audio Profile
 
@@ -891,6 +920,7 @@ Every track played from the Jukebox gets the full local-media treatment:
 - **Resume:** freeAudio remembers your position in each track, saves it on pause and periodically while playing, and resumes from that point when you play it again — even across an NVDA restart.
 - **Automatic next track:** when a track played as part of a folder ends, the next track in that folder starts by itself, whether or not the Station Browser is open, and keeps doing so after you skip tracks with `F3` / `F4` or `Ctrl+Win+F3` / `Ctrl+Win+F4`. When the last track has finished, the folder's saved position is cleared so it starts again from the first track next time. Pressing next on the last track by hand does not clear it.
 - **Tiered seeking:** `Ctrl+Win+J` / `Ctrl+Win+K` seek within the track using the same tap/hold scaling as podcasts and audio books — hold for 5 seconds per repeat, one tap for 12 seconds, two taps for 1 minute, three or more taps for 5 minutes. `Ctrl+Win+Alt+J` / `Ctrl+Win+Alt+K` seek exactly 1 second — see [Fine Seeking (1 Second)](#fine-seeking-1-second).
+- **Go to time:** `Ctrl+Win+G` asks for a time (`H:MM:SS`, `M:SS` or seconds) and jumps straight to it within the current track — see [Go to Time](#go-to-time).
 - **Playback speed:** `Ctrl+Win+Shift+J` / `Ctrl+Win+Shift+K` adjust speed in 0.1x steps from 0.5x to 2.0x, with pitch preserved.
 - **Transpose:** `Shift+Win+J` / `Shift+Win+K` shift pitch without changing speed — see [Transpose (Pitch Shift)](#transpose-pitch-shift).
 
@@ -1080,6 +1110,7 @@ The following options can be configured from NVDA Menu → Preferences → Setti
 | Show freeAudio messages on the braille display | When enabled, freeAudio also sends its notifications directly to the braille display. This is useful for track titles, station changes, playback state and volume changes. Disabled by default. |
 | Enable time-shift buffer (rewind live radio) | Turns the rewind controls (`Ctrl+Win+J`/`Ctrl+Win+K`) on or off and grows the background capture from ~45 seconds up to the **Time-shift buffer duration**. A small background capture of the currently playing station always runs, even when this is off — see the note in the **Time-Shift (Rewind Live Radio)** section above. Can also be toggled instantly with `Ctrl+Win+T`. Disabled by default — see the **Time-Shift (Rewind Live Radio)** section above for full details. It has no effect on podcasts and audio books. |
 | Time-shift buffer duration | Sets the maximum length of the rewind buffer. Options range from 10 minutes up to 5 hours. Longer buffers consume more temporary disk space. |
+| Save the time-shift buffer to the recordings folder when switching stations or stopping | When enabled, the time-shift buffer of the station you leave is saved to your recordings folder, named like an instant recording and using the **Recording output format**, instead of being deleted. It applies when you switch station or stop playback with `Ctrl+Win+S`, and is available only while the time-shift buffer is enabled. Buffers shorter than 10 seconds are not saved. Disabled by default — see [Saving the Buffer When You Switch Station or Stop](#saving-the-buffer-when-you-switch-station-or-stop). |
 | Save liked songs to a text file | When enabled, track info copied to the clipboard by pressing `Ctrl+Win+I` three times is also appended to `Documents\freeAudio Recordings\likedSongs.txt`. If no ICY metadata is available, the Shazam recognition result is saved to the same file. Disabled by default. |
 | When Ctrl+Win+P is pressed with no active playback | Determines what happens when this shortcut is pressed and nothing is playing: start the last station or open the favourites list. |
 | When Ctrl+Win+P is pressed twice | Selects what happens when the shortcut is pressed twice in quick succession: do nothing, open the favourites list, open the recording tab or open the timer tab. When "do nothing" is selected, the first press responds instantly with no delay. |
