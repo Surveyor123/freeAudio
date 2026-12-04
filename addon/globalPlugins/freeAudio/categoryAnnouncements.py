@@ -10,23 +10,23 @@ _quiet = []
 
 
 def quiet_refresh(dialog):
-    global _quiet
-    _quiet = [(weakref.ref(dialog), time.monotonic() + 0.4)]
+	global _quiet
+	_quiet = [(weakref.ref(dialog), time.monotonic() + 0.4)]
 
 
 def end_quiet():
-    _quiet.clear()
+	_quiet.clear()
 
 
 def is_quiet(obj):
-    global _quiet
-    now = time.monotonic()
-    _quiet = [(ref, until) for ref, until in _quiet if ref() is not None and until > now]
-    for ref, until in _quiet:
-        dialog = ref()
-        try:
-            if obj.windowHandle in (dialog._fav_list.GetHandle(), dialog._category_choice.GetHandle()):
-                return True
-        except (AttributeError, RuntimeError):
-            pass
-    return False
+	global _quiet
+	now = time.monotonic()
+	_quiet = [(ref, until) for ref, until in _quiet if ref() is not None and until > now]
+	for ref, until in _quiet:
+		dialog = ref()
+		try:
+			if obj.windowHandle in (dialog._fav_list.GetHandle(), dialog._category_choice.GetHandle()):
+				return True
+		except (AttributeError, RuntimeError):
+			pass
+	return False

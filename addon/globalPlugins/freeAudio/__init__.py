@@ -1839,6 +1839,9 @@ class GlobalPlugin(BookmarkMixin, ObligatoMixin, MiscTogglesMixin, TrackInfoMixi
 			dialog = getattr(self, "_dialog", None)
 			if dialog:
 				dialog._after_favorite_station_focus(obj)
+		# Lets a position announcement held back after the "go to time" dialog
+		# closed wait until focus has settled (see TimeshiftMixin).
+		self._goto_focus_event()
 
 	def event_selection(self, obj, nextHandler):
 		if self._category_synthetic_event(obj, nextHandler):

@@ -80,6 +80,14 @@ _FINE_SEEK_AMOUNT = 1  # seconds
 # audio book); minutes/seconds after it must not.
 _GOTO_TIME_RE = re.compile(r"^\d+(?::\d{1,2}){0,2}$")
 
+# When the "go to time" dialog closes, focus returns to the window that had it
+# and NVDA announces that control, cancelling any speech already under way. The
+# position announcement is therefore held back until focus has settled: it is
+# spoken this long after the last focus event, or - if no focus event shows up
+# at all (focus came back to the same control) - this long after the dialog.
+_GOTO_ANNOUNCE_AFTER_FOCUS_MS = 250
+_GOTO_ANNOUNCE_FALLBACK_MS = 500
+
 
 def _parse_goto_time(text):
 	"""Parse the user's "go to" input into seconds, or None if invalid."""
@@ -522,23 +530,67 @@ class TimeshiftMixin:
 		finally:
 			self._goto_dialog_open = False
 
+	# Announcement held back until focus has settled after the dialog closed;
+	# see _announce_after_dialog().
+	_goto_pending_announce = None
+	_goto_flush_timer = None
+
+	def _announce_after_dialog(self, producer):
+		"""Speak producer()'s result once focus has settled after the "go to
+		time" dialog closed, so the focus announcement doesn't cut it off.
+		producer is called at speaking time, so a position it reports is fresh."""
+		self._goto_pending_announce = producer
+		self._schedule_goto_flush(_GOTO_ANNOUNCE_FALLBACK_MS)
+
+	def _schedule_goto_flush(self, delay_ms):
+		timer = self._goto_flush_timer
+		if timer is not None:
+			try:
+				timer.Stop()
+			except Exception:
+				pass
+		self._goto_flush_timer = wx.CallLater(delay_ms, self._flush_goto_announce)
+
+	def _flush_goto_announce(self):
+		self._goto_flush_timer = None
+		producer, self._goto_pending_announce = self._goto_pending_announce, None
+		if producer is None:
+			return
+		try:
+			message = producer()
+		except Exception:
+			log.info("freeAudio: go to time announcement failed", exc_info=True)
+			return
+		if message:
+			_notify(message)
+
+	def _goto_focus_event(self):
+		"""Called from GlobalPlugin.event_gainFocus. While a go to time
+		announcement is waiting, every focus event pushes it back a little, so
+		it is spoken only after the last of them."""
+		if self._goto_pending_announce is not None:
+			self._schedule_goto_flush(_GOTO_ANNOUNCE_AFTER_FOCUS_MS)
+
 	def _goto_seek(self, target):
 		"""Seek to the absolute position *target* (seconds) and announce it.
 		The position is re-read here because playback kept running while the
-		dialog was open; the engine only offers a relative seek."""
+		dialog was open; the engine only offers a relative seek. The seek
+		happens at once; only the announcement is deferred."""
 		ok, pos, _length = self._player.get_playback_position()
 		if not ok:
 			# Translators: Spoken if the playback position can't be read when the "go to time" command is used.
-			_notify(_("Could not seek"))
+			self._announce_after_dialog(lambda: _("Could not seek"))
 			return
 		# Any pending "rewind past the start" state no longer applies.
 		self._seek_rew_boundary_time = None
 		seek_ok, _new_pos = self._player.seek_relative(target - pos)
 		if not seek_ok:
 			# Translators: Spoken if a plain (non-boundary) podcast/audiobook seek fails.
-			_notify(_("Could not seek"))
+			self._announce_after_dialog(lambda: _("Could not seek"))
 			return
-		_notify(self._announce_seek_position() or _format_duration(target))
+		self._announce_after_dialog(
+			lambda: self._announce_seek_position() or _format_duration(target)
+		)
 
 	@script(
 		# Translators: Name of an NVDA command (Ctrl+Win+G); asks for a time and jumps to it in the current podcast, audio book or jukebox file.
