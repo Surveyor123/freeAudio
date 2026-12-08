@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: freeAudio 2026.25.0\n"
 "Report-Msgid-Bugs-To: 'nvda-translations@groups.io'\n"
 "POT-Creation-Date: 2026-12-04 08:34+0300\n"
-"PO-Revision-Date: 2026-12-04 08:36+0300\n"
+"PO-Revision-Date: 2026-12-04 10:11+0300\n"
 "Last-Translator: \n"
 "Language-Team: tr\n"
 "Language: tr\n"
@@ -807,7 +807,7 @@ msgstr "İşaretl&i Yer İmleri Arasını sesli Alıntı Olarak  Kaydet"
 
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:46
 msgid "&Category"
-msgstr "&Kategori"
+msgstr "K&ategori"
 
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:48
 msgid "Category"

@@ -3,16 +3,16 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: freeAudio 2026.25.5\n"
+"Project-Id-Version: freeAudio 2026.25.7\n"
 "Report-Msgid-Bugs-To: 'nvda-translations@groups.io'\n"
 "POT-Creation-Date: 2026-12-04 08:34+0300\n"
-"PO-Revision-Date: 2026-11-17 13:11+0100\n"
+"PO-Revision-Date: 2026-12-08 14:07+0100\n"
 "Last-Translator: Rémy Ruiz <remyruiz@gmail.com>\n"
 "Language-Team: Rémy Ruiz <remyruiz@gmail.com>\n"
+"Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: fr\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: Poedit 3.10\n"
 "X-Poedit-Basepath: ../../../..\n"
@@ -209,8 +209,8 @@ msgstr "Aucun périphérique de sortie audio trouvé"
 #. Translators: Spoken instead of showing a picker, when only one physical audio output device exists.
 #: addon\globalPlugins\freeAudio\audioDeviceMixin.py:63
 msgid ""
-"Only one physical audio output device is available. freeAudio uses the "
-"system default output."
+"Only one physical audio output device is available. freeAudio uses the system "
+"default output."
 msgstr ""
 "Un seul périphérique de sortie audio physique est disponible. freeAudio "
 "utilise la sortie par défaut du système."
@@ -335,8 +335,7 @@ msgstr ""
 #. Translators: Name of an NVDA command; slows down playback rate, podcasts/audiobooks/GETEM chapters only.
 #: addon\globalPlugins\freeAudio\audioFxMixin.py:74
 msgid "Decrease podcast, audio book and jukebox playback speed"
-msgstr ""
-"Diminuer la vitesse de lecture du podcast, du livre audio et du jukebox"
+msgstr "Diminuer la vitesse de lecture du podcast, du livre audio et du jukebox"
 
 #. Translators: Spoken when the playback-rate command returns the rate to normal (1.0x).
 #: addon\globalPlugins\freeAudio\audioFxMixin.py:86
@@ -355,8 +354,8 @@ msgid ""
 "Playback speed control needs the bass_fx add-on library — see the freeAudio "
 "docs."
 msgstr ""
-"Le contrôle de la vitesse de lecture nécessite la bibliothèque "
-"complémentaire bass_fx – voir la documentation de freeAudio."
+"Le contrôle de la vitesse de lecture nécessite la bibliothèque complémentaire "
+"bass_fx – voir la documentation de freeAudio."
 
 #. Translators: Spoken when the user tries to change playback rate while playing a live radio station rather than a podcast/audiobook.
 #: addon\globalPlugins\freeAudio\audioFxMixin.py:96
@@ -461,8 +460,7 @@ msgstr "désactivé"
 #. Translators: Name of an NVDA command; cycles the sound effect played when switching stations (crossfade/instant cut/tuning effect).
 #: addon\globalPlugins\freeAudio\audioFxMixin.py:243
 msgid "Toggle station switch transition (crossfade)"
-msgstr ""
-"Activer/désactiver transition de changement de station (fondu enchaîné)"
+msgstr "Activer/désactiver transition de changement de station (fondu enchaîné)"
 
 #. Translators: One of the station-transition modes cycled by the crossfade command: plays no transition sound, cuts instantly.
 #. Translators: Choices for the crossfade setting, same wording and order as the in-app toggleStationTransition command's cycle (audioFxMixin.py) - continues for the next three lines.
@@ -568,8 +566,8 @@ msgstr "Note vocale"
 #: addon\globalPlugins\freeAudio\bookmarkUI.py:80
 msgid "Recording from the microphone. Press Stop and Save when you are done."
 msgstr ""
-"Enregistrement via le microphone. Appuyez sur Arrêter et Enregistrer une "
-"fois terminé."
+"Enregistrement via le microphone. Appuyez sur Arrêter et Enregistrer une fois "
+"terminé."
 
 #. Translators: Button label; stops the voice-note recording and saves it to the bookmark.
 #: addon\globalPlugins\freeAudio\bookmarkUI.py:85
@@ -580,8 +578,8 @@ msgstr "&Arrêter et Enregistrer"
 #: addon\globalPlugins\freeAudio\bookmarkUI.py:102
 msgid "Could not start recording. Check that a microphone is available."
 msgstr ""
-"L'enregistrement n'a pas pu démarrer. Veuillez vérifier la disponibilité "
-"d'un microphone."
+"L'enregistrement n'a pas pu démarrer. Veuillez vérifier la disponibilité d'un "
+"microphone."
 
 #. Translators: Spoken when voice-note recording has started.
 #. Translators: Tab label for the recording controls and active/past recordings list.
@@ -835,9 +833,9 @@ msgid ""
 "Menu key or Shift+F10 opens category actions. Comma picks a category; use "
 "arrow keys and press comma again to drop. All stays first."
 msgstr ""
-"La touche Menu ou Maj+F10 ouvre les actions de catégorie. La virgule "
-"sélectionne une catégorie; utilisez les flèches pour la déplacer et appuyez "
-"de nouveau sur la virgule pour la déposer. Tous reste toujours en premier."
+"La touche Menu ou Shift+F10 ouvre les actions de la catégorie. La Virgule "
+"choisit une catégorie ; utiliser les touches fléchées et appuyer à nouveau "
+"sur la Virgule pour déposer. Tous reste en premier."
 
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:72
 msgid "New category..."
@@ -853,11 +851,11 @@ msgstr "Supprimer la catégorie..."
 
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:75
 msgid "Move category up"
-msgstr "Monter la catégorie"
+msgstr "Déplacer la catégorie vers le haut"
 
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:76
 msgid "Move category down"
-msgstr "Descendre la catégorie"
+msgstr "Déplacer la catégorie vers le bas"
 
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:89
 msgid "Copy marked stations (Ctrl+C)"
@@ -886,7 +884,7 @@ msgid ""
 "%s selected. Navigate to the target position and press comma again to drop."
 msgstr ""
 "%s sélectionné. Accéder à la position cible et appuyer à nouveau sur la "
-"virgule pour relâcher."
+"virgule pour déposer."
 
 #. Low tone: cancelled
 #. Translators: Spoken if the move-in-progress is cancelled (e.g. Escape) before a drop position is chosen.
@@ -913,7 +911,7 @@ msgstr "Déplacé: %s"
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:136
 msgid "Use a nonempty, unique category name. All cannot be changed."
 msgstr ""
-"Utilisez un nom de catégorie non vide et unique. Tous ne peut pas être "
+"Utiliser un nom de catégorie unique et non vide. Tous ne peut pas être "
 "modifié."
 
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:137
@@ -949,7 +947,7 @@ msgstr "Tous"
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:159
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:305
 msgid "Remove from category"
-msgstr "Retirer de la catégorie"
+msgstr "Supprimer de la catégorie"
 
 #. Translators: Title of the delete-station confirmation dialog.
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:159
@@ -978,7 +976,7 @@ msgstr "Renommer la catégorie"
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:246
 #, python-format
 msgid "Delete category \"%s\"? Stations remain in All."
-msgstr "Supprimer la catégorie \"%s\"? Les stations restent dans Tous."
+msgstr "Supprimer la catégorie \"%s\" ? Les stations restent en Tous."
 
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:247
 msgid "Delete category"
@@ -1010,16 +1008,16 @@ msgstr[1] "%(count)d stations ajoutées à %(category)s"
 #, python-format
 msgid "Remove %(count)d station from %(category)s? It remains in All."
 msgid_plural "Remove %(count)d stations from %(category)s? They remain in All."
-msgstr[0] "Retirer %(count)d station de %(category)s? Elle reste dans Tous."
+msgstr[0] "Supprimer %(count)d station de %(category)s ? Elle reste en Tous."
 msgstr[1] ""
-"Retirer %(count)d stations de %(category)s? Elles restent dans Tous."
+"Supprimer %(count)d stations de %(category)s ? Elles restent en Tous."
 
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:326
 #, python-format
 msgid "%(count)d station removed from %(category)s"
 msgid_plural "%(count)d stations removed from %(category)s"
-msgstr[0] "%(count)d station retirée de %(category)s"
-msgstr[1] "%(count)d stations retirées de %(category)s"
+msgstr[0] "%(count)d station supprimée de %(category)s"
+msgstr[1] "%(count)d stations supprimées de %(category)s"
 
 #. Translators: Short keyboard help in the master All favourites list.
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:367
@@ -1027,7 +1025,7 @@ msgid ""
 "Period selects stations. Control+C copies. Comma changes station order. Menu "
 "key opens station actions."
 msgstr ""
-"Le point sélectionne les stations. Control+C copie. La virgule change "
+"Le Point sélectionne les stations. Contrôle+C copie. La Virgule modifie "
 "l'ordre des stations. La touche Menu ouvre les actions de la station."
 
 #. Translators: Short keyboard help in a custom favourite category.
@@ -1036,8 +1034,8 @@ msgid ""
 "Period selects stations. Control+C copies. Control+V adds to a category. "
 "Comma changes station order. Menu key opens station actions."
 msgstr ""
-"Le point sélectionne les stations. Control+C copie. Control+V ajoute à une "
-"catégorie. La virgule change l'ordre des stations. La touche Menu ouvre les "
+"Le Point sélectionne les stations. Contrôle+C copie. Contrôle+V ajoute à une "
+"catégorie. La Virgule modifie l'ordre des stations. La touche Menu ouvre les "
 "actions de la station."
 
 #. Translators: Fixed source label for GETEM audiobooks, shown in the station-details dialog and the Audio Books tab (same role as gutenberg_audiobooks.py's 'audiobook_source').
@@ -1080,8 +1078,8 @@ msgstr ""
 #: addon\globalPlugins\freeAudio\getem.py:763
 msgid "Could not reach GETEM's catalog. Please check your internet connection."
 msgstr ""
-"Impossible d'accéder au catalogue de GETEM. Veuillez vérifier votre "
-"connexion Internet."
+"Impossible d'accéder au catalogue de GETEM. Veuillez vérifier votre connexion "
+"Internet."
 
 #. Translators: Fallback chapter title for a multi-part work whose parts have no individual names; '{0}' is the book title, '{1}' the 1-based part number.
 #: addon\globalPlugins\freeAudio\getem.py:886
@@ -1294,8 +1292,7 @@ msgstr ""
 #. Translators: Name of an NVDA command; mutes/unmutes all of freeAudio's spoken notifications (station changes, playback state, recording, volume level) at once.
 #: addon\globalPlugins\freeAudio\miscTogglesMixin.py:34
 msgid ""
-"Toggle mute notifications (station changes, playback, recording, volume "
-"level)"
+"Toggle mute notifications (station changes, playback, recording, volume level)"
 msgstr ""
 "Activer/désactiver les notifications muettes (changements de station, "
 "lecture, enregistrement, niveau de volume)"
@@ -1426,8 +1423,7 @@ msgstr "Activer/désactiver le Mode musique de fond Obligato"
 #. Translators: Spoken when the toggle command is pressed but the favourites list is empty, since Obligato can only play a saved favourite station.
 #: addon\globalPlugins\freeAudio\obligatoMixin.py:221
 msgid ""
-"No favourite stations. Add a station to favourites first to use Obligato "
-"mode."
+"No favourite stations. Add a station to favourites first to use Obligato mode."
 msgstr ""
 "Aucune station favorite. Ajoutez d'abord une station à vos favoris pour "
 "utiliser le mode Obligato."
@@ -1675,8 +1671,8 @@ msgid ""
 "Previous station, podcast episode, audio book or jukebox track (F3 in the "
 "freeAudio window)"
 msgstr ""
-"Station précédente, épisode de podcast, livre audio ou morceau du jukebox "
-"(F3 dans la fenêtre freeAudio)"
+"Station précédente, épisode de podcast, livre audio ou morceau du jukebox (F3 "
+"dans la fenêtre freeAudio)"
 
 #. Translators: Name of an NVDA command; same as F4 in the freeAudio window, but works while the window is closed.
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1000
@@ -1693,8 +1689,8 @@ msgid ""
 "Previous podcast feed, audio book part or jukebox entry (Shift+F3 in the "
 "freeAudio window)"
 msgstr ""
-"Flux de podcast précédent, partie du livre audio ou entrée du jukebox (Shift"
-"+F3 dans la fenêtre freeAudio)"
+"Flux de podcast précédent, partie du livre audio ou entrée du jukebox "
+"(Shift+F3 dans la fenêtre freeAudio)"
 
 #. Translators: Name of an NVDA command; same as Shift+F4 in the freeAudio window, but works while the window is closed.
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1018
@@ -1702,8 +1698,8 @@ msgid ""
 "Next podcast feed, audio book part or jukebox entry (Shift+F4 in the "
 "freeAudio window)"
 msgstr ""
-"Flux de podcast suivant, partie du livre audio ou entrée du jukebox (Shift"
-"+F4 dans la fenêtre freeAudio)"
+"Flux de podcast suivant, partie du livre audio ou entrée du jukebox (Shift+F4 "
+"dans la fenêtre freeAudio)"
 
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1166
 msgid ""
@@ -1774,11 +1770,11 @@ msgstr "Impossible de lire la station: %s"
 
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1500
 msgid "Previous favourite category"
-msgstr "Catégorie de favoris précédente"
+msgstr "Catégorie favorite précédente"
 
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1504
 msgid "Next favourite category"
-msgstr "Catégorie de favoris suivante"
+msgstr "Catégorie favorite suivante"
 
 #. Translators: Prefix prepended to a podcast episode's list label when it has been fully listened to; shown in place of the elapsed/total duration suffix.
 #: addon\globalPlugins\freeAudio\podcast.py:187
@@ -2184,8 +2180,7 @@ msgstr ""
 
 #. Translators: Spoken when the Audio Books shortcut is pressed but the Audio Books module is disabled in settings.
 #: addon\globalPlugins\freeAudio\radioDialog.py:1049
-msgid ""
-"Audio Books are disabled - enable them in freeAudio settings to use this"
+msgid "Audio Books are disabled - enable them in freeAudio settings to use this"
 msgstr ""
 "Les livres audio sont désactivés - activez-les dans les paramètres de "
 "freeAudio pour utiliser ceci"
@@ -2926,8 +2921,8 @@ msgid ""
 "Supported files (*.json;*.m3u)|*.json;*.m3u|JSON favourites (*.json)|*.json|"
 "M3U playlist (*.m3u)|*.m3u"
 msgstr ""
-"Fichiers pris en charge (*.json;*.m3u)|*.json;*.m3u|Favoris JSON (*.json)|*."
-"json|Liste de lecture M3U (*.m3u)|*.m3u"
+"Fichiers pris en charge (*.json;*.m3u)|*.json;*.m3u|Favoris JSON (*.json)|"
+"*.json|Liste de lecture M3U (*.m3u)|*.m3u"
 
 #. Translators: Title of the file-picker dialog for importing favourites.
 #. Translators: Title of the merge-vs-replace confirmation dialog (same title as the file-picker above).
@@ -3443,8 +3438,8 @@ msgstr[1] "Supprimé %(count)d entrées de son groupe"
 #: addon\globalPlugins\freeAudio\radioDialog.py:5498
 msgid "JSON jukebox library (*.json)|*.json|M3U playlist (*.m3u)|*.m3u"
 msgstr ""
-"Bibliothèque de jukebox JSON (*.json)|*.json|Liste de lecture M3U (*.m3u)|*."
-"m3u"
+"Bibliothèque de jukebox JSON (*.json)|*.json|Liste de lecture M3U (*.m3u)|"
+"*.m3u"
 
 #. Translators: Title of the file-save dialog for exporting the jukebox library.
 #: addon\globalPlugins\freeAudio\radioDialog.py:5504
@@ -3470,8 +3465,8 @@ msgstr[1] ""
 #. Translators: File-type filter list ('wildcard') for the jukebox-import file picker; each '|'-separated pair is a display label then a glob pattern, don't translate the patterns after the pipes, only the descriptive labels before them.
 #: addon\globalPlugins\freeAudio\radioDialog.py:5557
 msgid ""
-"Supported files (*.json;*.m3u)|*.json;*.m3u|JSON jukebox library (*.json)|*."
-"json|M3U playlist (*.m3u)|*.m3u"
+"Supported files (*.json;*.m3u)|*.json;*.m3u|JSON jukebox library (*.json)|"
+"*.json|M3U playlist (*.m3u)|*.m3u"
 msgstr ""
 "Fichiers pris en charge (*.json;*.m3u)|*.json;*.m3u|Bibliothèque de jukebox "
 "JSON (*.json)|*.json|Liste de lecture M3U (*.m3u)|*.m3u"
@@ -3569,8 +3564,7 @@ msgstr "Le gestionnaire de minuterie n'est pas disponible"
 #: addon\globalPlugins\freeAudio\radioDialog.py:5849
 #, python-format
 msgid "A timer already exists at %(time)s (%(label)s). Remove it first."
-msgstr ""
-"Une minuterie existe déjà à %(time)s (%(label)s). Supprimez-la d'abord."
+msgstr "Une minuterie existe déjà à %(time)s (%(label)s). Supprimez-la d'abord."
 
 #. Translators: Confirmation spoken after adding an alarm (start-radio) timer; %(station)s is the station name, %(time)s the HH:MM time it will fire.
 #: addon\globalPlugins\freeAudio\radioDialog.py:5874
@@ -4095,8 +4089,8 @@ msgstr "Détails du livre audio"
 msgid ""
 "No audio book sources are enabled. Enable at least one in freeAudio settings."
 msgstr ""
-"Aucune source de livres audio n'est activée. Veuillez en activer au moins "
-"une dans les paramètres de freeAudio."
+"Aucune source de livres audio n'est activée. Veuillez en activer au moins une "
+"dans les paramètres de freeAudio."
 
 #. Translators: Spoken while a keyword search across the enabled audio-book sources is in progress.
 #. Translators: Placeholder row shown in the results list while a device search is in progress.
@@ -4252,8 +4246,8 @@ msgstr "Téléchargement du livre: %s"
 msgid ""
 "Downloaded %(saved)d of %(total)d parts of %(title)s. Last error: %(error)s"
 msgstr ""
-"Téléchargé %(saved)d de %(total)d parties de %(title)s. Dernière erreur: %"
-"(error)s"
+"Téléchargé %(saved)d de %(total)d parties de %(title)s. Dernière erreur: "
+"%(error)s"
 
 #. Translators: Label for the jukebox device-search field.
 #: addon\globalPlugins\freeAudio\radioDialog.py:8985
@@ -4700,8 +4694,8 @@ msgstr "Impossible d'ouvrir le dossier des enregistrements: %s"
 #. Translators: Check box in the clean-up dialog; resets freeAudio's settings to their defaults.
 #: addon\globalPlugins\freeAudio\resetDialog.py:73
 msgid ""
-"Settings (reset to defaults; the recordings folder and the liked songs "
-"option are kept)"
+"Settings (reset to defaults; the recordings folder and the liked songs option "
+"are kept)"
 msgstr ""
 "Paramètres (réinitialisation aux valeurs par défaut ; le dossier des "
 "enregistrements et l'option des morceaux aimés sont conservés)"
@@ -4844,23 +4838,23 @@ msgid ""
 "effect."
 msgstr ""
 "Les paramètres ont été réinitialisés. Les modifications apportées "
-"précédemment sur la page des paramètres freeAudio ne seront pas "
-"enregistrées. Il est recommandé de redémarrer NVDA pour que tous les "
-"paramètres soient pris en compte."
+"précédemment sur la page des paramètres freeAudio ne seront pas enregistrées. "
+"Il est recommandé de redémarrer NVDA pour que tous les paramètres soient pris "
+"en compte."
 
 #. Translators: Checkbox label for the time-shift/rewind feature setting.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:89
 msgid ""
-"&Enable time-shift buffer (rewind live radio, no effect on podcasts and "
-"audio books)"
+"&Enable time-shift buffer (rewind live radio, no effect on podcasts and audio "
+"books)"
 msgstr ""
-"&Activer la mémoire tampon de décalage temporel (retour en arrière sur la "
+"&Activer la mémoire tampon de contrôle du direct (retour en arrière sur la "
 "radio en direct, aucun effet sur les podcasts et les livres audio)"
 
 #. Translators: Label for the time-shift buffer-length choice control.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:97
 msgid "Time-shift buffer duration:"
-msgstr "Durée de la mémoire tampon de décalage temporel:"
+msgstr "Durée de la mémoire tampon de contrôle du direct:"
 
 #. Translators: Choices for the time-shift buffer-duration control, in the same order as self._timeshift_duration_seconds just above (continues on the next line).
 #: addon\globalPlugins\freeAudio\settingsPanel.py:103
@@ -4899,8 +4893,8 @@ msgid ""
 "&Save the time-shift buffer to the recordings folder when switching stations "
 "or stopping"
 msgstr ""
-"En&registrer la mémoire tampon de décalage temporel dans le dossier "
-"d'enregistrements lors d'un changement de station ou d'un arrêt"
+"&Enregistrer la mémoire tampon de contrôle du direct dans le dossier des "
+"enregistrements lors du changement de station ou de l'arrêt"
 
 #. --- Audio output device (BASS only) ---
 #. (index, name) list — populated from BASS
@@ -5154,7 +5148,7 @@ msgstr ""
 #. Translators: Label for the recording-output-format choice control.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:588
 msgid "Recording output format:"
-msgstr "Format de sortie d'enregistrement:"
+msgstr "Format de sortie de l'enregistrement:"
 
 #. Translators: Choices for the recording output format: keep the original stream container as-is, keep the original audio codec but strip non-audio data, or convert to MP3 (continues for the next two lines).
 #: addon\globalPlugins\freeAudio\settingsPanel.py:595
@@ -5234,9 +5228,8 @@ msgstr "Aller au temps"
 
 #. Translators: Button in the "go to time" dialog that jumps to the very beginning of the current file.
 #: addon\globalPlugins\freeAudio\timeshiftMixin.py:116
-#, fuzzy
 msgid "Go to &start"
-msgstr "Aller au temps"
+msgstr "Aller au &début"
 
 # ── Kayıt sekmesi (radioDialog.py)
 # ───────────────────────────────────────────
@@ -5277,34 +5270,33 @@ msgstr "Rembobiné %d secondes"
 #: addon\globalPlugins\freeAudio\timeshiftMixin.py:401
 msgid "Time-shift buffer is disabled. Enable it in freeAudio settings."
 msgstr ""
-"La mémoire tampon de décalage temporel est désactivée. Activez-la dans les "
+"La mémoire tampon de contrôle du direct est désactivée. Activez-la dans les "
 "paramètres de freeAudio."
 
 #. Translators: One of the reasons a rewind/forward can fail, mapped from rewind_timeshift()'s return reason to a spoken message (continues for the next six lines: feature disabled, wrong backend, HLS unsupported, not enough buffer yet, buffer file not ready, engine error).
 #: addon\globalPlugins\freeAudio\timeshiftMixin.py:383
-msgid ""
-"Time-shift requires the BASS audio backend, which is currently disabled."
+msgid "Time-shift requires the BASS audio backend, which is currently disabled."
 msgstr ""
-"Le décalage temporel nécessite le BASS audio backend, qui est actuellement "
+"Le contrôle du direct nécessite le BASS audio backend, qui est actuellement "
 "désactivé."
 
 #: addon\globalPlugins\freeAudio\timeshiftMixin.py:385
 msgid "Time-shift is not available for the current playback backend."
 msgstr ""
-"Le décalage temporel n'est pas disponible pour le backend de lecture actuel."
+"Le contrôle du direct n'est pas disponible pour le backend de lecture actuel."
 
 #: addon\globalPlugins\freeAudio\timeshiftMixin.py:386
 msgid ""
 "Time-shift is not supported for this station's stream (no seekable audio "
 "could be extracted)."
 msgstr ""
-"Le décalage temporel n'est pas pris en charge pour le flux de cette station "
+"Le contrôle du direct n'est pas pris en charge pour le flux de cette station "
 "(aucun audio recherché n'a pu être extrait)."
 
 #: addon\globalPlugins\freeAudio\timeshiftMixin.py:387
 msgid ""
-"Not enough buffered audio to rewind yet. Wait a few seconds after the "
-"station starts playing and try again."
+"Not enough buffered audio to rewind yet. Wait a few seconds after the station "
+"starts playing and try again."
 msgstr ""
 "Pas assez d'audio en mémoire tampon pour reculer. Attendez quelques secondes "
 "après le démarrage de la station et réessayez."
@@ -5312,11 +5304,11 @@ msgstr ""
 #: addon\globalPlugins\freeAudio\timeshiftMixin.py:388
 msgid "Time-shift buffer file is not ready yet."
 msgstr ""
-"Le fichier de mémoire tampon de décalage temporel n'est pas encore prêt."
+"Le fichier de mémoire tampon de contrôle du direct n'est pas encore prêt."
 
 #: addon\globalPlugins\freeAudio\timeshiftMixin.py:389
 msgid "Could not switch to time-shifted playback."
-msgstr "Impossible de passer à la lecture en décalage temporel."
+msgstr "Impossible de passer à la lecture en contrôle du direct."
 
 # ── Kayıt sekmesi (radioDialog.py)
 # ───────────────────────────────────────────
@@ -5357,7 +5349,7 @@ msgstr "Avancé, encore %.0f secondes avant le direct"
 msgid ""
 "Time-shift: rewind 15 seconds (enters time-shift mode if not already active)"
 msgstr ""
-"Décalage temporel: reculer de 15 secondes (active le mode décalage si ce "
+"Contrôle du direct: reculer de 15 secondes (active le mode décalage si ce "
 "n'est pas déjà le cas)"
 
 #. Translators: Name of an NVDA command (Ctrl+Win+K); fast-forwards the live time-shift buffer (snapping to live once caught up), or seeks forward within a podcast/audiobook file if one is playing.
@@ -5365,15 +5357,14 @@ msgstr ""
 msgid ""
 "Time-shift: fast-forward 15 seconds, or return to live if already caught up"
 msgstr ""
-"Décalage temporel: avancer de 15 secondes, ou revenir au direct si vous avez "
+"Contrôle du direct: avancer de 15 secondes, ou revenir au direct si vous avez "
 "rattrapé le flux"
 
 #. Translators: Name of an NVDA command (Ctrl+Win+Alt+J); fine rewind by 1 second.
 #: addon\globalPlugins\freeAudio\timeshiftMixin.py:456
-msgid ""
-"Fine rewind: 1 second (time-shift buffer, podcast, audiobook or jukebox)"
+msgid "Fine rewind: 1 second (time-shift buffer, podcast, audiobook or jukebox)"
 msgstr ""
-"Retour pas à pas: 1 seconde (mémoire tampon de décalage temporel, podcast, "
+"Retour pas à pas: 1 seconde (mémoire tampon de contrôle du direct, podcast, "
 "livre audio ou jukebox)"
 
 #. Translators: Name of an NVDA command (Ctrl+Win+Alt+K); fine fast-forward by 1 second.
@@ -5381,7 +5372,7 @@ msgstr ""
 msgid ""
 "Fine forward: 1 second (time-shift buffer, podcast, audiobook or jukebox)"
 msgstr ""
-"Avance pas à pas: 1 seconde (tampon de décalage temporel, podcast, livre "
+"Avance pas à pas: 1 seconde (tampon de contrôle du direct, podcast, livre "
 "audio ou jukebox)"
 
 #. Translators: Prompt of the "go to time" dialog (Ctrl+Win+G).
@@ -5399,7 +5390,7 @@ msgstr "Durée: %s"
 #: addon\globalPlugins\freeAudio\timeshiftMixin.py:514
 msgid "Invalid time. Use hours:minutes:seconds, minutes:seconds or seconds."
 msgstr ""
-"Temps non valide. Utilisez heures:minutes:secondes, minutes:secondes ou "
+"Temps invalide. Utiliser heures:minutes:secondes, minutes:secondes ou "
 "secondes."
 
 #. Translators: Shown in the "go to time" dialog when the time is at or past the end; %s is the file's length.
@@ -5410,32 +5401,30 @@ msgstr "Cela dépasse la fin du fichier, dont la durée est de %s."
 
 #. Translators: Name of an NVDA command (Ctrl+Win+G); asks for a time and jumps to it in the current podcast, audio book or jukebox file.
 #: addon\globalPlugins\freeAudio\timeshiftMixin.py:545
-msgid ""
-"Go to a specific time in the current podcast, audio book or jukebox file"
+msgid "Go to a specific time in the current podcast, audio book or jukebox file"
 msgstr ""
-"Aller à un temps précis dans le podcast, livre audio ou fichier jukebox en "
-"cours"
+"Aller à un temps précis dans le podcast actuel, le livre audio ou le fichier "
+"du jukebox"
 
 #. Translators: Spoken when the "go to time" command (Ctrl+Win+G) is used while no podcast, audio book or jukebox file is playing.
 #: addon\globalPlugins\freeAudio\timeshiftMixin.py:554
-msgid ""
-"Go to time is only available for podcasts, audio books and jukebox files"
+msgid "Go to time is only available for podcasts, audio books and jukebox files"
 msgstr ""
-"Aller au temps n'est disponible que pour les podcasts, les livres audio et "
-"les fichiers jukebox"
+"Aller au temps est uniquement disponible pour les podcasts, les livres audio "
+"et les fichiers du jukebox"
 
 #. Translators: Name of an NVDA command (Ctrl+Win+T); toggles the time-shift buffer feature on/off.
 #: addon\globalPlugins\freeAudio\timeshiftMixin.py:565
 msgid "Enable or disable the time-shift (rewind) buffer"
 msgstr ""
-"Activer ou désactiver la mémoire tampon de décalage temporel (retour en "
+"Activer ou désactiver la mémoire tampon de contrôle du direct (retour en "
 "arrière)"
 
 #. Translators: Spoken after toggling the time-shift buffer; the 'enabled'/'disabled' word is the same one used throughout freeAudio's other toggle announcements.
 #: addon\globalPlugins\freeAudio\timeshiftMixin.py:590
 #, python-format
 msgid "Time-shift buffer %s"
-msgstr "Mémoire tampon de décalage temporel %s"
+msgstr "Mémoire tampon de contrôle du direct %s"
 
 #: addon\globalPlugins\freeAudio\trackInfoMixin.py:136
 #, python-format
@@ -5445,8 +5434,8 @@ msgstr "La reconnaissance a échoué: %s"
 #. Translators: Name of an NVDA command (Ctrl+Win+I); its behaviour escalates with repeated presses as the description itself explains.
 #: addon\globalPlugins\freeAudio\trackInfoMixin.py:149
 msgid ""
-"Announce currently playing station. Press twice for full details, three "
-"times to copy track info, four times to force music recognition."
+"Announce currently playing station. Press twice for full details, three times "
+"to copy track info, four times to force music recognition."
 msgstr ""
 "Annoncer la station en cours de lecture. Appuyer deux fois pour obtenir tous "
 "les détails, trois fois pour copier les informations sur la piste, quatre "
@@ -5685,7 +5674,7 @@ msgid ""
 "Time-shift buffer: running low on disk space, the oldest audio is being "
 "dropped more aggressively."
 msgstr ""
-"Mémoire tampon de décalage temporel: à court d'espace disque, l'audio le "
+"Mémoire tampon de contrôle du direct: à court d'espace disque, l'audio le "
 "plus ancien est supprimé de manière plus agressive."
 
 #. Translators: Spoken when a recording finishes normally; %s is the saved output filename.
@@ -5704,7 +5693,7 @@ msgstr "L'enregistrement a échoué: impossible de se connecter à %s"
 #: addon\globalPlugins\freeAudio\__init__.py:631
 #, python-format
 msgid "Time-shift buffer saved: %s"
-msgstr "Mémoire tampon de décalage temporel enregistrée: %s"
+msgstr "Mémoire tampon de contrôle du direct enregistrée: %s"
 
 #. Translators: Spoken when converting a finished recording to the configured format (e.g. MP3) fails; the original, unconverted file is kept. %s is its filename.
 #: addon\globalPlugins\freeAudio\__init__.py:642
@@ -5721,8 +5710,8 @@ msgid ""
 "Could not use the selected folder for '%(station)s' (%(reason)s). Saved to "
 "the default recordings folder instead."
 msgstr ""
-"Impossible d'utiliser le dossier sélectionné pour '%(station)s' (%(reason)"
-"s). Enregistré dans le dossier d'enregistrements par défaut."
+"Impossible d'utiliser le dossier sélectionné pour '%(station)s' (%(reason)s). "
+"Enregistré dans le dossier d'enregistrements par défaut."
 
 #. ── 2. Create / refresh a script for every favourite ─────────────────
 #. Translators: Script category shown in NVDA's Input Gestures dialog, grouping the auto-generated 'play this favourite station' shortcuts separately from freeAudio's main commands.
@@ -5836,12 +5825,12 @@ msgstr "Ouvrir le jukebox local de freeAudio"
 #. Translators: Name of an NVDA command whose behaviour depends on what is currently playing: adds a live station to favourites, or downloads the current audio book/podcast episode.
 #: addon\globalPlugins\freeAudio\__init__.py:1228
 msgid ""
-"Add currently playing station to favourites, download the whole audio book "
-"if one is playing, or download the episode if a podcast is playing"
+"Add currently playing station to favourites, download the whole audio book if "
+"one is playing, or download the episode if a podcast is playing"
 msgstr ""
-"Ajouter la station en cours de lecture aux favoris, télécharger "
-"l'intégralité du livre audio si l'un d'entre eux est en cours de lecture ou "
-"télécharger l'épisode si un podcast est en cours de lecture"
+"Ajouter la station en cours de lecture aux favoris, télécharger l'intégralité "
+"du livre audio si l'un d'entre eux est en cours de lecture ou télécharger "
+"l'épisode si un podcast est en cours de lecture"
 
 #. Translators: Spoken when this shortcut is pressed while something is playing that is neither a station, podcast episode, nor audio book (e.g. a local jukebox track).
 #: addon\globalPlugins\freeAudio\__init__.py:1249
@@ -5899,8 +5888,8 @@ msgstr "La vérification de la mise à jour a échoué (HTTP %d)."
 #: addon\globalPlugins\freeAudio\__init__.py:1634
 msgid "Update check failed. Please check your internet connection."
 msgstr ""
-"La vérification de la mise à jour a échoué. Veuillez vérifier votre "
-"connexion Internet."
+"La vérification de la mise à jour a échoué. Veuillez vérifier votre connexion "
+"Internet."
 
 #. Translators: Spoken during a manual update check when GitHub's release data doesn't include a usable version tag.
 #: addon\globalPlugins\freeAudio\__init__.py:1650
@@ -5995,8 +5984,8 @@ msgid ""
 "This is a folder. Playing only works for files - add it to the jukebox to "
 "play the whole folder."
 msgstr ""
-"Ceci est un dossier. La lecture ne fonctionne que pour les fichiers - "
-"ajoutez-le au jukebox pour lire le dossier entier."
+"Ceci est un dossier. La lecture ne fonctionne que pour les fichiers - ajoutez-"
+"le au jukebox pour lire le dossier entier."
 
 #. Translators: Spoken when the "play focused item" Explorer shortcut is used on a file that isn't a recognized audio format.
 #: addon\appModules\explorer.py:246
@@ -6044,15 +6033,14 @@ msgid ""
 "management, and per-station, per-podcast, per-audio-book, and per-jukebox-"
 "track audio profiles. Podcast episodes, audio book chapters, and jukebox "
 "tracks resume automatically from where you left off - jukebox folders even "
-"pick up on the last track you were playing - with adjustable pitch-"
-"preserving playback speed and independent pitch-shift (semitone transpose). "
-"Playback is handled by BASS, with support for volume control, audio effects, "
-"output device selection, and simultaneous audio mirroring to a second "
-"device. Additional features include instant and scheduled recording, time-"
-"shift rewind of live radio, sleep and alarm timers, automatic ICY metadata "
+"pick up on the last track you were playing - with adjustable pitch-preserving "
+"playback speed and independent pitch-shift (semitone transpose). Playback is "
+"handled by BASS, with support for volume control, audio effects, output "
+"device selection, and simultaneous audio mirroring to a second device. "
+"Additional features include instant and scheduled recording, time-shift "
+"rewind of live radio, sleep and alarm timers, automatic ICY metadata "
 "announcements, Shazam-based music recognition, and a liked-songs log with "
-"lyrics lookup. All controls and shortcuts are designed for NVDA "
-"accessibility."
+"lyrics lookup. All controls and shortcuts are designed for NVDA accessibility."
 msgstr ""
 "freeAudio est une extension de radio Internet, podcast, livre audio et "
 "musique locale pour NVDA qui offre un accès continu à des milliers de "
@@ -6070,10 +6058,10 @@ msgstr ""
 "BASS, avec prise en charge du contrôle du volume, des effets audio, de la "
 "sélection du périphérique de sortie et de la mise en miroir audio simultanée "
 "sur un deuxième périphérique. Les fonctionnalités supplémentaires incluent "
-"l'enregistrement instantané et planifié, décalage temporel retour en arrière "
+"l'enregistrement instantané et planifié, contrôle du direct retour en arrière "
 "sur la radio, minuteries de mise en veille et d'alarme, des annonces "
-"automatiques de métadonnées ICY, une reconnaissance musicale basée sur "
-"Shazam et un journal des morceaux aimés avec recherche des paroles. Tous les "
+"automatiques de métadonnées ICY, une reconnaissance musicale basée sur Shazam "
+"et un journal des morceaux aimés avec recherche des paroles. Tous les "
 "contrôles et raccourcis sont conçus pour l'accessibilité de NVDA."
 
 #. Brief changelog for this version
@@ -6088,9 +6076,9 @@ msgid ""
 "- **Favourite categories**: Organise stations into custom categories without "
 "duplicating station records. A station can belong to several categories, and "
 "deleting a category does not delete its stations. Categories keep their own "
-"order and cursor positions, support copying multiple marked stations, and "
-"can be managed from the category list context menu (New, Rename, Delete, "
-"Move up, Move down). The comma key reorganises the category list.\n"
+"order and cursor positions, support copying multiple marked stations, and can "
+"be managed from the category list context menu (New, Rename, Delete, Move up, "
+"Move down). The comma key reorganises the category list.\n"
 "- **Per-station audio profiles**: Save volume, effects and EQ independently "
 "for each station, with six save combinations. Unsaved groups use global "
 "defaults. The EQ page's Save stores global defaults; Save Audio Profile "
@@ -6107,8 +6095,7 @@ msgid ""
 "* New: \"Go to time\" command (Ctrl+Win+G). While a podcast, audio book or "
 "jukebox file is playing, it asks for a time (H:MM:SS, M:SS or seconds) and "
 "jumps straight to it.\n"
-"  - The dialog starts with the current position and shows the file's "
-"length.\n"
+"  - The dialog starts with the current position and shows the file's length.\n"
 "  - Invalid times, or times past the end of the file, are explained and can "
 "be corrected without retyping.\n"
 "  - The new position is announced as elapsed and remaining time.\n"
@@ -6135,69 +6122,68 @@ msgid ""
 "BOM favourites files accepted.\n"
 msgstr ""
 "\n"
-"# Notes de version 2026.25.7\n"
+"# Notes de version pour 2026.25.7\n"
 "\n"
 "### Nouvelles fonctionnalités\n"
 "\n"
-"- **Catégories de favoris**: organisez les stations en catégories "
-"personnalisées sans dupliquer leurs enregistrements. Une station peut "
-"appartenir à plusieurs catégories et la suppression d'une catégorie ne "
+"- **Catégories de favoris** : Organisez les stations en catégories "
+"personnalisées sans dupliquer les enregistrements des stations. Une station "
+"peut appartenir à plusieurs catégories, et la suppression d'une catégorie ne "
 "supprime pas ses stations. Les catégories conservent leur propre ordre et la "
-"position du curseur, permettent de copier plusieurs stations marquées et se "
-"gèrent depuis le menu contextuel de la liste des catégories (Nouvelle, "
-"Renommer, Supprimer, Monter, Descendre). La touche virgule réorganise la "
-"liste des catégories.\n"
-"- **Profils audio par station**: enregistrez le volume, les effets et "
+"position de leur curseur, prennent en charge la copie de plusieurs stations "
+"marquées et peuvent être gérées depuis le menu contextuel de la liste des "
+"catégories (Nouvelle, Renommer, Supprimer, Monter, Descendre). La touche "
+"virgule réorganise la liste des catégories.\n"
+"- **Profils audio par station** : Enregistrez le volume, les effets et "
 "l'égaliseur indépendamment pour chaque station, avec six combinaisons "
-"d'enregistrement. Les groupes non enregistrés utilisent les valeurs globales "
-"par défaut. Le bouton Enregistrer de la page de l'égaliseur enregistre les "
-"valeurs globales par défaut; Enregistrer le profil audio enregistre le "
+"d'enregistrement. Les groupes non enregistrés utilisent les paramètres "
+"globaux par défaut. Le bouton Enregistrer de la page Égaliseur enregistre les "
+"paramètres globaux par défaut ; Enregistrer le profil audio enregistre le "
 "profil de la station.\n"
-"- **Égaliseur à onze bandes**: les bandes sont 32, 64, 125, 250, 500, 1000, "
-"2000, 4000, 8000, 12000 et 16000 Hz. Une bande de 32 Hz est ajoutée et 62 Hz "
-"est remplacé par 64 Hz. Les réglages existants à neuf ou dix bandes sont "
-"conservés grâce à une correspondance de compatibilité.\n"
-"- **Marge audio en virgule flottante**: les chemins de lecture et de "
-"traitement DSP restent en virgule flottante afin que l'audio amplifié ne "
-"soit pas écrêté avant l'application du volume final. Aucun limiteur, "
-"compresseur, normalisation ni atténuation fixe automatiques ne sont ajoutés; "
-"de fortes amplifications peuvent encore écrêter la sortie finale.\n"
+"- **Égaliseur à onze bandes** : Les bandes sont 32, 64, 125, 250, 500, 1000, "
+"2000, 4000, 8000, 12000 et 16000 Hz. Ajoute une bande de 32 Hz et remplace 62 "
+"Hz par 64 Hz. Les paramètres existants à neuf ou dix bandes sont conservés "
+"grâce à un mappage de compatibilité.\n"
+"- **Marge de sécurité audio en virgule flottante** : Les chemins de lecture "
+"et de traitement DSP restent en virgule flottante afin que l'audio amplifié "
+"ne soit pas écrêté avant l'application du volume final. Aucun limiteur "
+"automatique, compresseur, normalisation ou atténuation fixe n'est ajouté ; "
+"les fortes amplifications peuvent toujours écrêter la sortie finale.\n"
 "\n"
-"* Nouveau: commande \"Aller au temps\" (Ctrl+Win+G). Pendant la lecture d'un "
-"podcast, d'un livre audio ou d'un fichier jukebox, elle demande un temps (H:"
-"MM:SS, M:SS ou secondes) et s'y rend directement.\n"
-"  - La boîte de dialogue commence par la position actuelle et affiche la "
-"durée du fichier.\n"
-"  - Les temps non valides, ou situés après la fin du fichier, sont expliqués "
-"et peuvent être corrigés sans tout retaper.\n"
-"  - La nouvelle position est annoncée sous forme de temps écoulé et "
+"* Nouveau : Commande « Aller à un temps précis » (Ctrl+Win+G). Pendant la "
+"lecture d'un podcast, d'un livre audio ou d'un fichier du jukebox, elle "
+"demande un temps (H:MM:SS, M:SS ou secondes) et y accède directement.\n"
+"  - La boîte de dialogue s'ouvre sur la position actuelle et indique la durée "
+"du fichier.\n"
+"  - Les temps invalides, ou les temps qui dépassent la fin du fichier, sont "
+"expliqués et peuvent être corrigés sans avoir à les ressaisir.\n"
+"  - La nouvelle position est annoncée sous forme de temps écoulé et de temps "
 "restant.\n"
 "\n"
-"* Nouveau: option \"Enregistrer la mémoire tampon de décalage temporel dans "
-"le dossier d'enregistrements lors d'un changement de station ou d'un arrêt\" "
+"* Nouveau : Option « Enregistrer la mémoire tampon de contrôle du direct dans "
+"le dossier des enregistrements lors du changement de station ou de l'arrêt » "
 "dans les paramètres de freeAudio (désactivée par défaut). Lorsqu'elle est "
-"activée, la mémoire tampon de la station que vous quittez est conservée "
-"comme un enregistrement normal au lieu d'être supprimée.\n"
-"  - Les fichiers enregistrés utilisent le même dossier et les mêmes réglages "
-"de nom de fichier et de format de sortie que les enregistrements "
+"activée, la mémoire tampon de la station que vous quittez est conservée comme "
+"un enregistrement normal au lieu d'être supprimée.\n"
+"  - Les fichiers enregistrés utilisent les mêmes paramètres de dossier, de "
+"nommage de fichiers et de format de sortie que les enregistrements "
 "instantanés.\n"
-"  - Nécessite que la mémoire tampon de décalage temporel soit activée. Les "
+"  - Nécessite que la mémoire tampon de contrôle du direct soit activée. Les "
 "mémoires tampons de moins de 10 secondes ne sont pas enregistrées.\n"
-"  - Les arrêts automatiques (comme une perte de connexion) et la fermeture "
+"  - Les arrêts automatiques (tels qu'une perte de connexion) et la fermeture "
 "de NVDA n'enregistrent pas la mémoire tampon.\n"
 "\n"
 "### Améliorations\n"
 "\n"
-"- Les commandes Copier/Coller les stations se trouvent dans le menu "
+"- Les commandes Copier/Coller la station sont disponibles dans le menu "
 "contextuel de la liste des favoris (y compris Coller dans une catégorie "
-"vide); Ctrl+C/Ctrl+V et la copie de plusieurs stations sont aussi "
+"vide) ; Ctrl+C/Ctrl+V et la copie de plusieurs stations sont également "
 "disponibles.\n"
-"- Annonce plus courte lors du marquage avec la touche point, en réutilisant "
-"les chaînes existantes \"Marqué\"/\"Non marqué\" et en supprimant la lecture "
+"- Annonce plus courte lors du marquage avec la touche point, réutilisant les "
+"chaînes existantes « Marqué »/« Non marqué » et supprimant la vocalisation "
 "redondante de la sélection.\n"
-"- Les données de favoris et de catégories sont protégées après une erreur de "
-"chargement du fichier principal; les fichiers de favoris UTF-8 avec BOM sont "
-"acceptés.\n"
+"- Données des favoris/catégories protégées après une erreur de chargement du "
+"fichier principal ; fichiers de favoris en UTF-8 avec BOM acceptés.\n"
 
 #~ msgid ""
 #~ "\n"
@@ -6223,35 +6209,34 @@ msgstr ""
 #~ "* Internet Archive audio book search now also finds audio items tagged "
 #~ "with audiobook or podcast-style subjects, or in the Podcasts collection "
 #~ "(LibriVox and Project Gutenberg are still excluded).\n"
-#~ "* Audio book search results now offer \"Download Book\" and \"Copy the URL"
-#~ "\" in their context menu.\n"
+#~ "* Audio book search results now offer \"Download Book\" and \"Copy the "
+#~ "URL\" in their context menu.\n"
 #~ msgstr ""
 #~ "\n"
 #~ "## Modifications de la version 2026.25.6\n"
 #~ "\n"
 #~ "* La reconnaissance musicale prélève désormais l'échantillon sur l'audio "
 #~ "que vous entendez réellement : à l'endroit où vous êtes revenu sur une "
-#~ "station en direct, et à la position de lecture actuelle pour les "
-#~ "podcasts, les livres audio et les titres du jukebox.\n"
-#~ "* Correction de l'échec du décalage temporel sur certaines stations HTTPS "
+#~ "station en direct, et à la position de lecture actuelle pour les podcasts, "
+#~ "les livres audio et les titres du jukebox.\n"
+#~ "* Correction de l'échec du contrôle du direct sur certaines stations HTTPS "
 #~ "(par exemple Radio Navahang) : si le passage à la mémoire tampon échoue, "
-#~ "le direct reprend désormais au lieu de laisser le silence, et les pages "
-#~ "de redirection ou d'erreur ne sont plus capturées dans la mémoire "
-#~ "tampon.\n"
+#~ "le direct reprend désormais au lieu de laisser le silence, et les pages de "
+#~ "redirection ou d'erreur ne sont plus capturées dans la mémoire tampon.\n"
 #~ "* Les détails de la station comprennent désormais une ligne « Maintenant "
 #~ "en cours de lecture » avec le titre diffusé. Elle est aussi renseignée "
 #~ "pour les stations qui ne jouent pas.\n"
 #~ "* Le bouton Détails de la station a été supprimé. Appuyez sur Alt+Entrée "
 #~ "sur une station dans Toutes les stations ou Favoris pour ouvrir ses "
 #~ "détails (l'élément du menu contextuel reste).\n"
-#~ "* Shift+Entrée sur une station dans Toutes les stations ou Favoris "
-#~ "annonce le titre qu'elle diffuse, sans lancer la lecture.\n"
+#~ "* Shift+Entrée sur une station dans Toutes les stations ou Favoris annonce "
+#~ "le titre qu'elle diffuse, sans lancer la lecture.\n"
 #~ "* Shift+Entrée dans la bibliothèque de livres audio et dans les listes "
 #~ "d'entrées et de pistes du jukebox annonce l'endroit où la lecture "
 #~ "reprendrait, avec le temps écoulé et restant.\n"
-#~ "* La recherche de livres audio sur Internet Archive trouve désormais "
-#~ "aussi les éléments audio portant des sujets de livre audio ou de podcast, "
-#~ "ou appartenant à la collection Podcasts (LibriVox et Project Gutenberg "
+#~ "* La recherche de livres audio sur Internet Archive trouve désormais aussi "
+#~ "les éléments audio portant des sujets de livre audio ou de podcast, ou "
+#~ "appartenant à la collection Podcasts (LibriVox et Project Gutenberg "
 #~ "restent exclus).\n"
 #~ "* Le menu contextuel des résultats de recherche de livres audio propose "
 #~ "désormais « Télécharger le livre » et « Copier l'URL ».\n"
@@ -6260,11 +6245,11 @@ msgstr ""
 #~ msgstr "%(frequency)g Hz, %(gain)+d dB"
 
 #~ msgid ""
-#~ "Press comma to pick a station, navigate to the target position, then "
-#~ "press comma again to drop."
+#~ "Press comma to pick a station, navigate to the target position, then press "
+#~ "comma again to drop."
 #~ msgstr ""
 #~ "Appuyer sur la virgule pour choisir une station, accéder à la position "
-#~ "cible, puis appuyer à nouveau sur la virgule pour relâcher."
+#~ "cible, puis appuyer à nouveau sur la virgule pour déposer."
 
 #~ msgid ""
 #~ "\n"
@@ -6281,17 +6266,17 @@ msgstr ""
 #~ "navigation. Pasting an archive.org details page resolves that single "
 #~ "book.\n"
 #~ "- It has its own library file and is enabled by default. It can be "
-#~ "switched off in Settings > Audio book sources. The Clean up dialog's "
-#~ "audio book libraries item now includes it.\n"
+#~ "switched off in Settings > Audio book sources. The Clean up dialog's audio "
+#~ "book libraries item now includes it.\n"
 #~ "\n"
 #~ "### Improved: audio book search\n"
 #~ "\n"
-#~ "- LibriVox, Project Gutenberg and Internet Archive searches try your "
-#~ "exact words first and, only if nothing is found, fall back to more "
-#~ "tolerant matching. \"Moonstone, The\" is also tried as \"The Moonstone\", "
-#~ "\"Doyle, Arthur Conan\" as \"Arthur Conan Doyle\", honorifics and "
-#~ "punctuation are ignored, and finally each word is matched separately "
-#~ "across title and author.\n"
+#~ "- LibriVox, Project Gutenberg and Internet Archive searches try your exact "
+#~ "words first and, only if nothing is found, fall back to more tolerant "
+#~ "matching. \"Moonstone, The\" is also tried as \"The Moonstone\", \"Doyle, "
+#~ "Arthur Conan\" as \"Arthur Conan Doyle\", honorifics and punctuation are "
+#~ "ignored, and finally each word is matched separately across title and "
+#~ "author.\n"
 #~ "\n"
 #~ "### Fixed\n"
 #~ "\n"
@@ -6310,15 +6295,15 @@ msgstr ""
 #~ "\n"
 #~ "### Nouveautés: Internet Archive comme source de livres audio\n"
 #~ "\n"
-#~ "- Une quatrième source de livres audio, **Internet Archive**, livres "
-#~ "audio mis en ligne sur archive.org (éléments étiquetés \"audiobook\") qui "
-#~ "ne sont pas déjà couverts par LibriVox ou Project Gutenberg. Cela apporte "
-#~ "des livres audio dans d'autres langues, notamment en turc. Aucun compte "
-#~ "n'est nécessaire.\n"
+#~ "- Une quatrième source de livres audio, **Internet Archive**, livres audio "
+#~ "mis en ligne sur archive.org (éléments étiquetés \"audiobook\") qui ne "
+#~ "sont pas déjà couverts par LibriVox ou Project Gutenberg. Cela apporte des "
+#~ "livres audio dans d'autres langues, notamment en turc. Aucun compte n'est "
+#~ "nécessaire.\n"
 #~ "- Elle fonctionne comme les autres sources : recherche, aperçu, ajouter à "
-#~ "la bibliothèque, lecture avec reprise automatique, téléchargement, "
-#~ "touches de raccourci et navigation  avec F3/F4. Coller la page de détails "
-#~ "depuis archive.org vous mènera directement à ce livre audio.\n"
+#~ "la bibliothèque, lecture avec reprise automatique, téléchargement, touches "
+#~ "de raccourci et navigation  avec F3/F4. Coller la page de détails depuis "
+#~ "archive.org vous mènera directement à ce livre audio.\n"
 #~ "- Elle possède son propre fichier de bibliothèque et est activée par "
 #~ "défaut. Elle peut être désactivée dans Paramètres  > Sources livre audio. "
 #~ "L'élément de bibliothèques de livres audio de la boîte de dialogue "
@@ -6340,10 +6325,10 @@ msgstr ""
 #~ "station ou de morceau. Auparavant, cela pouvait aboutir à une erreur "
 #~ "\"Impossible de lire ... Raison inconnue\" qui persistait jusqu’au "
 #~ "redémarrage de NVDA.\n"
-#~ "- Appuyer plusieurs fois en succession rapide sur suivant ou précédent, "
-#~ "ou répéter la commande par la voix ou par macro, déplace désormais d'un "
-#~ "pas à chaque pulsation. Auparavant, certains pas étaient perdus, et seule "
-#~ "la demande la plus récente démarre désormais la lecture.\n"
+#~ "- Appuyer plusieurs fois en succession rapide sur suivant ou précédent, ou "
+#~ "répéter la commande par la voix ou par macro, déplace désormais d'un pas à "
+#~ "chaque pulsation. Auparavant, certains pas étaient perdus, et seule la "
+#~ "demande la plus récente démarre désormais la lecture.\n"
 #~ "- Les livres enregistrés du Project Gutenberg sont désormais trouvés lors "
 #~ "de la synchronisation du livre en cours de lecture et lors du "
 #~ "téléchargement du livre actuel.\n"

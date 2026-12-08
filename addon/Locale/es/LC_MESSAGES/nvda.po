@@ -3,16 +3,16 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: freeAudio 2026.25.5\n"
+"Project-Id-Version: freeAudio 2026.25.7\n"
 "Report-Msgid-Bugs-To: 'nvda-translations@groups.io'\n"
 "POT-Creation-Date: 2026-12-04 08:34+0300\n"
-"PO-Revision-Date: 2026-11-17 13:11+0100\n"
+"PO-Revision-Date: 2026-12-08 14:07+0100\n"
 "Last-Translator: Rémy Ruiz <remyruiz@gmail.com>\n"
 "Language-Team: Rémy Ruiz <remyruiz@gmail.com>\n"
+"Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: es\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.10\n"
 "X-Poedit-Basepath: ../../../..\n"
@@ -464,7 +464,7 @@ msgstr "desactivado"
 #. Translators: Name of an NVDA command; cycles the sound effect played when switching stations (crossfade/instant cut/tuning effect).
 #: addon\globalPlugins\freeAudio\audioFxMixin.py:243
 msgid "Toggle station switch transition (crossfade)"
-msgstr "Alternar transición de cambio de estación (fundido encadenado)"
+msgstr "Alternar transición de cambio de emisora (fundido encadenado)"
 
 #. Translators: One of the station-transition modes cycled by the crossfade command: plays no transition sound, cuts instantly.
 #. Translators: Choices for the crossfade setting, same wording and order as the in-app toggleStationTransition command's cycle (audioFxMixin.py) - continues for the next three lines.
@@ -489,7 +489,7 @@ msgstr "Fundido encadenado normal (2 segundos)"
 #: addon\globalPlugins\freeAudio\audioFxMixin.py:258
 #: addon\globalPlugins\freeAudio\settingsPanel.py:246
 msgid "Station tuning sound effect"
-msgstr "Efecto de sonido de sintonización de estación"
+msgstr "Efecto de sonido de sintonización de emisora"
 
 #. Translators: Name of an NVDA command; toggles the "Weird" audio effect on/off.
 #: addon\globalPlugins\freeAudio\audioFxMixin.py:289
@@ -834,9 +834,9 @@ msgid ""
 "Menu key or Shift+F10 opens category actions. Comma picks a category; use "
 "arrow keys and press comma again to drop. All stays first."
 msgstr ""
-"La tecla de menú o Mayús+F10 abre las acciones de categoría. La coma "
-"selecciona una categoría; use las flechas para moverla y pulse la coma otra "
-"vez para soltarla. Todo siempre queda primero."
+"La tecla Menú o Shift+F10 abre las acciones de la categoría. La Coma "
+"selecciona una categoría; use las flechas y pulse la Coma nuevamente para "
+"soltar. Todo permanece primero."
 
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:72
 msgid "New category..."
@@ -844,27 +844,27 @@ msgstr "Nueva categoría..."
 
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:73
 msgid "Rename category..."
-msgstr "Cambiar nombre de categoría..."
+msgstr "Renombrar la categoría..."
 
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:74
 msgid "Delete category..."
-msgstr "Eliminar categoría..."
+msgstr "Eliminar la categoría..."
 
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:75
 msgid "Move category up"
-msgstr "Mover categoría hacia arriba"
+msgstr "Mover la categoría hacia arriba"
 
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:76
 msgid "Move category down"
-msgstr "Mover categoría hacia abajo"
+msgstr "Mover la categoría hacia abajo"
 
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:89
 msgid "Copy marked stations (Ctrl+C)"
-msgstr "Copiar estaciones marcadas (Ctrl+C)"
+msgstr "Copiar emisoras marcadas (Ctrl+C)"
 
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:92
 msgid "Paste stations (Ctrl+V)"
-msgstr "Pegar estaciones (Ctrl+V)"
+msgstr "Pegar emisoras (Ctrl+V)"
 
 #. Translators: All is the fixed master favourite category.
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:112
@@ -911,7 +911,7 @@ msgstr "Desplazado: %s"
 
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:136
 msgid "Use a nonempty, unique category name. All cannot be changed."
-msgstr "Use un nombre de categoría no vacío y único. Todo no se puede cambiar."
+msgstr "Use un nombre de categoría único y no vacío. Todo no se puede cambiar."
 
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:137
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:140
@@ -927,8 +927,8 @@ msgstr "No se pudieron guardar las categorías: %s"
 #, python-format
 msgid "%(category)s, %(count)d station"
 msgid_plural "%(category)s, %(count)d stations"
-msgstr[0] "%(category)s, %(count)d estación"
-msgstr[1] "%(category)s, %(count)d estaciones"
+msgstr[0] "%(category)s, %(count)d emisora"
+msgstr[1] "%(category)s, %(count)d emisoras"
 
 #. Translators: First entry in the country filter combo box, meaning no country restriction (show all countries).
 #. Translators: Initial population of the country combo with the same 'All' first-entry convention as _populate_country_combo.
@@ -946,13 +946,13 @@ msgstr "Todo"
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:159
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:305
 msgid "Remove from category"
-msgstr "Quitar de la categoría"
+msgstr "Eliminar de la categoría"
 
 #. Translators: Title of the delete-station confirmation dialog.
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:159
 #: addon\globalPlugins\freeAudio\radioDialog.py:3962
 msgid "Delete Station"
-msgstr "Eliminar estación"
+msgstr "Eliminar emisora"
 
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:180
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1476
@@ -970,52 +970,52 @@ msgstr "Nueva categoría"
 
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:236
 msgid "Rename category"
-msgstr "Cambiar nombre de categoría"
+msgstr "Renombrar la categoría"
 
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:246
 #, python-format
 msgid "Delete category \"%s\"? Stations remain in All."
-msgstr "¿Eliminar la categoría \"%s\"? Las estaciones permanecen en Todo."
+msgstr "¿Eliminar la categoría \"%s\"? Las emisoras permanecen en Todo."
 
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:247
 msgid "Delete category"
-msgstr "Eliminar categoría"
+msgstr "Eliminar la categoría"
 
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:275
 #, python-format
 msgid "%d station copied"
 msgid_plural "%d stations copied"
-msgstr[0] "%d estación copiada"
-msgstr[1] "%d estaciones copiadas"
+msgstr[0] "%d emisora copiada"
+msgstr[1] "%d emisoras copiadas"
 
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:279
 msgid "All already contains every favourite station"
-msgstr "Todo ya contiene todas las estaciones favoritas"
+msgstr "Todo ya contiene todas las emisoras favoritas"
 
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:282
 msgid "No stations copied"
-msgstr "No se copió ninguna estación"
+msgstr "No se copiaron emisoras"
 
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:288
 #, python-format
 msgid "%(count)d station added to %(category)s"
 msgid_plural "%(count)d stations added to %(category)s"
-msgstr[0] "%(count)d estación añadida a %(category)s"
-msgstr[1] "%(count)d estaciones añadidas a %(category)s"
+msgstr[0] "%(count)d emisora añadida a %(category)s"
+msgstr[1] "%(count)d emisoras añadidas a %(category)s"
 
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:302
 #, python-format
 msgid "Remove %(count)d station from %(category)s? It remains in All."
 msgid_plural "Remove %(count)d stations from %(category)s? They remain in All."
-msgstr[0] "¿Quitar %(count)d estación de %(category)s? Permanece en Todo."
-msgstr[1] "¿Quitar %(count)d estaciones de %(category)s? Permanecen en Todo."
+msgstr[0] "¿Eliminar %(count)d emisora de %(category)s? Permanece en Todo."
+msgstr[1] "¿Eliminar %(count)d emisoras de %(category)s? Permanecen en Todo."
 
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:326
 #, python-format
 msgid "%(count)d station removed from %(category)s"
 msgid_plural "%(count)d stations removed from %(category)s"
-msgstr[0] "%(count)d estación quitada de %(category)s"
-msgstr[1] "%(count)d estaciones quitadas de %(category)s"
+msgstr[0] "%(count)d emisora eliminada de %(category)s"
+msgstr[1] "%(count)d emisoras eliminadas de %(category)s"
 
 #. Translators: Short keyboard help in the master All favourites list.
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:367
@@ -1023,8 +1023,8 @@ msgid ""
 "Period selects stations. Control+C copies. Comma changes station order. Menu "
 "key opens station actions."
 msgstr ""
-"El punto selecciona estaciones. Control+C copia. La coma cambia el orden de "
-"las estaciones. La tecla de menú abre las acciones de la estación."
+"El Punto selecciona emisoras. Control+C copia. La Coma cambia el orden de "
+"las emisoras. La tecla Menú abre las acciones de la emisora."
 
 #. Translators: Short keyboard help in a custom favourite category.
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:370
@@ -1032,9 +1032,9 @@ msgid ""
 "Period selects stations. Control+C copies. Control+V adds to a category. "
 "Comma changes station order. Menu key opens station actions."
 msgstr ""
-"El punto selecciona estaciones. Control+C copia. Control+V añade a una "
-"categoría. La coma cambia el orden de las estaciones. La tecla de menú abre "
-"las acciones de la estación."
+"El Punto selecciona emisoras. Control+C copia. Control+V añade a una "
+"categoría. La Coma cambia el orden de las emisoras. La tecla Menú abre las "
+"acciones de la emisora."
 
 #. Translators: Fixed source label for GETEM audiobooks, shown in the station-details dialog and the Audio Books tab (same role as gutenberg_audiobooks.py's 'audiobook_source').
 #. Translators: Source-name label for a book from GETEM (Boğaziçi University audio e-library) - the fallback when the book is neither LibriVox nor Project Gutenberg.
@@ -1299,7 +1299,7 @@ msgid ""
 "Toggle mute notifications (station changes, playback, recording, volume "
 "level)"
 msgstr ""
-"Alternar silenciar notificaciones (cambios de estación, reproducción, "
+"Alternar silenciar notificaciones (cambios de emisora, reproducción, "
 "grabación, nivel de volumen)"
 
 #. Notifications are now muted — speak this final confirmation before silencing.
@@ -1364,9 +1364,9 @@ msgid ""
 "and place ffmpeg.exe in the freeAudio addon folder, or set the path in "
 "settings."
 msgstr ""
-"ffmpeg.exe no encontrado. Descargar ffmpeg desde https://ffmpeg.org/download."
-"html y coloque ffmpeg.exe en la carpeta del complemento freeAudio, o "
-"establezca la ruta en las opciones."
+"ffmpeg.exe no encontrado. Descargar ffmpeg desde https://ffmpeg.org/"
+"download.html y coloque ffmpeg.exe en la carpeta del complemento freeAudio, "
+"o establezca la ruta en las opciones."
 
 #. Translators: Title of the Obligato mode setup dialog.
 #: addon\globalPlugins\freeAudio\obligatoMixin.py:55
@@ -1378,7 +1378,7 @@ msgstr "Modo Obligato"
 #: addon\globalPlugins\freeAudio\obligatoMixin.py:65
 #: addon\globalPlugins\freeAudio\obligatoMixin.py:73
 msgid "Background station:"
-msgstr "Estación de fondo:"
+msgstr "Emisora de fondo:"
 
 #. Translators: Static label above the output-device choice in the Obligato setup dialog.
 #. Translators: Accessible name for the output-device choice control.
@@ -1441,7 +1441,7 @@ msgstr ""
 #: addon\globalPlugins\freeAudio\obligatoMixin.py:284
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1211
 msgid "No stream URL available for this station"
-msgstr "No hay stream URL disponible para esta estación"
+msgstr "No hay stream URL disponible para esta emisora"
 
 #. Translators: Spoken when starting Obligato mode fails because there is no internet connection to reach the chosen station.
 #. Translators: Spoken when trying to play a station but the internet-connectivity pre-check fails.
@@ -1572,12 +1572,12 @@ msgstr "freeAudio detenido"
 #. Translators: Name of an NVDA command; skips to the next station in the favourites list.
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:276
 msgid "Play next station"
-msgstr "Reproducir la siguiente estación"
+msgstr "Reproducir la siguiente emisora"
 
 #. Translators: Name of an NVDA command; skips to the previous station in the favourites list.
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:322
 msgid "Play previous station"
-msgstr "Reproducir la estación anterior"
+msgstr "Reproducir la emisora anterior"
 
 #. Translators: Spoken when Ctrl+Win+F3/F4 can't find the podcast's episode list because it has not been loaded in this session yet.
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:791
@@ -1679,8 +1679,8 @@ msgid ""
 "Previous station, podcast episode, audio book or jukebox track (F3 in the "
 "freeAudio window)"
 msgstr ""
-"Estación anterior, episodio de podcast, audiolibro o pista del jukebox (F3 "
-"en la ventana de freeAudio)"
+"Emisora anterior, episodio de podcast, audiolibro o pista del jukebox (F3 en "
+"la ventana de freeAudio)"
 
 #. Translators: Name of an NVDA command; same as F4 in the freeAudio window, but works while the window is closed.
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1000
@@ -1688,7 +1688,7 @@ msgid ""
 "Next station, podcast episode, audio book or jukebox track (F4 in the "
 "freeAudio window)"
 msgstr ""
-"Estación siguiente, episodio de podcast, audiolibro o pista del jukebox (F4 "
+"Emisora siguiente, episodio de podcast, audiolibro o pista del jukebox (F4 "
 "en la ventana de freeAudio)"
 
 #. Translators: Name of an NVDA command; same as Shift+F3 in the freeAudio window, but works while the window is closed.
@@ -1697,8 +1697,8 @@ msgid ""
 "Previous podcast feed, audio book part or jukebox entry (Shift+F3 in the "
 "freeAudio window)"
 msgstr ""
-"Feed anterior de podcast, parte del audiolibro o entrada del jukebox (Shift"
-"+F3 en la ventana de freeAudio)"
+"Feed anterior de podcast, parte del audiolibro o entrada del jukebox "
+"(Shift+F3 en la ventana de freeAudio)"
 
 #. Translators: Name of an NVDA command; same as Shift+F4 in the freeAudio window, but works while the window is closed.
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1018
@@ -1706,8 +1706,8 @@ msgid ""
 "Next podcast feed, audio book part or jukebox entry (Shift+F4 in the "
 "freeAudio window)"
 msgstr ""
-"Feed siguiente de podcast, parte del audiolibro o entrada del jukebox (Shift"
-"+F4 en la ventana de freeAudio)"
+"Feed siguiente de podcast, parte del audiolibro o entrada del jukebox "
+"(Shift+F4 en la ventana de freeAudio)"
 
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1166
 msgid ""
@@ -1720,7 +1720,7 @@ msgstr ""
 #. Translators: Fallback station name used in log/error contexts if the station dict has no name field.
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1204
 msgid "Unknown station"
-msgstr "Estación desconocida"
+msgstr "Emisora desconocida"
 
 #. Translators: Spoken by the pitch-transpose commands when the current transpose value is back to 0 (no pitch shift applied).
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1410
@@ -1771,15 +1771,15 @@ msgstr ""
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1462
 #, python-format
 msgid "Could not play station: %s"
-msgstr "No se pudo reproducir la estación: %s"
+msgstr "No se pudo reproducir la emisora: %s"
 
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1500
 msgid "Previous favourite category"
-msgstr "Categoría de favoritos anterior"
+msgstr "Categoría favorita anterior"
 
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1504
 msgid "Next favourite category"
-msgstr "Categoría de favoritos siguiente"
+msgstr "Categoría favorita siguiente"
 
 #. Translators: Prefix prepended to a podcast episode's list label when it has been fully listened to; shown in place of the elapsed/total duration suffix.
 #: addon\globalPlugins\freeAudio\podcast.py:187
@@ -1980,7 +1980,7 @@ msgstr "Duración: %s"
 #. Translators: Title of the main freeAudio station-browser dialog itself.
 #: addon\globalPlugins\freeAudio\radioDialog.py:596
 msgid "freeAudio - Station Browser"
-msgstr "freeAudio - Navegador de estaciones"
+msgstr "freeAudio - Navegador de emisoras"
 
 #. Tab labels no longer carry letter accelerators; numeric shortcuts
 #. Alt+1.. are handled in _on_char_hook via an accelerator table,
@@ -1989,7 +1989,7 @@ msgstr "freeAudio - Navegador de estaciones"
 #. Translators: Tab label for the main catalog browser (all stations from Radio Browser/TuneIn/iHeart, searchable).
 #: addon\globalPlugins\freeAudio\radioDialog.py:715
 msgid "All Stations"
-msgstr "Todas las estaciones"
+msgstr "Todas las emisoras"
 
 #. Translators: Tab label for the user's saved favourite stations.
 #. Translators: Accessible name for the favourites list.
@@ -2137,7 +2137,7 @@ msgstr "&Reproducir/Pausar"
 #: addon\globalPlugins\freeAudio\radioDialog.py:855
 #: addon\globalPlugins\freeAudio\radioDialog.py:4080
 msgid "&Delete Station"
-msgstr "&Eliminar estación"
+msgstr "&Eliminar emisora"
 
 #. Translators: Button label; adds the currently selected station to favourites.
 #. --- Favourite management ---
@@ -2150,14 +2150,14 @@ msgstr "Añadir a fa&voritos"
 #. Translators: Button label; opens the dialog for manually adding a custom station by stream URL.
 #: addon\globalPlugins\freeAudio\radioDialog.py:860
 msgid "Add C&ustom Station..."
-msgstr "Añadir &una estación personalizada..."
+msgstr "Añadir &una emisora personalizada..."
 
 #. Manually re-syncs the local station list cache from the Radio Browser
 #. API, instead of waiting for the periodic background refresh.
 #. Translators: Button label; manually re-fetches the full station catalog from Radio Browser's server.
 #: addon\globalPlugins\freeAudio\radioDialog.py:864
 msgid "&Update Station List"
-msgstr "&Actualizar lista de estaciones"
+msgstr "&Actualizar lista de emisoras"
 
 #. Translators: Tooltip for the Update Station List button.
 #: addon\globalPlugins\freeAudio\radioDialog.py:867
@@ -2165,7 +2165,7 @@ msgid ""
 "Re-downloads the full station list from the server, so search and browsing "
 "use the latest data."
 msgstr ""
-"Vuelve a descargar la lista completa de estaciones del servidor, para que la "
+"Vuelve a descargar la lista completa de emisoras del servidor, para que la "
 "búsqueda y la navegación utilicen los datos más recientes."
 
 #. Translators: Button label; closes the station browser dialog.
@@ -2221,7 +2221,7 @@ msgstr "Filtrar los favoritos"
 #: addon\globalPlugins\freeAudio\radioDialog.py:1130
 #: addon\globalPlugins\freeAudio\radioDialog.py:4105
 msgid "Save Audio Pr&ofile for This Station"
-msgstr "Guardar pe&rfil de audio para esta estación"
+msgstr "Guardar pe&rfil de audio para esta emisora"
 
 #. Translators: Button label; removes the saved audio profile for the selected favourite station.
 #. Translators: Context-menu item; same action as the Clear Audio Profile button.
@@ -2244,7 +2244,7 @@ msgstr "Borrar perf&il de audio"
 #: addon\globalPlugins\freeAudio\radioDialog.py:1140
 #: addon\globalPlugins\freeAudio\radioDialog.py:4090
 msgid "Re&name Station"
-msgstr "Re&nombrar la estación"
+msgstr "Re&nombrar la emisora"
 
 #. Translators: Button label; opens a file-save dialog to export the favourites list (JSON or M3U).
 #: addon\globalPlugins\freeAudio\radioDialog.py:1149
@@ -2307,12 +2307,12 @@ msgstr "Escribe para buscar · los resultados se actualizan automáticamente"
 #. Translators: Placeholder status text shown while the station catalog is being loaded from disk/network.
 #: addon\globalPlugins\freeAudio\radioDialog.py:1240
 msgid "Loading stations..."
-msgstr "Cargando estaciones..."
+msgstr "Cargando emisoras..."
 
 #. Translators: Label above the resulting station list itself.
 #: addon\globalPlugins\freeAudio\radioDialog.py:1244
 msgid "Stations:"
-msgstr "Estaciones:"
+msgstr "Emisoras:"
 
 #. Translators: Section heading above the scheduled-recording setup controls, on the Recording tab.
 #: addon\globalPlugins\freeAudio\radioDialog.py:1272
@@ -2326,14 +2326,14 @@ msgstr "Grabación programada"
 #: addon\globalPlugins\freeAudio\radioDialog.py:1514
 #: addon\globalPlugins\freeAudio\radioDialog.py:1536
 msgid "Station:"
-msgstr "Estación:"
+msgstr "Emisora:"
 
 #. Translators: Accessible name for the station filter text field.
 #. Translators: Accessible name for the timer station filter field.
 #: addon\globalPlugins\freeAudio\radioDialog.py:1288
 #: addon\globalPlugins\freeAudio\radioDialog.py:1526
 msgid "Filter stations"
-msgstr "Filtrar las estaciones"
+msgstr "Filtrar las emisoras"
 
 #. Translators: Label for the start-time field (also used as its accessible name below); the value must be typed as HH:MM.
 #. Translators: Label for the timer start-time field (also used as its accessible name below); value is typed as HH:MM.
@@ -2603,7 +2603,7 @@ msgstr "%s — %s — %s, %d min, %s"
 #: addon\globalPlugins\freeAudio\radioDialog.py:2118
 #: addon\globalPlugins\freeAudio\radioDialog.py:5781
 msgid "No stations found"
-msgstr "No se encontraron estaciones"
+msgstr "No se encontraron emisoras"
 
 #. Translators: Plural forms spoken after filtering the recording-schedule station list; %d is how many match.
 #. Translators: Plural forms spoken after filtering the timer station list; %d is how many match.
@@ -2612,8 +2612,8 @@ msgstr "No se encontraron estaciones"
 #, python-format
 msgid "%d station"
 msgid_plural "%d stations"
-msgstr[0] "%d estación"
-msgstr[1] "%d estaciones"
+msgstr[0] "%d emisora"
+msgstr[1] "%d emisoras"
 
 #. Translators: Spoken when adding a schedule but the recorder subsystem failed to initialise.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2148
@@ -2634,7 +2634,7 @@ msgstr "Formato de hora no válido. Utilice HH:MM"
 #: addon\globalPlugins\freeAudio\radioDialog.py:2184
 #: addon\globalPlugins\freeAudio\radioDialog.py:5863
 msgid "Please select a station"
-msgstr "Por favor seleccione una estación"
+msgstr "Por favor seleccione una emisora"
 
 #. Translators: Confirmation spoken after adding a one-time schedule that expands to one entry per checked weekday; %(station)s is the station, %(time)s the HH:MM time, %(dates)s the comma-joined list of dates, %(mode)s the mode word above.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2225
@@ -2694,27 +2694,27 @@ msgstr "Mejores emisoras (%d)"
 #. Translators: Spoken if the Update Station List button/command is used while a refresh is already running.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2450
 msgid "Station list refresh already in progress"
-msgstr "Actualización de la lista de estaciones ya en progreso"
+msgstr "Actualización de la lista de emisoras ya en progreso"
 
 #. Translators: Spoken when a manual catalog refresh starts.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2454
 msgid "Refreshing station list from the server..."
-msgstr "Actualizando la lista de estaciones desde el servidor..."
+msgstr "Actualizando la lista de emisoras desde el servidor..."
 
 #. Translators: Status-line text (shorter than the spoken announcement above) shown while the manual refresh is running.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2456
 msgid "Refreshing station list..."
-msgstr "Actualizando lista de estaciones..."
+msgstr "Actualizando lista de emisoras..."
 
 #. Translators: Spoken when a manual catalog refresh finishes successfully.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2468
 msgid "Station list updated"
-msgstr "Lista de estaciones actualizada"
+msgstr "Lista de emisoras actualizada"
 
 #. Translators: Status-line text shown after a manual catalog refresh finishes.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2470
 msgid "Station list updated."
-msgstr "Lista de estaciones actualizada."
+msgstr "Lista de emisoras actualizada."
 
 #. Translators: Status-line text on the All Stations tab when both a search term and a country filter are active; %(query)s is the typed search text, %(country)s the selected country, %(count)d the number of matching stations.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2570
@@ -2726,7 +2726,7 @@ msgstr "\"%(query)s\" en %(country)s: %(count)d"
 #: addon\globalPlugins\freeAudio\radioDialog.py:2573
 #, python-format
 msgid "%(count)d stations in %(country)s"
-msgstr "%(count)d estaciones en %(country)s"
+msgstr "%(count)d emisoras en %(country)s"
 
 #. Translators: Status-line text when only a search term is active (no country filter); %(query)s is the typed search text, %(count)d the number of matches.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2576
@@ -2738,7 +2738,7 @@ msgstr "\"%(query)s\": %(count)d"
 #: addon\globalPlugins\freeAudio\radioDialog.py:2579
 #, python-format
 msgid "%(count)d stations"
-msgstr "%(count)d estaciones"
+msgstr "%(count)d emisoras"
 
 #. Translators: Appended to the status line when the result-limit cap was hit but the true total is known; %(shown)d is how many are displayed, %(total)d the actual total available.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2597
@@ -2847,7 +2847,7 @@ msgstr "Volumen, efectos, velocidad de reproducción y transposición de tono"
 #: addon\globalPlugins\freeAudio\radioDialog.py:3266
 #, python-format
 msgid "Station: %s\n"
-msgstr "Estación: %s\n"
+msgstr "Emisora: %s\n"
 
 #: addon\globalPlugins\freeAudio\radioDialog.py:3266
 msgid "What would you like to save in the audio profile?"
@@ -2909,10 +2909,10 @@ msgid_plural ""
 "Exported %(count)d stations to:\n"
 "%(path)s"
 msgstr[0] ""
-"Exportado %(count)d estación hacia:\n"
+"Exportado %(count)d emisora hacia:\n"
 "%(path)s"
 msgstr[1] ""
-"Exportado %(count)d estaciones hacia:\n"
+"Exportado %(count)d emisoras hacia:\n"
 "%(path)s"
 
 #. Translators: Title of the export-success dialog.
@@ -2927,8 +2927,8 @@ msgid ""
 "Supported files (*.json;*.m3u)|*.json;*.m3u|JSON favourites (*.json)|*.json|"
 "M3U playlist (*.m3u)|*.m3u"
 msgstr ""
-"Archivos soportados (*.json;*.m3u)|*.json;*.m3u|Favoritos JSON (*.json)|*."
-"json|Lista de reproducción M3U (*.m3u)|*.m3u"
+"Archivos soportados (*.json;*.m3u)|*.json;*.m3u|Favoritos JSON (*.json)|"
+"*.json|Lista de reproducción M3U (*.m3u)|*.m3u"
 
 #. Translators: Title of the file-picker dialog for importing favourites.
 #. Translators: Title of the merge-vs-replace confirmation dialog (same title as the file-picker above).
@@ -2945,9 +2945,9 @@ msgid ""
 "Yes  — Merge: add new stations without removing existing ones.\n"
 "No   — Replace: clear the current list and load from file."
 msgstr ""
-"¿Cómo se deben añadir las estaciones importadas?\n"
+"¿Cómo se deben añadir las emisoras importadas?\n"
 "\n"
-"Sí — Fusionar: añade nuevas estaciones sin eliminar las existentes.\n"
+"Sí — Fusionar: añade nuevas emisoras sin eliminar las existentes.\n"
 "No — Reemplazar: borrar la lista actual y cargar desde el archivo."
 
 #. Translators: Body of the error dialog shown when the favourites file exists but its content is invalid; %(error)s is the underlying error message.
@@ -2978,17 +2978,16 @@ msgstr "No se pudo leer el archivo: %(error)s"
 #, python-format
 msgid "Import complete: %(count)d new station added."
 msgid_plural "Import complete: %(count)d new stations added."
-msgstr[0] "Importación finalizada: %(count)d nueva estación añadida."
-msgstr[1] "Importación finalizada: %(count)d nuevas estaciones añadidas."
+msgstr[0] "Importación finalizada: %(count)d nueva emisora añadida."
+msgstr[1] "Importación finalizada: %(count)d nuevas emisoras añadidas."
 
 #. Translators: Plural forms of the success message after replacing favourites outright; %(count)d is the total number of stations now in the list.
 #: addon\globalPlugins\freeAudio\radioDialog.py:3463
 #, python-format
 msgid "Favourites replaced with %(count)d station from the file."
 msgid_plural "Favourites replaced with %(count)d stations from the file."
-msgstr[0] "Favoritos reemplazados con %(count)d estación a partir del archivo."
-msgstr[1] ""
-"Favoritos reemplazados con %(count)d estaciones a partir del archivo."
+msgstr[0] "Favoritos reemplazados con %(count)d emisora a partir del archivo."
+msgstr[1] "Favoritos reemplazados con %(count)d emisoras a partir del archivo."
 
 #. Translators: Title of the final import-success dialog.
 #: addon\globalPlugins\freeAudio\radioDialog.py:3468
@@ -2999,12 +2998,12 @@ msgstr "Importación finalizada"
 #. Translators: Prompt of the rename dialog for a custom favourite station.
 #: addon\globalPlugins\freeAudio\radioDialog.py:3488
 msgid "Enter a new name for the station:"
-msgstr "Ingrese un nuevo nombre para la estación:"
+msgstr "Ingrese un nuevo nombre para la emisora:"
 
 #. Translators: Title of the rename dialog.
 #: addon\globalPlugins\freeAudio\radioDialog.py:3490
 msgid "Rename Station"
-msgstr "Renombrar la estación"
+msgstr "Renombrar la emisora"
 
 #. Translators: Spoken if the user submits an empty name in the rename dialog.
 #: addon\globalPlugins\freeAudio\radioDialog.py:3502
@@ -3096,7 +3095,7 @@ msgstr "No se encontró ningún audio reproducible en este elemento."
 #: addon\globalPlugins\freeAudio\trackInfoMixin.py:771
 #: addon\globalPlugins\freeAudio\trackInfoMixin.py:1122
 msgid "Station"
-msgstr "Estación"
+msgstr "Emisora"
 
 #. Translators: Field-name row header for the country field; value is the resolved country name, optionally with the raw code in parentheses.
 #. Translators: Same field-name row header as above, used when only the raw country string (no resolvable code) is available.
@@ -3172,14 +3171,14 @@ msgstr "Votos"
 #: addon\globalPlugins\freeAudio\trackInfoMixin.py:1034
 #: addon\globalPlugins\freeAudio\trackInfoMixin.py:1165
 msgid "No station detail available"
-msgstr "No hay detalles de la estación disponibles"
+msgstr "No hay detalles de la emisora disponibles"
 
 #. Translators: Title of the station-details dialog.
 #. Translators: Title of this track-info details dialog.
 #: addon\globalPlugins\freeAudio\radioDialog.py:3795
 #: addon\globalPlugins\freeAudio\trackInfoMixin.py:1040
 msgid "Station Details"
-msgstr "Detalles de la estación"
+msgstr "Detalles de la emisora"
 
 #. Translators: Button label; copies all the detail rows above (as text) to the clipboard.
 #. "Copy all" button — copies all details to clipboard in one action
@@ -3194,7 +3193,7 @@ msgstr "&Copiar todo al portapapeles"
 #: addon\globalPlugins\freeAudio\radioDialog.py:3830
 #: addon\globalPlugins\freeAudio\trackInfoMixin.py:1080
 msgid "Station details copied to clipboard"
-msgstr "Detalles de la estación copiados al portapapeles"
+msgstr "Detalles de la emisora copiados al portapapeles"
 
 #. Translators: Short suffix appended to a list row's display text
 #. when the row is marked for bulk removal (see
@@ -3215,23 +3214,23 @@ msgstr "¿Quieres eliminar la emisora \"%s\"?"
 #. Translators: Spoken after a custom station is deleted.
 #: addon\globalPlugins\freeAudio\radioDialog.py:3973
 msgid "Station deleted"
-msgstr "Estación eliminada"
+msgstr "Emisora eliminada"
 
 #. Translators: Spoken after successfully adding a custom station; %s is the station name.
 #: addon\globalPlugins\freeAudio\radioDialog.py:4001
 #, python-format
 msgid "Station added: %s"
-msgstr "Estación añadida: %s"
+msgstr "Emisora añadida: %s"
 
 #. Translators: Spoken when the Test URL context-menu action is used with no station selected.
 #: addon\globalPlugins\freeAudio\radioDialog.py:4016
 msgid "No station selected."
-msgstr "Ninguna estación seleccionada."
+msgstr "Ninguna emisora seleccionada."
 
 #. Translators: Spoken when trying to test a station entry that has no stream URL at all.
 #: addon\globalPlugins\freeAudio\radioDialog.py:4021
 msgid "This station has no URL."
-msgstr "Esta estación no tiene URL."
+msgstr "Esta emisora no tiene URL."
 
 #. Translators: Spoken when a station stream check starts; %s is the station name.
 #: addon\globalPlugins\freeAudio\radioDialog.py:4025
@@ -3255,7 +3254,7 @@ msgstr "%(name)s: la comprobación del flujo falló — %(detail)s"
 #. Translators: Context-menu item; opens the station details dialog, same as Alt+Enter on the station list.
 #: addon\globalPlugins\freeAudio\radioDialog.py:4068
 msgid "Station Detai&ls"
-msgstr "Deta&lles de la estación"
+msgstr "Deta&lles de la emisora"
 
 #. Translators: Context-menu item; bulk-deletes every favourite station marked with '.', asking for confirmation once for the whole batch.
 #. Translators: Context-menu item; bulk-removes every liked song marked with '.', asking for confirmation once for the whole batch.
@@ -3291,7 +3290,7 @@ msgstr "Archivo de ayuda no encontrado."
 #: addon\globalPlugins\freeAudio\radioDialog.py:4935
 #, python-format
 msgid "Could not save station order: %s"
-msgstr "No se pudo guardar el orden de las estaciones: %s"
+msgstr "No se pudo guardar el orden de la emisora: %s"
 
 #. Translators: Spoken after Shift+End/Shift+Home marks a range of favourites for the multi-select removal flow; %d is how many were newly marked.
 #: addon\globalPlugins\freeAudio\radioDialog.py:5244
@@ -3472,8 +3471,8 @@ msgstr[1] ""
 #. Translators: File-type filter list ('wildcard') for the jukebox-import file picker; each '|'-separated pair is a display label then a glob pattern, don't translate the patterns after the pipes, only the descriptive labels before them.
 #: addon\globalPlugins\freeAudio\radioDialog.py:5557
 msgid ""
-"Supported files (*.json;*.m3u)|*.json;*.m3u|JSON jukebox library (*.json)|*."
-"json|M3U playlist (*.m3u)|*.m3u"
+"Supported files (*.json;*.m3u)|*.json;*.m3u|JSON jukebox library (*.json)|"
+"*.json|M3U playlist (*.m3u)|*.m3u"
 msgstr ""
 "Archivos soportados (*.json;*.m3u)|*.json;*.m3u|Biblioteca de jukebox JSON "
 "(*.json)|*.json|Lista de reproducción M3U (*.m3u)|*.m3u"
@@ -3520,21 +3519,21 @@ msgstr[1] "Jukebox reemplazado con %(count)d entradas a partir del archivo."
 #, python-format
 msgid "Do you want to delete the %d marked station?"
 msgid_plural "Do you want to delete the %d marked stations?"
-msgstr[0] "¿Quieres eliminar la estación marcada %d?"
-msgstr[1] "¿Quieres eliminar las estaciones marcadas %d?"
+msgstr[0] "¿Quieres eliminar la emisora marcada %d?"
+msgstr[1] "¿Quieres eliminar las emisoras marcadas %d?"
 
 #. Translators: Title of the bulk-delete confirmation dialog for favourite stations.
 #: addon\globalPlugins\freeAudio\radioDialog.py:5648
 msgid "Delete Stations"
-msgstr "Eliminar estaciones"
+msgstr "Eliminar emisoras"
 
 #. Translators: Spoken after bulk-deleting marked favourite stations; %d is how many were removed.
 #: addon\globalPlugins\freeAudio\radioDialog.py:5659
 #, python-format
 msgid "%d station deleted"
 msgid_plural "%d stations deleted"
-msgstr[0] "%d estación eliminada"
-msgstr[1] "%d estaciones eliminadas"
+msgstr[0] "%d emisora eliminada"
+msgstr[1] "%d emisoras eliminadas"
 
 #. Translators: Timer time-field label for actions that stop playback (stop/sleep); the field is shared with the start/alarm mode.
 #: addon\globalPlugins\freeAudio\radioDialog.py:5681
@@ -4254,8 +4253,8 @@ msgstr "Descargando libro: %s"
 msgid ""
 "Downloaded %(saved)d of %(total)d parts of %(title)s. Last error: %(error)s"
 msgstr ""
-"Descargado %(saved)d de %(total)d partes de %(title)s. Último error: %(error)"
-"s"
+"Descargado %(saved)d de %(total)d partes de %(title)s. Último error: "
+"%(error)s"
 
 #. Translators: Label for the jukebox device-search field.
 #: addon\globalPlugins\freeAudio\radioDialog.py:8985
@@ -4494,12 +4493,12 @@ msgstr "Letras"
 #. Translators: Title of the dialog for manually adding a custom station by stream URL.
 #: addon\globalPlugins\freeAudio\radioDialog.py:10001
 msgid "Add Custom Station"
-msgstr "Añadir estación personalizada"
+msgstr "Añadir emisora personalizada"
 
 #. Translators: Label for the custom-station name field.
 #: addon\globalPlugins\freeAudio\radioDialog.py:10005
 msgid "Station name:"
-msgstr "Nombre de la estación:"
+msgstr "Nombre de la emisora:"
 
 #. Translators: Label for the custom-station stream-URL field.
 #: addon\globalPlugins\freeAudio\radioDialog.py:10010
@@ -4621,7 +4620,7 @@ msgid ""
 "This station does not broadcast track metadata. Song recording is not "
 "available."
 msgstr ""
-"Esta estación no transmite metadatos de pistas. La grabación de canciones no "
+"Esta emisora no transmite metadatos de pistas. La grabación de canciones no "
 "está disponible."
 
 #. Translators: Spoken when recording every song (triple-press Ctrl+Win+E) is not possible on this station because its stream carries no track-change markers.
@@ -4708,7 +4707,7 @@ msgstr ""
 #. Translators: Check box in the clean-up dialog; deletes the favourite stations list.
 #: addon\globalPlugins\freeAudio\resetDialog.py:79
 msgid "Favorite stations"
-msgstr "Estaciones favoritas"
+msgstr "Emisoras favoritas"
 
 #. Translators: Check box in the clean-up dialog; deletes the downloaded station list cache.
 #: addon\globalPlugins\freeAudio\resetDialog.py:85
@@ -4885,7 +4884,7 @@ msgid ""
 "stations — a 5-hour buffer can use several gigabytes."
 msgstr ""
 "Los buffers más largos utilizan más espacio temporal en el disco, "
-"especialmente para estaciones con alta tasa de bits: un buffer de 5 horas "
+"especialmente para emisoras con alta tasa de bits: un buffer de 5 horas "
 "puede utilizar varios gigabytes."
 
 #. Translators: Checkbox label; when ticked, the time-shift buffer is saved to the recordings folder whenever the station is changed or playback is stopped, instead of being deleted.
@@ -4895,7 +4894,7 @@ msgid ""
 "or stopping"
 msgstr ""
 "&Guardar el búfer de desplazamiento temporal en la carpeta de grabaciones al "
-"cambiar de estación o detener"
+"cambiar de emisora o detener"
 
 #. --- Audio output device (BASS only) ---
 #. (index, name) list — populated from BASS
@@ -4956,12 +4955,12 @@ msgstr "Ganancia &Vocal (dB):"
 #. Translators: Label for the station-switch transition (crossfade) choice control.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:240
 msgid "Station &switch transition (BASS backend only):"
-msgstr "Tran&sición de cambio de estación (solo BASS backend):"
+msgstr "Tran&sición de cambio de emisora (solo BASS backend):"
 
 #. Translators: Checkbox label for auto-resuming the last-played station when NVDA starts.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:261
 msgid "&Resume last station on NVDA startup"
-msgstr "&Reanudar la última estación al iniciar NVDA"
+msgstr "&Reanudar la última emisora al iniciar NVDA"
 
 #. Translators: Label for the choice between NVDA's own synth and a separate SAPI5 voice for track-change announcements.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:276
@@ -5009,7 +5008,7 @@ msgstr "Cuando Ctrl+Win+P se pulsa sin reproducción activa:"
 #. Translators: The two choices for a single Ctrl+Win+P press with nothing playing: resume where playback left off, or open the favourites list to pick something.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:371
 msgid "Resume last station"
-msgstr "Reanudar la última estación"
+msgstr "Reanudar la última emisora"
 
 #: addon\globalPlugins\freeAudio\settingsPanel.py:372
 #: addon\globalPlugins\freeAudio\settingsPanel.py:387
@@ -5056,7 +5055,7 @@ msgstr "Abrir los ajustes del complemento"
 #: addon\globalPlugins\freeAudio\settingsPanel.py:393
 #: addon\globalPlugins\freeAudio\settingsPanel.py:417
 msgid "Announce currently playing station"
-msgstr "Anunciar la estación que se está reproduciendo actualmente"
+msgstr "Anunciar la emisora que se está reproduciendo actualmente"
 
 #: addon\globalPlugins\freeAudio\settingsPanel.py:394
 #: addon\globalPlugins\freeAudio\settingsPanel.py:418
@@ -5227,9 +5226,8 @@ msgstr "Ir al tiempo"
 
 #. Translators: Button in the "go to time" dialog that jumps to the very beginning of the current file.
 #: addon\globalPlugins\freeAudio\timeshiftMixin.py:116
-#, fuzzy
 msgid "Go to &start"
-msgstr "Ir al tiempo"
+msgstr "Ir al &inicio"
 
 # ── Kayıt sekmesi (radioDialog.py)
 # ───────────────────────────────────────────
@@ -5292,7 +5290,7 @@ msgid ""
 "Time-shift is not supported for this station's stream (no seekable audio "
 "could be extracted)."
 msgstr ""
-"El desplazamiento temporal no está soportado para el stream de esta estación "
+"El desplazamiento temporal no está soportado para el stream de esta emisora "
 "(no se pudo extraer ningún audio buscable)."
 
 #: addon\globalPlugins\freeAudio\timeshiftMixin.py:387
@@ -5301,7 +5299,7 @@ msgid ""
 "station starts playing and try again."
 msgstr ""
 "No hay suficiente audio almacenado para rebobinar todavía. Espere unos "
-"segundos después de iniciar la estación e inténtelo de nuevo."
+"segundos después de iniciar la emisora e inténtelo de nuevo."
 
 #: addon\globalPlugins\freeAudio\timeshiftMixin.py:388
 msgid "Time-shift buffer file is not ready yet."
@@ -5398,21 +5396,22 @@ msgstr ""
 #: addon\globalPlugins\freeAudio\timeshiftMixin.py:518
 #, python-format
 msgid "That is past the end of the file, which is %s long."
-msgstr "Eso supera el final del archivo, que dura %s."
+msgstr "Eso sobrepasa el final del archivo, cuya duración es de %s."
 
 #. Translators: Name of an NVDA command (Ctrl+Win+G); asks for a time and jumps to it in the current podcast, audio book or jukebox file.
 #: addon\globalPlugins\freeAudio\timeshiftMixin.py:545
 msgid ""
 "Go to a specific time in the current podcast, audio book or jukebox file"
 msgstr ""
-"Ir a un tiempo concreto en el podcast, audiolibro o archivo de jukebox actual"
+"Ir a un tiempo específico en el podcast actual, el audiolibro o el archivo "
+"del jukebox"
 
 #. Translators: Spoken when the "go to time" command (Ctrl+Win+G) is used while no podcast, audio book or jukebox file is playing.
 #: addon\globalPlugins\freeAudio\timeshiftMixin.py:554
 msgid ""
 "Go to time is only available for podcasts, audio books and jukebox files"
 msgstr ""
-"Ir al tiempo solo está disponible para podcasts, audiolibros y archivos de "
+"Ir al tiempo solo está disponible para podcasts, audiolibros y archivos del "
 "jukebox"
 
 #. Translators: Name of an NVDA command (Ctrl+Win+T); toggles the time-shift buffer feature on/off.
@@ -5437,7 +5436,7 @@ msgid ""
 "Announce currently playing station. Press twice for full details, three "
 "times to copy track info, four times to force music recognition."
 msgstr ""
-"Anunciar la estación que se está reproduciendo actualmente. Pulsar dos veces "
+"Anunciar la emisora que se está reproduciendo actualmente. Pulsar dos veces "
 "para obtener todos los detalles, tres veces para copiar la información de la "
 "pista y cuatro veces para forzar el reconocimiento de música."
 
@@ -5532,7 +5531,7 @@ msgstr "Iniciar el reconocimiento de música…"
 #. Translators: Name of an NVDA command; unbound-gesture equivalent of pressing Ctrl+Win+I (or F2 in the dialog) twice.
 #: addon\globalPlugins\freeAudio\trackInfoMixin.py:353
 msgid "Show details of the currently playing station"
-msgstr "Mostrar detalles de la estación que se está reproduciendo actualmente"
+msgstr "Mostrar detalles de la emisora que se está reproduciendo actualmente"
 
 #. Equivalent to pressing Control+Windows+I (or F2 in the dialog) three times.
 #. Copies the current ICY track title to the clipboard, or starts Shazam
@@ -5718,13 +5717,13 @@ msgstr ""
 #. Translators: Script category shown in NVDA's Input Gestures dialog, grouping the auto-generated 'play this favourite station' shortcuts separately from freeAudio's main commands.
 #: addon\globalPlugins\freeAudio\__init__.py:749
 msgid "freeAudio Stations"
-msgstr "Estaciones freeAudio"
+msgstr "Emisoras freeAudio"
 
 #. Translators: Spoken if a per-favourite-station shortcut is triggered after that station was removed from favourites since the shortcut was created; %s is the station name.
 #: addon\globalPlugins\freeAudio\__init__.py:770
 #, python-format
 msgid "Station no longer in favourites: %s"
-msgstr "La estación ya no está en favoritos: %s"
+msgstr "La emisora ya no está en favoritos: %s"
 
 #. NVDA reads __doc__ as the script description and
 #. __name__ as the script identifier.
@@ -5781,7 +5780,7 @@ msgstr "No se pudo reproducir %s"
 #. Translators: Menu item that opens the freeAudio station browser dialog
 #: addon\globalPlugins\freeAudio\__init__.py:1073
 msgid "Station &Browser...\tCtrl+Win+R"
-msgstr "&Navegador de estaciones...\tCtrl+Win+R"
+msgstr "&Navegador de emisoras...\tCtrl+Win+R"
 
 #. Translators: Menu item that opens freeAudio settings in NVDA preferences
 #: addon\globalPlugins\freeAudio\__init__.py:1082
@@ -5801,12 +5800,12 @@ msgstr "&freeAudio"
 #. Translators: Name of an NVDA command; opens the freeAudio station browser dialog on its main Stations tab.
 #: addon\globalPlugins\freeAudio\__init__.py:1172
 msgid "Open freeAudio station browser"
-msgstr "Abrir el navegador de estaciones de freeAudio"
+msgstr "Abrir el navegador de emisoras de freeAudio"
 
 #. Translators: Name of an NVDA command; opens the Favourites tab and focuses its station list.
 #: addon\globalPlugins\freeAudio\__init__.py:1183
 msgid "Open freeAudio favourite stations"
-msgstr "Abrir estaciones favoritas de freeAudio"
+msgstr "Abrir emisoras favoritas de freeAudio"
 
 #. Translators: Name of an NVDA command; opens the station browser dialog on the Audio Books tab.
 #: addon\globalPlugins\freeAudio\__init__.py:1195
@@ -5829,7 +5828,7 @@ msgid ""
 "Add currently playing station to favourites, download the whole audio book "
 "if one is playing, or download the episode if a podcast is playing"
 msgstr ""
-"Añadir la estación que se está reproduciendo actualmente a favoritos, "
+"Añadir la emisora que se está reproduciendo actualmente a favoritos, "
 "descargar el audiolibro completo si se está reproduciendo uno o descargar el "
 "episodio si se está reproduciendo un podcast"
 
@@ -6045,20 +6044,20 @@ msgid ""
 msgstr ""
 "freeAudio es un complemento de radio por Internet, podcast, audiolibro y "
 "música local para NVDA  que proporciona un acceso continuo a miles de "
-"estaciones a través del directorio abierto de Radio Browser, Fuentes de "
+"emisoras a través del directorio abierto de Radio Browser, Fuentes de "
 "podcast RSS/Atom, libriVox+ la biblioteca digital GETEM para personas con "
 "discapacidad visual y tus propios archivos y carpetas de audio locales a "
-"través del jukebox integrado. Cuenta con un navegador de estaciones "
-"totalmente accesible con búsqueda, filtro de países, administración de "
-"favoritos y perfiles de audio por estación, por podcast, por audiolibro y "
-"por pista del jukebox. Los episodios de podcasts,los capítulos de "
-"audiolibros y las pistas del jukebox se reanudan automáticamente desde donde "
-"los dejaste - las carpetas del jukebox  incluso retoman la última pista que "
-"estabas reproduciendo - con una velocidad de reproducción ajustable que "
-"conserva el tono y el cambio de tono independiente (transposición de "
-"semitonos). La reproducción es manejada por BASS, con soporte para control "
-"de volumen, efectos de audio, selección de dispositivo de salida y la puesta "
-"en espejo de audio simultánea en un segundo dispositivo. Las características "
+"través del jukebox integrado. Cuenta con un navegador de emisoras totalmente "
+"accesible con búsqueda, filtro de países, administración de favoritos y "
+"perfiles de audio por emisora, por podcast, por audiolibro y por pista del "
+"jukebox. Los episodios de podcasts,los capítulos de audiolibros y las pistas "
+"del jukebox se reanudan automáticamente desde donde los dejaste - las "
+"carpetas del jukebox  incluso retoman la última pista que estabas "
+"reproduciendo - con una velocidad de reproducción ajustable que conserva el "
+"tono y el cambio de tono independiente (transposición de semitonos). La "
+"reproducción es manejada por BASS, con soporte para control de volumen, "
+"efectos de audio, selección de dispositivo de salida y la puesta en espejo "
+"de audio simultánea en un segundo dispositivo. Las características "
 "adicionales incluyen grabación instantánea y programada, desplazamiento "
 "temporal rebobinar radio en directo, temporizadores de apagado y alarma, "
 "anuncios automáticos de metadatos ICY, reconocimiento de música basado en "
@@ -6126,63 +6125,63 @@ msgstr ""
 "\n"
 "# Notas de la versión 2026.25.7\n"
 "\n"
-"### Novedades\n"
+"### Nuevas características\n"
 "\n"
-"- **Categorías de favoritos**: organice las estaciones en categorías "
-"personalizadas sin duplicar sus registros. Una estación puede pertenecer a "
-"varias categorías y eliminar una categoría no elimina sus estaciones. Las "
-"categorías conservan su propio orden y la posición del cursor, permiten "
-"copiar varias estaciones marcadas y se gestionan desde el menú contextual de "
-"la lista de categorías (Nueva, Cambiar nombre, Eliminar, Mover hacia arriba, "
-"Mover hacia abajo). La tecla coma reorganiza la lista de categorías.\n"
-"- **Perfiles de audio por estación**: guarde el volumen, los efectos y el "
-"ecualizador de forma independiente para cada estación, con seis "
-"combinaciones de guardado. Los grupos no guardados usan los valores globales "
-"predeterminados. El botón Guardar de la página del ecualizador almacena los "
-"valores globales predeterminados; Guardar perfil de audio almacena el perfil "
-"de la estación.\n"
-"- **Ecualizador de once bandas**: las bandas son 32, 64, 125, 250, 500, "
+"- **Categorías de favoritos**: Organiza las emisoras en categorías "
+"personalizadas sin duplicar los registros de las emisoras. Una emisora puede "
+"pertenecer a varias categorías, y eliminar una categoría no elimina sus "
+"emisoras. Las categorías conservan su propio orden y posiciones del cursor, "
+"admiten la copia de varias emisoras marcadas y se pueden gestionar desde el "
+"menú contextual de la lista de categorías (Nueva, Renombrar, Eliminar, "
+"Subir, Bajar). La tecla coma reorganiza la lista de categorías.\n"
+"- **Perfiles de audio por emisora**: Guarda el volumen, los efectos y el "
+"ecualizador de forma independiente para cada emisora, con seis combinaciones "
+"de guardado. Los grupos no guardados utilizan los valores predeterminados "
+"globales. El botón Guardar de la página del ecualizador guarda los valores "
+"predeterminados globales; Guardar perfil de audio guarda el perfil de la "
+"emisora.\n"
+"- **Ecualizador de once bandas**: Las bandas son 32, 64, 125, 250, 500, "
 "1000, 2000, 4000, 8000, 12000 y 16000 Hz. Añade una banda de 32 Hz y "
-"sustituye 62 Hz por 64 Hz. Los ajustes existentes de nueve o diez bandas se "
-"conservan mediante una asignación de compatibilidad.\n"
-"- **Margen de audio en coma flotante**: las rutas de reproducción y DSP "
-"permanecen en coma flotante para que el audio amplificado no se recorte "
-"antes de aplicar el volumen final. No se añade ningún limitador, compresor, "
-"normalización ni atenuación fija automáticos; las amplificaciones grandes "
-"aún pueden recortar la salida final.\n"
+"reemplaza la de 62 Hz por 64 Hz. Los ajustes existentes de nueve o diez "
+"bandas se conservan mediante una asignación de compatibilidad.\n"
+"- **Margen dinámico de audio en coma flotante**: Las rutas de reproducción y "
+"procesamiento DSP se mantienen en coma flotante para que el audio "
+"amplificado no se recorte antes de aplicar el volumen final. No se añade "
+"ningún limitador automático, compresor, normalización ni atenuación fija; "
+"las amplificaciones elevadas aún pueden recortar la salida final.\n"
 "\n"
-"* Nuevo: comando \"Ir al tiempo\" (Ctrl+Win+G). Mientras se reproduce un "
-"podcast, audiolibro o archivo de jukebox, solicita un tiempo (H:MM:SS, M:SS "
-"o segundos) y salta directamente a él.\n"
-"  - El cuadro de diálogo empieza con la posición actual y muestra la "
-"duración del archivo.\n"
-"  - Los tiempos no válidos, o posteriores al final del archivo, se explican "
-"y se pueden corregir sin volver a escribir.\n"
-"  - La nueva posición se anuncia como tiempo transcurrido y restante.\n"
+"* Nuevo: Orden «Ir a un tiempo específico» (Ctrl+Win+G). Mientras se "
+"reproduce un pódcast, un audiolibro o un archivo del jukebox, solicita un "
+"tiempo (H:MM:SS, M:SS o segundos) y salta directamente a él.\n"
+"  - El diálogo comienza con la posición actual y muestra la duración del "
+"archivo.\n"
+"  - Los tiempos no válidos, o los tiempos que sobrepasan el final del "
+"archivo, se explican y se pueden corregir sin volver a escribirlos.\n"
+"  - La nueva posición se anuncia como tiempo transcurrido y tiempo "
+"restante.\n"
 "\n"
-"* Nuevo: opción \"Guardar el búfer de desplazamiento temporal en la carpeta "
-"de grabaciones al cambiar de estación o detener\" en los ajustes de "
-"freeAudio (desactivada de forma predeterminada). Si se activa, el búfer de "
-"la estación que se abandona se conserva como una grabación normal en lugar "
-"de eliminarse.\n"
-"  - Los archivos guardados usan la misma carpeta y los mismos ajustes de "
-"nombre de archivo y formato de salida que las grabaciones instantáneas.\n"
-"  - Requiere que el búfer de desplazamiento temporal esté activado. Los "
-"búferes de menos de 10 segundos no se guardan.\n"
-"  - Las detenciones automáticas (como la pérdida de conexión) y el cierre de "
-"NVDA no guardan el búfer.\n"
+"* Nuevo: Opción «Guardar el búfer de diferido en la carpeta de grabaciones "
+"al cambiar de emisora o detener» en las opciones de freeAudio (desactivada "
+"por defecto). Cuando está activada, el búfer de la emisora que abandonas se "
+"conserva como una grabación normal en lugar de eliminarse.\n"
+"  - Los archivos guardados utilizan la misma configuración de carpeta, "
+"nomenclatura de archivos y formato de salida que las grabaciones "
+"instantáneas.\n"
+"  - Requiere que el búfer de diferido esté activado. Los búferes de menos de "
+"10 segundos no se guardan.\n"
+"  - Las detenciones automáticas (como una pérdida de conexión) y el cierre "
+"de NVDA no guardan el búfer.\n"
 "\n"
 "### Mejoras\n"
 "\n"
-"- Los comandos Copiar/Pegar estaciones se encuentran en el menú contextual "
-"de la lista de favoritos (incluido Pegar en una categoría vacía); también "
-"están disponibles Ctrl+C/Ctrl+V y la copia de varias estaciones.\n"
+"- Las órdenes Copiar/Pegar emisora se encuentran en el menú contextual de la "
+"lista de favoritos (incluido Pegar en una categoría vacía); también están "
+"disponibles Ctrl+C/Ctrl+V y la copia de varias emisoras.\n"
 "- Anuncio más corto al marcar con la tecla punto, reutilizando las cadenas "
-"existentes \"Marcado\"/\"Sin marcar\" y suprimiendo la lectura redundante de "
-"la selección.\n"
-"- Los datos de favoritos y categorías quedan protegidos tras un error de "
-"carga del archivo principal; se aceptan archivos de favoritos UTF-8 con "
-"BOM.\n"
+"existentes «Marcado»/«Desmarcado» y suprimiendo la verbalización redundante "
+"de la selección.\n"
+"- Datos de favoritos/categorías protegidos tras un error de carga del "
+"archivo maestro; se aceptan archivos de favoritos UTF-8 con BOM.\n"
 
 #~ msgid ""
 #~ "\n"
@@ -6208,8 +6207,8 @@ msgstr ""
 #~ "* Internet Archive audio book search now also finds audio items tagged "
 #~ "with audiobook or podcast-style subjects, or in the Podcasts collection "
 #~ "(LibriVox and Project Gutenberg are still excluded).\n"
-#~ "* Audio book search results now offer \"Download Book\" and \"Copy the URL"
-#~ "\" in their context menu.\n"
+#~ "* Audio book search results now offer \"Download Book\" and \"Copy the "
+#~ "URL\" in their context menu.\n"
 #~ msgstr ""
 #~ "\n"
 #~ "## Cambios de la versión 2026.25.6\n"
@@ -6222,14 +6221,14 @@ msgstr ""
 #~ "ejemplo Radio Navahang): si falla el cambio al búfer, ahora se reanuda la "
 #~ "emisión en directo en lugar de dejar silencio, y las páginas de "
 #~ "redirección o de error ya no se capturan en el búfer.\n"
-#~ "* Los detalles de la estación ahora incluyen una fila «Ahora está "
-#~ "sonando» con la canción que se emite. También se rellena para las "
-#~ "emisoras que no están sonando.\n"
-#~ "* Se eliminó el botón Detalles de la estación. Pulsa Alt+Enter sobre una "
-#~ "estación en Todas las estaciones o Favoritos para abrir sus detalles (el "
+#~ "* Los detalles de la emisora ahora incluyen una fila «Ahora está sonando» "
+#~ "con la canción que se emite. También se rellena para las emisoras que no "
+#~ "están sonando.\n"
+#~ "* Se eliminó el botón Detalles de la emisora. Pulsa Alt+Enter sobre una "
+#~ "emisora en Todas las emisoras o Favoritos para abrir sus detalles (el "
 #~ "elemento del menú contextual sigue ahí).\n"
-#~ "* Shift+Enter sobre una estación en Todas las estaciones o Favoritos "
-#~ "anuncia la canción que emite, sin iniciar la reproducción.\n"
+#~ "* Shift+Enter sobre una emisora en Todas las emisoras o Favoritos anuncia "
+#~ "la canción que emite, sin iniciar la reproducción.\n"
 #~ "* Shift+Enter en la biblioteca de audiolibros y en las listas de entradas "
 #~ "y pistas del jukebox anuncia desde dónde se reanudaría la reproducción, "
 #~ "con el tiempo transcurrido y restante.\n"
@@ -6246,7 +6245,7 @@ msgstr ""
 #~ "Press comma to pick a station, navigate to the target position, then "
 #~ "press comma again to drop."
 #~ msgstr ""
-#~ "Pulse la coma para elegir una estación, navegue hasta la posición de "
+#~ "Pulse la coma para elegir una emisora, navegue hasta la posición de "
 #~ "destino y luego pulse la coma nuevamente para soltar."
 
 #~ msgid ""
