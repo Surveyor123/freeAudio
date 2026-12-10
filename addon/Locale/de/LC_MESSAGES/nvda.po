@@ -2,10 +2,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: freeAudio 2026.25.2\n"
+"Project-Id-Version: freeAudio 2026.25.7\n"
 "Report-Msgid-Bugs-To: 'nvda-translations@groups.io'\n"
 "POT-Creation-Date: 2026-12-10 05:53+0300\n"
-"PO-Revision-Date: 2026-10-17 12:00+0200\n"
+"PO-Revision-Date: 2026-12-10 13:51+0100\n"
 "Last-Translator: Philipp H <20210202@htlwrn.ac.at>\n"
 "Language-Team: German <20210202@htlwrn.ac.at>\n"
 "MIME-Version: 1.0\n"
@@ -811,7 +811,7 @@ msgstr "&Ausschnitt zwischen markierten Lesezeichen speichern"
 
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:46
 msgid "&Category"
-msgstr "&Kategorie"
+msgstr "Kat&egorie"
 
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:48
 msgid "Category"
@@ -1114,91 +1114,83 @@ msgstr "%+d dB"
 
 #. Translators: Equalizer preset name: every band at 0 dB.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:28
-#, fuzzy
 msgid "Flat"
-msgstr "Format"
+msgstr "Linear"
 
 #. Translators: Equalizer preset name for classical music.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:30
 msgid "Classical"
-msgstr ""
+msgstr "Klassik"
 
 #. Translators: Equalizer preset name for club music.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:32
 msgid "Club"
-msgstr ""
+msgstr "Club"
 
 #. Translators: Equalizer preset name for dance music.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:34
-#, fuzzy
 msgid "Dance"
-msgstr "&Abbrechen"
+msgstr "Dance"
 
 #. Translators: Equalizer preset name that emphasizes low frequencies.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:36
-#, fuzzy
 msgid "Bass Boost"
-msgstr "EQ: Bassanhebung"
+msgstr "Bassanhebung"
 
 #. Translators: Equalizer preset name that emphasizes high frequencies.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:38
-#, fuzzy
 msgid "Treble Boost"
-msgstr "EQ: Höhenanhebung"
+msgstr "Höhenanhebung"
 
 #. Translators: Equalizer preset name tuned for listening with headphones.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:40
 msgid "Headphones"
-msgstr ""
+msgstr "Kopfhörer"
 
 #. Translators: Equalizer preset name for live concert recordings.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:42
 msgid "Live"
-msgstr ""
+msgstr "Live"
 
 #. Translators: Equalizer preset name for party music (boosted lows and highs).
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:44
-#, fuzzy
 msgid "Party"
-msgstr "&Wiedergeben"
+msgstr "Party"
 
 #. Translators: Equalizer preset name for pop music.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:46
 msgid "Pop"
-msgstr ""
+msgstr "Pop"
 
 #. Translators: Equalizer preset name for reggae music.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:48
 msgid "Reggae"
-msgstr ""
+msgstr "Reggae"
 
 #. Translators: Equalizer preset name for rock music.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:50
 msgid "Rock"
-msgstr ""
+msgstr "Rock"
 
 #. Translators: Equalizer preset name for ska music.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:52
 msgid "Ska"
-msgstr ""
+msgstr "Ska"
 
 #. Translators: Equalizer preset name for quiet, soft music.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:54
-#, fuzzy
 msgid "Soft"
-msgstr "Sortierung:"
+msgstr "Sanft"
 
 #. Translators: Equalizer preset name for techno music.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:56
-#, fuzzy
 msgid "Techno"
-msgstr "Echo"
+msgstr "Techno"
 
 #. Translators: Equalizer preset name for spoken word such as podcasts and audio books (less rumble, clearer voices).
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:58
-#, fuzzy
 msgid "Speech"
-msgstr "Suche:"
+msgstr "Gesprochenes Wort"
 
 #. Translators: Label of the checkbox that turns the eleven-band graphic equalizer on or off.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:76
@@ -1209,9 +1201,8 @@ msgstr "Equalizer Ein/Aus"
 #. Translators: Prompt of the dialog for choosing an equalizer preset.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:82
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:264
-#, fuzzy
 msgid "Preset:"
-msgstr "Zurücksetzen"
+msgstr "Voreinstellung:"
 
 #. Translators: Label (and accessible name) of one equalizer band slider. %g is the band's centre frequency in hertz, e.g. "64 Hz" or "12000 Hz".
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:95
@@ -1222,67 +1213,68 @@ msgstr "%g Hz"
 #. Translators: First entry of the equalizer Preset list; shown when the sliders do not match any preset.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:199
 msgid "Custom"
-msgstr ""
+msgstr "Benutzerdefiniert"
 
 #. Translators: Name of an equalizer preset whose band values were changed after it was selected. %s is the preset name.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:220
 #, python-format
 msgid "%s (modified)"
-msgstr ""
+msgstr "%s (geändert)"
 
 #. Translators: Title of the dialog for choosing an equalizer preset.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:266
 msgid "Choose Preset"
-msgstr ""
+msgstr "Voreinstellung wählen"
 
 #. Translators: Spoken when the equalizer presets could not be written to disk. %s is the error text.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:283
-#, fuzzy, python-format
+#, python-format
 msgid "Could not save presets: %s"
-msgstr "Kategorien konnten nicht gespeichert werden: %s"
+msgstr "Voreinstellungen konnten nicht gespeichert werden: %s"
 
 #. Translators: Spoken after an equalizer preset was saved. %s is the preset name.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:298
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:342
-#, fuzzy, python-format
+#, python-format
 msgid "Preset saved: %s"
-msgstr "Ausschnitt gespeichert: %s"
+msgstr "Voreinstellung gespeichert: %s"
 
 #. Translators: Prompt of the dialog that asks for the name of an equalizer preset.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:306
 msgid "Preset name:"
-msgstr ""
+msgstr "Name der Voreinstellung:"
 
 #. Translators: Title of the dialog for saving the equalizer sliders as a preset under a new name.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:308
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:327
 msgid "Save Preset As"
-msgstr ""
+msgstr "Voreinstellung speichern unter"
 
 #. Translators: Question shown when saving an equalizer preset under a name that is already taken. %s is the preset name.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:326
 #, python-format
 msgid "A preset named \"%s\" already exists. Replace it?"
 msgstr ""
+"Eine Voreinstellung namens „%s“ ist bereits vorhanden. Soll sie ersetzt "
+"werden?"
 
 #. Translators: Question shown before deleting an equalizer preset. %s is the preset name.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:350
 #, python-format
 msgid "Delete preset \"%s\"?"
-msgstr ""
+msgstr "Soll die Voreinstellung „%s“ gelöscht werden?"
 
 #. Translators: Equalizer preset menu item that deletes the selected preset.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:351
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:420
-#, fuzzy
 msgid "&Delete Preset"
-msgstr "Markierte &löschen"
+msgstr "Voreinstellung &löschen"
 
 #. Translators: Spoken after an equalizer preset was deleted. %s is the preset name.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:366
-#, fuzzy, python-format
+#, python-format
 msgid "Preset deleted: %s"
-msgstr "Feed hinzugefügt: %s"
+msgstr "Voreinstellung gelöscht: %s"
 
 #. Translators: Question shown before restoring the built-in equalizer presets.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:371
@@ -1290,28 +1282,30 @@ msgid ""
 "Restore the built-in presets? Changes you made to them are lost and deleted "
 "ones come back. Presets you created are kept."
 msgstr ""
+"Sollen die mitgelieferten Voreinstellungen wiederhergestellt werden? Ihre "
+"Änderungen daran gehen verloren, und gelöschte Voreinstellungen sind wieder "
+"da. Selbst erstellte Voreinstellungen bleiben erhalten."
 
 #. Translators: Equalizer preset menu item that brings back the built-in presets.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:372
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:423
 msgid "&Restore Default Presets"
-msgstr ""
+msgstr "Standard-Voreinstellungen &wiederherstellen"
 
 #. Translators: Spoken after the built-in equalizer presets were restored.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:385
-#, fuzzy
 msgid "Default presets restored"
-msgstr "Standard (System)"
+msgstr "Standard-Voreinstellungen wiederhergestellt"
 
 #. Translators: Equalizer preset menu item; the part after the tab is the keyboard shortcut and must stay as is.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:416
 msgid "&Save Preset"
-msgstr ""
+msgstr "Voreinstellung &speichern"
 
 #. Translators: Equalizer preset menu item; the part after the tab is the keyboard shortcut and must stay as is.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:418
 msgid "Save Preset &As..."
-msgstr ""
+msgstr "Voreinstellung speichern &unter..."
 
 #. Shown as this book's narrator (see GutenbergAudiobook.__init__) instead
 #. of leaving the field blank the way LibriVox does (which credits a
@@ -1494,7 +1488,7 @@ msgstr "Speichern von Lieblingstiteln in einer Textdatei ein- oder ausschalten"
 #: addon\globalPlugins\freeAudio\miscTogglesMixin.py:127
 #: addon\globalPlugins\freeAudio\settingsPanel.py:360
 msgid "&Save liked songs to a text file"
-msgstr "Lieblingstitel in einer Textdatei &speichern"
+msgstr "&Lieblingstitel in einer Textdatei speichern"
 
 #. Translators: Raised internally when the captured audio snippet has no detectable frequency content to fingerprint (e.g. silence or dead air); surfaces as a recognition failure.
 #: addon\globalPlugins\freeAudio\musicRecognizer.py:770
@@ -5023,7 +5017,7 @@ msgid ""
 "&Save the time-shift buffer to the recordings folder when switching stations "
 "or stopping"
 msgstr ""
-"Timeshift-Puffer beim Senderwechsel oder Stoppen im Aufnahmeordner &speichern"
+"Timeshift-&Puffer beim Senderwechsel oder Stoppen im Aufnahmeordner speichern"
 
 #. --- Audio output device (BASS only) ---
 #. (index, name) list — populated from BASS
@@ -5079,12 +5073,12 @@ msgstr "&Höhenverstärkung (dB):"
 
 #: addon\globalPlugins\freeAudio\settingsPanel.py:225
 msgid "&Vocal gain (dB):"
-msgstr "&Stimmenverstärkung (dB):"
+msgstr "Stimmen&verstärkung (dB):"
 
 #. Translators: Label for the station-switch transition (crossfade) choice control.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:240
 msgid "Station &switch transition (BASS backend only):"
-msgstr "Ü&bergang beim Senderwechsel (nur BASS-Backend):"
+msgstr "Übergang beim Sender&wechsel (nur BASS-Backend):"
 
 #. Translators: Checkbox label for auto-resuming the last-played station when NVDA starts.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:261
@@ -5109,7 +5103,7 @@ msgstr "SAPI5"
 #. Translators: Label for the specific SAPI5 voice picker, enabled only when SAPI5 is chosen above.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:293
 msgid "SAPI5 &voice:"
-msgstr "SAPI5-&Stimme:"
+msgstr "SAPI&5-Stimme:"
 
 #. Translators: Placeholder/first entry in the SAPI5 voice list, meaning 'use whatever the system's default SAPI5 voice is' rather than a specific named voice.
 #. Translators: First entry in the SAPI5 voice list once real voices have loaded, meaning 'use the system default SAPI5 voice'.
@@ -5121,12 +5115,12 @@ msgstr "Standard (System)"
 #. Translators: Checkbox label for the mute-notifications setting (same feature as the toggleMuteNotifications command).
 #: addon\globalPlugins\freeAudio\settingsPanel.py:342
 msgid "&Mute notifications (station changes, playback, recording)"
-msgstr "Meldungen &stummschalten (Senderwechsel, Wiedergabe, Aufnahme)"
+msgstr "Meldun&gen stummschalten (Senderwechsel, Wiedergabe, Aufnahme)"
 
 #. Translators: Checkbox label for whether freeAudio notifications also show on a connected braille display.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:352
 msgid "&Show freeAudio messages on the braille display"
-msgstr "freeAudio-Meldungen auf der &Braillezeile anzeigen"
+msgstr "freeAudio-Meldungen auf der Braille&zeile anzeigen"
 
 #. Translators: Label for the choice controlling what a single Ctrl+Win+P press does when nothing is currently playing.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:368
@@ -5211,7 +5205,7 @@ msgstr ""
 #. Translators: Button label; opens a file-picker to choose ffmpeg.exe.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:444
 msgid "Brows&e..."
-msgstr "Durchsuch&en..."
+msgstr "Durchsu&chen..."
 
 #. --- Recordings folder ---
 #. Translators: Label for the custom recordings-folder path field.
@@ -5302,13 +5296,13 @@ msgid ""
 "&Disable internet connectivity check before playing (recommended if DNS is "
 "blocked)"
 msgstr ""
-"Prüfung der Internetverbindung vor der Wiedergabe &deaktivieren (empfohlen, "
+"Prüfung der &Internetverbindung vor der Wiedergabe deaktivieren (empfohlen, "
 "wenn DNS blockiert ist)"
 
 #. Translators: Checkbox label for the automatic update-check setting.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:635
 msgid "&Automatically check for updates on startup"
-msgstr "Beim Start &automatisch nach Updates suchen"
+msgstr "Beim Start automatisch nach &Updates suchen"
 
 #. Translators: Button label; triggers an immediate manual update check.
 #. Translators: Restores the button's normal label once the manual update check finishes.
@@ -5355,9 +5349,8 @@ msgstr "Zu Zeitpunkt springen"
 
 #. Translators: Button in the "go to time" dialog that jumps to the very beginning of the current file.
 #: addon\globalPlugins\freeAudio\timeshiftMixin.py:124
-#, fuzzy
 msgid "Go to &start"
-msgstr "Zu Zeitpunkt springen"
+msgstr "Zum &Anfang springen"
 
 #. Translators: Spoken if seeking to the start of an audio-book part/jukebox track (the boundary clamp itself) fails.
 #. No dedicated "Start of track" wording here - the elapsed/
