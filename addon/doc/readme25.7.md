@@ -10,7 +10,7 @@ freeAudio is a full-featured internet radio, podcast, audio-book, and local-juke
 - **Local Jukebox** — Search audio files stored on any attached drive by filename, or build a personal library of files and folders, and play them back with the same resume, seek, speed and pitch tools podcasts and audio books use — see [Local Jukebox](#local-jukebox).
 - **Bookmarks** — Drop a bookmark at the current position of any audio book part, podcast episode or jukebox track, then jump back to it later. A bookmark can carry a text note or a recorded voice note that plays when playback reaches it, and two bookmarks can be used to repeat the section between them or to save it as an audio excerpt — see [Bookmarks](#bookmarks).
 - **Recording** — Record what's playing instantly, record a single song from its start to its end, record every song on a station to its own file until you stop, or schedule one-off and recurring recordings — all without interrupting playback — see [Recording](#recording).
-- **Time-shift (rewind live radio)** — Pause and rewind a live station like a DVR, then catch back up to live whenever you want — see [Time-Shift (Rewind Live Radio)](#time-shift-rewind-live-radio).
+- **Time-shift (rewind live radio)** — Pause and rewind a live station like a DVR, then catch back up to live whenever you want, and optionally keep the buffer as a recording when you switch station or stop — see [Time-Shift (Rewind Live Radio)](#time-shift-rewind-live-radio).
 - **Music recognition and liked songs** — Identify tracks with no metadata using Shazam-based recognition, save liked songs to a text file, and look up their lyrics — see [Music Recognition](#music-recognition) and [Liked Songs](#liked-songs).
 - **Audio profiles and effects** — Save separate volume, effects, EQ, and playback-speed settings per station, per podcast, per audio book, or per jukebox track, and apply real-time effects (Chorus, Reverb, EQ boosts, and more) through the BASS backend — see [Station Audio Profile](#station-audio-profile).
 - **Transpose (pitch shift)** — Shift the pitch of podcasts, audio books and jukebox tracks up or down without changing their speed, using the bundled `bass_fx` component — see [Transpose (Pitch Shift)](#transpose-pitch-shift).
@@ -64,7 +64,7 @@ Some of these shortcuts overlap with ones Windows itself uses. If you'd rather k
 | `Ctrl+Win+L` | Open Audio Books tab | Opens the station browser (if closed) or brings it to the foreground, and switches directly to the **Audio Books** tab. |
 | `Ctrl+Win+U` | Open Jukebox tab | Opens the station browser (if closed) or brings it to the foreground, and switches directly to the **Jukebox** tab, focused on the devices search box. |
 | `Ctrl+Win+P` | Pause / resume | Pauses the current station if playing; resumes if paused. If nothing is playing, starts the last station or opens the favourites list depending on your setting. Pressing twice in quick succession jumps directly to a tab of your choice. Pressing three times can trigger a separate action depending on your setting. |
-| `Ctrl+Win+S` | Stop | Fully stops the current station and resets the player. |
+| `Ctrl+Win+S` | Stop | Fully stops the current station and resets the player. If [saving the time-shift buffer](#saving-the-buffer-when-you-switch-station-or-stop) is turned on in Settings, the station's buffer is saved to the recordings folder first. |
 | `Ctrl+Win+→` | Next favourite | Moves to the next station in the favourites list. Wraps around to the beginning at the end of the list. |
 | `Ctrl+Win+←` | Previous favourite | Moves to the previous station in the favourites list. Jumps to the end when at the beginning. |
 | `Ctrl+Win+F3` | Previous item | The Station Browser's `F3` key, available with the window closed. What it does depends on what is playing: **radio** — previous station; **podcast** — previous episode; **audio book** — previous book; **jukebox** — previous track in the folder. Announces "Already at first …" at the start of a list. If nothing is playing, the key is passed through unchanged. See [Skipping Items With the Station Browser Closed](#skipping-items-with-the-station-browser-closed). |
@@ -88,6 +88,7 @@ Some of these shortcuts overlap with ones Windows itself uses. If you'd rather k
 | `Ctrl+Win+K` | Time-shift fast-forward / podcast, audio book & jukebox seek forward | For live radio: moves forward 15 seconds while time-shifted. Once the live edge is reached, playback automatically returns to live and this becomes a no-op until you rewind again. For a podcast, audio book, or jukebox track, this key seeks forward within the file using the same tap/hold scaling as `Ctrl+Win+J` above (hold = 5 seconds per repeat; 1 tap = 12 seconds; 2 taps = 1 minute; 3+ taps = 5 minutes). Works regardless of the time-shift setting. |
 | `Ctrl+Win+Alt+J` | Fine rewind (1 second) | Rewinds by exactly 1 second, for small corrections. On a podcast, audio book or jukebox track it seeks 1 second back in the file; on live radio it moves 1 second back in the time-shift buffer (the time-shift buffer must be enabled, and the first press enters time-shift mode like `Ctrl+Win+J`). See [Fine Seeking (1 Second)](#fine-seeking-1-second). |
 | `Ctrl+Win+Alt+K` | Fine forward (1 second) | Moves forward by exactly 1 second. On a podcast, audio book or jukebox track it seeks 1 second forward in the file; on live radio it moves 1 second forward while time-shifted. See [Fine Seeking (1 Second)](#fine-seeking-1-second). |
+| `Ctrl+Win+G` | Go to time | On a podcast episode, audio book part or jukebox track, opens a small dialog where you type the time to jump to: hours:minutes:seconds (`1:02:03`), minutes:seconds (`23:45`) or plain seconds (`90`). The field starts with the current position already selected, so typing replaces it, and the length of the file is shown when known. A **Go to start** button jumps straight to the beginning of the file. Press `Enter` to jump; NVDA announces the new elapsed and remaining time. A time that can't be understood, or that is at or past the end of the file, is explained in the dialog and can be corrected without retyping. Not available for live radio. See [Go to Time](#go-to-time). |
 | `Ctrl+Win+T` | Toggle time-shift buffer | Enables or disables the time-shift buffer on the fly, mirroring the Settings checkbox. Disabling immediately returns to live playback if time-shifted and stops the background capture. No effect on podcast, audio book or jukebox playbacks. |
 | *(unassigned)* | Select output device | Opens an on-demand list of the available main output devices. The list is shown only when BASS detects more than one physical output device. Assign a key combination via NVDA Menu → Preferences → Input Gestures → freeAudio. |
 | *(unassigned)* | Toggle mute notifications | Toggles the Mute Notifications setting on the fly. Assign a key combination via NVDA Menu → Preferences → Input Gestures → freeAudio. |
@@ -243,11 +244,73 @@ Favourites can be played with `Ctrl+Win+→` and `Ctrl+Win+←`; these shortcuts
 
 To delete a station from the favourites list, select it and press the **Delete Station** button or the `Delete` key. After deletion, focus and selection automatically move to the next station in the list. If the deleted station was the last one, focus moves to the previous station. If the list becomes empty, focus moves to the Play button.
 
+### Favourite Categories
+
+**All** is the permanent master Favourites list. New favourites are added only
+to All. Use the **Category** list and its context menu (Menu/Applications key,
+**Shift+F10**, or right-click) for New, Rename, Delete, Move category up and
+Move category down. These actions have no separate buttons. Deleting a category never
+deletes its stations. A station can belong to several categories; each category
+keeps its own order. Existing Group labels remain separate and are not converted.
+
+With focus in the Category list, press **comma** to pick a custom category,
+use the arrow keys to choose its new position, and press **comma** again to
+drop it into that position. The category and its remembered station cursor
+stay active while choosing the target. Escape, leaving the list, or dropping
+at the same position cancels the move. All is fixed first and cannot be picked
+or used as a drop target. The order is saved immediately; category membership
+and each category's station cursor remain unchanged.
+
+In the station list, mark stations with **`.`**, then **Ctrl+C**. Select a custom
+category, return to its station list and press **Ctrl+V**. These operations copy
+references, not station records; duplicates are skipped. Without marks Ctrl+C
+copies the focused station. The Favourites station-list context menu provides
+the same Copy/Paste actions, including Paste in an empty custom category.
+These actions have no separate buttons.
+The internal copy buffer survives hiding the window, but not an NVDA restart.
+Existing Left/Right playback, Space, Enter, range marking and comma pick/drop
+reordering remain available. In the station list, comma reorders only the current category.
+Delete in a custom category removes membership after confirmation; Delete in
+All deletes the favourite and removes its category memberships after confirmation.
+
+**Ctrl+Win+PageUp / PageDown** cycles categories, including All. Inside the active
+Favourites page this updates the list and restores its cursor without playing.
+Outside it, the first station starts playing; an empty category leaves playback
+unchanged. These shortcuts announce only the category name. Direct browsing of
+the Category list exposes its name and station count. **Ctrl+Win+Left/Right**
+then navigates within the selected category. Playback navigation synchronizes the
+Favourites selection without moving keyboard focus; a filter hiding that station
+is cleared. The profile-save dialog identifies the selected target station.
+
+After removal from a custom category, focus stays in the station list and the
+next surviving station is selected, or the previous one if there is no next
+station. Bulk removal and filters preserve a surviving cursor anchor. If the
+category becomes empty, focus goes to Play, matching All.
+
+On the first normal list entry in each category per reused window, native NVDA
+list/station reporting runs before short keyboard help. Ordinary navigation,
+refreshes and repeated returns do not repeat the help. Press **Up** without
+modifiers on the first station to request it again without moving selection.
+Up elsewhere retains native behavior. All help omits Paste, which is unavailable
+there. Help uses normal-priority NVDA messages after native item-focus handling,
+without fixed timing delays or replacing the station announcement.
+
+The last category, each cursor and both category/member orders are saved in
+`favoriteCategories.json` beside `freeAudio_favorites.json`. Restoring them does
+not start playback. The original favourites file remains backward compatible.
+Categories reference UUIDs, with a URL hash for legacy stations without UUIDs;
+changing such a legacy URL can require re-adding its memberships. UUIDs must
+identify stations uniquely, as in the existing favourites architecture.
+Missing/deleted references are pruned. Invalid category metadata falls back to
+All and is backed up before the first replacement write. Back up **both** files:
+existing JSON/M3U exports still export All without category metadata. Older
+add-on versions ignore categories. User category names are not translated.
+
 ### Marking and Removing Multiple Items
 
 Favourites, Liked Songs, the Audio Books library, and the Jukebox list all support marking several items and removing them together in one step:
 
-- Press **`.`** (period) on a highlighted item to mark or unmark it. NVDA announces the change, and a marked item's row is labelled "(marked)" so its status stays clear while you keep arrowing through the list.
+- Press **`.`** (period) on a highlighted item to mark or unmark it. Favourite stations use the existing translated "Marked: …" or "Unmarked: …" message once, without an added selection count or a second synthetic reading of the row. A marked item's row is labelled "(marked)" so its status stays clear while you keep arrowing through the list.
 - Press **`Shift+Home`** to mark or unmark every item from the current one up to the first item in the list, or **`Shift+End`** to do the same down to the last item. Whether the range is marked or unmarked is decided by the current item's own state, so the whole range always moves the same way in one action. Focus moves to the far end of the range afterwards, and NVDA announces how many items changed.
 - Press **`Delete`** to remove every marked item at once. If nothing is marked, `Delete` still removes just the currently selected item, as before.
 - The right-click context menu (Applications key / `Shift+F10`) of each list includes a **Remove Selected** command, enabled only when at least one item is marked, that does the same thing.
@@ -310,25 +373,51 @@ Two additional buttons are available in this dialog:
 
 ### Station Audio Profile
 
-The Favourites tab includes two buttons for managing per-station audio settings:
+**Save Audio Profile for This Station** identifies the selected target station
+and offers six independently merged choices:
 
-**Save Audio Profile for This Station** — saves the current volume level, active effects (chorus, EQ, etc.), and EQ gain values as a profile tied to that specific station. Whenever that station starts playing, its saved volume, effects and gain settings are automatically applied, overriding the global defaults.
+| Choice | Settings updated |
+| --- | --- |
+| Volume only | Playback volume |
+| Effects only | Active effects and their boost parameters |
+| Volume and effects | Both of the above |
+| Equalizer only | Graphic EQ On/Off and all eleven band gains |
+| Volume and equalizer | Volume and graphic EQ |
+| Volume, equalizer and effects | All three groups |
 
-**Clear Audio Profile** — removes the saved audio profile from the selected station. After clearing, the station reverts to the global volume, effects and EQ gain settings. This button is only active when the selected station already has a saved profile.
+Unselected groups and unknown legacy fields are preserved. On station changes,
+missing groups use the global configuration rather than the previous station's
+overrides. Applying a profile updates the player and displayed values without
+writing those values into global configuration. A station has one profile shared
+by All and every custom category. Other media retain their speed/transpose choices.
 
-Both buttons are located below the favourites list and are only enabled when a station in the list is selected.
+Legacy `volume`, `fx` and `eq_gains` continue to load without destructive migration.
+The old `eq_gains` are Bass/Treble/Vocal Boost effect parameters, **not** the eleven
+graphic bands; they remain in Effects. New `graphic_eq` stores `enabled` and eleven
+ordered `gains`. A legacy profile without it uses global graphic EQ. Older add-on
+versions without station graphic EQ ignore the field but retain the original profile fields. Ten-band profile readers do not understand eleven-gain profiles and fall back to global EQ. Back up station profiles before overwriting them if you may return to an older version. Existing nine- and ten-gain profiles load with the new bands flat, without rewriting the saved data.
 
-## Ten-Band Equalizer
+Manual EQ controls update the corresponding global defaults as before, while
+retaining the other currently displayed station bands. The EQ page's Save
+button stores the entire displayed curve as global configuration, not as a
+station profile. Save Audio Profile captures the current player settings.
+**Clear Audio Profile** removes the whole station profile; the next playback
+uses global defaults. No separate clear-one-group command is introduced.
+Both profile buttons require a selected favourite station.
+
+If the main favourites file cannot be loaded, category references are retained and the file is protected from writes for that session. Check the NVDA log, restore or repair the file, and restart NVDA before saving favourites again. UTF-8 favourites files with a BOM are accepted.
+
+## Eleven-Band Equalizer
 
 The **Equalizer** tab is the last tab in the Station Browser. Use **Equalizer On/Off** to enable or disable it. Disabling it keeps your band settings.
 
-The ten sliders control **62, 125, 250, 500, 1000, 2000, 4000, 8000, 12000 and 16000 Hz**, from **−20 to +20 dB** in 1 dB steps. Use Tab and Shift+Tab to reach a slider, then the arrow keys to adjust it. NVDA announces the frequency and the signed value in dB. Changes take effect during playback.
+The eleven sliders control **32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 12000 and 16000 Hz**, from **−20 to +20 dB** in 1 dB steps. Use Tab and Shift+Tab to reach a slider, then the arrow keys to adjust it. NVDA announces the frequency when a band gains focus, including Tab navigation. Arrow adjustments announce only the signed value in dB through the native accessible slider, without a second queued message. Changes take effect during playback.
 
-**Reset** sets all ten bands to 0 dB. **Save** writes the settings to NVDA's configuration and announces success or a saving error. The settings are restored when NVDA starts. The equalizer applies globally across stations and other media. Existing nine-band settings keep their original values, including the 16000 Hz band. The new 12000 Hz band starts at 0 dB.
+**Reset** sets all eleven bands to 0 dB. **Save** writes the settings to NVDA's configuration and announces success or a saving error. The settings are restored when NVDA starts. The equalizer supplies global defaults across stations and other media; an item with a saved graphic-EQ profile overrides those defaults. Editing or toggling a loaded station curve preserves its other bands. **Save** explicitly stores the currently displayed curve as the global default. Existing gain settings keep their band positions, including 16000 Hz. The old 62 Hz gain now controls 64 Hz. New 32 Hz starts at 0 dB; legacy nine-band settings also receive a flat 12000 Hz band.
 
-With all bands at 0 dB, the equalizer preserves the original volume. Each slider adjusts its peaking filter without changing the overall volume automatically. Large boosts can clip. Reduce the band gains if you hear distortion.
+With all bands at 0 dB, the equalizer preserves the original volume. Each slider adjusts its peaking filter without changing the overall volume automatically. Playback streams and DSP callbacks use 32-bit float, retaining EQ values above full scale until final channel-volume mixing. Lower playback volume therefore prevents avoidable internal PCM16 clipping; sufficiently large boosts can still overload the final output. There is no fixed preamp, automatic normalization or new limiter. Weird retains its original PCM16-domain transfer through an explicit float-buffer conversion.
 
-To toggle the equalizer while the browser is closed, assign a gesture to **Toggle Equalizer** in NVDA Menu → Preferences → Input Gestures → **freeAudio**. This command has no default gesture. The existing Bass, Treble and Vocal Boost effects remain available alongside the ten-band equalizer.
+To toggle the equalizer while the browser is closed, assign a gesture to **Toggle Equalizer** in NVDA Menu → Preferences → Input Gestures → **freeAudio**. This command has no default gesture. The existing Bass, Treble and Vocal Boost effects remain available alongside the eleven-band equalizer.
 
 ## Weird Effect
 
@@ -429,6 +518,8 @@ NVDA announces when a recording starts and when it finishes. If NVDA is restarte
 
 **How recordings connect:** Instant, song and every-song recordings open their own connection to the station instead of copying what you are hearing, so an instant or every-song recording keeps going when you pause playback or switch to another station — it carries on with the station it started on. Stopping playback with `Ctrl+Win+S` while a recording is running asks you to confirm first, because it also ends the recording. The trade-off of a separate connection is that a station which serves a short advertisement to every brand-new connection may put that advertisement at the start of the file.
 
+**Keeping the time-shift buffer:** besides the recording modes above, freeAudio can save the time-shift buffer of a station as a normal recording when you switch to another station or stop playback. This is off by default — see [Saving the Buffer When You Switch Station or Stop](#saving-the-buffer-when-you-switch-station-or-stop).
+
 ## Time-Shift (Rewind Live Radio)
 
 Time-shift lets you rewind the station you're currently listening to, like a DVR or a cassette tape — pause the moment, go back a few minutes, and catch up to live again whenever you want. Playback never has to stop for this: rewinding and fast-forwarding both happen instantly on the same audio stream.
@@ -452,7 +543,7 @@ Background capture keeps running the entire time you're time-shifted, so the liv
 
 The buffer starts filling as soon as a station starts playing (once the feature is enabled) or the moment you enable the feature while already listening to a station. Because of this, rewinding is only possible once a few seconds of audio have actually been captured — if you press `Ctrl+Win+J` immediately after switching stations, NVDA will let you know there isn't enough buffered audio yet. Simply wait a few seconds and try again.
 
-Switching to a different station always restarts the buffer for the new station; the previous station's buffered audio is discarded.
+Switching to a different station always restarts the buffer for the new station; the previous station's buffered audio is discarded, unless you have turned on [saving the buffer](#saving-the-buffer-when-you-switch-station-or-stop).
 
 ### Supported Streams
 
@@ -463,12 +554,26 @@ Time-shift works with the same range of streams freeAudio already supports:
 
 In the rare case that a station's playlist cannot be read at all (for example, a broken or unreachable `.m3u8` manifest), NVDA will tell you rewinding isn't available for that particular station.
 
+### Saving the Buffer When You Switch Station or Stop
+
+By default the buffer is deleted when you leave a station. If you would rather keep what was in it, turn on **Save the time-shift buffer to the recordings folder when switching stations or stopping** in NVDA Menu → Preferences → Settings → freeAudio. The option is **off by default**, and it can only be used while the time-shift buffer itself is enabled (the check box is dimmed otherwise).
+
+When it is on:
+
+- Whenever you switch to another station, or stop playback with `Ctrl+Win+S`, freeAudio saves the buffer of the station you are leaving instead of deleting it. Switching from a live station to a podcast episode, audio book or jukebox track counts as switching too. Once the file is in place NVDA announces "Time-shift buffer saved:" followed by its name.
+- The file goes to your recordings folder (`Documents\freeAudio Recordings\` by default, or the folder set in Settings) and is named like an instant recording: the station name and the date and time it was saved. If a file with that name already exists, a number is added, for example `(2)`.
+- The **Recording output format** setting applies exactly as it does to instant recordings: the original stream, extracted audio, or MP3. Conversion happens in the background, so changing station is never delayed.
+- Only the audio still in the buffer is saved — at most the length set by **Time-shift buffer duration**, because older audio has already been discarded.
+- A buffer holding less than 10 seconds of audio is not saved, so quickly flicking through stations does not fill your recordings folder with tiny files.
+
+The buffer is **not** saved when playback ends without you asking for it — for example when the connection to the station is lost for good — or when NVDA is closed or restarted. Pausing and resuming, or reconnecting to the same station, do not save it either, because the buffer carries on in those cases.
+
 ### Requirements and Limitations
 
 - **Requires the BASS backend**, which freeAudio always uses for playback (see [Playback](#playback)).
 - The length of the buffer is set by the **Time-shift buffer duration** setting — see [Settings](#settings).
-- The buffer is per-station: switching stations, stopping playback, or restarting NVDA clears it and starts fresh.
-- Time-shifted playback uses its own local buffer file and does not produce a saved recording — if you want to keep the audio permanently, use Instant Recording (`Ctrl+Win+E`) as well.
+- The buffer is per-station: switching stations, stopping playback, or restarting NVDA clears it and starts fresh, unless [saving the buffer](#saving-the-buffer-when-you-switch-station-or-stop) is turned on (it is then kept when you switch station or stop, but never across an NVDA restart).
+- Time-shifted playback uses its own temporary local buffer file. By default it does not produce a saved recording — turn on [saving the buffer](#saving-the-buffer-when-you-switch-station-or-stop) to keep it when you switch station or stop, or use Instant Recording (`Ctrl+Win+E`) to record as you listen.
 
 ## Timer
 
@@ -605,6 +710,18 @@ On a live radio station they move by 1 second in the time-shift buffer. As with 
 **Transpose (pitch shift):** Independent of playback speed, you can shift the pitch of a podcast episode, audio book, or jukebox track up or down with `Shift+Win+K` / `Shift+Win+J` — see [Transpose (Pitch Shift)](#transpose-pitch-shift).
 
 **Resume sound effect:** Whenever an episode resumes from a saved position, freeAudio briefly plays a soft cassette-loading sound effect on a separate channel while it seeks back to your saved spot, instead of letting the episode's own audio play audibly from 0:00 in the meantime. This is independent of the **Station switch transition** setting — that setting only affects switching between live radio stations, not resuming podcasts or audio books.
+
+### Go to Time
+
+To jump straight to a known position instead of stepping with the seek keys, press **`Ctrl+Win+G`** while a podcast episode, audio book part or jukebox track is loaded. A small **Go to time** dialog opens with the current position filled in and selected, so you can simply type over it.
+
+- Type the time as `H:MM:SS`, `M:SS` or plain seconds — for example `1:02:03`, `23:45` or `90`. The first number may be larger than 59, so `90:00` means ninety minutes, which is handy for long audio books.
+- When the length of the file is known, it is shown in the dialog. If what you typed cannot be understood, or is at or past the end of the file, the dialog explains why and stays open with your text still in the field so you can correct it.
+- Press `Enter` to jump, or `Escape` to leave without moving. NVDA then announces the resulting elapsed and remaining time, the same as after any other seek.
+- The **Go to start** button (`Alt+S`) jumps straight to the beginning of the current file without typing a time.
+- Playback keeps running while the dialog is open. The jump goes to exactly the time you typed, however far playback has moved in the meantime.
+- Unlike the seek keys, `Ctrl+Win+G` never moves on to the previous or next audio book part or jukebox track — it always stays inside the current file. The new position is remembered for resuming, like any other seek.
+- On a live radio station, or when nothing is playing, NVDA says that Go to time is only available for podcasts, audio books and jukebox files.
 
 ### Podcast Audio Profile
 
@@ -803,6 +920,7 @@ Every track played from the Jukebox gets the full local-media treatment:
 - **Resume:** freeAudio remembers your position in each track, saves it on pause and periodically while playing, and resumes from that point when you play it again — even across an NVDA restart.
 - **Automatic next track:** when a track played as part of a folder ends, the next track in that folder starts by itself, whether or not the Station Browser is open, and keeps doing so after you skip tracks with `F3` / `F4` or `Ctrl+Win+F3` / `Ctrl+Win+F4`. When the last track has finished, the folder's saved position is cleared so it starts again from the first track next time. Pressing next on the last track by hand does not clear it.
 - **Tiered seeking:** `Ctrl+Win+J` / `Ctrl+Win+K` seek within the track using the same tap/hold scaling as podcasts and audio books — hold for 5 seconds per repeat, one tap for 12 seconds, two taps for 1 minute, three or more taps for 5 minutes. `Ctrl+Win+Alt+J` / `Ctrl+Win+Alt+K` seek exactly 1 second — see [Fine Seeking (1 Second)](#fine-seeking-1-second).
+- **Go to time:** `Ctrl+Win+G` asks for a time (`H:MM:SS`, `M:SS` or seconds) and jumps straight to it within the current track — see [Go to Time](#go-to-time).
 - **Playback speed:** `Ctrl+Win+Shift+J` / `Ctrl+Win+Shift+K` adjust speed in 0.1x steps from 0.5x to 2.0x, with pitch preserved.
 - **Transpose:** `Shift+Win+J` / `Shift+Win+K` shift pitch without changing speed — see [Transpose (Pitch Shift)](#transpose-pitch-shift).
 
@@ -992,6 +1110,7 @@ The following options can be configured from NVDA Menu → Preferences → Setti
 | Show freeAudio messages on the braille display | When enabled, freeAudio also sends its notifications directly to the braille display. This is useful for track titles, station changes, playback state and volume changes. Disabled by default. |
 | Enable time-shift buffer (rewind live radio) | Turns the rewind controls (`Ctrl+Win+J`/`Ctrl+Win+K`) on or off and grows the background capture from ~45 seconds up to the **Time-shift buffer duration**. A small background capture of the currently playing station always runs, even when this is off — see the note in the **Time-Shift (Rewind Live Radio)** section above. Can also be toggled instantly with `Ctrl+Win+T`. Disabled by default — see the **Time-Shift (Rewind Live Radio)** section above for full details. It has no effect on podcasts and audio books. |
 | Time-shift buffer duration | Sets the maximum length of the rewind buffer. Options range from 10 minutes up to 5 hours. Longer buffers consume more temporary disk space. |
+| Save the time-shift buffer to the recordings folder when switching stations or stopping | When enabled, the time-shift buffer of the station you leave is saved to your recordings folder, named like an instant recording and using the **Recording output format**, instead of being deleted. It applies when you switch station or stop playback with `Ctrl+Win+S`, and is available only while the time-shift buffer is enabled. Buffers shorter than 10 seconds are not saved. Disabled by default — see [Saving the Buffer When You Switch Station or Stop](#saving-the-buffer-when-you-switch-station-or-stop). |
 | Save liked songs to a text file | When enabled, track info copied to the clipboard by pressing `Ctrl+Win+I` three times is also appended to `Documents\freeAudio Recordings\likedSongs.txt`. If no ICY metadata is available, the Shazam recognition result is saved to the same file. Disabled by default. |
 | When Ctrl+Win+P is pressed with no active playback | Determines what happens when this shortcut is pressed and nothing is playing: start the last station or open the favourites list. |
 | When Ctrl+Win+P is pressed twice | Selects what happens when the shortcut is pressed twice in quick succession: do nothing, open the favourites list, open the recording tab or open the timer tab. When "do nothing" is selected, the first press responds instantly with no delay. |

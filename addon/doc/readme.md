@@ -124,7 +124,7 @@ Like every freeAudio command, these can be reassigned from NVDA Menu → Prefere
 
 freeAudio also adds a **freeAudio** submenu to the NVDA Tools menu. From there you can directly open the Station Browser and freeAudio Settings.
 
-The window opened with `Ctrl+Win+R` contains eight tabs: All Stations, Favourites, Recording, Timer, Liked Songs, Podcasts, Audio Books and Jukebox. You can navigate between tabs with `Ctrl+Tab` or using `Alt+1` through `Alt+8`. The Podcasts, Audio Books and Jukebox tabs can be switched off with the **Modules** setting (see [Settings](#settings)); tabs that are switched off are not shown.
+The window opened with `Ctrl+Win+R` contains nine tabs: All Stations, Favourites, Recording, Timer, Liked Songs, Podcasts, Audio Books, Jukebox and Equalizer. You can navigate between tabs with `Ctrl+Tab` or using `Alt+1` through `Alt+9`; the shortcuts work on every tab, including the Equalizer. The Podcasts, Audio Books and Jukebox tabs can be switched off with the **Modules** setting (see [Settings](#settings)); tabs that are switched off are not shown, and the tabs after them move up by one number.
 
 When the All Stations tab opens, the top 1,000 most-voted stations are automatically loaded from Radio Browser. Selecting a country from the dropdown updates the list to show that country's stations. Typing in the search field instantly performs a full search across the entire Radio Browser database simultaneously by name, country and genre.
 
@@ -192,7 +192,7 @@ The following keys work only while the Station Browser window is active.
 | `Ctrl+←` | Previous episode / book / track | On Podcasts tab: moves to the previous episode and plays it. On Audio Books tab: moves to the previous book. On Jukebox tab: moves to the previous track in the selected jukebox item and plays it. |
 | `Enter` | Play / Add | On a station or episode list: starts playing the selected item immediately. On the Jukebox tab's search results: adds the selected file to the jukebox. On the Jukebox tab's entries or tracks list: plays the focused item directly. On the All Stations and Favourites lists, `Shift+Enter` announces the track the focused station is currently broadcasting, without starting playback. |
 | `Space` | Play / Pause / Preview | Pauses if something is playing; otherwise starts playing the selected item. On the Jukebox tab's search results: toggles preview (play/stop) of the selected file. On the Jukebox tab's entries or tracks list: pauses if playing, otherwise plays the focused item. |
-| `Ctrl+Tab` | Next tab | Switches to the next tab (All Stations → Favourites → Recording → Timer → Liked Songs → Podcasts → Audio Books → Jukebox). |
+| `Ctrl+Tab` | Next tab | Switches to the next tab (All Stations → Favourites → Recording → Timer → Liked Songs → Podcasts → Audio Books → Jukebox → Equalizer). |
 | `Ctrl+Shift+Tab` | Previous tab | Switches to the previous tab. |
 | `Escape` | Hide | Hides the window; the add-on continues playing in the background. |
 
@@ -220,6 +220,15 @@ The following keys work only while the Station Browser window is active.
 
 Each shortcut mirrors checking or unchecking the corresponding entry in the **Effects** list: NVDA announces whether the effect was enabled or disabled, the change is saved automatically, and the EQ gain control for that band (if applicable) appears or disappears accordingly.
 
+#### Equalizer Shortcuts
+
+| Shortcut | Function | Description |
+|---|---|---|
+| `Ctrl+E` | Toggle Equalizer | On every tab: turns the eleven-band equalizer on or off without leaving the current tab. NVDA announces whether it was enabled or disabled. |
+| `Ctrl+P` | Choose preset | On every tab: opens a dialog with the equalizer presets. Choosing one applies it, turns the equalizer on if it was off and announces its name. See [Eleven-Band Equalizer](#eleven-band-equalizer). |
+| `Ctrl+S` | Save preset | On the Equalizer tab: saves the sliders into the selected preset (Save Preset As when **Custom** is selected). |
+| `Ctrl+Shift+S` | Save preset as | On the Equalizer tab: asks for a name and saves the sliders as a new preset. |
+
 #### Alt Key Shortcuts
 
 | Shortcut | Function | Description |
@@ -234,6 +243,7 @@ Each shortcut mirrors checking or unchecking the corresponding entry in the **Ef
 | `Alt+6` | Podcasts | Switches to the Podcasts tab. |
 | `Alt+7` | Audio Books | Switches to the Audio Books tab. |
 | `Alt+8` | Jukebox | Switches to the Jukebox tab, focused on the devices search box. |
+| `Alt+9` | Equalizer | Switches to the Equalizer tab. |
 | `Alt+K` | Close | Closes the window; the add-on continues playing in the background. |
 
 ## Favourites
@@ -409,11 +419,23 @@ If the main favourites file cannot be loaded, category references are retained a
 
 ## Eleven-Band Equalizer
 
-The **Equalizer** tab is the last tab in the Station Browser. Use **Equalizer On/Off** to enable or disable it. Disabling it keeps your band settings.
+The **Equalizer** tab is the last tab in the Station Browser (`Alt+9` when all modules are enabled). Use **Equalizer On/Off** to enable or disable it. Disabling it keeps your band settings. `Ctrl+E` does the same from any tab.
 
 The eleven sliders control **32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 12000 and 16000 Hz**, from **−20 to +20 dB** in 1 dB steps. Use Tab and Shift+Tab to reach a slider, then the arrow keys to adjust it. NVDA announces the frequency when a band gains focus, including Tab navigation. Arrow adjustments announce only the signed value in dB through the native accessible slider, without a second queued message. Changes take effect during playback.
 
-**Reset** sets all eleven bands to 0 dB. **Save** writes the settings to NVDA's configuration and announces success or a saving error. The settings are restored when NVDA starts. The equalizer supplies global defaults across stations and other media; an item with a saved graphic-EQ profile overrides those defaults. Editing or toggling a loaded station curve preserves its other bands. **Save** explicitly stores the currently displayed curve as the global default. Existing gain settings keep their band positions, including 16000 Hz. The old 62 Hz gain now controls 64 Hz. New 32 Hz starts at 0 dB; legacy nine-band settings also receive a flat 12000 Hz band.
+The **Preset** list sits between the checkbox and the sliders. Choosing a preset sets all eleven sliders to its curve and, if the equalizer is off, turns it on. The built-in presets are Flat, Classical, Club, Dance, Bass Boost, Treble Boost, Headphones, Live, Party, Pop, Reggae, Rock, Ska, Soft, Techno and Speech (less rumble and clearer voices, handy for podcasts and audio books), followed by any presets you add yourself. They are starting points: the built-in curves are moderate and no band goes above +9 dB. **Custom** means the sliders do not belong to a preset; choosing it again brings back your last hand-made curve. Moving a slider while a preset is selected keeps that preset selected and marks it "(modified)" until you save it or choose another one. Choose **Flat** to set all eleven bands back to 0 dB.
+
+Presets can be edited, deleted and added:
+
+- **`Ctrl+S`** saves the sliders into the selected preset, built-in ones included. With **Custom** selected it works like Save Preset As.
+- **`Ctrl+Shift+S`** asks for a name and saves the sliders as a new preset. If the name is already used you are asked before it is replaced.
+- The context menu of the preset list (Applications key, `Shift+F10` or right click) offers **Save Preset**, **Save Preset As**, **Delete Preset** and **Restore Default Presets**. Delete removes the selected preset after you confirm, built-in ones too. Restore Default Presets brings back deleted built-in presets and discards your changes to them; presets you created are kept.
+- Your changes are stored in `freeAudio_eq_presets.json` in NVDA's configuration folder. Built-in presets you never changed can therefore still be improved by add-on updates.
+- A preset only fills the sliders. To keep a curve for one station, save it in the station's audio profile (see [Station Audio Profile](#station-audio-profile)).
+
+`Ctrl+E` (equalizer on/off) and `Ctrl+P` (choose a preset in a dialog) work on every tab of the Station Browser, so you can change presets without switching tabs.
+
+The slider values are applied and written to NVDA's configuration as you change them, and are restored when NVDA starts. The equalizer supplies global defaults across stations and other media; an item with a saved graphic-EQ profile overrides those defaults. Editing or toggling a loaded station curve preserves its other bands. Existing gain settings keep their band positions, including 16000 Hz. The old 62 Hz gain now controls 64 Hz. New 32 Hz starts at 0 dB; legacy nine-band settings also receive a flat 12000 Hz band.
 
 With all bands at 0 dB, the equalizer preserves the original volume. Each slider adjusts its peaking filter without changing the overall volume automatically. Playback streams and DSP callbacks use 32-bit float, retaining EQ values above full scale until final channel-volume mixing. Lower playback volume therefore prevents avoidable internal PCM16 clipping; sufficiently large boosts can still overload the final output. There is no fixed preamp, automatic normalization or new limiter. Weird retains its original PCM16-domain transfer through an explicit float-buffer conversion.
 
