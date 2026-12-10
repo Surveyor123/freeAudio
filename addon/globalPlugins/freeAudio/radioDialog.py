@@ -4279,6 +4279,25 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 			self._plugin.script_playbackRateDown(None)
 		return True
 
+	def _alt_digit_switch_tab(self, event, key):
+		"""Alt+1..9 switch to the corresponding tab; True when the key was used.
+
+		Tabs are positional: 1=All Stations, 2=Favourites, 3=Recording, 4=Timer,
+		5=Liked Songs, then whichever of Podcasts/Audio Books/Jukebox are enabled
+		(see "enabled_modules" in settingsPanel.py), and the Equalizer last. The
+		highest working digit scales with the number of tabs (never past Alt+9).
+		"""
+		if not event.AltDown():
+			return False
+		page_count = self._notebook.GetPageCount()
+		max_key = min(ord("9"), ord("1") + page_count - 1)
+		if not (ord("1") <= key <= max_key):
+			return False
+		tab_index = key - ord("1")   # 1->0, 2->1, ...
+		self._notebook.SetSelection(tab_index)
+		self._on_tab_changed_index(tab_index)
+		return True
+
 	def _on_char_hook(self, event):
 		if self._category_key(event):
 			return
@@ -4291,8 +4310,25 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 			gui.mainFrame.postPopup()
 			return
 
-		# Let the Equalizer page handle native slider keys and button activation.
+		# Ctrl+E turns the equalizer on or off and Ctrl+P opens the preset
+		# chooser, on every tab, so the tab does not have to change.
+		if (event.ControlDown() and not event.AltDown() and not event.ShiftDown()
+				and key in (ord("E"), ord("P"))):
+			if key == ord("E"):
+				self._graphic_eq_panel.toggle_equalizer()
+			else:
+				self._graphic_eq_panel.choose_preset_dialog()
+			return
+
+		# Let the Equalizer page handle native slider keys, its own shortcuts
+		# (Ctrl+S / Ctrl+Shift+S save presets) and the preset list. Alt+1..9
+		# must still switch tabs from here, like on every other page.
 		if focused and self._graphic_eq_panel.IsDescendant(focused):
+			if self._alt_digit_switch_tab(event, key):
+				self._notebook.SetFocus()
+				return
+			if self._graphic_eq_panel.handle_key(event):
+				return
 			event.Skip()
 			return
 
@@ -4675,12 +4711,7 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 			# so e.g. Alt+6 is Podcasts normally but becomes Audio Books if
 			# Podcasts alone is turned off. The highest working digit scales
 			# with how many tabs actually exist (never past Alt+9).
-			page_count = self._notebook.GetPageCount()
-			max_key = min(ord("9"), ord("1") + page_count - 1)
-			if ord("1") <= key <= max_key:
-				tab_index = key - ord("1")   # 1->0, 2->1, ...
-				self._notebook.SetSelection(tab_index)
-				self._on_tab_changed_index(tab_index)
+			if self._alt_digit_switch_tab(event, key):
 				return
 
 		# Type-ahead for every listbox that supports it. EVT_CHAR is
