@@ -5,6 +5,7 @@ import wx
 import config
 import ui
 import addonHandler
+from gui import nvdaControls
 from .graphicEqConfig import GRAPHIC_EQ_KEYS, normalize_graphic_eq_gains
 from .graphicEqPresets import PresetStore
 addonHandler.initTranslation()
@@ -60,6 +61,7 @@ def _builtin_names():
 
 
 class EqualizerPanel(wx.Panel):
+	_updating_sliders = False
 
 	def __init__(self, parent, player):
 		super().__init__(parent)
@@ -94,10 +96,10 @@ class EqualizerPanel(wx.Panel):
 			# Translators: Label (and accessible name) of one equalizer band slider. %g is the band's centre frequency in hertz, e.g. "64 Hz" or "12000 Hz".
 			label = _("%g Hz") % freq
 			row.Add(wx.StaticText(self, label=label), 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 8)
-			slider = wx.Slider(self, value=section.get(GRAPHIC_EQ_KEYS[i], 0), minValue=-20, maxValue=20, style=wx.SL_HORIZONTAL)
+			slider = nvdaControls.EnhancedInputSlider(self, value=section.get(GRAPHIC_EQ_KEYS[i], 0), minValue=-20, maxValue=20, style=wx.SL_HORIZONTAL)
 			slider.SetName(label)
 			slider.SetLineSize(1)
-			slider.SetPageSize(1)
+			slider.SetPageSize(3)
 			slider.SetAccessible(GainAccessible(slider))
 			slider.Bind(wx.EVT_SLIDER, lambda event, band=i: self.on_gain(event, band))
 			self.sliders.append(slider)
@@ -119,7 +121,7 @@ class EqualizerPanel(wx.Panel):
 		"""Put gains on the sliders and in the configuration (without applying them)."""
 		section = config.conf["freeAudio"]
 		for i, (slider, gain) in enumerate(zip(self.sliders, normalize_graphic_eq_gains(gains))):
-			slider.SetValue(int(gain))
+			self._set_slider(slider, int(gain))
 			section[GRAPHIC_EQ_KEYS[i]] = int(gain)
 
 	def on_toggle(self, event):
@@ -138,7 +140,22 @@ class EqualizerPanel(wx.Panel):
 		self.toggle.SetValue(not self.toggle.GetValue())
 		self.on_toggle(None)
 
+	def _set_slider(self, slider, value):
+		"""Set a slider from code without running on_gain.
+
+		EnhancedInputSlider.SetValue() sends a slider event of its own so
+		that its keyboard handling works; for programmatic updates that
+		would write config and re-apply the curve a second time.
+		"""
+		self._updating_sliders = True
+		try:
+			slider.SetValue(value)
+		finally:
+			self._updating_sliders = False
+
 	def on_gain(self, event, band):
+		if self._updating_sliders:
+			return
 		value = self.sliders[band].GetValue()
 		config.conf["freeAudio"][GRAPHIC_EQ_KEYS[band]] = value
 		self.apply()
@@ -159,7 +176,7 @@ class EqualizerPanel(wx.Panel):
 		changed = False
 		for slider, gain in zip(self.sliders, normalize_graphic_eq_gains(gains)):
 			if slider.GetValue() != int(gain):
-				slider.SetValue(int(gain))
+				self._set_slider(slider, int(gain))
 				changed = True
 		if changed and hasattr(self, "preset_choice") and self._items:
 			# The curve was replaced from outside (for example a station profile).

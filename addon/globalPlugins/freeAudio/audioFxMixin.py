@@ -11,6 +11,8 @@
 # comment there for why). Most scripts in this file have no default
 # gesture, but volumeUp/volumeDown/playbackRateUp/playbackRateDown do.
 
+import locale
+
 import config
 import ui
 from scriptHandler import script
@@ -86,7 +88,8 @@ class AudioFxMixin:
 				_notify(_("Rate normal"))
 			else:
 				# Translators: Spoken after changing playback rate; %.1f is the new rate, e.g. '1.5' meaning 1.5x speed.
-				_notify(_("Rate %.1f") % rate)
+				# locale.format_string() writes the number with the decimal separator of the UI language (for example "1,1" in German).
+				_notify(locale.format_string(_("Rate %.1f"), rate))
 			return
 		if reason == "bass_fx_unavailable":
 			# Translators: Spoken when playback-rate change fails because the optional bass_fx library used for time-stretching isn't installed.

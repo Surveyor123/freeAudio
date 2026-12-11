@@ -1507,7 +1507,8 @@ def _list_drive_roots(include_network=False):
 	return roots
 
 
-def search_disk_for_audio(query, limit=10000, roots=None, cancel_event=None, include_network=False):
+def search_disk_for_audio(query, limit=10000, roots=None, cancel_event=None, include_network=False,
+		progress=None, progress_interval=10.0):
 	"""Walk every attached drive (or *roots*, if given) looking for audio
 	files whose filename contains *query* (case-insensitive). Stops early
 	once *limit* matches are found. If *cancel_event* is given and gets
@@ -1519,12 +1520,18 @@ def search_disk_for_audio(query, limit=10000, roots=None, cancel_event=None, inc
 	_list_drive_roots(). Ignored when *roots* is passed directly, since
 	the caller has already decided exactly which roots to search.
 
+	*progress*, if given, is called as progress(files_checked) from the
+	searching thread roughly every *progress_interval* seconds, so the
+	caller can tell the user that a long search is still running.
+
 	Returns a list of absolute file paths.
 	"""
 	query = (query or "").strip().lower()
 	if not query:
 		return []
 	results = []
+	checked = 0
+	last_report = time.monotonic()
 	for root in (roots or _list_drive_roots(include_network=include_network)):
 		if cancel_event is not None and cancel_event.is_set():
 			break
@@ -1534,6 +1541,13 @@ def search_disk_for_audio(query, limit=10000, roots=None, cancel_event=None, inc
 			# Prune skip-list directories in place so os.walk doesn't
 			# descend into them at all.
 			dirnames[:] = [d for d in dirnames if d.lower() not in _SKIP_DIR_NAMES]
+			checked += len(filenames)
+			if progress is not None and time.monotonic() - last_report >= progress_interval:
+				last_report = time.monotonic()
+				try:
+					progress(checked)
+				except Exception:
+					pass
 			for name in filenames:
 				if not _is_audio_file(name):
 					continue

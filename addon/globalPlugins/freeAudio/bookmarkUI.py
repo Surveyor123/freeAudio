@@ -189,13 +189,34 @@ class BookmarkList:
 				entries.append(BookmarkEntry(key, bm, prefix, extra))
 		self._entries = entries
 		self._marked &= {e.bookmark.id for e in entries}
-		self.listbox.Clear()
-		for e in entries:
-			self.listbox.Append(self._label(e))
+		labels = [self._label(e) for e in entries]
+		# Translators: Placeholder item shown in the bookmarks list when the selected item has no bookmarks, so a screen reader has something to read.
+		target = labels or [_("No bookmarks yet.")]
+		box = self.listbox
+		current = [box.GetString(i) for i in range(box.GetCount())]
+		# refresh() also runs every time the list gets focus. Clearing and
+		# refilling a focused list made NVDA report its item as invisible
+		# and offscreen, so only touch rows that actually changed.
+		if current != target:
+			if len(current) == len(target):
+				sel = box.GetSelection()
+				for i, text in enumerate(target):
+					if current[i] != text:
+						box.SetString(i, text)
+				if sel != wx.NOT_FOUND and box.GetSelection() != sel:
+					box.SetSelection(sel)
+			else:
+				box.Clear()
+				for text in target:
+					box.Append(text)
 		self._pending_id = prev_id
-		# Setting a selection while another control has focus makes NVDA
-		# announce it, so only do it when this list is the focused one.
-		if entries and wx.Window.FindFocus() is self.listbox:
+		# Keep a selection in place whenever the list has bookmarks. If the
+		# selection is only made after the list gets focus, NVDA first reads
+		# the focused item and then the selection change: the same bookmark
+		# is spoken twice.
+		if entries and self.listbox.GetSelection() == wx.NOT_FOUND:
+			self._select_id(prev_id)
+		elif entries and wx.Window.FindFocus() is self.listbox:
 			self._select_id(prev_id)
 
 	def _select_id(self, bookmark_id):
@@ -204,7 +225,9 @@ class BookmarkList:
 			if e.bookmark.id == bookmark_id:
 				idx = i
 				break
-		if self._entries:
+		# Do not re-select the item that is already selected: that would
+		# send a second selection event for it.
+		if self._entries and self.listbox.GetSelection() != idx:
 			self.listbox.SetSelection(idx)
 
 	def _on_focus(self, event):
@@ -340,7 +363,7 @@ class BookmarkList:
 		self.refresh()
 		# Translators: Spoken after deleting bookmarks; %d is how many were deleted.
 		ui.message(ngettext("%d bookmark deleted", "%d bookmarks deleted", count) % count)
-		left = self.listbox.GetCount()
+		left = len(self._entries)
 		if left:
 			self.listbox.SetSelection(min(max(idx, 0), left - 1))
 			self.listbox.SetFocus()

@@ -14,6 +14,7 @@
 # auto-registration only sees the literal class a script is defined in, not
 # the MRO - see the __gestures comment in __init__.py for details).
 
+import locale
 import logging
 import os
 import threading
@@ -1409,7 +1410,7 @@ class PlaybackCoreMixin:
 			# Translators: Spoken by the pitch-transpose commands when the current transpose value is back to 0 (no pitch shift applied).
 			return _("Normal pitch")
 		# Translators: %.2f = signed semitone value, e.g. "+1.25 semitones"
-		return _("%+.2f semitones") % semitones
+		return locale.format_string(_("%+.2f semitones"), semitones)
 
 	@script(
 		# Translators: Name of an NVDA command; raises the pitch of podcasts/audio books/jukebox tracks without changing playback speed.

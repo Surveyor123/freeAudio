@@ -35,6 +35,33 @@ from html import unescape
 _ = _tr
 del _tr
 
+
+class _NamedAccessible(wx.Accessible):
+	"""Gives a control an accessible name that NVDA actually reads.
+
+	wx's SetName() only sets wx's internal name; NVDA takes a control's name
+	from the MSAA accessible object (or from a StaticText created right
+	before it). This is the same technique NVDA uses for its settings panels
+	(gui.settingsDialogs.SettingsPanelAccessible).
+	"""
+
+	def __init__(self, win, name):
+		super().__init__(win)
+		self._name = name
+
+	def GetName(self, childId):
+		if childId == 0:
+			return wx.ACC_OK, self._name
+		return wx.ACC_NOT_IMPLEMENTED, ""
+
+
+def _set_accessible_name(win, name):
+	"""SetName() plus an accessible object that reports *name* to NVDA."""
+	win.SetName(name)
+	acc = _NamedAccessible(win, name)
+	win.SetAccessible(acc)
+	win._fa_named_accessible = acc  # keep a reference alive
+
 # --- Native multi-folder picker -------------------------------------------------
 # wx.DirDialog has no multi-select mode (unlike wx.FileDialog's FD_MULTIPLE), so
 # to give jukebox folder-adding the same "pick several, confirm once" experience
@@ -463,6 +490,47 @@ def _html_to_text(text):
 	return text.strip()
 
 
+def _station_language_text(s):
+	"""Localized language name(s) from Radio Browser's ISO codes, else the raw text."""
+	raw = (s.get("language", "") or "").strip()
+	codes = [c.strip() for c in (s.get("languagecodes", "") or "").split(",") if c.strip()]
+	if codes:
+		try:
+			import languageHandler
+			names = [languageHandler.getLanguageDescription(c) or "" for c in codes]
+			names = [n for n in names if n]
+			if names:
+				return ", ".join(names)
+		except Exception:
+			pass
+	return raw
+
+
+_ISO639_2_TO_1 = {
+	"deu": "de", "ger": "de", "eng": "en", "fra": "fr", "fre": "fr", "spa": "es",
+	"ita": "it", "por": "pt", "rus": "ru", "tur": "tr", "nld": "nl", "dut": "nl",
+	"pol": "pl", "ces": "cs", "cze": "cs", "ara": "ar", "zho": "zh", "chi": "zh",
+	"jpn": "ja", "kor": "ko", "ukr": "uk", "swe": "sv", "dan": "da", "fin": "fi",
+	"nor": "no", "ell": "el", "gre": "el", "heb": "he", "hun": "hu", "ron": "ro",
+}
+
+
+def _language_display_name(code):
+	"""Readable, localized language name for an ISO 639-1/-2 code, or the code itself."""
+	code = (code or "").strip()
+	if not code:
+		return code
+	try:
+		import languageHandler
+		short = _ISO639_2_TO_1.get(code.lower(), code.lower())
+		name = languageHandler.getLanguageDescription(short)
+		if name:
+			return name
+	except Exception:
+		pass
+	return code
+
+
 def _format_audiobook_lines(source_label="", author="", narrator="", publisher="",
 		format_label="", chapter_count=0, description="",
 		original_title="", director="", release_year="", imdb_rating="", actors=""):
@@ -508,8 +576,28 @@ def _format_audiobook_lines(source_label="", author="", narrator="", publisher="
 		# Translators: Field:value line for the book's publisher.
 		lines.append(_("Publisher: %s") % publisher)
 	if format_label:
-		# Translators: Field:value line for the book's format/type label (e.g. 'AI narration').
-		lines.append(_("Type: %s") % format_label)
+		# The label can be a mix such as "deu, 2:08:02" (language code and
+		# length). Split those into their own readable lines.
+		_parts = [p.strip() for p in str(format_label).split(",") if p.strip()]
+		_language = ""
+		_duration = ""
+		_rest = []
+		for _p in _parts:
+			if re.fullmatch(r"\d{1,3}:\d{2}(:\d{2})?", _p):
+				_duration = _p
+			elif re.fullmatch(r"[A-Za-z]{2,3}", _p) and not _language:
+				_language = _language_display_name(_p)
+			else:
+				_rest.append(_p)
+		if _rest:
+			# Translators: Field:value line for the book's format/type label (e.g. 'AI narration').
+			lines.append(_("Type: %s") % ", ".join(_rest))
+		if _language:
+			# Translators: Field:value line for the language of an audio book; %s is the language name.
+			lines.append(_("Language: %s") % _language)
+		if _duration:
+			# Translators: Field:value line for the total length of an audio book, as h:mm:ss.
+			lines.append(_("Duration: %s") % _duration)
 	if release_year:
 		# Translators: Field:value line for the work's release year (GETEM audio-description works only).
 		lines.append(_("Release year: %s") % release_year)
@@ -742,6 +830,10 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 		self._graphic_eq_toggle = self._graphic_eq_panel.toggle
 		# Translators: Tab label for the ten-band graphic equalizer page.
 		self._notebook.AddPage(self._graphic_eq_panel, _("Equalizer"))
+		# Give every tab page its title as accessible name; otherwise NVDA
+		# says only "tab" when focus enters a page.
+		for _page_idx in range(self._notebook.GetPageCount()):
+			_set_accessible_name(self._notebook.GetPage(_page_idx), self._notebook.GetPageText(_page_idx))
 		self._notebook.SetSelection(0)  # Start on the All Stations tab
 		main_sizer.Add(self._notebook, 1, wx.EXPAND | wx.ALL, 5)
 
@@ -810,7 +902,7 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 			# Translators: Name of the Equalizer preset that boosts mid frequencies for vocal clarity in the Effects checklist.
 			_("EQ: Vocal Boost"),
 		]
-		self._fx_choice = wx.CheckListBox(self, choices=_fx_display)
+		self._fx_choice = nvdaControls.CustomCheckListBox(self, choices=_fx_display)
 		# Translators: Accessible name for the audio-effects checklist (same text as its static label).
 		self._fx_choice.SetName(_("Effects:"))
 		_saved_fx = config.conf["freeAudio"].get("audio_fx", "none")
@@ -905,7 +997,6 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 
 		self._vol_spin.Bind(wx.EVT_SPINCTRL,    self._on_vol_changed)
 		self._fx_choice.Bind(wx.EVT_CHECKLISTBOX, self._on_fx_changed)
-		self._fx_choice.Bind(wx.EVT_LISTBOX,      self._on_fx_focus)
 		self._device_choice.Bind(wx.EVT_CHOICE,   self._on_device_changed)
 		self._device_choice.Bind(wx.EVT_SET_FOCUS, self._on_device_choice_focus)
 
@@ -1122,7 +1213,7 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 
 		self._fav_list = wx.ListBox(self._fav_panel, style=wx.LB_SINGLE)
 		# Translators: Accessible name for the favourites list.
-		self._fav_list.SetName(_("Favourites"))
+		_set_accessible_name(self._fav_list, _("Favourites"))
 		sizer.Add(self._fav_list, 1, wx.EXPAND | wx.ALL, 5)
 
 		btn_row = wx.BoxSizer(wx.HORIZONTAL)
@@ -1187,11 +1278,18 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 				_("Alphabetical"),
 				# Translators: Sort-order choice for the All Stations list: by the station's Radio Browser rating/votes.
 				_("By Rating"),
+				# Translators: Sort-order choice for the All Stations list: stations whose name equals or starts with the search text come first, then the rest alphabetically.
+				_("Best match"),
 			],
 		)
 		# Translators: Accessible name for the sort-order combo box (same text as its static label).
 		self._sort_cb.SetName(_("Sort:"))
-		self._sort_cb.SetSelection(0)
+		# The last chosen sort order is remembered between sessions.
+		try:
+			_saved_sort = int(config.conf["freeAudio"].get("station_sort", 0))
+		except Exception:
+			_saved_sort = 0
+		self._sort_cb.SetSelection(_saved_sort if 0 <= _saved_sort < self._sort_cb.GetCount() else 0)
 		filter_sizer.Add(self._sort_cb, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 12)
 
 		# Country combo
@@ -1292,7 +1390,7 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 		# announce each item as the user navigates the list.
 		self._sched_station_cb = wx.ListBox(self._rec_panel, style=wx.LB_SINGLE)
 		self._sched_station_cb.SetMinSize((-1, 80))
-		self._sched_station_cb.SetName(station_label)
+		_set_accessible_name(self._sched_station_cb, station_label)
 		sizer.Add(self._sched_station_cb, 0, wx.EXPAND | wx.LEFT | wx.RIGHT, 8)
 
 		# Translators: Label for the start-time field (also used as its accessible name below); the value must be typed as HH:MM.
@@ -1367,7 +1465,7 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 		self._sched_days_clb.SetName(_("Active days:"))
 		# No day pre-checked — the user picks explicitly each time.
 		# An empty selection is treated as "every day" by the recorder.
-		self._sched_days_clb.Checked = []
+		self._sched_days_clb.SetCheckedItems([])
 		self._sched_days_clb.Select(0)
 		sizer.Add(self._sched_days_clb, 0, wx.EXPAND | wx.LEFT | wx.RIGHT, 8)
 
@@ -1503,7 +1601,7 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 		)
 		# Translators: Accessible name for the day-of-week checklist (same text as its static label).
 		self._timer_days_clb.SetName(_("Active days:"))
-		self._timer_days_clb.Checked = []
+		self._timer_days_clb.SetCheckedItems([])
 		self._timer_days_clb.Select(0)
 		sizer.Add(self._timer_days_clb, 0, wx.EXPAND | wx.LEFT | wx.RIGHT, 8)
 		self._timer_days_label.Show(False)
@@ -1533,7 +1631,7 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 		)
 		self._timer_station_cb.SetMinSize((-1, 80))
 		# Translators: Accessible name for the timer station list (same text as its static label above).
-		self._timer_station_cb.SetName(_("Station:"))
+		_set_accessible_name(self._timer_station_cb, _("Station:"))
 		sizer.Add(self._timer_station_cb,    0, wx.EXPAND | wx.LEFT | wx.RIGHT, 8)
 
 		# Translators: Button label; adds the configured timer to the pending-timers list below.
@@ -1842,39 +1940,9 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 		config.conf["freeAudio"]["volume"] = min(100, vol)
 		event.Skip()
 
-	def _on_fx_focus(self, event):
-		"""Tell the enabled/disabled status of an effect in the list when hovering over it."""
-		idx = event.GetSelection()
-		if idx != wx.NOT_FOUND:
-			label = self._fx_choice.GetString(idx)
-			is_checked = self._fx_choice.IsChecked(idx)
-			# Translators: Effect on/off status spoken when hovering over an item in the Effects checklist; %(effect)s is the effect name, %(state)s the enabled/disabled word below.
-			ui.message(_("%(effect)s %(state)s") % {
-				"effect": label,
-				"state": (
-					# Translators: Effect state word spoken after the effect name when the effect is turned on, e.g. "Echo enabled".
-					_("enabled") if is_checked else
-					# Translators: Effect state word spoken after the effect name when the effect is turned off, e.g. "Echo disabled".
-					_("disabled")
-				),
-			})
-		event.Skip()
-
 	def _on_fx_changed(self, event):
 		"""Instantly apply all checked effects and save them in the config."""
-		idx = event.GetInt()
-		is_checked = self._fx_choice.IsChecked(idx)
-		label = self._fx_choice.GetString(idx)
-		# Translators: Same effect on/off announcement as _on_fx_focus above, spoken here after actually toggling the effect (checklist click).
-		ui.message(_("%(effect)s %(state)s") % {
-			"effect": label,
-			"state": (
-				# Translators: Effect state word spoken after the effect name when the effect is turned on, e.g. "Echo enabled".
-				_("enabled") if is_checked else
-				# Translators: Effect state word spoken after the effect name when the effect is turned off, e.g. "Echo disabled".
-				_("disabled")
-			),
-		})
+		# NVDA announces the checked state of the list item itself.
 		checked = self._fx_choice.GetCheckedItems()
 		active = [self._fx_keys[i] for i in checked if 0 <= i < len(self._fx_keys)]
 		fx_str = ",".join(active) if active else "none"
@@ -2094,6 +2162,10 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 			self._sched_list.Append(line)
 			self._sched_index_map.append(rec)
 
+		if not self._sched_index_map:
+			# Translators: Placeholder item shown in the scheduled-recordings list when there are none, so a screen reader has something to read.
+			self._sched_list.Append(_("No scheduled recordings yet."))
+
 	def _on_sched_station_focus(self, event):
 		"""Apply the pending selection when the station listbox actually gets focus.
 
@@ -2305,7 +2377,7 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 		# Select whatever now sits at the removed position (i.e. the item
 		# that followed it) or, if it was the last item, whatever is now
 		# last (i.e. the item that preceded it).
-		count = self._sched_list.GetCount()
+		count = len(getattr(self, "_sched_index_map", []))
 		if count:
 			new_idx = idx if idx < count else count - 1
 			self._sched_list.SetSelection(new_idx)
@@ -2555,28 +2627,54 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 				continue
 			result.append(s)
 
-		if getattr(self, "_sort_cb", None) and self._sort_cb.GetSelection() == 1:
+		_sort_mode = self._sort_cb.GetSelection() if getattr(self, "_sort_cb", None) else 0
+		if _sort_mode == 1:
 			result.sort(key=lambda s: s.get("votes", 0), reverse=True)
+		elif _sort_mode == 2 and text:
+			# Best match: exact name, then names starting with the text,
+			# then names with a word starting with it, then the rest.
+			_q = text.casefold()
+
+			def _rank(s):
+				name = (s.get("name") or "").strip().casefold()
+				if name == _q:
+					return 0
+				if name.startswith(_q):
+					return 1
+				if any(w.startswith(_q) for w in name.replace("-", " ").split()):
+					return 2
+				return 3
+			result.sort(key=lambda s: (_rank(s), _tr_sort_key(s)))
 		else:
 			result.sort(key=_tr_sort_key)
 		self._stations = result
 		self._all_list.Clear()
 		for s in result:
 			self._all_list.Append(_station_label(s))
+		# Select the first item now, so that Tab from the search field lands
+		# on a selected station and Enter plays it. SetSelection() does not
+		# fire EVT_LISTBOX, so refresh the favourite buttons by hand.
+		if not self._stations:
+			# Translators: Placeholder item shown in the All Stations list when no station matches, so a screen reader has something to read.
+			self._all_list.Append(_("No stations found."))
+		if self._stations and self._all_list.GetSelection() == wx.NOT_FOUND:
+			self._all_list.SetSelection(0)
+			if hasattr(self, "_fav_btn") and hasattr(self, "_del_btn"):
+				self._update_fav_button()
 
 		text = self._search.GetValue().strip()
 		if sel_country and text:
-			# Translators: Status-line text on the All Stations tab when both a search term and a country filter are active; %(query)s is the typed search text, %(country)s the selected country, %(count)d the number of matching stations.
-			label = _("\"%(query)s\" in %(country)s: %(count)d") % {"query": text, "country": sel_country, "count": len(result)}
+			# Translators: Status-line text on the All Stations tab when both a search term and a country filter are active (singular); %(query)s is the typed search text, %(country)s the selected country, %(count)d the number of matching stations.
+			label = ngettext("\"%(query)s\" in %(country)s: %(count)d station found", "\"%(query)s\" in %(country)s: %(count)d stations found", len(result)) % {"query": text, "country": sel_country, "count": len(result)}
 		elif sel_country:
 			# Translators: Status-line text when only a country filter is active (no search text); %(count)d is the number of stations, %(country)s the selected country.
-			label = _("%(count)d stations in %(country)s") % {"count": len(result), "country": sel_country}
+			label = ngettext("%(count)d station in %(country)s", "%(count)d stations in %(country)s", len(result)) % {"count": len(result), "country": sel_country}
 		elif text:
 			# Translators: Status-line text when only a search term is active (no country filter); %(query)s is the typed search text, %(count)d the number of matches.
-			label = _("\"%(query)s\": %(count)d") % {"query": text, "count": len(result)}
+			label = ngettext("\"%(query)s\": %(count)d station found", "\"%(query)s\": %(count)d stations found", len(result)) % {"query": text, "count": len(result)}
 		else:
 			# Translators: Status-line text when neither a search term nor a country filter is active; %(count)d is the total number of stations shown.
-			label = _("%(count)d stations") % {"count": len(result)}
+			label = ngettext("%(count)d station", "%(count)d stations", len(result)) % {"count": len(result)}
 			
 		# Append a hint when the displayed count equals the configured limit.
 		# Only issue a limit warning if a search or country filter is active.
@@ -3025,7 +3123,10 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 				self._apply_filters()
 
 	def _on_sort_changed(self, event):
-		"""Re-apply filters with the newly selected sort order."""
+		"""Save the newly selected sort order and re-apply the filters."""
+		sel = self._sort_cb.GetSelection()
+		if sel != wx.NOT_FOUND:
+			config.conf["freeAudio"]["station_sort"] = sel
 		self._apply_filters()
 
 	def _on_combo_changed(self, event):
@@ -3743,7 +3844,7 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 		elif country:
 			# Translators: Same field-name row header as above, used when only the raw country string (no resolvable code) is available.
 			rows.append((_("Country"), country))
-		language = s.get("language", "").strip()
+		language = _station_language_text(s)
 		if language:
 			# Translators: Field-name row header for the station's language field.
 			rows.append((_("Language"), language))
@@ -4042,9 +4143,8 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 	def _show_station_context_menu(self):
 		"""Context menu for the selected station in the All-stations or Favourites list.
 
-		Items are always appended so screen readers announce them in a consistent
-		order.  Fav-only actions are disabled (greyed out) when the selected
-		station is not a favourite or the active tab is All Stations.
+		Only entries that apply to the selected station and the active tab are
+		added (favourite-only actions are left out, not greyed out).
 		"""
 		station, _idx = self._get_selected_station()
 		if not station:
@@ -4071,45 +4171,45 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 		menu.AppendSeparator()
 
 		# --- Favourite management ---
-		# Translators: Context-menu item; same action as the Add to Favourites button.
-		item_add_fav = menu.Append(wx.ID_ANY, _("Add to Fa&vorites"))
-		item_add_fav.Enable(bool(station) and not is_fav)
-		self.Bind(wx.EVT_MENU, self._on_toggle_favorite, item_add_fav)
+		# Only the entries that apply to this station and tab are added;
+		# the guide says the menu offers just what fits.
+		if not is_fav:
+			# Translators: Context-menu item; same action as the Add to Favourites button.
+			item_add_fav = menu.Append(wx.ID_ANY, _("Add to Fa&vorites"))
+			self.Bind(wx.EVT_MENU, self._on_toggle_favorite, item_add_fav)
 
-		# Translators: Context-menu item; same action as the Delete Station button (custom stations only).
-		item_del_fav = menu.Append(wx.ID_ANY, _("&Delete Station"))
-		item_del_fav.Enable(is_fav)
-		self.Bind(wx.EVT_MENU, self._on_delete_station, item_del_fav)
+		if is_fav:
+			# Translators: Context-menu item; same action as the Delete Station button (custom stations only).
+			item_del_fav = menu.Append(wx.ID_ANY, _("&Delete Station"))
+			self.Bind(wx.EVT_MENU, self._on_delete_station, item_del_fav)
 
-		# Translators: Context-menu item; bulk-deletes every favourite station marked with '.', asking for confirmation once for the whole batch.
-		item_del_selected = menu.Append(wx.ID_ANY, _("Remove &Selected"))
-		item_del_selected.Enable(is_fav_tab and bool(self._fav_marked))
-		self.Bind(wx.EVT_MENU, self._on_fav_remove_selected, item_del_selected)
+		if is_fav_tab and self._fav_marked:
+			# Translators: Context-menu item; bulk-deletes every favourite station marked with '.', asking for confirmation once for the whole batch.
+			item_del_selected = menu.Append(wx.ID_ANY, _("Remove &Selected"))
+			self.Bind(wx.EVT_MENU, self._on_fav_remove_selected, item_del_selected)
 
-		# Translators: Context-menu item; same action as the Rename Station button.
-		item_rename = menu.Append(wx.ID_ANY, _("Re&name Station"))
-		item_rename.Enable(is_fav_tab and is_fav)
-		self.Bind(wx.EVT_MENU, self._on_rename_station, item_rename)
+		if is_fav_tab and is_fav:
+			# Translators: Context-menu item; same action as the Rename Station button.
+			item_rename = menu.Append(wx.ID_ANY, _("Re&name Station"))
+			self.Bind(wx.EVT_MENU, self._on_rename_station, item_rename)
 
-		# Translators: Context-menu item; assigns a user-typed folder/group name to every '.'-marked favourite (or just the focused one if none are marked), so favourites can be organised into groups manually - not only ones imported with a group-title tag.
-		item_assign_group = menu.Append(wx.ID_ANY, _("Assign to &Group..."))
-		item_assign_group.Enable(is_fav_tab and is_fav)
-		self.Bind(wx.EVT_MENU, lambda e: self._on_fav_assign_group(station), item_assign_group)
+			# Translators: Context-menu item; assigns a user-typed folder/group name to every '.'-marked favourite (or just the focused one if none are marked), so favourites can be organised into groups manually - not only ones imported with a group-title tag.
+			item_assign_group = menu.Append(wx.ID_ANY, _("Assign to &Group..."))
+			self.Bind(wx.EVT_MENU, lambda e: self._on_fav_assign_group(station), item_assign_group)
 		if is_fav_tab:
 			self._append_category_station_commands(menu)
 
-		menu.AppendSeparator()
-
 		# --- Audio profile ---
-		# Translators: Context-menu item; same action as the Save Audio Profile button.
-		item_save_profile = menu.Append(wx.ID_ANY, _("Save Audio Pr&ofile for This Station"))
-		item_save_profile.Enable(is_fav_tab and is_fav)
-		self.Bind(wx.EVT_MENU, self._on_save_audio_profile, item_save_profile)
+		if is_fav_tab and is_fav:
+			menu.AppendSeparator()
+			# Translators: Context-menu item; same action as the Save Audio Profile button.
+			item_save_profile = menu.Append(wx.ID_ANY, _("Save Audio Pr&ofile for This Station"))
+			self.Bind(wx.EVT_MENU, self._on_save_audio_profile, item_save_profile)
 
-		# Translators: Context-menu item; same action as the Clear Audio Profile button.
-		item_del_profile = menu.Append(wx.ID_ANY, _("Clear Audio Prof&ile"))
-		item_del_profile.Enable(is_fav_tab and is_fav and has_profile)
-		self.Bind(wx.EVT_MENU, self._on_clear_audio_profile, item_del_profile)
+			if has_profile:
+				# Translators: Context-menu item; same action as the Clear Audio Profile button.
+				item_del_profile = menu.Append(wx.ID_ANY, _("Clear Audio Prof&ile"))
+				self.Bind(wx.EVT_MENU, self._on_clear_audio_profile, item_del_profile)
 
 		menu.AppendSeparator()
 
@@ -4698,6 +4798,10 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 			if key == ord("V"):
 				if self._fav_btn.IsEnabled():
 					self._on_toggle_favorite(event)
+				elif self._del_btn.IsEnabled():
+					# Already a favourite: Alt+V removes it, after the usual
+					# confirmation question (same as the Delete button).
+					self._on_delete_station(event)
 				return
 			if key == ord("K"):
 				self.Hide()
@@ -4765,6 +4869,19 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 			if key == wx.WXK_F4:
 				self._play_next_episode()
 				return
+			# Search-result preview list: while one of its episodes is
+			# the item being played, Left/Right seek and Shift+Left/Right
+			# transpose, same as on the subscribed-episode list below.
+			if (focused == self._podcast_preview_list
+					and key in (wx.WXK_LEFT, wx.WXK_RIGHT)
+					and not event.ControlDown() and not event.AltDown()
+					and any(self._is_previewing(ep) for ep in getattr(self, "_podcast_preview_episodes", None) or [])):
+				_dir = -1 if key == wx.WXK_LEFT else 1
+				if event.ShiftDown():
+					if self._transpose_like_global(_dir):
+						return
+				elif self._seek_like_global_timeshift(_dir):
+					return
 			if focused in self._tab_listboxes(self._episode_list, self._podcast_list, self._podcast_results, "_episode_bookmarks"):
 				if key == wx.WXK_LEFT and event.ControlDown():
 					self._play_prev_episode()
@@ -5020,7 +5137,7 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 		key = event.GetKeyCode()
 		if key == wx.WXK_DOWN:
 			self._all_list.SetFocus()
-			if self._all_list.GetCount() > 0 and self._all_list.GetSelection() == wx.NOT_FOUND:
+			if self._stations and self._all_list.GetSelection() == wx.NOT_FOUND:
 				self._all_list.SetSelection(0)
 		else:
 			event.Skip()
@@ -5787,7 +5904,10 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 						when = _("Every %s") % ", ".join(_FULL_DAY_NAMES[d] for d in days)
 					text += "  — " + when
 				self._timer_list.Append(text)
-		self._timer_del_btn.Enable(self._timer_list.GetCount() > 0)
+		if self._timer_list.GetCount() == 0:
+			# Translators: Placeholder item shown in the pending-timers list when there are no timers, so a screen reader has something to read.
+			self._timer_list.Append(_("No timers yet."))
+		self._timer_del_btn.Enable(False)
 
 	def _on_timer_station_focus(self, event):
 		"""Apply the pending selection when the station listbox actually gets focus.
@@ -5946,7 +6066,9 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 			ui.message(_("Timer removed"))
 
 	def _on_timer_selected(self, event):
-		self._timer_del_btn.Enable(self._timer_list.GetSelection() != wx.NOT_FOUND)
+		_sel = self._timer_list.GetSelection()
+		_real = len(self._timer_manager.get_timers()) if self._timer_manager else 0
+		self._timer_del_btn.Enable(_sel != wx.NOT_FOUND and _sel < _real)
 
 	# ------------------------------------------------------------------ #
 	# Liked Songs tab                                                      #
@@ -5986,7 +6108,7 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 
 		self._liked_list = wx.ListBox(self._liked_panel, style=wx.LB_SINGLE)
 		# Translators: Accessible name for the liked-songs list (same text as its static label above).
-		self._liked_list.SetName(_("Liked Songs"))
+		_set_accessible_name(self._liked_list, _("Liked Songs"))
 		sizer.Add(self._liked_list, 1, wx.EXPAND | wx.ALL, 5)
 
 		btn_row = wx.BoxSizer(wx.HORIZONTAL)
@@ -6450,7 +6572,7 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 		# after the subscriptions list) ---
 		self._feed_details = wx.TextCtrl(panel, style=wx.TE_MULTILINE | wx.TE_READONLY)
 		# Translators: Accessible name for the read-only feed-details text field.
-		self._feed_details.SetName(_("Feed details"))
+		_set_accessible_name(self._feed_details, _("Feed details"))
 		self._feed_details.SetMinSize((-1, 60))
 		sizer.Add(self._feed_details, 0, wx.EXPAND | wx.LEFT | wx.RIGHT | wx.BOTTOM, 8)
 
@@ -6482,7 +6604,7 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 		# after the episode list) ---
 		self._episode_details = wx.TextCtrl(panel, style=wx.TE_MULTILINE | wx.TE_READONLY)
 		# Translators: Accessible name for the read-only episode-details text field.
-		self._episode_details.SetName(_("Episode details"))
+		_set_accessible_name(self._episode_details, _("Episode details"))
 		self._episode_details.SetMinSize((-1, 60))
 		sizer.Add(self._episode_details, 0, wx.EXPAND | wx.LEFT | wx.RIGHT | wx.BOTTOM, 8)
 
@@ -6552,8 +6674,12 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 		feeds = self._podcast_manager.get_feeds()
 		for feed in feeds:
 			count = len(feed.episodes)
-			label = f"{feed.title} ({count} ep.)" if count > 0 else feed.title
+			# Translators: Subscribed-podcast list entry; {title} is the podcast name and {count} the number of episodes.
+			label = ngettext("{title} ({count} episode)", "{title} ({count} episodes)", count).format(title=feed.title, count=count) if count > 0 else feed.title
 			self._podcast_list.Append(label)
+		if not feeds:
+			# Translators: Placeholder item shown in the podcast subscriptions list when there are none, so a screen reader has something to read.
+			self._podcast_list.Append(_("No subscriptions yet."))
 
 		restore_idx = wx.NOT_FOUND
 		if current_feed_url:
@@ -6565,8 +6691,10 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 		if restore_idx != wx.NOT_FOUND:
 			self._podcast_list.SetSelection(restore_idx)
 			self._refresh_episode_list(restore_episode_url=current_episode_url)
-		elif self._podcast_list.GetCount() > 0:
+		elif feeds:
 			self._podcast_list.SetSelection(0)
+			self._on_podcast_selected(None)
+		else:
 			self._on_podcast_selected(None)
 
 	def _refresh_all_podcast_feeds(self):
@@ -6738,6 +6866,8 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 
 		count = self._episode_list.GetCount()
 		if count == 0:
+			# Translators: Placeholder item shown in the episode list when the selected podcast has no (matching) episodes, so a screen reader has something to read.
+			self._episode_list.Append(_("No episodes yet."))
 			return
 
 		select_idx = 0
@@ -6755,7 +6885,7 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 	def _on_episode_filter_changed(self, event):
 		"""Rebuild the episode list whenever the filter field changes."""
 		self._refresh_episode_list()
-		count = self._episode_list.GetCount()
+		count = len(getattr(self, "_episode_filtered", None) or [])
 		if count == 0:
 			# Translators: Spoken when the episode filter matches nothing.
 			ui.message(_("No episodes found"))
@@ -6768,7 +6898,7 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 		"""Down arrow moves focus from the filter field into the episode list."""
 		if event.GetKeyCode() == wx.WXK_DOWN:
 			self._episode_list.SetFocus()
-			if self._episode_list.GetCount() > 0 and self._episode_list.GetSelection() == wx.NOT_FOUND:
+			if len(getattr(self, "_episode_filtered", None) or []) > 0 and self._episode_list.GetSelection() == wx.NOT_FOUND:
 				self._episode_list.SetSelection(0)
 		else:
 			event.Skip()
@@ -6844,9 +6974,9 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 
 	def _on_episode_selected(self, event):
 		idx = self._episode_list.GetSelection()
-		has_ep = idx != wx.NOT_FOUND
-		self._episode_download_btn.Enable(has_ep)
 		episodes = getattr(self, "_episode_filtered", None) or []
+		has_ep = idx != wx.NOT_FOUND and idx < len(episodes)
+		self._episode_download_btn.Enable(has_ep)
 		ep = episodes[idx] if has_ep and idx < len(episodes) else None
 		self._episode_details.ChangeValue(self._format_episode_details(ep))
 		self._episode_bookmarks.refresh()
@@ -6960,7 +7090,7 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 		# seek within, so Left/Right instead switches to the previous/
 		# next episode and starts it, same as before this existed.
 		if key == wx.WXK_RIGHT:
-			count = self._episode_list.GetCount()
+			count = len(getattr(self, "_episode_filtered", None) or [])
 			if count == 0:
 				event.Skip()
 				return
@@ -6970,7 +7100,7 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 			self._on_episode_play(None, idx=next_idx, announce=False)
 			return
 		if key == wx.WXK_LEFT:
-			count = self._episode_list.GetCount()
+			count = len(getattr(self, "_episode_filtered", None) or [])
 			if count == 0:
 				event.Skip()
 				return
@@ -7263,12 +7393,14 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 		if not results:
 			# Translators: Spoken when a podcast keyword search returns no results.
 			ui.message(_("No podcasts found."))
+			# Translators: Placeholder item shown in a results list when nothing was found, so a screen reader has something to read.
+			self._podcast_results.Append(_("No results found."))
 			return
 		for item in results:
 			label = f"{item['title']} — {item['artist']}"
 			self._podcast_results.Append(label)
 		# Translators: Spoken after a podcast keyword search finds results; %d is the count.
-		ui.message(_("%d podcasts found.") % len(results))
+		ui.message(ngettext("%d podcast found.", "%d podcasts found.", len(results)) % len(results))
 		if results:
 			self._podcast_results.SetSelection(0)
 			self._on_podcast_result_selected(None)
@@ -7328,6 +7460,9 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 		self._podcast_preview_feed_title = feed.title
 		for ep in feed.episodes:
 			self._podcast_preview_list.Append(ep.display_label())
+		# Pre-select the first episode so Tab into the list followed by Enter works.
+		if self._podcast_preview_list.GetCount():
+			self._podcast_preview_list.SetSelection(0)
 
 	def _is_previewing(self, episode):
 		"""Whether *episode* (from the preview list) is the item currently
@@ -7442,12 +7577,12 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 		"""Play the next episode, moving focus to the episode list."""
 		idx = self._episode_list.GetSelection()
 		if idx == wx.NOT_FOUND:
-			if self._episode_list.GetCount() > 0:
+			if len(getattr(self, "_episode_filtered", None) or []) > 0:
 				self._episode_list.SetSelection(0)
 				self._episode_list.SetFocus()
 				self._on_episode_play(None)
 			return
-		if idx >= self._episode_list.GetCount() - 1:
+		if idx >= len(getattr(self, "_episode_filtered", None) or []) - 1:
 			# Translators: Spoken when trying to play the next episode while already on the last one.
 			ui.message(_("Already at last episode"))
 			return
@@ -7474,8 +7609,9 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 	def _select_next_feed(self):
 		"""Select the next podcast channel and move focus to it."""
 		idx = self._podcast_list.GetSelection()
+		feed_count = len(self._podcast_manager.get_feeds())
 		if idx == wx.NOT_FOUND:
-			if self._podcast_list.GetCount() > 0:
+			if feed_count > 0:
 				self._podcast_list.SetSelection(0)
 				was_focused = wx.Window.FindFocus() == self._podcast_list
 				self._podcast_list.SetFocus()
@@ -7483,7 +7619,7 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 				if not was_focused:
 					ui.message(self._podcast_list.GetString(0))
 			return
-		if idx >= self._podcast_list.GetCount() - 1:
+		if idx >= feed_count - 1:
 			# Translators: Spoken when cycling to the next podcast feed while already on the last one.
 			ui.message(_("Already at last feed"))
 			return
@@ -7567,7 +7703,7 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 	def _play_next_jukebox_track(self):
 		"""Play the next track."""
 		idx = self._jukebox_tracks_list.GetSelection()
-		count = self._jukebox_tracks_list.GetCount()
+		count = len(getattr(self, "_jukebox_selected_tracks", None) or [])
 		if idx == wx.NOT_FOUND:
 			if count > 0:
 				self._jukebox_tracks_list.SetSelection(0)
@@ -7600,7 +7736,7 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 	def _select_next_jukebox_entry(self):
 		"""Select the next jukebox entry."""
 		idx = self._jukebox_list.GetSelection()
-		count = self._jukebox_list.GetCount()
+		count = len(self._jukebox_manager.get_entries())
 		if idx == wx.NOT_FOUND:
 			if count > 0:
 				self._jukebox_list.SetSelection(0)
@@ -7837,7 +7973,7 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 		# after either list) ---
 		self._getem_details = wx.TextCtrl(panel, style=wx.TE_MULTILINE | wx.TE_READONLY)
 		# Translators: Accessible name for the read-only audio-book details text field.
-		self._getem_details.SetName(_("Audio book details"))
+		_set_accessible_name(self._getem_details, _("Audio book details"))
 		self._getem_details.SetMinSize((-1, 80))
 		sizer.Add(self._getem_details, 0, wx.EXPAND | wx.LEFT | wx.RIGHT | wx.BOTTOM, 8)
 
@@ -8136,11 +8272,13 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 		if not books:
 			# Translators: Spoken when an audio-book search returns no results.
 			ui.message(_("No audio books found."))
+			# Translators: Placeholder item shown in a results list when nothing was found, so a screen reader has something to read.
+			self._getem_results.Append(_("No results found."))
 			return
 		for book in books:
 			self._getem_results.Append(self._format_getem_result_label(book))
 		# Translators: Spoken after an audio-book search finds results; %d is the count.
-		ui.message(_("%d audio books found.") % len(books))
+		ui.message(ngettext("%d audio book found.", "%d audio books found.", len(books)) % len(books))
 		self._getem_results.SetSelection(0)
 		self._on_getem_result_selected(None)
 
@@ -8306,15 +8444,42 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 		if idx != wx.NOT_FOUND and idx < len(books_before):
 			prev_key = books_before[idx].identity_key()
 
-		self._getem_library_ctrl.Clear()
 		books = self._merged_library_books()
-		for book in books:
-			label = self._format_getem_result_label(book)
-			label = self._with_marked_suffix(label, book.identity_key() in self._getem_marked)
+		labels = [
+			self._with_marked_suffix(self._format_getem_result_label(book), book.identity_key() in self._getem_marked)
+			for book in books
+		]
+		keys = [book.identity_key() for book in books]
+		# Same books in the same order (for example only the part that is
+		# playing changed): update just the changed rows. Clearing and
+		# refilling the whole list makes NVDA speak the focused item again.
+		if (books and keys == getattr(self, "_getem_library_keys", None)
+				and self._getem_library_ctrl.GetCount() == len(labels)):
+			sel = self._getem_library_ctrl.GetSelection()
+			changed = False
+			for i, label in enumerate(labels):
+				if self._getem_library_ctrl.GetString(i) != label:
+					self._getem_library_ctrl.SetString(i, label)
+					changed = True
+			if changed and sel != wx.NOT_FOUND and self._getem_library_ctrl.GetSelection() != sel:
+				self._getem_library_ctrl.SetSelection(sel)
+			# Same selected book: only the details text can have changed.
+			# Do not refresh the bookmark list - that would re-announce it.
+			if changed and sel != wx.NOT_FOUND and sel < len(books):
+				_details = self._format_getem_details(books[sel])
+				if self._getem_details.GetValue() != _details:
+					self._getem_details.ChangeValue(_details)
+			return
+		self._getem_library_keys = keys
+
+		self._getem_library_ctrl.Clear()
+		for label in labels:
 			self._getem_library_ctrl.Append(label)
 
 		if not books:
 			self._getem_details.ChangeValue("")
+			# Translators: Placeholder item shown in the audio book library when it is empty, so a screen reader has something to read.
+			self._getem_library_ctrl.Append(_("The library is empty."))
 			return
 
 		restore_idx = 0
@@ -8345,7 +8510,22 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 			if self._getem_marked:
 				self._on_getem_remove_selected(event)
 			else:
-				self._on_getem_remove_from_library(event)
+				idx = self._getem_library_ctrl.GetSelection()
+				books = self._merged_library_books()
+				if idx == wx.NOT_FOUND or idx >= len(books):
+					return
+				dlg = wx.MessageDialog(
+					self,
+					# Translators: Body of the confirmation dialog shown when Delete is pressed on an audio book in the library; %s is the book title.
+					_("Do you want to remove \"%s\" from the library?") % books[idx].title,
+					# Translators: Title of the confirmation dialog for removing one audio book from the library (same as the bulk-remove dialog).
+					_("Remove From Library"),
+					wx.YES_NO | wx.NO_DEFAULT | wx.ICON_QUESTION,
+				)
+				result = dlg.ShowModal()
+				dlg.Destroy()
+				if result == wx.ID_YES:
+					self._on_getem_remove_from_library(event)
 			return
 		if key in (wx.WXK_RETURN, wx.WXK_NUMPAD_ENTER) and event.ShiftDown() \
 				and not (event.ControlDown() or event.AltDown()):
@@ -9187,13 +9367,25 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 
 		include_network = config.conf["freeAudio"].get("jukebox_search_network_drives", False)
 
+		def _report_progress(checked):
+			if cancel_event.is_set():
+				return
+			# Translators: Spoken about every 10 seconds while a long jukebox device search is still running; %d is how many files have been checked so far.
+			wx.CallAfter(self._speak_jukebox_search_progress, seq, ngettext(
+				"Still searching, %d file checked", "Still searching, %d files checked", checked) % checked)
+
 		def _do_search():
 			results = jukebox.search_disk_for_audio(
 				query, cancel_event=cancel_event, include_network=include_network,
+				progress=_report_progress,
 			)
 			wx.CallAfter(self._on_jukebox_search_done, results, seq)
 
 		threading.Thread(target=_do_search, daemon=True).start()
+
+	def _speak_jukebox_search_progress(self, seq, text):
+		if self and seq == self._jukebox_search_seq:
+			ui.message(text)
 
 	def _on_jukebox_search_done(self, results, seq):
 		if not self or seq != self._jukebox_search_seq:
@@ -9208,7 +9400,9 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 			ui.message(_("No matching audio files found."))
 			return
 		for path in results:
-			self._jukebox_search_results.Append(os.path.basename(path))
+			# Translators: One jukebox device-search result: file name, then the folder it is in; %(name)s is the file name, %(folder)s the containing folder.
+			self._jukebox_search_results.Append(_("%(name)s – %(folder)s") % {
+				"name": os.path.basename(path), "folder": os.path.dirname(path)})
 		self._jukebox_search_results.SetSelection(0)
 		# Translators: Plural forms spoken after a successful device search; %d is how many audio files were found.
 		ui.message(ngettext("%d file found.", "%d files found.", len(results)) % len(results))
@@ -9308,6 +9502,9 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 		for entry in entries:
 			label = self._with_marked_suffix(entry.display_label(), entry.path in self._jukebox_marked)
 			self._jukebox_list.Append(label)
+		if not entries:
+			# Translators: Placeholder item shown in the jukebox library list when it is empty, so a screen reader has something to read.
+			self._jukebox_list.Append(_("The jukebox is empty."))
 
 		restore_idx = wx.NOT_FOUND
 		if current_path:
@@ -9367,6 +9564,9 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 		# in afterwards, off the UI thread, by _probe_jukebox_track_durations().
 		for track in self._jukebox_selected_tracks:
 			self._jukebox_tracks_list.Append(track.display_label(self._player, probe_duration=False))
+		if not self._jukebox_selected_tracks:
+			# Translators: Placeholder item shown in the jukebox tracks list when no entry is selected or it contains no tracks, so a screen reader has something to read.
+			self._jukebox_tracks_list.Append(_("No tracks."))
 
 		if current_track_path:
 			for i, track in enumerate(self._jukebox_selected_tracks):
@@ -9622,7 +9822,7 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 		# Translators: Spoken after bulk-removing marked jukebox entries; %d is how many were removed.
 		ui.message(ngettext("%d entry removed", "%d entries removed", count) % count)
 		self._refresh_jukebox_list()
-		count_left = self._jukebox_list.GetCount()
+		count_left = len(self._jukebox_manager.get_entries())
 		if count_left > 0:
 			self._jukebox_list.SetSelection(0)
 			self._on_jukebox_entry_selected(None)
@@ -9824,6 +10024,17 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 		self._jukebox_manager.remove_entry(entry.path)
 		self._jukebox_marked.discard(entry.path)
 		self._player.clear_jukebox_folder_position(entry.path)
+		# Ctrl+Win+P must not resume media that is no longer in the jukebox:
+		# forget the stored last item if it is this file or lies in this folder.
+		try:
+			_sect = config.conf["freeAudio"]
+			_last = os.path.normcase(os.path.normpath(_sect.get("last_station_url", "") or ""))
+			_gone = os.path.normcase(os.path.normpath(entry.path))
+			if _last and _last != "." and (_last == _gone or _last.startswith(_gone + os.sep)):
+				for _k in ("last_station_url", "last_station_name", "last_station_uuid", "last_station_tags"):
+					_sect[_k] = ""
+		except Exception:
+			pass
 		if self._plugin is not None:
 			try:
 				self._plugin._rebuild_jukebox_scripts()
@@ -9836,7 +10047,7 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 		# entry if the removed one was at the end); if the jukebox is now
 		# empty, move focus to Add File instead - mirrors
 		# _on_liked_remove()'s post-deletion focus handling.
-		count = self._jukebox_list.GetCount()
+		count = len(self._jukebox_manager.get_entries())
 		if count > 0 and deleted_idx != wx.NOT_FOUND:
 			new_idx = min(deleted_idx, count - 1)
 			self._jukebox_list.SetSelection(new_idx)

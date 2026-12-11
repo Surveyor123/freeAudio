@@ -63,7 +63,7 @@ Some of these shortcuts overlap with ones Windows itself uses. If you'd rather k
 | `Ctrl+Win+O` | Open Podcasts tab | Opens the station browser (if closed) or brings it to the foreground, and switches directly to the **Podcasts** tab. |
 | `Ctrl+Win+L` | Open Audio Books tab | Opens the station browser (if closed) or brings it to the foreground, and switches directly to the **Audio Books** tab. |
 | `Ctrl+Win+U` | Open Jukebox tab | Opens the station browser (if closed) or brings it to the foreground, and switches directly to the **Jukebox** tab, focused on the devices search box. |
-| `Ctrl+Win+P` | Pause / resume | Pauses the current station if playing; resumes if paused. If nothing is playing, starts the last station or opens the favourites list depending on your setting. Pressing twice in quick succession jumps directly to a tab of your choice. Pressing three times can trigger a separate action depending on your setting. |
+| `Ctrl+Win+P` | Pause / resume | Pauses the current station if playing; resumes if paused. If nothing is playing, starts the last station or opens the favourites list depending on your setting. Pressing twice in quick succession jumps directly to a tab of your choice. Pressing three times can trigger a separate action depending on your setting. A jukebox file or folder that you have removed from the jukebox is no longer offered for resuming. |
 | `Ctrl+Win+S` | Stop | Fully stops the current station and resets the player. If [saving the time-shift buffer](#saving-the-buffer-when-you-switch-station-or-stop) is turned on in Settings, the station's buffer is saved to the recordings folder first. |
 | `Ctrl+Win+→` | Next favourite | Moves to the next station in the favourites list. Wraps around to the beginning at the end of the list. |
 | `Ctrl+Win+←` | Previous favourite | Moves to the previous station in the favourites list. Jumps to the end when at the beginning. |
@@ -130,6 +130,8 @@ When the All Stations tab opens, the top 1,000 most-voted stations are automatic
 
 When searching, results from Radio Browser are supplemented with stations from TuneIn and iHeartRadio (when available). These external sources are searched in the background and their results are merged into the list automatically, giving you access to even more stations without any extra action.
 
+The **Sort** list next to the filters offers three orders: alphabetical, by rating (votes) and **Best match**. Best match puts stations whose name equals the search text first, then names that start with it, then names with a word that starts with it, and the rest alphabetically. freeAudio remembers the order you choose for the next time you open the window. After a search the first station is already selected, so you can press `Tab` from the search field and then `Enter` to play it. The status line announces how many stations were found.
+
 The **Output Device** dropdown at the bottom of the browser window — outside the tabs — lists all BASS-recognised audio output devices. Selecting a device immediately redirects audio output to it and saves the choice permanently; the same device is used automatically in the next session. If the selected device is not connected, the add-on falls back to the system default automatically. Press `F11` to open a simpler on-demand device picker from anywhere in the Station Browser. The picker is not shown automatically and opens only when BASS detects more than one physical output device. When just one is available, no selection is needed and freeAudio uses the system default output.
 
 The **Volume** (0–200) and **Effects** controls in the same area can be adjusted at any time while the window is open. From the Effects list, Chorus, Compressor, Distortion, Echo, Flanger, Gargle, Reverb, Weird, EQ: Bass Boost, EQ: Treble Boost and EQ: Vocal Boost can be enabled simultaneously; changes are applied to the active stream instantly. The ten original effects can also be toggled instantly with `Ctrl+1` through `Ctrl+0` without leaving the keyboard — see [Effect Shortcuts](#effect-shortcuts).
@@ -152,7 +154,7 @@ Right-click a station in the All Stations or Favourites list, or select it and p
 - **Save Audio Profile for This Station** / **Clear Audio Profile** *(Favourites tab)* — see [Station Audio Profile](#station-audio-profile).
 - **Test URL** — checks whether the selected station's stream is currently reachable without starting playback, and announces the result (reachable, or the reason it failed, such as an HTTP error or network timeout).
 
-Only the items relevant to the current tab and selection are shown as available.
+Only the items that apply to the current tab and selection are shown; entries that do not apply (for example Delete Station on a station that is not a favourite) are left out of the menu.
 
 ### In-Dialog Shortcuts
 
@@ -322,7 +324,7 @@ Favourites, Liked Songs, the Audio Books library, and the Jukebox list all suppo
 
 - Press **`.`** (period) on a highlighted item to mark or unmark it. Favourite stations use the existing translated "Marked: …" or "Unmarked: …" message once, without an added selection count or a second synthetic reading of the row. A marked item's row is labelled "(marked)" so its status stays clear while you keep arrowing through the list.
 - Press **`Shift+Home`** to mark or unmark every item from the current one up to the first item in the list, or **`Shift+End`** to do the same down to the last item. Whether the range is marked or unmarked is decided by the current item's own state, so the whole range always moves the same way in one action. Focus moves to the far end of the range afterwards, and NVDA announces how many items changed.
-- Press **`Delete`** to remove every marked item at once. If nothing is marked, `Delete` still removes just the currently selected item, as before.
+- Press **`Delete`** to remove every marked item at once. If nothing is marked, `Delete` still removes just the currently selected item, as before; on the Audio Books library freeAudio asks for confirmation first.
 - The right-click context menu (Applications key / `Shift+F10`) of each list includes a **Remove Selected** command, enabled only when at least one item is marked, that does the same thing.
 - Before anything is deleted, a single confirmation dialog summarizes how many items are about to be removed.
 
@@ -421,7 +423,7 @@ If the main favourites file cannot be loaded, category references are retained a
 
 The **Equalizer** tab is the last tab in the Station Browser (`Alt+9` when all modules are enabled). Use **Equalizer On/Off** to enable or disable it. Disabling it keeps your band settings. `Ctrl+E` does the same from any tab.
 
-The eleven sliders control **32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 12000 and 16000 Hz**, from **−20 to +20 dB** in 1 dB steps. Use Tab and Shift+Tab to reach a slider, then the arrow keys to adjust it. NVDA announces the frequency when a band gains focus, including Tab navigation. Arrow adjustments announce only the signed value in dB through the native accessible slider, without a second queued message. Changes take effect during playback.
+The eleven sliders control **32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 12000 and 16000 Hz**, from **−20 to +20 dB** in 1 dB steps. Use Tab and Shift+Tab to reach a slider, then adjust it like NVDA's own voice sliders: `↑` and `Page Up` raise the value, `↓` and `Page Down` lower it, `Page Up` and `Page Down` move 3 dB at a time, and `Home` and `End` jump to the highest and lowest value. NVDA announces the frequency when a band gains focus, including Tab navigation. Arrow adjustments announce only the signed value in dB through the native accessible slider, without a second queued message. Changes take effect during playback.
 
 The **Preset** list sits between the checkbox and the sliders. Choosing a preset sets all eleven sliders to its curve and, if the equalizer is off, turns it on. The built-in presets are Flat, Classical, Club, Dance, Bass Boost, Treble Boost, Headphones, Live, Party, Pop, Reggae, Rock, Ska, Soft, Techno and Speech (less rumble and clearer voices, handy for podcasts and audio books), followed by any presets you add yourself. They are starting points: the built-in curves are moderate and no band goes above +9 dB. **Custom** means the sliders do not belong to a preset; choosing it again brings back your last hand-made curve. Moving a slider while a preset is selected keeps that preset selected and marks it "(modified)" until you save it or choose another one. Choose **Flat** to set all eleven bands back to 0 dB.
 
@@ -649,6 +651,7 @@ You can add a podcast feed in two ways:
 Before committing to a subscription, you can listen to a podcast's episodes straight from the search results. Whenever you select a podcast in the **Search results** list, freeAudio fetches that feed and shows its episodes — title and publish date — in the **Episodes in selected result** list underneath.
 
 - Select an episode in that preview list and press `Enter`, or open its context menu (Applications key / `Shift+F10`, or right-click) and choose **Preview**, to start playing it through the normal player. All the usual playback controls (pause, volume, time-shift, etc.) work on it exactly as they would on any other station or episode.
+- While one of the preview list's episodes is playing, `←` / `→` seek and `Shift+←` / `Shift+→` transpose there too, the same as on the subscribed-episode list.
 - While an episode is being previewed, the same context menu shows **Stop Preview** in place of **Preview** — choose it, or press `Enter` again on that episode, to stop.
 - Previewing does not subscribe you to anything; it's purely for listening before you decide. The preview list itself is temporary — it's replaced as soon as you select a different search result, and it does not persist anywhere the way your actual subscriptions do.
 
@@ -900,6 +903,8 @@ The **Add File…**, **Add Folder…**, **Remove**, **Export Jukebox…** and **
 ### Searching for Files on Devices
 
 Type any part of a filename into the **Search on devices** field and press `Enter`. freeAudio walks every locally attached drive — fixed disks, USB drives and memory cards — looking for audio files (`.mp3`, `.wav`, `.ogg`, `.flac`, `.m4a`, `.m4b`, `.aac`, `.wma`, `.opus`, and several more) whose filename contains the search text. The search runs in the background, so NVDA stays responsive. Network drives are skipped by default, because searching a network share can turn a one-second search into one that takes minutes, or hangs if the share cannot be reached. To include them, turn on **Include network drives when searching the jukebox** in the settings.
+
+A search on a large disk can take a while. About every 10 seconds NVDA announces that the search is still running and how many files have been checked so far. Each result shows the file name followed by the folder it is in, for example `song.mp3 – D:\Music\Album`.
 
 - **Space** on a search result previews it — starts playback through the normal player. Press **Space** again on the same file to stop the preview.
 - **Enter** on a search result adds it to your jukebox.

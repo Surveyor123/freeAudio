@@ -21,6 +21,7 @@
 # comment there for why). Only script_whatsPlaying has one; the others in
 # this file are deliberately unbound (see their descriptions).
 
+import locale
 import logging
 import os
 import tempfile
@@ -51,8 +52,24 @@ def _format_file_size(num_bytes):
 	num_bytes = float(num_bytes)
 	for unit in ("B", "KB", "MB", "GB"):
 		if num_bytes < 1024.0 or unit == "GB":
-			return "%d %s" % (num_bytes, unit) if unit == "B" else "%.1f %s" % (num_bytes, unit)
+			return "%d %s" % (num_bytes, unit) if unit == "B" else locale.format_string("%.1f %s", (num_bytes, unit))
 		num_bytes /= 1024.0
+
+
+def _station_language_text(s):
+	"""Localized language name(s) from Radio Browser's ISO codes, else the raw text."""
+	raw = (s.get("language", "") or "").strip()
+	codes = [c.strip() for c in (s.get("languagecodes", "") or "").split(",") if c.strip()]
+	if codes:
+		try:
+			import languageHandler
+			names = [languageHandler.getLanguageDescription(c) or "" for c in codes]
+			names = [n for n in names if n]
+			if names:
+				return ", ".join(names)
+		except Exception:
+			pass
+	return raw
 
 
 class TrackInfoMixin:
@@ -787,7 +804,7 @@ class TrackInfoMixin:
 			# Translators: Same field-name row header as above, used when only the raw country string (no resolvable code) is available.
 			rows.append((_("Country"), country))
 
-		language = s.get("language", "").strip()
+		language = _station_language_text(s)
 		if language:
 			# Translators: Field-name row header for the station's language field.
 			rows.append((_("Language"), language))
@@ -926,7 +943,7 @@ class TrackInfoMixin:
 		sample_rate = s.get("jukebox_sample_rate")
 		if sample_rate:
 			# Translators: Field-name row header for the track's sample rate; value has its own %.1f-based unit string.
-			rows.append((_("Sample rate"), _("%.1f kHz") % (sample_rate / 1000.0)))
+			rows.append((_("Sample rate"), locale.format_string(_("%.1f kHz"), sample_rate / 1000.0)))
 
 		channels = s.get("jukebox_channels")
 		if channels:
@@ -1126,22 +1143,23 @@ class TrackInfoMixin:
 							insert_pos = i + 1
 							break
 					rows.insert(insert_pos, (now_playing_label, icy))
-					grid.Clear(True)
-					field_ctrls.clear()
-					for field, value in rows:
-						lbl = wx.StaticText(dlg, label=field + ":")
-						ctrl = wx.TextCtrl(
-							dlg,
-							value=value,
-							style=wx.TE_READONLY | wx.TE_MULTILINE | wx.BORDER_SIMPLE,
-						)
-						ctrl.SetName(field)
-						line_height = ctrl.GetCharHeight()
-						line_count  = max(1, value.count("\n") + 1)
-						ctrl.SetMinSize((-1, line_height * line_count + 8))
-						grid.Add(lbl,  0, wx.ALIGN_CENTER_VERTICAL | wx.ALIGN_RIGHT)
-						grid.Add(ctrl, 1, wx.EXPAND)
-						field_ctrls[field] = ctrl
+					# Insert only the new row. Rebuilding the whole grid would
+					# destroy the field that has focus, and Windows would then
+					# move focus to the "Copy all" button.
+					lbl = wx.StaticText(dlg, label=now_playing_label + ":")
+					ctrl = wx.TextCtrl(
+						dlg,
+						value=icy,
+						style=wx.TE_READONLY | wx.TE_MULTILINE | wx.BORDER_SIMPLE,
+					)
+					ctrl.SetName(now_playing_label)
+					line_height = ctrl.GetCharHeight()
+					line_count  = max(1, icy.count("\n") + 1)
+					ctrl.SetMinSize((-1, line_height * line_count + 8))
+					# Two grid cells per row: label, then field.
+					grid.Insert(insert_pos * 2, lbl, 0, wx.ALIGN_CENTER_VERTICAL | wx.ALIGN_RIGHT)
+					grid.Insert(insert_pos * 2 + 1, ctrl, 1, wx.EXPAND)
+					field_ctrls[now_playing_label] = ctrl
 					dlg.SetSize((580, min(120 + len(rows) * 38, 520)))
 					dlg.Layout()
 

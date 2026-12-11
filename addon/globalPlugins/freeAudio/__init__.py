@@ -383,6 +383,7 @@ def _init_config():
 		"disable_internet_check": "boolean(default=False)",
 		"crossfade":              "string(default='off')",  # off | short | normal | tuning
 		"result_limit":           "integer(default=1000, min=100, max=100000)",
+		"station_sort":           "integer(default=0, min=0, max=2)",  # All Stations sort: 0 alphabetical, 1 rating, 2 best match
 		"timeshift_enabled":      "boolean(default=False)",
 		"timeshift_buffer_seconds": "integer(default=600, min=600, max=18000)",
 		"timeshift_save_on_switch": "boolean(default=False)",
@@ -1070,7 +1071,7 @@ class GlobalPlugin(BookmarkMixin, ObligatoMixin, MiscTogglesMixin, TrackInfoMixi
 		item_browser = self._freeAudio_menu.Append(
 			wx.ID_ANY,
 			# Translators: Menu item that opens the freeAudio station browser dialog
-			_("Station &Browser...\tCtrl+Win+R"),
+			_("Station &Browser..."),
 		)
 		gui.mainFrame.sysTrayIcon.Bind(
 			wx.EVT_MENU, lambda evt: wx.CallAfter(self._open_dialog), item_browser
@@ -1481,51 +1482,8 @@ class GlobalPlugin(BookmarkMixin, ObligatoMixin, MiscTogglesMixin, TrackInfoMixi
 			# to None, forcing a fresh Show().
 			self._dialog.Iconize(False)
 		self._dialog.Raise()
-		try:
-			from .stationAudioProfiles import capture
-			state = capture(self._player, config.conf["freeAudio"])
-			self._dialog._sync_playing_favorite(
-				getattr(self, "_pending_station", None) or self._player.get_current_station())
-			self._sync_dialog_audio(state["volume"], state["fx"],
-				eq_gains=state["eq_gains"], graphic_eq=state["graphic_eq"])
-		except Exception:
-			log.debug("freeAudio: audio controls resync failed", exc_info=True)
 		if focus == "favorites":
 			self._dialog.SetFocus()
-		try:
-			self._dialog.refresh_audio_devices(force=True)
-		except Exception:
-			pass
-		# Pick up audio books added to / removed from the libraries since
-		# the shortcuts were last built.
-		try:
-			self._rebuild_audiobook_scripts()
-		except Exception:
-			log.debug("freeAudio: audio book script rebuild failed", exc_info=True)
-		# A GETEM audio book may have kept auto-advancing chapters in the
-		# background while this dialog was closed/hidden (see
-		# _advance_getem_chapter_headless()) - resync its "now playing"
-		# state from the player so F3/F4 book/chapter navigation and the
-		# library list's "now playing" indicator reflect the actual
-		# current chapter rather than whatever was showing when the
-		# dialog was last open. The libraries themselves need reloading
-		# from disk first, for the same reason - see
-		# RadioDialog.refresh_getem_libraries_from_disk()'s docstring:
-		# without this, _play_getem_book() could resume a book from an
-		# earlier part than the one it actually auto-advanced to while
-		# hidden (last_chapter_index goes stale, since the background
-		# auto-advance persists through its own separate library object
-		# instead of this dialog's).
-		if self._dialog._tab_pos("audiobooks") is not None:
-			try:
-				self._dialog.refresh_getem_libraries_from_disk()
-				self._dialog._refresh_getem_library_list()
-			except Exception:
-				pass
-			try:
-				self._dialog._sync_getem_now_playing_from_player()
-			except Exception:
-				pass
 
 		# Apply the requested tab/focus after yielding to the event loop once
 		# (wx.CallLater with 0 ms).  This gives wx time to render Show()/Raise()
@@ -1533,8 +1491,6 @@ class GlobalPlugin(BookmarkMixin, ObligatoMixin, MiscTogglesMixin, TrackInfoMixi
 		# and also ensures the notebook HWND is fully realized on first creation,
 		# which fixes the wrong-tab-on-first-open bug (IsShown() is still False
 		# at this point when the dialog was just constructed).
-		if focus is None:
-			return
 		dialog = self._dialog
 		def _apply_focus():
 			# Never focus a hidden/replaced dialog or an obsolete request.
@@ -1556,7 +1512,67 @@ class GlobalPlugin(BookmarkMixin, ObligatoMixin, MiscTogglesMixin, TrackInfoMixi
 					self._dialog.focus_tab(focus)
 			except Exception:
 				pass
-		wx.CallLater(0, _apply_focus)
+		# The slower refresh work (audio devices, script rebuild, reading
+		# the audio book libraries from disk) runs only after the tab and
+		# focus have been set. Doing it first made NVDA read the control
+		# that had focus when the window was last closed.
+		def _refresh_work():
+			if self._dialog is not dialog or not dialog:
+				return
+			try:
+				from .stationAudioProfiles import capture
+				state = capture(self._player, config.conf["freeAudio"])
+				self._dialog._sync_playing_favorite(
+					getattr(self, "_pending_station", None) or self._player.get_current_station())
+				self._sync_dialog_audio(state["volume"], state["fx"],
+					eq_gains=state["eq_gains"], graphic_eq=state["graphic_eq"])
+			except Exception:
+				log.debug("freeAudio: audio controls resync failed", exc_info=True)
+			try:
+				self._dialog.refresh_audio_devices(force=True)
+			except Exception:
+				pass
+			# Pick up audio books added to / removed from the libraries since
+			# the shortcuts were last built.
+			try:
+				self._rebuild_audiobook_scripts()
+			except Exception:
+				log.debug("freeAudio: audio book script rebuild failed", exc_info=True)
+			# A GETEM audio book may have kept auto-advancing chapters in the
+			# background while this dialog was closed/hidden (see
+			# _advance_getem_chapter_headless()) - resync its "now playing"
+			# state from the player so F3/F4 book/chapter navigation and the
+			# library list's "now playing" indicator reflect the actual
+			# current chapter rather than whatever was showing when the
+			# dialog was last open. The libraries themselves need reloading
+			# from disk first, for the same reason - see
+			# RadioDialog.refresh_getem_libraries_from_disk()'s docstring:
+			# without this, _play_getem_book() could resume a book from an
+			# earlier part than the one it actually auto-advanced to while
+			# hidden (last_chapter_index goes stale, since the background
+			# auto-advance persists through its own separate library object
+			# instead of this dialog's).
+			if self._dialog._tab_pos("audiobooks") is not None:
+				try:
+					self._dialog.refresh_getem_libraries_from_disk()
+					self._dialog._refresh_getem_library_list()
+				except Exception:
+					pass
+				try:
+					self._dialog._sync_getem_now_playing_from_player()
+				except Exception:
+					pass
+
+		def _focus_then_refresh():
+			# Chained rather than scheduled side by side, so the refresh
+			# is guaranteed to run after the tab and focus are set.
+			try:
+				if focus is not None:
+					_apply_focus()
+			finally:
+				wx.CallAfter(_refresh_work)
+		wx.CallLater(0, _focus_then_refresh)
+
 
 	def _open_dialog_on_favorites(self):
 		"""Open the dialog and switch to the Favourites tab."""

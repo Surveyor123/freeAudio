@@ -197,7 +197,12 @@ class AudioDeviceMixin:
 
 	def _show_mirror_dialog(self, devices):
 		# devices: list of [index, name] from bass_host
-		choices = [name for (_idx, name) in devices]
+		# BASS names the Windows default output "Default"; show the same
+		# translated "System default" wording as the main device list.
+		choices = [
+			_("System default") if str(name).strip().lower() == "default" else name
+			for (_idx, name) in devices
+		]
 		try:
 			gui.mainFrame.prePopup()
 			dlg = wx.SingleChoiceDialog(

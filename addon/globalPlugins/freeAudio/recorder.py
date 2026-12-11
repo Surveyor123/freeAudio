@@ -2277,7 +2277,7 @@ class Recorder:
 		original_url = getattr(player, "_current_url_resolved", None) or player._current_url
 		if not original_url:
 			raise RuntimeError("No station playing")
-		log.warning("freeAudio Recorder: instant recording URL = %s", original_url)
+		log.debug("freeAudio Recorder: instant recording URL = %s", original_url)
 		if self._writer:
 			self._writer.stop()
 
@@ -2286,7 +2286,7 @@ class Recorder:
 		self._station_name = station_name
 		self._writer = _StreamWriter(original_url, out)
 		self._writer.start()
-		log.warning("freeAudio Recorder: instant recording started → %s", out)
+		log.info("freeAudio Recorder: instant recording started → %s", out)
 		return out
 
 	def start_song_capture(self, player, song_title, timeshift_buffer=None, continuous=False):
