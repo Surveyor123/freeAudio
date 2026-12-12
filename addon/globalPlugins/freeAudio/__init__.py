@@ -1450,6 +1450,7 @@ class GlobalPlugin(BookmarkMixin, ObligatoMixin, MiscTogglesMixin, TrackInfoMixi
 					pass
 				self._dialog = None
 
+		newly_created = self._dialog is None
 		if self._dialog is None:
 			from .radioDialog import RadioDialog
 			self._dialog = RadioDialog(
@@ -1463,6 +1464,12 @@ class GlobalPlugin(BookmarkMixin, ObligatoMixin, MiscTogglesMixin, TrackInfoMixi
 				initial_focus=focus,
 			)
 		self._dialog._initial_focus = focus
+		if not self._dialog.IsShown() and not newly_created and focus is not None:
+			# Re-opening a hidden dialog: select the requested tab before it
+			# is shown, so NVDA does not first read the tab that was open
+			# when it was closed. (Not done for a freshly built dialog; see
+			# the note about the notebook HWND above.)
+			self._dialog.preselect_tab(focus)
 		if not self._dialog.IsShown():
 			# prePopup() balances the postPopup() that radioDialog calls on
 			# every Hide(). Called exactly once per Show(), never at

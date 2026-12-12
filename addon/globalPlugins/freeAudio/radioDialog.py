@@ -1047,6 +1047,40 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 		if self._fav_list.GetCount() and self._fav_list.GetSelection() == wx.NOT_FOUND:
 			self._fav_list.SetSelection(0)
 		self._fav_list.SetFocus()
+		# Opened straight onto this list (Ctrl+Win+F): NVDA reads the
+		# selected item when Play is (re)set as the default button after the
+		# focus change. Tab/Shift+Tab into the list do not do this (see
+		# _make_play_default), so the item is read once either way.
+		wx.CallAfter(self._set_play_default_now)
+
+	def preselect_tab(self, focus):
+		"""Select the tab for *focus* without moving focus or running side effects.
+
+		Used by _open_dialog() on a dialog that is still hidden, so that
+		NVDA finds the right tab when the window appears instead of reading
+		the tab that was open last time and only then the new one.
+		"""
+		if not self:
+			return
+		try:
+			if self._notebook.GetPageCount() == 0:
+				return
+			if focus == "favorites":
+				idx = 1
+			elif focus == "search":
+				idx = 0
+			elif isinstance(focus, int):
+				idx = focus
+			elif isinstance(focus, str):
+				idx = self._tab_pos(focus)
+			else:
+				return
+			if idx is None or not (0 <= idx < self._notebook.GetPageCount()):
+				return
+			if self._notebook.GetSelection() != idx:
+				self._notebook.SetSelection(idx)
+		except Exception:
+			pass
 
 	def focus_search(self):
 		"""Switch to the All Stations tab and focus on the search box.
@@ -1356,7 +1390,7 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 		self._all_list.Bind(wx.EVT_LISTBOX,        self._on_selection_changed)
 		self._all_list.Bind(wx.EVT_LISTBOX_DCLICK, self._on_play_clicked)
 		self._all_list.Bind(wx.EVT_KEY_DOWN,       self._on_list_key)
-		self._all_list.Bind(wx.EVT_SET_FOCUS,      lambda e: (self._play_btn.SetDefault(), e.Skip()))
+		self._all_list.Bind(wx.EVT_SET_FOCUS,      lambda e: (self._make_play_default(), e.Skip()))
 
 	def _build_rec_tab(self):
 		sizer = wx.BoxSizer(wx.VERTICAL)
@@ -2036,9 +2070,30 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 			pass
 		event.Skip()
 
+	def _make_play_default(self):
+		"""Make Play the dialog's default button, without disturbing focus.
+
+		Changing the default button while a list is receiving focus seems
+		to make NVDA read the focused item a second time (only the
+		Favourites and All Stations lists did this; they were the only ones
+		doing it in their focus handler). So do nothing when Play already
+		is the default, and otherwise change it after the focus event has
+		been processed.
+		"""
+		try:
+			if self.GetDefaultItem() is self._play_btn:
+				return
+		except Exception:
+			pass
+		wx.CallAfter(self._set_play_default_now)
+
+	def _set_play_default_now(self):
+		if self:
+			self._play_btn.SetDefault()
+
 	def _on_fav_list_focus(self, event):
 		self._prepare_favorite_help()
-		self._play_btn.SetDefault()
+		self._make_play_default()
 		if self._fav_list.GetSelection() == wx.NOT_FOUND and self._fav_list.GetCount() > 0:
 			pending = getattr(self, "_fav_pending_name", "")
 			idx = self._fav_list.FindString(pending) if pending else wx.NOT_FOUND
