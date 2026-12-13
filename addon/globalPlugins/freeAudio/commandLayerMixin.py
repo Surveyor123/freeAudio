@@ -125,6 +125,7 @@ def _build_commands():
 		("kb:numpad4", "script_navPrevItem", False),
 		("kb:x", "_cl_play", False),
 		("kb:c", "script_pauseResume", False),
+		("kb:space", "script_pauseResume", False),
 		("kb:v", "script_stop", False),
 		("kb:shift+v", "_cl_fade_stop", False),
 		("kb:b", "script_navNextItem", False),
@@ -643,23 +644,9 @@ class CommandLayerMixin:
 		kind = station.get("media_kind")
 		try:
 			if kind == "podcast":
-				dialog = self._cl_dialog()
-				if dialog is None:
-					return
-				count = len(getattr(dialog, "_episode_filtered", None) or [])
-				new = self._cl_target(dialog._episode_list.GetSelection(), delta, count, number)
-				if new is not None:
-					dialog._episode_list.SetSelection(new)
-					dialog._on_episode_play(None)
+				self._cl_move_podcast(station, delta, number)
 			elif kind == "jukebox":
-				dialog = self._cl_dialog()
-				if dialog is None:
-					return
-				count = len(getattr(dialog, "_jukebox_selected_tracks", None) or [])
-				new = self._cl_target(dialog._jukebox_tracks_list.GetSelection(), delta, count, number)
-				if new is not None:
-					dialog._jukebox_tracks_list.SetSelection(new)
-					dialog._on_jukebox_track_play(None, sequence=True)
+				self._cl_move_jukebox(station, delta, number)
 			elif kind == "audiobook":
 				dialog = self._cl_dialog()
 				if dialog is None:
@@ -677,6 +664,87 @@ class CommandLayerMixin:
 					self._on_station_selected(stations[new], stations, new, announce=True)
 		except Exception:
 			log.error("freeAudio: command layer item move failed", exc_info=True)
+
+	def _cl_move_podcast(self, station, delta, number):
+		"""Move within the episodes of the podcast that is actually playing.
+
+		The feed is taken from the playing episode itself, not from the
+		dialog's selection, which can point at another podcast after
+		Shift+F3 / Shift+F4 or after browsing. A typed number is matched
+		against the episodes' own numbers; only feeds without numbered
+		episodes fall back to the position in the (unfiltered) list.
+		"""
+		dialog = self._cl_dialog()
+		if dialog is None:
+			return
+		feed_url = station.get("podcast_feed_url")
+		feed = next(
+			(f for f in dialog._podcast_manager.get_feeds() if f.url == feed_url),
+			None,
+		) if feed_url else None
+		episodes = list(feed.episodes) if feed is not None else []
+		playing_url = station.get("url") or station.get("podcast_resume_key")
+		current = next((i for i, ep in enumerate(episodes) if ep.url == playing_url), -1)
+		if number is not None and any(ep.number is not None for ep in episodes):
+			# A typed number is the episode's own number, as in the feed
+			# ("episode 12"), not its position in the list.
+			new = next(
+				(i for i, ep in enumerate(episodes) if ep.number is not None and str(ep.number) == str(number)),
+				None,
+			)
+			if new is None:
+				# Translators: Spoken when a typed episode number does not exist in the playing podcast; %d is the number.
+				ui.message(_("No episode %d") % number)
+				return
+		else:
+			# 10-item jumps, and feeds whose episodes carry no numbers,
+			# work by position in the list.
+			new = self._cl_target(current, delta, len(episodes), number)
+			if new is None:
+				return
+		episode = episodes[new]
+		# Same station dict the window builds in _on_episode_play().
+		station_dict = episode.to_dict()
+		station_dict["podcast_feed_url"] = feed.url
+		if feed.author:
+			station_dict["podcast_author"] = feed.author
+		if feed.audio_profile:
+			station_dict["station_audio"] = feed.audio_profile
+		if episode.title and episode.title != feed.title:
+			station_dict["name"] = "%s \u2014 %s" % (feed.title, episode.title)
+		else:
+			station_dict["name"] = feed.title
+		self._on_station_selected(station_dict, [station_dict], 0, announce=True)
+
+	def _cl_move_jukebox(self, station, delta, number):
+		"""Move within the folder that is actually playing.
+
+		Shift+F3 / Shift+F4 (and the automatic advance) change the playing
+		jukebox entry without touching the dialog's track list, so that list
+		can describe an older folder. The playing folder and track are taken
+		from the player's own station instead, and the track is started the
+		same way a jukebox entry's own shortcut starts it.
+		"""
+		from . import jukebox
+		folder = station.get("jukebox_folder_path")
+		manager = jukebox.JukeboxManager()
+		entry = next((e for e in manager.get_entries() if e.path == folder), None) if folder else None
+		tracks = entry.tracks() if entry is not None else []
+		current = station.get("jukebox_track_index")
+		if not isinstance(current, int) or not (0 <= current < len(tracks)):
+			saved = self._player.get_jukebox_folder_position(folder) if folder else None
+			current = saved[0] if saved else -1
+		new = self._cl_target(current, delta, len(tracks), number)
+		if new is None:
+			return
+		track = tracks[new]
+		station_dict = track.to_dict()
+		profile = manager.get_track_profile(track.path)
+		if profile:
+			station_dict["station_audio"] = profile
+		station_dict["jukebox_folder_path"] = folder
+		station_dict["jukebox_track_index"] = new
+		self._play_station(station_dict)
 
 	@staticmethod
 	def _cl_target(current, delta, count, number=None):

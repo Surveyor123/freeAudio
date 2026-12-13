@@ -144,7 +144,7 @@ The layer has no default key combination. Assign one to **Toggle the freeAudio c
 |---|---|
 | `Z` or `Numpad4` | Previous item (same as `Ctrl+Win+F3`) |
 | `X` | Play: resumes if paused, or starts the last station; says "Already playing" otherwise |
-| `C` | Pause / resume (same as `Ctrl+Win+P`) |
+| `C` or `Space` | Pause / resume (same as `Ctrl+Win+P`) |
 | `V` | Stop |
 | `Shift+V` | Fade out and stop: the volume falls to silence over about two seconds, playback stops, and the volume is restored |
 | `B` or `Numpad6` | Next item (same as `Ctrl+Win+F4`) |
@@ -157,7 +157,7 @@ The layer has no default key combination. Assign one to **Toggle the freeAudio c
 
 ### Playing an Item by Number
 
-Type a number with the digit keys `1` to `0` (the row above the letters, not the numpad). NVDA says each digit as you type it; after a short pause the item with that number is played, counting from 1. Which list it counts in depends on what is playing, the same as `Numpad1` / `Numpad3`: **radio** — the station list it was started from; **podcast** — the episodes of the feed; **audio book** — the books in your library; **jukebox** — the tracks of the folder. For example, with a podcast playing, typing `1` `2` plays episode 12. A number that is not in the list is announced ("No item 12") and nothing changes. Up to five digits can be typed, and turning the layer off before the pause ends cancels the number.
+Type a number with the digit keys `1` to `0` (the row above the letters, not the numpad). NVDA says each digit as you type it; after a short pause the item with that number is played, counting from 1. Which list it counts in depends on what is playing, the same as `Numpad1` / `Numpad3`: **radio** — the station list it was started from; **podcast** — the episode with that number, as numbered in the feed (for a feed whose episodes are not numbered, the position in the list); **audio book** — the books in your library; **jukebox** — the tracks of the folder. For example, with a podcast playing, typing `1` `2` plays episode 12. A number that does not exist is announced ("No item 12", or "No episode 12" for a podcast) and nothing changes. Up to five digits can be typed, and turning the layer off before the pause ends cancels the number.
 
 ### Keys From the Station Browser Window
 
