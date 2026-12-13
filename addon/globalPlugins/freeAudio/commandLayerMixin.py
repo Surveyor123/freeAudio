@@ -117,8 +117,8 @@ def _build_commands():
 		("kb:shift+k", "script_playbackRateUp", False),
 		("kb:control+j", "script_transposeDown", False),
 		("kb:control+k", "script_transposeUp", False),
-		("kb:pageUp", "script_previousFavoriteCategory", False),
-		("kb:pageDown", "script_nextFavoriteCategory", False),
+		("kb:control+pageUp", "script_previousFavoriteCategory", False),
+		("kb:control+pageDown", "script_nextFavoriteCategory", False),
 
 		# --- Winamp-style transport ---
 		("kb:z", "script_navPrevItem", False),
@@ -135,6 +135,10 @@ def _build_commands():
 		("kb:rightArrow", "script_timeshiftForward", False),
 		("kb:alt+leftArrow", "script_timeshiftRewindFine", False),
 		("kb:alt+rightArrow", "script_timeshiftForwardFine", False),
+		("kb:shift+leftArrow", "script_transposeDown", False),
+		("kb:shift+rightArrow", "script_transposeUp", False),
+		("kb:pageUp", "script_playbackRateUp", False),
+		("kb:pageDown", "script_playbackRateDown", False),
 		("kb:upArrow", "script_volumeUp", False),
 		("kb:downArrow", "script_volumeDown", False),
 

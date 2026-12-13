@@ -151,6 +151,8 @@ The layer has no default key combination. Assign one to **Toggle the freeAudio c
 | `Numpad1` / `Numpad3` | Jump 10 items back / forward, within the list that is playing: stations, podcast episodes, audio books or jukebox tracks. The jump stops at the first or last item and says so. |
 | `←` / `→` | Seek back / forward (same as `Ctrl+Win+J` / `Ctrl+Win+K`) |
 | `Alt+←` / `Alt+→` | Fine seek, 1 second |
+| `Shift+←` / `Shift+→` | Transpose down / up (same as `Shift+Win+J` / `K`) |
+| `Page Up` / `Page Down` | Playback speed up / down (same as `Ctrl+Win+Shift+K` / `J`) |
 | `↑` / `↓` | Volume up / down |
 
 ### Keys From the Station Browser Window
@@ -192,7 +194,7 @@ These do what they do inside the Station Browser, without the window being open.
 | `Alt+J` / `Alt+K` | `Ctrl+Win+Alt+J` / `K` | Fine rewind / forward (1 second) |
 | `Shift+J` / `Shift+K` | `Ctrl+Win+Shift+J` / `K` | Playback speed down / up |
 | `Ctrl+J` / `Ctrl+K` | `Shift+Win+J` / `K` | Transpose down / up |
-| `Page Up` / `Page Down` | `Ctrl+Win+Page Up` / `Page Down` | Previous / next favourite category |
+| `Ctrl+Page Up` / `Ctrl+Page Down` | `Ctrl+Win+Page Up` / `Page Down` | Previous / next favourite category |
 
 Pressing `F2`, `I` or `P` twice in a row does what the double press does with the normal shortcut, and the layer turns itself off at the second press. A third press within a moment still counts as part of the same multi-press (for example `Ctrl+Win+P` pressed three times).
 
