@@ -17,6 +17,7 @@ freeAudio is a full-featured internet radio, podcast, audio-book, and local-juke
 - **Audio mirroring** — Send the same stream to two audio output devices at once, such as speakers and headphones simultaneously — see [Audio Mirror](#audio-mirror).
 - **Obligato mode (background music)** — Loop a chosen favourite station quietly in the background, on its own output device and volume, no matter what plays (or doesn't play) as your main media — see [Obligato Mode](#obligato-mode).
 - **Timers** — Schedule a favourite station to start playing, or schedule playback to stop, at a specific time — see [Timer](#timer).
+- **Command layer** — An optional keyboard mode in which single, unmodified keys control freeAudio from anywhere in Windows, with a Winamp-style transport (`Z` `X` `C` `V` `B`) and every window shortcut available without opening the window — see [Command Layer](#command-layer).
 - **Deep keyboard and braille access** — Every feature is reachable entirely from the keyboard, with global shortcuts that work from anywhere in Windows (including `Ctrl+Win+F3` / `Ctrl+Win+F4` to skip between stations, episodes, books and tracks without opening the window), direct hotkeys for individual favourite stations, jukebox entries and audio books, and optional braille output for all of freeAudio's spoken notifications.
 
 ## Radio Browser Directory
@@ -91,6 +92,7 @@ Some of these shortcuts overlap with ones Windows itself uses. If you'd rather k
 | `Ctrl+Win+G` | Go to time | On a podcast episode, audio book part or jukebox track, opens a small dialog where you type the time to jump to: hours:minutes:seconds (`1:02:03`), minutes:seconds (`23:45`) or plain seconds (`90`). The field starts with the current position already selected, so typing replaces it, and the length of the file is shown when known. A **Go to start** button jumps straight to the beginning of the file. Press `Enter` to jump; NVDA announces the new elapsed and remaining time. A time that can't be understood, or that is at or past the end of the file, is explained in the dialog and can be corrected without retyping. Not available for live radio. See [Go to Time](#go-to-time). |
 | `Ctrl+Win+T` | Toggle time-shift buffer | Enables or disables the time-shift buffer on the fly, mirroring the Settings checkbox. Disabling immediately returns to live playback if time-shifted and stops the background capture. No effect on podcast, audio book or jukebox playbacks. |
 | *(unassigned)* | Select output device | Opens an on-demand list of the available main output devices. The list is shown only when BASS detects more than one physical output device. Assign a key combination via NVDA Menu → Preferences → Input Gestures → freeAudio. |
+| *(unassigned)* | Toggle the command layer | Turns the [command layer](#command-layer) on or off. In the layer, single keys such as `Z`, `X`, `C`, `V` and `B` control playback. Assign a key combination via NVDA Menu → Preferences → Input Gestures → freeAudio. |
 | *(unassigned)* | Toggle mute notifications | Toggles the Mute Notifications setting on the fly. Assign a key combination via NVDA Menu → Preferences → Input Gestures → freeAudio. |
 | *(unassigned)* | Play favourite station directly | Each station in your favourites list appears as a separate entry in NVDA Menu → Preferences → Input Gestures → **freeAudio Stations**. Assign any keyboard shortcut to a station to start playing it instantly from anywhere, without opening the browser. |
 | *(unassigned)* | Play jukebox entry directly | Each file or folder in your Jukebox list appears as a separate entry in NVDA Menu → Preferences → Input Gestures → **freeAudio Jukebox**. See [Direct Keyboard Shortcuts for Jukebox Entries](#direct-keyboard-shortcuts-for-jukebox-entries). |
@@ -119,6 +121,90 @@ A few things to know:
 - If the Station Browser is open, an audio book skipped from the keyboard also updates the window's "now playing" book and part, so its own automatic advance carries on from the right place.
 
 Like every freeAudio command, these can be reassigned from NVDA Menu → Preferences → Input Gestures → freeAudio.
+
+## Command Layer
+
+The command layer is a keyboard mode in which plain keys, with no `Ctrl+Win` prefix, control freeAudio from anywhere in Windows. It is meant for sitting down to listen: turn it on once, then use single keys until you are done.
+
+The layer has no default key combination. Assign one to **Toggle the freeAudio command layer** in NVDA Menu → Preferences → Input Gestures → freeAudio. NVDA plays a rising beep and says "Command layer on" when the layer starts, and a falling beep when it ends.
+
+### How the Layer Behaves
+
+- **The layer stays on** while you use playback commands such as `Z`, `X`, `C`, `V`, the arrow keys or the volume keys, so you can press them as often as you like.
+- **The layer turns itself off** when a command opens a new window, picker or folder, so the new window gets the keyboard normally. These are `R`, `F`, `L`, `O`, `U`, `W`, `G`, `F1`, `F9`, `F11` and `Ctrl+P`. `Esc` turns it off too.
+- **A key the layer does not use** is swallowed with a short low beep, so a stray keystroke cannot type into the program you are working in.
+- **Some key combinations always pass through untouched:** modifier keys on their own, anything with the NVDA key, and any unused combination that includes `Alt` or `Windows` (for example `Alt+Tab` and `Win+D`). The regular `Ctrl+Win` shortcuts keep working inside the layer too.
+- **The key you assigned to the layer** always works, even if it is a plain key, so you can use it to turn the layer off.
+- While NVDA's Input Help is on, the layer is bypassed so you can explore keys normally.
+- The `Numpad` keys need NumLock to be on.
+
+### Transport Keys (Winamp Style)
+
+| Key | Function |
+|---|---|
+| `Z` or `Numpad4` | Previous item (same as `Ctrl+Win+F3`) |
+| `X` | Play: resumes if paused, or starts the last station; says "Already playing" otherwise |
+| `C` | Pause / resume (same as `Ctrl+Win+P`) |
+| `V` | Stop |
+| `Shift+V` | Fade out and stop: the volume falls to silence over about two seconds, playback stops, and the volume is restored |
+| `B` or `Numpad6` | Next item (same as `Ctrl+Win+F4`) |
+| `Numpad1` / `Numpad3` | Jump 10 items back / forward, within the list that is playing: stations, podcast episodes, audio books or jukebox tracks. The jump stops at the first or last item and says so. |
+| `←` / `→` | Seek back / forward (same as `Ctrl+Win+J` / `Ctrl+Win+K`) |
+| `Alt+←` / `Alt+→` | Fine seek, 1 second |
+| `↑` / `↓` | Volume up / down |
+
+### Keys From the Station Browser Window
+
+These do what they do inside the Station Browser, without the window being open. If the window has never been opened in this session, freeAudio prepares it in the background without showing it.
+
+| Key | Function |
+|---|---|
+| `F1` | Open the help |
+| `F2` | Announce what is playing |
+| `F3` / `F4` | Previous / next item |
+| `Shift+F3` / `Shift+F4` | Previous / next feed, part or entry |
+| `F5` / `F6` | Volume down / up |
+| `F7` | Pause / resume |
+| `F8` | Stop |
+| `F9` | Open the Favourites tab (renaming a favourite is done in the window) |
+| `F11` | Choose the output device |
+| `F12` | Add a bookmark |
+| `Ctrl+E` | Turn the equalizer on or off |
+| `Ctrl+P` | Choose an equalizer preset |
+| `Ctrl+1` to `Ctrl+0` | Toggle the ten audio effects, as in [Effect Shortcuts](#effect-shortcuts) |
+
+### Keys From the Ctrl+Win Shortcuts
+
+| Key | Same as | Function |
+|---|---|---|
+| `R` | `Ctrl+Win+R` | Open the station browser |
+| `F` | `Ctrl+Win+F` | Open the Favourites tab |
+| `O` | `Ctrl+Win+O` | Open the Podcasts tab |
+| `L` | `Ctrl+Win+L` | Open the Audio Books tab |
+| `U` | `Ctrl+Win+U` | Open the Jukebox tab |
+| `W` | `Ctrl+Win+W` | Open the recordings folder |
+| `E` | `Ctrl+Win+E` | Recording |
+| `T` | `Ctrl+Win+T` | Toggle the time-shift buffer |
+| `I` | `Ctrl+Win+I` | Station info |
+| `P` | `Ctrl+Win+P` | Pause / resume |
+| `G` | `Ctrl+Win+G` | Go to time |
+| `J` / `K` | `Ctrl+Win+J` / `K` | Rewind / fast-forward |
+| `Alt+J` / `Alt+K` | `Ctrl+Win+Alt+J` / `K` | Fine rewind / forward (1 second) |
+| `Shift+J` / `Shift+K` | `Ctrl+Win+Shift+J` / `K` | Playback speed down / up |
+| `Ctrl+J` / `Ctrl+K` | `Shift+Win+J` / `K` | Transpose down / up |
+| `Page Up` / `Page Down` | `Ctrl+Win+Page Up` / `Page Down` | Previous / next favourite category |
+
+Pressing `F2`, `I` or `P` twice in a row does what the double press does with the normal shortcut, and the layer turns itself off at the second press. A third press within a moment still counts as part of the same multi-press (for example `Ctrl+Win+P` pressed three times).
+
+### Extra Keys
+
+| Key | Function |
+|---|---|
+| `M` | Mute / unmute. The saved volume setting is not changed. |
+| `N` | Mute / unmute freeAudio notifications (see [Mute Notifications](#mute-notifications)) |
+| `A` | Add to favourites, or download the playing podcast episode or audio book (same as `Ctrl+Win+V`) |
+| `Ctrl+M` | Audio mirror (same as `Ctrl+Win+M`) |
+| `Shift+M` | Obligato mode (same as `Ctrl+Win+Shift+M`) |
 
 ## Station Browser
 

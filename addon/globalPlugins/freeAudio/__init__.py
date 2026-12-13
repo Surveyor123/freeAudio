@@ -438,9 +438,10 @@ from .trackInfoMixin import TrackInfoMixin
 from .miscTogglesMixin import MiscTogglesMixin
 from .obligatoMixin import ObligatoMixin
 from .bookmarkMixin import BookmarkMixin
+from .commandLayerMixin import CommandLayerMixin
 
 
-class GlobalPlugin(BookmarkMixin, ObligatoMixin, MiscTogglesMixin, TrackInfoMixin, RecordingMixin, AudioFxMixin, TimeshiftMixin, PlaybackCoreMixin, AudioDeviceMixin, globalPluginHandler.GlobalPlugin):
+class GlobalPlugin(CommandLayerMixin, BookmarkMixin, ObligatoMixin, MiscTogglesMixin, TrackInfoMixin, RecordingMixin, AudioFxMixin, TimeshiftMixin, PlaybackCoreMixin, AudioDeviceMixin, globalPluginHandler.GlobalPlugin):
 
 	# Default gesture bindings for scripts defined on mixin base classes
 	# (AudioDeviceMixin, PlaybackCoreMixin, TimeshiftMixin, AudioFxMixin,
