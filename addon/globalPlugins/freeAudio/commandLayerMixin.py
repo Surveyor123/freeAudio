@@ -143,8 +143,8 @@ def _build_commands():
 		("kb:n", "_cl_toggle_notifications", False),
 		("kb:l", "script_openLibrary", True),
 		("kb:a", "script_addToFavorites", False),
-		("kb:control+m", "script_mirrorAudio", False),
-		("kb:shift+m", "script_toggleObligato", False),
+		("kb:control+m", "script_mirrorAudio", True),
+		("kb:shift+m", "script_toggleObligato", True),
 
 		# --- Leaving the layer ---
 		("kb:escape", "_cl_escape", False),

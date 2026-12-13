@@ -131,7 +131,7 @@ The layer has no default key combination. Assign one to **Toggle the freeAudio c
 ### How the Layer Behaves
 
 - **The layer stays on** while you use playback commands such as `Z`, `X`, `C`, `V`, the arrow keys or the volume keys, so you can press them as often as you like.
-- **The layer turns itself off** when a command opens a new window, picker or folder, so the new window gets the keyboard normally. These are `R`, `F`, `L`, `O`, `U`, `W`, `G`, `F1`, `F9`, `F11` and `Ctrl+P`. `Esc` turns it off too.
+- **The layer turns itself off** when a command opens a new window, picker or folder, so the new window gets the keyboard normally. These are `R`, `F`, `L`, `O`, `U`, `W`, `G`, `F1`, `F9`, `F11`, `Ctrl+P`, `Ctrl+M` and `Shift+M`. `Esc` turns it off too.
 - **A key the layer does not use** is swallowed with a short low beep, so a stray keystroke cannot type into the program you are working in.
 - **Some key combinations always pass through untouched:** modifier keys on their own, anything with the NVDA key, and any unused combination that includes `Alt` or `Windows` (for example `Alt+Tab` and `Win+D`). The regular `Ctrl+Win` shortcuts keep working inside the layer too.
 - **The key you assigned to the layer** always works, even if it is a plain key, so you can use it to turn the layer off.
