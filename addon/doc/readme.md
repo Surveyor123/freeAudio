@@ -155,6 +155,10 @@ The layer has no default key combination. Assign one to **Toggle the freeAudio c
 | `Page Up` / `Page Down` | Playback speed up / down (same as `Ctrl+Win+Shift+K` / `J`) |
 | `↑` / `↓` | Volume up / down |
 
+### Playing an Item by Number
+
+Type a number with the digit keys `1` to `0` (the row above the letters, not the numpad). NVDA says each digit as you type it; after a short pause the item with that number is played, counting from 1. Which list it counts in depends on what is playing, the same as `Numpad1` / `Numpad3`: **radio** — the station list it was started from; **podcast** — the episodes of the feed; **audio book** — the books in your library; **jukebox** — the tracks of the folder. For example, with a podcast playing, typing `1` `2` plays episode 12. A number that is not in the list is announced ("No item 12") and nothing changes. Up to five digits can be typed, and turning the layer off before the pause ends cancels the number.
+
 ### Keys From the Station Browser Window
 
 These do what they do inside the Station Browser, without the window being open. If the window has never been opened in this session, freeAudio prepares it in the background without showing it.

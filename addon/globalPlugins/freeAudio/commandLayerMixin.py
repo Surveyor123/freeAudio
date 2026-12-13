@@ -153,6 +153,9 @@ def _build_commands():
 		# --- Leaving the layer ---
 		("kb:escape", "_cl_escape", False),
 	]
+	# 1..9, 0: type an item number; after a short pause that item is played.
+	for digit in "1234567890":
+		cmds.append(("kb:" + digit, "_cl_digit:" + digit, False))
 	# Ctrl+1..Ctrl+9, Ctrl+0: toggle the audio effects, exactly like the
 	# window does (the window skips its inserted "Weird" item for 8..0).
 	for digit in "1234567890":
@@ -194,6 +197,10 @@ _PASSTHROUGH_MODIFIERS = frozenset((
 # further presses of that same key as part of the multi-press (triple etc.).
 _MULTI_PRESS_WINDOW = 0.7
 
+# Pause after the last typed digit before the typed item number is played.
+_NUMBER_ENTRY_DELAY_MS = 1200
+_NUMBER_MAX_DIGITS = 5
+
 _FADE_STEPS = 12
 _FADE_INTERVAL_MS = 150
 
@@ -207,6 +214,8 @@ class CommandLayerMixin:
 	_cl_premute_volume = None
 	_cl_pending_ident = None
 	_cl_preset_busy = False
+	_cl_number_buffer = ""
+	_cl_number_timer = None
 	_cl_preset_windows = ()
 	_cl_tail_ident = None
 	_cl_tail_until = 0.0
@@ -237,6 +246,7 @@ class CommandLayerMixin:
 		if not self._cl_active:
 			return
 		self._cl_active = False
+		self._cl_cancel_number()
 		tones.beep(440, 40)
 		if announce:
 			# Translators: Spoken when the freeAudio command layer is turned off.
@@ -591,12 +601,44 @@ class CommandLayerMixin:
 		_step(0)
 
 	def _cl_jump(self, gesture, arg):
-		"""Numpad1 / Numpad3: move 10 items back / forward and play.
+		"""Numpad1 / Numpad3: move 10 items back / forward and play."""
+		self._cl_move(delta=int(arg))
 
-		The target depends on what is playing: a station in the current
-		station list, a podcast episode, an audio book, or a jukebox track.
+	def _cl_digit(self, gesture, arg):
+		"""1..0: collect an item number, played after a short pause."""
+		if len(self._cl_number_buffer) >= _NUMBER_MAX_DIGITS:
+			tones.beep(150, 50)
+			return
+		self._cl_number_buffer += arg
+		ui.message(arg)
+		if self._cl_number_timer is not None:
+			self._cl_number_timer.Stop()
+		self._cl_number_timer = wx.CallLater(_NUMBER_ENTRY_DELAY_MS, self._cl_flush_number)
+
+	def _cl_cancel_number(self):
+		if self._cl_number_timer is not None:
+			try:
+				self._cl_number_timer.Stop()
+			except Exception:
+				pass
+		self._cl_number_timer = None
+		self._cl_number_buffer = ""
+
+	def _cl_flush_number(self):
+		number = int(self._cl_number_buffer or 0)
+		self._cl_number_timer = None
+		self._cl_number_buffer = ""
+		if self._cl_active:
+			self._cl_move(number=number)
+
+	def _cl_move(self, delta=0, number=None):
+		"""Play another item of whatever is playing.
+
+		delta moves relative to the current item; number (1-based) plays
+		that item of the list. The list depends on what is playing: the
+		current station list, the podcast's episodes, the audio book
+		library, or the jukebox folder's tracks.
 		"""
-		delta = int(arg)
 		station = self._player.get_current_station() or {}
 		kind = station.get("media_kind")
 		try:
@@ -605,7 +647,7 @@ class CommandLayerMixin:
 				if dialog is None:
 					return
 				count = len(getattr(dialog, "_episode_filtered", None) or [])
-				new = self._cl_target(dialog._episode_list.GetSelection(), delta, count)
+				new = self._cl_target(dialog._episode_list.GetSelection(), delta, count, number)
 				if new is not None:
 					dialog._episode_list.SetSelection(new)
 					dialog._on_episode_play(None)
@@ -614,7 +656,7 @@ class CommandLayerMixin:
 				if dialog is None:
 					return
 				count = len(getattr(dialog, "_jukebox_selected_tracks", None) or [])
-				new = self._cl_target(dialog._jukebox_tracks_list.GetSelection(), delta, count)
+				new = self._cl_target(dialog._jukebox_tracks_list.GetSelection(), delta, count, number)
 				if new is not None:
 					dialog._jukebox_tracks_list.SetSelection(new)
 					dialog._on_jukebox_track_play(None, sequence=True)
@@ -623,22 +665,28 @@ class CommandLayerMixin:
 				if dialog is None:
 					return
 				books = dialog._merged_library_books()
-				new = self._cl_target(dialog._getem_current_book_index(books), delta, len(books))
+				new = self._cl_target(dialog._getem_current_book_index(books), delta, len(books), number)
 				if new is not None:
 					dialog._getem_library_ctrl.SetSelection(new)
 					dialog._on_getem_library_selected(None)
 					dialog._play_getem_book(books[new])
 			else:
 				stations = self._stations
-				new = self._cl_target(self._current_index, delta, len(stations))
+				new = self._cl_target(self._current_index, delta, len(stations), number)
 				if new is not None:
 					self._on_station_selected(stations[new], stations, new, announce=True)
 		except Exception:
-			log.error("freeAudio: command layer 10-item jump failed", exc_info=True)
+			log.error("freeAudio: command layer item move failed", exc_info=True)
 
 	@staticmethod
-	def _cl_target(current, delta, count):
-		"""Index to jump to (clamped), or None after announcing why not."""
+	def _cl_target(current, delta, count, number=None):
+		"""Index to move to (clamped), or None after announcing why not."""
+		if number is not None:
+			if 1 <= number <= count:
+				return number - 1
+			# Translators: Spoken when an item number typed in the command layer is not in the list; %d is the number.
+			ui.message(_("No item %d") % number)
+			return None
 		if count <= 0:
 			# Translators: Spoken when the command layer's 10-item jump has no list to move in.
 			ui.message(_("Nothing to jump to"))

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: freeAudio 2026.25.0\n"
 "Report-Msgid-Bugs-To: 'nvda-translations@groups.io'\n"
-"POT-Creation-Date: 2026-12-13 06:58+0300\n"
+"POT-Creation-Date: 2026-12-13 09:05+0300\n"
 "PO-Revision-Date: 2026-10-16 18:37+0300\n"
 "Last-Translator: Ângelo Abrantes <ampa4374@gmail.com>\n"
 "Language-Team: Equipa Portuguesa do NVDA: Ângelo Abrantes e Rui Fontes\n"
@@ -155,7 +155,7 @@ msgstr "Selecione o dispositivo de saída principal do freeAudio"
 #: addon\globalPlugins\freeAudio\audioFxMixin.py:294
 #: addon\globalPlugins\freeAudio\audioFxMixin.py:319
 #: addon\globalPlugins\freeAudio\bookmarkMixin.py:40
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:216
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:231
 #: addon\globalPlugins\freeAudio\legacyMigration.py:185
 #: addon\globalPlugins\freeAudio\miscTogglesMixin.py:35
 #: addon\globalPlugins\freeAudio\miscTogglesMixin.py:54
@@ -820,28 +820,28 @@ msgid "Save &Excerpt Between Marked Bookmarks"
 msgstr "&Guardar excerto entre marcadores marcados"
 
 #. Translators: Name of an NVDA command; turns the freeAudio command layer on or off. In the layer, single keys such as Z, X, C, V and B control playback.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:214
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:229
 msgid "Toggle the freeAudio command layer"
 msgstr ""
 
 #. Translators: Spoken when the freeAudio command layer is turned on.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:228
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:243
 msgid "Command layer on"
 msgstr ""
 
 #. Translators: Spoken when the freeAudio command layer is turned off.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:237
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:253
 msgid "Command layer off"
 msgstr ""
 
 #. Translators: Spoken when a command layer key needs the freeAudio window's controls but they could not be prepared.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:411
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:427
 #, fuzzy
 msgid "Could not prepare the freeAudio window."
 msgstr "Não foi possível guardar a nota de voz"
 
 #. Translators: Spoken if the bundled help document can't be located on disk.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:434
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:450
 #: addon\globalPlugins\freeAudio\radioDialog.py:4329
 msgid "Help file not found."
 msgstr "Ficheiro de ajuda não encontrado."
@@ -856,7 +856,7 @@ msgstr "Ficheiro de ajuda não encontrado."
 #. Translators: Same "Paused" wording as elsewhere; spoken here when Space pauses playback from the audio-book library list.
 #. Translators: Same "Paused" wording as elsewhere; spoken here when Space pauses playback from the jukebox library list.
 #. Translators: Same "Paused" wording as elsewhere; spoken here when Space pauses playback from the jukebox tracks list.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:444
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:460
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:192
 #: addon\globalPlugins\freeAudio\radioDialog.py:3684
 #: addon\globalPlugins\freeAudio\radioDialog.py:4636
@@ -872,64 +872,70 @@ msgstr "Em pausa"
 #. Translators: Spoken when the command layer resumes playback.
 #. Translators: Spoken when the pause/resume command resumes playback.
 #. Translators: Spoken when F7 resumes playback from inside the dialog.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:448
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:497
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:464
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:562
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:196
 #: addon\globalPlugins\freeAudio\radioDialog.py:4641
 msgid "Playing"
 msgstr "A reproduzir"
 
 #. Translators: Spoken when the Play key of the command layer is pressed while something is already playing.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:493
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:558
 #, fuzzy
 msgid "Already playing"
 msgstr "Já está a descarregar: %s"
 
 #. Translators: Spoken when the command layer starts fading playback out before stopping.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:535
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:600
 #, fuzzy
 msgid "Fading out"
 msgstr "A carregar: %s"
 
+#. Translators: Spoken when an item number typed in the command layer is not in the list; %d is the number.
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:688
+#, python-format
+msgid "No item %d"
+msgstr ""
+
 #. Translators: Spoken when the command layer's 10-item jump has no list to move in.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:589
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:692
 msgid "Nothing to jump to"
 msgstr ""
 
 #. Translators: Spoken when the 10-item jump forward is pressed on the last item.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:597
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:700
 #, fuzzy
 msgid "Already at the last item"
 msgstr "Já está no último item"
 
 #. Translators: Spoken when the 10-item jump back is pressed on the first item.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:600
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:703
 #, fuzzy
 msgid "Already at the first item"
 msgstr "Já está no primeiro item"
 
 #. Translators: Spoken when the command layer unmutes the freeAudio output.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:618
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:721
 #, fuzzy
 msgid "Unmuted"
 msgstr "Sem título"
 
 #. Translators: Spoken when the command layer mutes the freeAudio output.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:624
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:727
 msgid "Muted"
 msgstr ""
 
 #. Translators: Spoken when the command layer turns freeAudio notifications off.
 #. Notifications are now muted — speak this final confirmation before silencing.
 #. Translators: Spoken once, right before notifications go silent, to confirm the toggle happened (further notifications are suppressed after this).
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:642
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:745
 #: addon\globalPlugins\freeAudio\miscTogglesMixin.py:44
 msgid "Notifications muted"
 msgstr "Notificações silenciadas"
 
 #. Translators: Spoken when the command layer turns freeAudio notifications on.
 #. Translators: Spoken when notifications are turned back on.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:645
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:748
 #: addon\globalPlugins\freeAudio\miscTogglesMixin.py:47
 msgid "Notifications unmuted"
 msgstr "Notificações reativadas"
