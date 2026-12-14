@@ -12,7 +12,7 @@ import uuid
 import xml.etree.ElementTree as ET
 import re
 from email.utils import parsedate_to_datetime
-from datetime import datetime
+from datetime import datetime, timezone
 
 import addonHandler
 addonHandler.initTranslation()
@@ -111,6 +111,40 @@ def download_episode_file(url, out_path):
 		except Exception:
 			pass
 		raise
+
+
+_MIN_UTC = datetime.min.replace(tzinfo=timezone.utc)
+
+
+def _episode_sort_key(episode):
+	# Sort key for newest-first ordering. Episodes without a date sort as the
+	# oldest, and every date is compared as timezone-aware UTC: mixing the
+	# timezone-aware values parsedate_to_datetime() returns with a naive
+	# datetime.min raises TypeError and would abort parsing the whole feed.
+	# Only the key is normalised - episode.published itself is left as parsed.
+	published = episode.published
+	if not published:
+		return _MIN_UTC
+	if published.tzinfo is None:
+		return published.replace(tzinfo=timezone.utc)
+	return published
+
+
+def _parse_feed_datetime(text):
+	# Atom dates are ISO 8601 (RFC 3339); some feeds use RFC 822 anyway, so
+	# fall back to the e-mail style parser. Returns None if neither fits.
+	text = (text or "").strip()
+	if not text:
+		return None
+	try:
+		iso = text[:-1] + "+00:00" if text[-1] in "Zz" else text
+		return datetime.fromisoformat(iso)
+	except (ValueError, TypeError):
+		pass
+	try:
+		return parsedate_to_datetime(text)
+	except Exception:
+		return None
 
 
 class PodcastEpisode:
@@ -507,7 +541,7 @@ class PodcastManager:
 			episode = PodcastEpisode(title, ep_url, published, duration, desc)
 			feed.episodes.append(episode)
 
-		feed.episodes.sort(key=lambda e: e.published or datetime.min, reverse=True)
+		feed.episodes.sort(key=_episode_sort_key, reverse=True)
 		# feed.episodes is newest-first after the sort above, so the oldest
 		# episode (last in the list) gets number 1, matching how podcasts
 		# are conventionally numbered.
@@ -552,12 +586,14 @@ class PodcastManager:
 			ep_url = urllib.parse.urljoin(url, ep_url)
 
 			published = None
-			pub_elem = entry.find("atom:published", namespaces=ns) or entry.find("atom:updated", namespaces=ns)
+			# Compare against None explicitly: an Element with no child
+			# elements is falsy, so "find(...) or find(...)" would discard a
+			# perfectly good <published> that only holds text.
+			pub_elem = entry.find("atom:published", namespaces=ns)
+			if pub_elem is None or not (pub_elem.text or "").strip():
+				pub_elem = entry.find("atom:updated", namespaces=ns)
 			if pub_elem is not None:
-				try:
-					published = parsedate_to_datetime(pub_elem.text)
-				except Exception:
-					pass
+				published = _parse_feed_datetime(pub_elem.text)
 
 			duration = ""
 			desc = entry.findtext("atom:summary", namespaces=ns) or ""
@@ -565,7 +601,7 @@ class PodcastManager:
 			episode = PodcastEpisode(title, ep_url, published, duration, desc)
 			feed.episodes.append(episode)
 
-		feed.episodes.sort(key=lambda e: e.published or datetime.min, reverse=True)
+		feed.episodes.sort(key=_episode_sort_key, reverse=True)
 		# feed.episodes is newest-first after the sort above, so the oldest
 		# episode (last in the list) gets number 1, matching how podcasts
 		# are conventionally numbered.

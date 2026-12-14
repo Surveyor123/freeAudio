@@ -183,9 +183,10 @@ class StationManager:
 		"""
 		if not self._sync_lock.acquire(blocking=False):
 			log.info("freeAudio: catalog sync already in progress, skipping")
-			return
+			return "busy"
 		try:
 			all_stations = []
+			partial = False
 			offset = 0
 			for _page in range(CACHE_MAX_PAGES):
 				params = (
@@ -197,7 +198,8 @@ class StationManager:
 				except RadioBrowserError as exc:
 					log.warning("freeAudio: catalog sync failed at offset %d: %s", offset, exc)
 					if not all_stations:
-						return  # first page failed — keep the existing cache untouched
+						return "failed"  # first page failed — keep the existing cache untouched
+					partial = True
 					break  # a partial refresh is still better than nothing
 				if not page:
 					break
@@ -207,7 +209,7 @@ class StationManager:
 				offset += CACHE_PAGE_SIZE
 
 			if not all_stations:
-				return
+				return "failed"
 
 			try:
 				self._write_cache_file(all_stations)
@@ -217,6 +219,7 @@ class StationManager:
 			# Already sorted by votes desc (the API query requested that order).
 			self._catalog = all_stations
 			log.info("freeAudio: catalog sync complete — %d stations cached", len(all_stations))
+			return "partial" if partial else "ok"
 		finally:
 			self._sync_lock.release()
 
@@ -229,15 +232,19 @@ class StationManager:
 		"""Kick off an immediate background catalog re-sync (e.g. from a
 		user-triggered 'refresh now' button). Callers should check
 		is_syncing() first to avoid stacking requests. *on_done*, if given,
-		is called with no arguments on this background thread once the
+		is called with one argument ("ok", "partial", "failed" or "busy" - the outcome of the sync) on this background thread once the
 		attempt finishes — callers driving a GUI should marshal it back to
 		the main thread themselves (e.g. wx.CallAfter)."""
 		import threading as _t
 
 		def _run():
-			self._sync_catalog()
+			try:
+				result = self._sync_catalog()
+			except Exception:
+				log.error("freeAudio: catalog refresh failed unexpectedly", exc_info=True)
+				result = "failed"
 			if on_done:
-				on_done()
+				on_done(result)
 
 		_t.Thread(target=_run, daemon=True).start()
 

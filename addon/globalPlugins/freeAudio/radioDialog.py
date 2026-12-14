@@ -2582,19 +2582,36 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 		# Translators: Status-line text (shorter than the spoken announcement above) shown while the manual refresh is running.
 		self._status.SetLabel(_("Refreshing station list..."))
 
-		def _done():
-			wx.CallAfter(self._on_catalog_refreshed)
+		def _done(result="ok"):
+			wx.CallAfter(self._on_catalog_refreshed, result)
 
 		self._manager.refresh_catalog_async(on_done=_done)
 
-	def _on_catalog_refreshed(self):
+	def _on_catalog_refreshed(self, result="ok"):
 		if not self:
 			return
 		self._refresh_catalog_btn.Enable()
-		# Translators: Spoken when a manual catalog refresh finishes successfully.
-		ui.message(_("Station list updated"))
-		# Translators: Status-line text shown after a manual catalog refresh finishes.
-		self._status.SetLabel(_("Station list updated."))
+		if result == "failed":
+			# The previous list (if any) is untouched, so there is nothing to re-run.
+			# Translators: Spoken when a manual catalog refresh could not download the station list.
+			ui.message(_("Could not update the station list. Please check your internet connection."))
+			# Translators: Status-line text shown after a manual catalog refresh failed.
+			self._status.SetLabel(_("Station list update failed."))
+			return
+		if result == "busy":
+			# Translators: Spoken if the Update Station List button/command is used while a refresh is already running.
+			ui.message(_("Station list refresh already in progress"))
+			return
+		if result == "partial":
+			# Translators: Spoken when a manual catalog refresh only managed to download part of the station list.
+			ui.message(_("Station list partially updated"))
+			# Translators: Status-line text shown after a manual catalog refresh only downloaded part of the station list.
+			self._status.SetLabel(_("Station list partially updated."))
+		else:
+			# Translators: Spoken when a manual catalog refresh finishes successfully.
+			ui.message(_("Station list updated"))
+			# Translators: Status-line text shown after a manual catalog refresh finishes.
+			self._status.SetLabel(_("Station list updated."))
 		# Re-run whatever is currently shown so results reflect the new list.
 		query = self._search.GetValue().strip()
 		if query:
@@ -2876,16 +2893,24 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 			self._search_debounce_timer = None
 			if not self or fetch_id != self._search_fetch_id:
 				return
+			failure_text = None
 			try:
 				stations, total_found = self._manager.search_stations(query, limit=user_limit, countrycode=selected_country)
 			except Exception:
 				stations, total_found = [], 0
+				# Without this the user would hear "no stations found" for what
+				# was really a network/API failure (only reachable while the
+				# local catalog is still empty). Only used when nothing else
+				# matches - see the status_override handling in _apply_filters().
+				# Names the source on purpose: TuneIn/iHeartRadio results may still arrive afterwards.
+				# Translators: Spoken and shown when the Radio Browser server could not be reached for a station search, as opposed to finding no matches.
+				failure_text = _("Could not reach the Radio Browser server.")
 			if not self or fetch_id != self._search_fetch_id:
 				return
 			
 			# Status override parameter is passed as None so _apply_filters 
 			# can use its own consistent "limit reached" message logic.
-			wx.CallAfter(self._on_search_results, stations, None, fetch_id, total_found)
+			wx.CallAfter(self._on_search_results, stations, failure_text, fetch_id, total_found)
 
 			# TuneIn and iHeartRadio are fetched on their own background
 			# thread EACH (not one combined call) so that a slow or

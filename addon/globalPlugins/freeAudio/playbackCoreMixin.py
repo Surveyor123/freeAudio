@@ -18,6 +18,7 @@ import locale
 import logging
 import os
 import threading
+import time
 
 import config
 import gui
@@ -246,12 +247,13 @@ class PlaybackCoreMixin:
 				result = dlg.ShowModal()
 				dlg.Destroy()
 				if result == wx.ID_YES:
+					cancelled = self._cancel_pending_play()
 					self._pending_station = None
 					self._play_token += 1
 					if self._recorder.is_recording():
 						self._recorder.stop(self._player)
 					self._recorder.stop_active_scheduled()
-					if self._player.has_media():
+					if self._player.has_media() or cancelled == "started":
 						self._player.stop(save_buffer=True)
 					self._stations      = []
 					self._current_index = -1
@@ -262,8 +264,18 @@ class PlaybackCoreMixin:
 			return
 
 		if not self._player.has_media():
+			# Nothing playing yet, but a play request may still be waiting on
+			# its connectivity check - stopping must cancel that too.
+			cancelled = self._cancel_pending_play()
+			if cancelled:
+				if cancelled == "started":
+					self._player.stop(save_buffer=True)
+				# Translators: Spoken when the stop command cancels a station that was still starting.
+				_notify(_("freeAudio stopped"))
+				return
 			gesture.send()
 			return
+		self._cancel_pending_internet_check()
 		self._pending_station = None
 		self._play_token += 1
 		self._player.stop(save_buffer=True)
@@ -1200,7 +1212,78 @@ class PlaybackCoreMixin:
 
 		self._play_station(station)
 
-	def _play_station(self, station, announce=True):
+	# How long a successful connectivity check is trusted, so quickly
+	# stepping through stations doesn't re-probe the network every time.
+	_INTERNET_OK_TTL = 10.0
+
+	def _internet_recently_ok(self):
+		ok_at = getattr(self, "_internet_ok_at", None)
+		return ok_at is not None and (time.monotonic() - ok_at) < self._INTERNET_OK_TTL
+
+	def _cancel_pending_internet_check(self):
+		# Called by the stop commands: drops a play request that is still
+		# waiting on its connectivity check so it can't start afterwards.
+		# Returns True if there was one.
+		seq = getattr(self, "_internet_check_seq", 0)
+		pending_seq = getattr(self, "_internet_check_pending_seq", None)
+		self._internet_check_seq = seq + 1
+		self._internet_check_pending_seq = None
+		return pending_seq is not None and pending_seq == seq
+
+	def _cancel_pending_play(self):
+		# Used by every stop path. Cancels a play request that has not reached
+		# the player yet, in either of its two waiting stages: still waiting
+		# on the connectivity check, or already claimed by _play_station() but
+		# not yet started by its worker thread (has_media() is still False
+		# then, so stop must not rely on it).
+		# Returns None if nothing was pending, "check" if it was still waiting
+		# on the connectivity check, or "started" if the worker thread had it.
+		# In the "started" case the caller must also call self._player.stop():
+		# the worker may have committed to RadioPlayer.play() just before the
+		# token was invalidated, and stop() (same lock as play()) then undoes it.
+		had_check = self._cancel_pending_internet_check()
+		had_start = getattr(self, "_pending_station", None) is not None
+		if had_start:
+			self._pending_station = None
+			self._play_token += 1  # the worker thread sees a stale token and bails out
+			return "started"
+		return "check" if had_check else None
+
+	def _check_internet_then_play(self, station, announce):
+		# _check_internet() can block for several seconds when there is no
+		# connection, so it runs on a worker thread rather than on NVDA's
+		# main thread. Nothing about the play request (token, pending station,
+		# saved "last station") is touched until the check has passed, so a
+		# failed check still leaves everything exactly as it was.
+		seq = self._internet_check_seq
+		play_token = self._play_token
+		self._internet_check_pending_seq = seq
+
+		def _probe():
+			try:
+				ok = bool(self._check_internet())
+			except Exception:
+				log.debug("freeAudio: internet check raised", exc_info=True)
+				ok = True  # don't block playback on a broken check
+			wx.CallAfter(self._on_internet_checked, ok, seq, play_token, station, announce)
+
+		threading.Thread(target=_probe, daemon=True, name="freeAudio-internet-check").start()
+
+	def _on_internet_checked(self, ok, seq, play_token, station, announce):
+		if ok:
+			self._internet_ok_at = time.monotonic()
+		# A newer play request, or a stop, arrived while checking: this one
+		# is obsolete, so neither start it nor announce its failure.
+		if seq != getattr(self, "_internet_check_seq", 0) or play_token != self._play_token:
+			return
+		self._internet_check_pending_seq = None
+		if not ok:
+			# Translators: Spoken when trying to play a station but the internet-connectivity pre-check fails.
+			ui.message(_("No internet connection. Please check your connection and try again."))
+			return
+		self._play_station(station, announce, _internet_checked=True)
+
+	def _play_station(self, station, announce=True, _internet_checked=False):
 		# Translators: Fallback station name used in log/error contexts if the station dict has no name field.
 		name         = station.get("name", _("Unknown station")).strip()
 		url_resolved = station.get("url_resolved", "")
@@ -1217,10 +1300,18 @@ class PlaybackCoreMixin:
 		# jukebox.JukeboxTrack.to_dict()) and never touch the network
 		# regardless of whether one's available. Also skipped if the user
 		# has disabled this check in settings.
-		if station.get("media_kind") != "jukebox" and not config.conf["freeAudio"].get("disable_internet_check", False):
-			if not self._check_internet():
-				# Translators: Spoken when trying to play a station but the internet-connectivity pre-check fails.
-				ui.message(_("No internet connection. Please check your connection and try again."))
+		# The check itself runs off the main thread (see
+		# _check_internet_then_play()); once it passes, this method is entered
+		# again with _internet_checked=True and carries on from here.
+		if not _internet_checked:
+			# Any check still in flight for an earlier request is now obsolete.
+			self._internet_check_seq = getattr(self, "_internet_check_seq", 0) + 1
+			if (
+				station.get("media_kind") != "jukebox"
+				and not config.conf["freeAudio"].get("disable_internet_check", False)
+				and not self._internet_recently_ok()
+			):
+				self._check_internet_then_play(station, announce)
 				return
 
 		# Claim this play synchronously (we're on the caller's thread): later
@@ -1391,7 +1482,11 @@ class PlaybackCoreMixin:
 			# here rather than bounced back to the thread we just moved off of.
 			if token != self._play_token:
 				return
-			self._start_playing(url, name, url_resolved, station)
+			# The last token check above can go stale before RadioPlayer.play()
+			# takes its lock (a stop may land in between), so the player
+			# re-checks it under that lock.
+			self._start_playing(url, name, url_resolved, station,
+				should_start=lambda: token == self._play_token)
 			if token == self._play_token:
 				# The player now knows this station; stop overriding it.
 				self._pending_station = None
@@ -1450,9 +1545,10 @@ class PlaybackCoreMixin:
 		else:
 			_notify(self._format_transpose(value))
 
-	def _start_playing(self, url, name, url_resolved="", station=None):
+	def _start_playing(self, url, name, url_resolved="", station=None, should_start=None):
 		try:
-			self._player.play(url, name, url_resolved=url_resolved, station=station or {})
+			self._player.play(url, name, url_resolved=url_resolved, station=station or {},
+				should_start=should_start)
 		except Exception as e:
 			# Only caller now is _play_station()'s _apply_profile_and_play()
 			# background thread (see its comment on why it calls this

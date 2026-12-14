@@ -679,10 +679,11 @@ class TrackInfoMixin:
 				result = dlg.ShowModal()
 				dlg.Destroy()
 				if result == wx.ID_YES:
+					cancelled = self._cancel_pending_play()
 					if self._recorder.is_recording():
 						self._recorder.stop(self._player)
 					self._recorder.stop_active_scheduled()
-					if self._player.has_media():
+					if self._player.has_media() or cancelled == "started":
 						self._player.stop()
 					self._stations      = []
 					self._current_index = -1
@@ -693,10 +694,19 @@ class TrackInfoMixin:
 			return
 
 		if not self._player.has_media():
+			# A play request may still be waiting on its connectivity check.
+			cancelled = self._cancel_pending_play()
+			if cancelled:
+				if cancelled == "started":
+					self._player.stop()
+				# Translators: Spoken by F8 (stop) when it cancels a station that was still starting.
+				_notify(_("freeAudio stopped"))
+				return
 			# Translators: Same "not active" message as elsewhere, spoken here when F8 (stop) is pressed with nothing playing and no recordings active.
 			ui.message(_("freeAudio is not active"))
 			return
 
+		self._cancel_pending_play()
 		self._player.stop()
 		self._stations      = []
 		self._current_index = -1

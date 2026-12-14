@@ -1718,8 +1718,21 @@ class RadioPlayer(BookmarkPlayerMixin):
 				except Exception:
 					return
 
-	def play(self, url, name="", url_resolved=None, station=None):
+	def play(self, url, name="", url_resolved=None, station=None, should_start=None):
+		# *should_start*, if given, is called once _play_lock is held and
+		# before anything is touched; a falsy result abandons this play
+		# request. It lets the caller cancel a request that was superseded or
+		# stopped after it last checked but before it got here - stop() takes
+		# the same lock, so a stop either lands first (the caller's cancel
+		# token is already invalidated and is seen here) or waits for this
+		# call to finish and then stops what it started.
 		with self._play_lock:
+			if should_start is not None:
+				try:
+					if not should_start():
+						return
+				except Exception:
+					pass
 			# Save the resume position of whatever podcast is currently
 			# playing before we switch away from it - _current_station is
 			# about to be overwritten below.
