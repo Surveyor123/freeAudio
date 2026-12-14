@@ -3060,6 +3060,11 @@ class BassHost:
 	# (3s) - see _monitor_loop()'s "near_end" comment for why a smaller
 	# value can't guarantee catching the switch-over in time.
 	_NEAR_END_WINDOW_SECONDS = 4.0
+	# Some remote file relays can leave BASS reporting PLAYING even after the
+	# playback cursor has reached the reported file length. Require two fast
+	# end-position samples before reporting EOF, to let the final device buffer
+	# drain and avoid treating a single transient position read as completion.
+	_END_POSITION_HITS = 2
 
 	def _restart_meta_thread(self):
 		self._stop_meta_thread()
@@ -3079,7 +3084,7 @@ class BassHost:
 	def _monitor_loop(self):
 		"""ICY metadata polling + stall/stop/buffer-drain detection.
 
-		Three failure modes are detected:
+		Four failure modes are detected:
 		  1. BASS_ACTIVE_STALLED / STOPPED  — classic network dropout
 		  2. Buffer drain while PLAYING	 — AAC+ SBR decoder drift;
 			 BASS reports PLAYING but internal decode buffer empties silently.
@@ -3092,15 +3097,20 @@ class BassHost:
 			 keeps changing but there's no sound" on icecast.walmradio.com.
 			 Detected via BASS_ChannelGetPosition(BASS_POS_BYTE) not moving
 			 across consecutive polls.
-		Either condition increments its own counter; after _STALL_THRESHOLD
-		consecutive hits a stall event is sent to the parent process - except
-		a STOPPED state on local/seekable media, which only needs
-		_STOPPED_THRESHOLD_SEEKABLE (1) hit; see that constant's docstring.
+		  4. Seekable end position — if BASS stays PLAYING at the reported file
+			 length, treat two consecutive fast end-position polls as EOF. This
+			 covers relayed files where the usual STOPPED/buffer-drain signals
+			 never arrive.
+		Buffer-drain, position-stuck and STALLED checks require
+		_STALL_THRESHOLD consecutive hits. A STOPPED state on local/seekable
+		media needs only _STOPPED_THRESHOLD_SEEKABLE (1) hit; the end-position
+		check uses _END_POSITION_HITS. See those constants' docstrings.
 		"""
 		last_title	  = ""
 		stall_count	 = 0
 		buf_empty_count = 0
 		pos_stuck_count = 0
+		end_position_count = 0
 		last_pos		= None
 		_BUF_EMPTY_THRESHOLD = 2   # consecutive near-empty reads before stall
 		# Snapshotted once per thread rather than re-read from self._seekable
@@ -3154,6 +3164,7 @@ class BassHost:
 					stall_count	 = 0
 					buf_empty_count = 0
 					pos_stuck_count = 0
+					end_position_count = 0
 					last_pos		= None
 					near_end		= False
 					continue
@@ -3190,6 +3201,8 @@ class BassHost:
 					if stall_count >= effective_threshold:
 						if not self._meta_stop.is_set():
 							_event(type="stall", state=state)
+							if seekable:
+								return
 						stall_count = 0
 
 				elif state == _BASS_ACTIVE_PLAYING:
@@ -3207,6 +3220,8 @@ class BassHost:
 							if buf_empty_count >= _BUF_EMPTY_THRESHOLD:
 								if not self._meta_stop.is_set():
 									_event(type="stall", state=state)
+									if seekable:
+										return
 								buf_empty_count = 0
 						else:
 							buf_empty_count = 0
@@ -3227,6 +3242,8 @@ class BassHost:
 								if pos_stuck_count >= self._STALL_THRESHOLD:
 									if not self._meta_stop.is_set():
 										_event(type="stall", state=state)
+										if seekable:
+											return
 									pos_stuck_count = 0
 							else:
 								pos_stuck_count = 0
@@ -3234,7 +3251,7 @@ class BassHost:
 					except Exception:
 						pos_stuck_count = 0
 
-					# 5. Near-end detection — seekable media only. Reads how
+					# 5. Near-end / EOF detection — seekable media only. Reads how
 					# close the cursor is to the file's own length (BASS
 					# already knows this exactly for a local file, unlike a
 					# live stream) so the *next* iteration's wait_steps
@@ -3254,7 +3271,21 @@ class BassHost:
 							if length_bytes and length_bytes > 0:
 								pos_secs	= dll.BASS_ChannelBytes2Seconds(h, pos)
 								length_secs = dll.BASS_ChannelBytes2Seconds(h, length_bytes)
-								near_end = (length_secs - pos_secs) <= self._NEAR_END_WINDOW_SECONDS
+								if length_secs > 0:
+									remaining_secs = length_secs - pos_secs
+									near_end = remaining_secs <= self._NEAR_END_WINDOW_SECONDS
+									if remaining_secs <= 0:
+										end_position_count += 1
+										if end_position_count >= self._END_POSITION_HITS:
+											if not self._meta_stop.is_set():
+												_event(type="stall", state=state)
+											return
+									else:
+										end_position_count = 0
+								else:
+									end_position_count = 0
+							else:
+								end_position_count = 0
 						except Exception:
 							pass
 				# PAUSED: leave counters unchanged
