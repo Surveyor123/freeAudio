@@ -132,8 +132,8 @@ The layer has no default key combination. Assign one to **Toggle the freeAudio c
 
 - **The layer stays on** while you use playback commands such as `Z`, `X`, `C`, `V`, the arrow keys or the volume keys, so you can press them as often as you like.
 - **The layer turns itself off** when a command opens a new window, picker or folder, so the new window gets the keyboard normally. These are `R`, `F`, `L`, `O`, `U`, `W`, `G`, `F1`, `F9`, `F11`, `Ctrl+P`, `Ctrl+M` and `Shift+M`. `Esc` turns it off too.
-- **A key the layer does not use** is swallowed with a short low beep, so a stray keystroke cannot type into the program you are working in.
-- **Some key combinations always pass through untouched:** modifier keys on their own, anything with the NVDA key, and any unused combination that includes `Alt` or `Windows` (for example `Alt+Tab` and `Win+D`). The regular `Ctrl+Win` shortcuts keep working inside the layer too.
+- **Any key the layer does not use** turns the layer off and then does what it normally does: a letter types, `Alt+Tab` switches windows, an NVDA command runs, and so on. The layer never swallows a key.
+- **Two things leave the layer on:** modifier keys pressed on their own (so `Shift+V` and similar combinations work), and the system volume and media keys (volume up, volume down, mute, play/pause, stop, next and previous), which work as usual.
 - **The key you assigned to the layer** always works, even if it is a plain key, so you can use it to turn the layer off.
 - While NVDA's Input Help is on, the layer is bypassed so you can explore keys normally.
 - The `Numpad` keys need NumLock to be on.
@@ -151,6 +151,7 @@ The layer has no default key combination. Assign one to **Toggle the freeAudio c
 | `Numpad1` / `Numpad3` | Jump 10 items back / forward, within the list that is playing: stations, podcast episodes, audio books or jukebox tracks. The jump stops at the first or last item and says so. |
 | `←` / `→` | Seek back / forward (same as `Ctrl+Win+J` / `Ctrl+Win+K`) |
 | `Alt+←` / `Alt+→` | Fine seek, 1 second |
+| `Ctrl+←` / `Ctrl+→` | Previous / next item (same as `F3` / `F4`) |
 | `Shift+←` / `Shift+→` | Transpose down / up (same as `Shift+Win+J` / `K`) |
 | `Page Up` / `Page Down` | Playback speed up / down (same as `Ctrl+Win+Shift+K` / `J`) |
 | `↑` / `↓` | Volume up / down |

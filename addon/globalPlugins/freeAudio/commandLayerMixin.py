@@ -15,11 +15,12 @@ something goes wrong - leaving the layer is just flipping a flag.
 * Bound keys run their command. Most keep the layer open (Z, X, C, V...).
 * Commands that open a new window (dialog, folder, picker) close the layer
   first, so the new window receives keystrokes normally. Esc also closes it.
-* Modifier-only key presses, NVDA key combos and any unbound combo that
-  contains Alt or Windows pass straight through. That keeps NVDA itself,
-  Alt+Tab, Win+D and the regular Ctrl+Windows+<key> commands usable.
-* Any other unbound key is swallowed with a short low beep, so a stray
-  keystroke can't type into whatever application has focus.
+* Modifier-only key presses and the system volume and media keys (volume
+  up/down, mute, play/pause, stop, next, previous) pass straight through
+  and leave the layer open.
+* Every other key closes the layer and then does its normal job, as if
+  the layer had never been on (a letter types, Alt+Tab switches, an
+  NVDA command runs).
 * While NVDA's input help is on, the layer is bypassed so keys can be
   explored normally.
 
@@ -136,6 +137,8 @@ def _build_commands():
 		("kb:rightArrow", "script_timeshiftForward", False),
 		("kb:alt+leftArrow", "script_timeshiftRewindFine", False),
 		("kb:alt+rightArrow", "script_timeshiftForwardFine", False),
+		("kb:control+leftArrow", "script_navPrevItem", False),
+		("kb:control+rightArrow", "script_navNextItem", False),
 		("kb:shift+leftArrow", "script_transposeDown", False),
 		("kb:shift+rightArrow", "script_transposeUp", False),
 		("kb:pageUp", "script_playbackRateUp", False),
@@ -187,12 +190,10 @@ def _command_table():
 	return _table_cache
 
 
-# Modifiers that make an *unbound* combination pass through untouched.
-_PASSTHROUGH_MODIFIERS = frozenset((
-	"alt", "leftalt", "rightalt",
-	"windows", "leftwindows", "rightwindows",
-	"nvda",
-))
+# Windows virtual-key codes of the system volume and media keys: mute, volume
+# down, volume up, next track, previous track, stop, play/pause. They pass
+# through to the system and keep the layer open.
+_SYSTEM_MEDIA_VKS = frozenset(range(0xAD, 0xB4))
 
 # How long after a double-press key the layer stays closed but still treats
 # further presses of that same key as part of the multi-press (triple etc.).
@@ -257,7 +258,7 @@ class CommandLayerMixin:
 		self._cl_exit(announce=True)
 
 	def _cl_unbound(self, gesture=None):
-		"""Swallow a key the layer doesn't use."""
+		"""Swallow the key of a layer command that is not available."""
 		tones.beep(150, 50)
 
 	# ------------------------------------------------------------------
@@ -282,6 +283,9 @@ class CommandLayerMixin:
 		if base is not None and getattr(base, "__name__", "") == "script_commandLayer":
 			return base
 
+		if getattr(gesture, "vkCode", None) in _SYSTEM_MEDIA_VKS:
+			return base
+
 		try:
 			identifiers = gesture.normalizedIdentifiers
 		except Exception:
@@ -293,9 +297,9 @@ class CommandLayerMixin:
 				self._cl_pending_ident = identifier
 				return self._cl_make_script(*entry)
 
-		if self._cl_is_passthrough(identifiers):
-			return base
-		return self._cl_unbound
+		# Any other key closes the layer, then does what it normally does.
+		self._cl_exit()
+		return base
 
 	def _cl_tail_script(self, gesture):
 		"""Keep a double-press key's multi-press going after the layer closed.
@@ -319,16 +323,6 @@ class CommandLayerMixin:
 			return None
 		self._cl_pending_ident = ident
 		return self._cl_make_script(*entry)
-
-	@staticmethod
-	def _cl_is_passthrough(identifiers):
-		for identifier in identifiers:
-			if not identifier.startswith("kb:"):
-				continue
-			parts = identifier[3:].split("+")
-			if _PASSTHROUGH_MODIFIERS.intersection(p.lower() for p in parts[:-1]):
-				return True
-		return False
 
 	def _cl_make_script(self, handler, closes_layer):
 		name, _sep, arg = handler.partition(":")
