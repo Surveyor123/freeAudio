@@ -5,8 +5,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: freeAudio 2026.25.0\n"
 "Report-Msgid-Bugs-To: 'nvda-translations@groups.io'\n"
-"POT-Creation-Date: 2026-12-14 12:49+0300\n"
-"PO-Revision-Date: 2026-12-14 12:52+0300\n"
+"POT-Creation-Date: 2026-12-15 06:53+0300\n"
+"PO-Revision-Date: 2026-12-15 06:54+0300\n"
 "Last-Translator: \n"
 "Language-Team: tr\n"
 "Language: tr\n"
@@ -152,7 +152,7 @@ msgstr "Ana freeAudio çıkış cihazını seçin"
 #: addon\globalPlugins\freeAudio\audioFxMixin.py:294
 #: addon\globalPlugins\freeAudio\audioFxMixin.py:319
 #: addon\globalPlugins\freeAudio\bookmarkMixin.py:40
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:233
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:254
 #: addon\globalPlugins\freeAudio\legacyMigration.py:185
 #: addon\globalPlugins\freeAudio\miscTogglesMixin.py:35
 #: addon\globalPlugins\freeAudio\miscTogglesMixin.py:54
@@ -807,27 +807,27 @@ msgid "Save &Excerpt Between Marked Bookmarks"
 msgstr "İşaretl&i Yer İmleri Arasını sesli Alıntı Olarak  Kaydet"
 
 #. Translators: Name of an NVDA command; turns the freeAudio command layer on or off. In the layer, single keys such as Z, X, C, V and B control playback.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:231
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:252
 msgid "Toggle the freeAudio command layer"
 msgstr "FreeAudio komut katmanını aç/kapa"
 
 #. Translators: Spoken when the freeAudio command layer is turned on.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:245
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:266
 msgid "Command layer on"
 msgstr "FreeAudio komut katmanı"
 
 #. Translators: Spoken when the freeAudio command layer is turned off.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:255
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:277
 msgid "Command layer off"
 msgstr "Komut katmanı kapandı"
 
 #. Translators: Spoken when a command layer key needs the freeAudio window's controls but they could not be prepared.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:422
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:444
 msgid "Could not prepare the freeAudio window."
 msgstr "FreeAudio penceresi hazırlanamadı."
 
 #. Translators: Spoken if the bundled help document can't be located on disk.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:445
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:467
 #: addon\globalPlugins\freeAudio\radioDialog.py:4354
 msgid "Help file not found."
 msgstr "Yardım dosyası bulunamadı."
@@ -842,7 +842,7 @@ msgstr "Yardım dosyası bulunamadı."
 #. Translators: Same "Paused" wording as elsewhere; spoken here when Space pauses playback from the audio-book library list.
 #. Translators: Same "Paused" wording as elsewhere; spoken here when Space pauses playback from the jukebox library list.
 #. Translators: Same "Paused" wording as elsewhere; spoken here when Space pauses playback from the jukebox tracks list.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:455
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:477
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:193
 #: addon\globalPlugins\freeAudio\radioDialog.py:3709
 #: addon\globalPlugins\freeAudio\radioDialog.py:4661
@@ -858,71 +858,156 @@ msgstr "Duraklatıldı"
 #. Translators: Spoken when the command layer resumes playback.
 #. Translators: Spoken when the pause/resume command resumes playback.
 #. Translators: Spoken when F7 resumes playback from inside the dialog.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:459
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:557
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:481
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:579
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:197
 #: addon\globalPlugins\freeAudio\radioDialog.py:4666
 msgid "Playing"
 msgstr "Çalıyor"
 
 #. Translators: Spoken when the Play key of the command layer is pressed while something is already playing.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:553
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:575
 msgid "Already playing"
 msgstr "Zaten çalınıyor"
 
 #. Translators: Spoken when the command layer starts fading playback out before stopping.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:595
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:617
 msgid "Fading out"
 msgstr "Durduruluyor"
 
+#. These reuse the Station Browser's tab labels, so they are
+#. already translated.
+#. Translators: Tab label for the main catalog browser (all stations from Radio Browser/TuneIn/iHeart, searchable).
+#. Tab labels no longer carry letter accelerators; numeric shortcuts
+#. Alt+1.. are handled in _on_char_hook via an accelerator table,
+#. positional over however many tabs actually exist - see
+#. _tab_order there.
+#. Translators: Tab label for the main catalog browser (all stations from Radio Browser/TuneIn/iHeart, searchable).
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:707
+#: addon\globalPlugins\freeAudio\radioDialog.py:803
+msgid "All Stations"
+msgstr "Tüm İstasyonlar"
+
+#. Translators: Tab label for the user's saved favourite stations.
+#. Translators: Accessible name for the favourites list.
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:708
+#: addon\globalPlugins\freeAudio\radioDialog.py:805
+#: addon\globalPlugins\freeAudio\radioDialog.py:1250
+msgid "Favourites"
+msgstr "Favoriler"
+
+#. Translators: Tab label for podcast subscriptions and episodes.
+#. Translators: Names in the modules checklist below (which optional tabs are shown in the station browser dialog).
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:709
+#: addon\globalPlugins\freeAudio\radioDialog.py:819
+#: addon\globalPlugins\freeAudio\settingsPanel.py:491
+msgid "Podcasts"
+msgstr "Podcast'ler"
+
+#. Translators: Tab label for the audio-book library (GETEM/LibriVox/Project Gutenberg).
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:710
+#: addon\globalPlugins\freeAudio\radioDialog.py:823
+#: addon\globalPlugins\freeAudio\settingsPanel.py:491
+msgid "Audio Books"
+msgstr "Sesli Kitaplar"
+
+#. Translators: Tab label for the local jukebox (user-added audio files/folders).
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:711
+#: addon\globalPlugins\freeAudio\radioDialog.py:827
+#: addon\globalPlugins\freeAudio\settingsPanel.py:491
+msgid "Jukebox"
+msgstr "Müzik Kutusu"
+
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:792
+#, python-format
+msgid "%(name)s, %(count)d item"
+msgid_plural "%(name)s, %(count)d items"
+msgstr[0] "%(name)s, %(count)d öğe"
+msgstr[1] "%(name)s, %(count)d öğe"
+
+#. Translators: Spoken when Home / End switches to a kind of item whose list is empty.
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:843
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:861
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:871
+msgid "Nothing to play in this list"
+msgstr "Bu listede oynatılabilir ses yok"
+
+#. Translators: Spoken when trying to play a podcast, jukebox or library entry that has nothing playable.
+#. Translators: Spoken when trying to play a jukebox library entry that has no usable audio files.
+#. Translators: Spoken when a jukebox entry's Input Gestures shortcut is triggered but the entry has no usable audio files.
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:881
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:996
+#: addon\globalPlugins\freeAudio\radioDialog.py:3876
+#: addon\globalPlugins\freeAudio\radioDialog.py:9801
+#: addon\globalPlugins\freeAudio\__init__.py:906
+msgid "No playable audio in this item."
+msgstr "Bu öğede oynatılabilir ses bulunmuyor."
+
+#. Translators: Spoken when the command layer's 10-item jump has no list to move in.
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:919
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1057
+msgid "Nothing to jump to"
+msgstr "Atlanacak öğe yok"
+
 #. Translators: Spoken when a typed episode number does not exist in the playing podcast; %d is the number.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:691
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:957
 #, python-format
 msgid "No episode %d"
 msgstr "%d nolu bölüm yok"
 
+#. Translators: Spoken when refreshing a single feed; %s is the feed title.
+#. Translators: Spoken when manually refreshing a single feed (as opposed to all feeds); %s is the feed title.
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:980
+#: addon\globalPlugins\freeAudio\radioDialog.py:7003
+#, python-format
+msgid "Refreshing feed: %s"
+msgstr "Akış yenileniyor: %s"
+
+#. Translators: Spoken when refreshing a podcast feed fails; %s is the underlying error.
+#. Translators: Spoken when manually refreshing a podcast feed fails; %s is the underlying error.
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:992
+#: addon\globalPlugins\freeAudio\radioDialog.py:7014
+#, python-format
+msgid "Refresh failed: %s"
+msgstr "Yenileme başarısız: %s"
+
 #. Translators: Spoken when an item number typed in the command layer is not in the list; %d is the number.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:750
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1053
 #, python-format
 msgid "No item %d"
 msgstr "%d öğesi yok"
 
-#. Translators: Spoken when the command layer's 10-item jump has no list to move in.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:754
-msgid "Nothing to jump to"
-msgstr "Atlanacak öğe yok"
-
 #. Translators: Spoken when the 10-item jump forward is pressed on the last item.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:762
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1065
 msgid "Already at the last item"
 msgstr "Zaten son öğede"
 
 #. Translators: Spoken when the 10-item jump back is pressed on the first item.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:765
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1068
 msgid "Already at the first item"
 msgstr "Zaten ilk öğede"
 
 #. Translators: Spoken when the command layer unmutes the freeAudio output.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:783
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1086
 msgid "Unmuted"
 msgstr "Ses açık"
 
 #. Translators: Spoken when the command layer mutes the freeAudio output.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:789
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1092
 msgid "Muted"
 msgstr "Sessiz"
 
 #. Translators: Spoken when the command layer turns freeAudio notifications off.
 #. Notifications are now muted — speak this final confirmation before silencing.
 #. Translators: Spoken once, right before notifications go silent, to confirm the toggle happened (further notifications are suppressed after this).
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:807
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1110
 #: addon\globalPlugins\freeAudio\miscTogglesMixin.py:44
 msgid "Notifications muted"
 msgstr "Bildirimler sessiz"
 
 #. Translators: Spoken when the command layer turns freeAudio notifications on.
 #. Translators: Spoken when notifications are turned back on.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:810
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1113
 #: addon\globalPlugins\freeAudio\miscTogglesMixin.py:47
 msgid "Notifications unmuted"
 msgstr "Bildirimlerin sesi açıldı"
@@ -2203,22 +2288,6 @@ msgstr "Yayın tarihi: %s"
 msgid "freeAudio - Station Browser"
 msgstr "freeAudio - İstasyon Tarayıcısı"
 
-#. Tab labels no longer carry letter accelerators; numeric shortcuts
-#. Alt+1.. are handled in _on_char_hook via an accelerator table,
-#. positional over however many tabs actually exist - see
-#. _tab_order there.
-#. Translators: Tab label for the main catalog browser (all stations from Radio Browser/TuneIn/iHeart, searchable).
-#: addon\globalPlugins\freeAudio\radioDialog.py:803
-msgid "All Stations"
-msgstr "Tüm İstasyonlar"
-
-#. Translators: Tab label for the user's saved favourite stations.
-#. Translators: Accessible name for the favourites list.
-#: addon\globalPlugins\freeAudio\radioDialog.py:805
-#: addon\globalPlugins\freeAudio\radioDialog.py:1250
-msgid "Favourites"
-msgstr "Favoriler"
-
 #. Translators: Tab label for scheduled recording timers.
 #: addon\globalPlugins\freeAudio\radioDialog.py:809
 msgid "Timer"
@@ -2230,25 +2299,6 @@ msgstr "Zamanlayıcı"
 #: addon\globalPlugins\freeAudio\radioDialog.py:6191
 msgid "Liked Songs"
 msgstr "Beğenilen Şarkılar"
-
-#. Translators: Tab label for podcast subscriptions and episodes.
-#. Translators: Names in the modules checklist below (which optional tabs are shown in the station browser dialog).
-#: addon\globalPlugins\freeAudio\radioDialog.py:819
-#: addon\globalPlugins\freeAudio\settingsPanel.py:491
-msgid "Podcasts"
-msgstr "Podcast'ler"
-
-#. Translators: Tab label for the audio-book library (GETEM/LibriVox/Project Gutenberg).
-#: addon\globalPlugins\freeAudio\radioDialog.py:823
-#: addon\globalPlugins\freeAudio\settingsPanel.py:491
-msgid "Audio Books"
-msgstr "Sesli Kitaplar"
-
-#. Translators: Tab label for the local jukebox (user-added audio files/folders).
-#: addon\globalPlugins\freeAudio\radioDialog.py:827
-#: addon\globalPlugins\freeAudio\settingsPanel.py:491
-msgid "Jukebox"
-msgstr "Müzik Kutusu"
 
 #. Translators: Tab label for the ten-band graphic equalizer page.
 #: addon\globalPlugins\freeAudio\radioDialog.py:832
@@ -3352,14 +3402,6 @@ msgstr "%(elapsed)s oynatıldı, %(remaining)s kaldı"
 msgid "%(elapsed)s elapsed"
 msgstr "%(elapsed)s oynatıldı"
 
-#. Translators: Spoken when trying to play a jukebox library entry that has no usable audio files.
-#. Translators: Spoken when a jukebox entry's Input Gestures shortcut is triggered but the entry has no usable audio files.
-#: addon\globalPlugins\freeAudio\radioDialog.py:3876
-#: addon\globalPlugins\freeAudio\radioDialog.py:9801
-#: addon\globalPlugins\freeAudio\__init__.py:906
-msgid "No playable audio in this item."
-msgstr "Bu öğede oynatılabilir ses bulunmuyor."
-
 #. Translators: Field-name row header in the station-details dialog's info table (see _show_station_details_for docstring); value is the station name.
 #. Translators: Same "Station" field-name row header as above, looked up here only to find that row's position when the track title arrives.
 #. Translators: Field-name row header in this dialog's station-details table; value is the station name.
@@ -4164,18 +4206,6 @@ msgstr "Henüz bölüm yok."
 #: addon\globalPlugins\freeAudio\radioDialog.py:6971
 msgid "No episodes found"
 msgstr "Bölüm bulunamadı"
-
-#. Translators: Spoken when manually refreshing a single feed (as opposed to all feeds); %s is the feed title.
-#: addon\globalPlugins\freeAudio\radioDialog.py:7003
-#, python-format
-msgid "Refreshing feed: %s"
-msgstr "Akış yenileniyor: %s"
-
-#. Translators: Spoken when manually refreshing a podcast feed fails; %s is the underlying error.
-#: addon\globalPlugins\freeAudio\radioDialog.py:7014
-#, python-format
-msgid "Refresh failed: %s"
-msgstr "Yenileme başarısız: %s"
 
 #. Translators: Spoken after successfully refreshing a feed; %s is the feed title.
 #: addon\globalPlugins\freeAudio\radioDialog.py:7017

@@ -34,6 +34,7 @@ No __init__ changes are needed: all state lives in class-level defaults.
 import functools
 import logging
 import os
+import threading
 import time
 
 import addonHandler
@@ -48,6 +49,8 @@ import wx
 from scriptHandler import script
 
 addonHandler.initTranslation()
+# Same fallback the dialog uses when ngettext was not injected.
+ngettext = globals().get("ngettext", lambda s, p, n: s if n == 1 else p)
 
 log = logging.getLogger(__name__)
 
@@ -141,6 +144,8 @@ def _build_commands():
 		("kb:control+rightArrow", "script_navNextItem", False),
 		("kb:shift+leftArrow", "script_transposeDown", False),
 		("kb:shift+rightArrow", "script_transposeUp", False),
+		("kb:s", "script_navPrevGroup", False),
+		("kb:d", "script_navNextGroup", False),
 		("kb:pageUp", "script_playbackRateUp", False),
 		("kb:pageDown", "script_playbackRateDown", False),
 		("kb:upArrow", "script_volumeUp", False),
@@ -151,15 +156,23 @@ def _build_commands():
 		("kb:n", "_cl_toggle_notifications", False),
 		("kb:l", "script_openLibrary", True),
 		("kb:a", "script_addToFavorites", False),
+		("kb:q", "script_forceMusicRecognition", False),
 		("kb:control+m", "script_mirrorAudio", True),
 		("kb:shift+m", "script_toggleObligato", True),
+
+		# --- Switching the kind of item that is played ---
+		("kb:home", "_cl_source:-1", False),
+		("kb:end", "_cl_source:1", False),
 
 		# --- Leaving the layer ---
 		("kb:escape", "_cl_escape", False),
 	]
 	# 1..9, 0: type an item number; after a short pause that item is played.
+	# With Shift held the number picks a group-level item instead (a podcast,
+	# a jukebox entry, a part of the audio book).
 	for digit in "1234567890":
 		cmds.append(("kb:" + digit, "_cl_digit:" + digit, False))
+		cmds.append(("kb:shift+" + digit, "_cl_digit:" + digit + ":group", False))
 	# Ctrl+1..Ctrl+9, Ctrl+0: toggle the audio effects, exactly like the
 	# window does (the window skips its inserted "Weird" item for 8..0).
 	for digit in "1234567890":
@@ -203,6 +216,11 @@ _MULTI_PRESS_WINDOW = 0.7
 _NUMBER_ENTRY_DELAY_MS = 1200
 _NUMBER_MAX_DIGITS = 5
 
+# Home / End cycle through these kinds of item; the one left selected for
+# this long is started.
+_SOURCES = ("stations", "favorites", "podcasts", "audiobooks", "jukebox")
+_SOURCE_SWITCH_DELAY_MS = 1000
+
 _FADE_STEPS = 12
 _FADE_INTERVAL_MS = 150
 
@@ -216,7 +234,10 @@ class CommandLayerMixin:
 	_cl_premute_volume = None
 	_cl_pending_ident = None
 	_cl_preset_busy = False
+	_cl_source_pending = None
+	_cl_source_timer = None
 	_cl_number_buffer = ""
+	_cl_number_group = False
 	_cl_number_timer = None
 	_cl_preset_windows = ()
 	_cl_tail_ident = None
@@ -249,6 +270,7 @@ class CommandLayerMixin:
 			return
 		self._cl_active = False
 		self._cl_cancel_number()
+		self._cl_cancel_source()
 		tones.beep(440, 40)
 		if announce:
 			# Translators: Spoken when the freeAudio command layer is turned off.
@@ -601,11 +623,14 @@ class CommandLayerMixin:
 
 	def _cl_digit(self, gesture, arg):
 		"""1..0: collect an item number, played after a short pause."""
+		digit, _sep, mode = arg.partition(":")
 		if len(self._cl_number_buffer) >= _NUMBER_MAX_DIGITS:
 			tones.beep(150, 50)
 			return
-		self._cl_number_buffer += arg
-		ui.message(arg)
+		self._cl_number_buffer += digit
+		# Shift on any digit makes the whole number a group-level number.
+		self._cl_number_group = self._cl_number_group or mode == "group"
+		ui.message(digit)
 		if self._cl_number_timer is not None:
 			self._cl_number_timer.Stop()
 		self._cl_number_timer = wx.CallLater(_NUMBER_ENTRY_DELAY_MS, self._cl_flush_number)
@@ -618,26 +643,36 @@ class CommandLayerMixin:
 				pass
 		self._cl_number_timer = None
 		self._cl_number_buffer = ""
+		self._cl_number_group = False
 
 	def _cl_flush_number(self):
 		number = int(self._cl_number_buffer or 0)
+		group = self._cl_number_group
 		self._cl_number_timer = None
 		self._cl_number_buffer = ""
+		self._cl_number_group = False
 		if self._cl_active:
-			self._cl_move(number=number)
+			self._cl_move(number=number, group=group)
 
-	def _cl_move(self, delta=0, number=None):
+	def _cl_move(self, delta=0, number=None, group=False):
 		"""Play another item of whatever is playing.
 
 		delta moves relative to the current item; number (1-based) plays
 		that item of the list. The list depends on what is playing: the
 		current station list, the podcast's episodes, the audio book
 		library, or the jukebox folder's tracks.
+
+		With group=True (Shift held while typing the number) the number
+		picks a group-level item instead: the Nth subscribed podcast, the
+		Nth jukebox entry, or the Nth part of the playing audio book.
+		Radio has no groups, so it behaves as without Shift.
 		"""
 		station = self._player.get_current_station() or {}
 		kind = station.get("media_kind")
 		try:
-			if kind == "podcast":
+			if group and number is not None and kind in ("podcast", "jukebox", "audiobook"):
+				self._cl_play_group_number(kind, station, number)
+			elif kind == "podcast":
 				self._cl_move_podcast(station, delta, number)
 			elif kind == "jukebox":
 				self._cl_move_jukebox(station, delta, number)
@@ -659,6 +694,234 @@ class CommandLayerMixin:
 		except Exception:
 			log.error("freeAudio: command layer item move failed", exc_info=True)
 
+	# ------------------------------------------------------------------
+	# Home / End: switch the kind of item that is played
+	# ------------------------------------------------------------------
+
+	@staticmethod
+	def _cl_source_label(source):
+		return {
+			# These reuse the Station Browser's tab labels, so they are
+			# already translated.
+			# Translators: Tab label for the main catalog browser (all stations from Radio Browser/TuneIn/iHeart, searchable).
+			"stations": _("All Stations"),
+			"favorites": _("Favourites"),
+			"podcasts": _("Podcasts"),
+			"audiobooks": _("Audio Books"),
+			"jukebox": _("Jukebox"),
+		}[source]
+
+	@staticmethod
+	def _cl_station_index(station, stations):
+		"""Index of station in stations (matched by id or URL), or -1."""
+		fields = ("stationuuid", "url", "url_resolved")
+		wanted = {station.get(f) for f in fields} - {None, ""}
+		for i, other in enumerate(stations):
+			if wanted & ({other.get(f) for f in fields} - {None, ""}):
+				return i
+		return -1
+
+	def _cl_playing_source(self):
+		"""Which of _SOURCES the playing item belongs to, or None."""
+		if not self._player.has_media():
+			return None
+		station = self._player.get_current_station() or {}
+		kind = station.get("media_kind")
+		if kind == "podcast":
+			return "podcasts"
+		if kind == "audiobook":
+			return "audiobooks"
+		if kind == "jukebox":
+			return "jukebox"
+		if self._cl_station_index(station, self._manager.get_favorites()) >= 0:
+			return "favorites"
+		return "stations"
+
+	def _cl_remember_playing(self):
+		"""Remember what is playing, to come back to it with Home / End."""
+		source = self._cl_playing_source()
+		if source is None:
+			return
+		station = self._player.get_current_station() or {}
+		memory = self.__dict__.setdefault("_cl_memory", {})
+		if source in ("stations", "favorites"):
+			memory[source] = dict(station)
+		elif source == "podcasts":
+			memory[source] = (station.get("podcast_feed_url"), station.get("url"))
+		elif source == "audiobooks":
+			memory[source] = station.get("getem_detail_url")
+		else:
+			memory[source] = station.get("jukebox_folder_path")
+
+	def _cl_source_count(self, source):
+		try:
+			if source == "favorites":
+				return len(self._manager.get_category_favorites())
+			dialog = self._cl_dialog()
+			if dialog is None:
+				return 0
+			if source == "stations":
+				return len(dialog._stations or [])
+			if source == "podcasts":
+				return len(dialog._podcast_manager.get_feeds())
+			if source == "audiobooks":
+				return len(dialog._merged_library_books())
+			from . import jukebox
+			return len(jukebox.JukeboxManager().get_entries())
+		except Exception:
+			log.debug("freeAudio: could not count items of %s", source, exc_info=True)
+			return 0
+
+	def _cl_source(self, gesture, arg):
+		"""Home / End: step through the kinds of item; the one left selected
+		for a moment is started, so cycling past a kind plays nothing."""
+		step = int(arg)
+		if self._cl_source_pending is None:
+			current = self._cl_playing_source()
+			if current is None:
+				index = 0 if step > 0 else len(_SOURCES) - 1
+			else:
+				index = (_SOURCES.index(current) + step) % len(_SOURCES)
+		else:
+			index = (self._cl_source_pending + step) % len(_SOURCES)
+		self._cl_source_pending = index
+		source = _SOURCES[index]
+		count = self._cl_source_count(source)
+		# Translators: Plural forms spoken in the command layer when stepping through kinds of item with Home / End; %(name)s is the kind and %(count)d how many items it has.
+		ui.message(ngettext(
+			"%(name)s, %(count)d item",
+			"%(name)s, %(count)d items",
+			count,
+		) % {"name": self._cl_source_label(source), "count": count})
+		if self._cl_source_timer is not None:
+			self._cl_source_timer.Stop()
+		self._cl_source_timer = wx.CallLater(_SOURCE_SWITCH_DELAY_MS, self._cl_activate_source)
+
+	def _cl_cancel_source(self):
+		if self._cl_source_timer is not None:
+			try:
+				self._cl_source_timer.Stop()
+			except Exception:
+				pass
+		self._cl_source_timer = None
+		self._cl_source_pending = None
+
+	def _cl_activate_source(self):
+		index = self._cl_source_pending
+		self._cl_source_timer = None
+		self._cl_source_pending = None
+		if index is None or not self._cl_active:
+			return
+		source = _SOURCES[index]
+		if source == self._cl_playing_source():
+			return
+		try:
+			self._cl_remember_playing()
+			self._cl_start_source(source)
+		except Exception:
+			log.error("freeAudio: could not switch to %s", source, exc_info=True)
+
+	def _cl_start_source(self, source):
+		"""Play the item of this kind that was played last this session,
+		or else the first one of its list."""
+		memory = self.__dict__.setdefault("_cl_memory", {})
+		remembered = memory.get(source)
+		if source in ("stations", "favorites"):
+			if source == "favorites":
+				stations = list(self._manager.get_category_favorites())
+			else:
+				dialog = self._cl_dialog()
+				stations = list(dialog._stations or []) if dialog else []
+			index = self._cl_station_index(remembered, stations) if remembered else -1
+			if index < 0:
+				if stations:
+					index = 0
+				elif remembered:
+					stations, index = [remembered], 0
+				else:
+					# Translators: Spoken when Home / End switches to a kind of item whose list is empty.
+					ui.message(_("Nothing to play in this list"))
+					return
+			self._on_station_selected(stations[index], stations, index, announce=True)
+			return
+		dialog = self._cl_dialog()
+		if dialog is None:
+			return
+		if source == "podcasts":
+			if remembered and remembered[0]:
+				feed = next((f for f in dialog._podcast_manager.get_feeds() if f.url == remembered[0]), None)
+				episode = next((e for e in feed.episodes if e.url == remembered[1]), None) if feed else None
+				if episode is not None:
+					self._cl_play_episode(feed, episode)
+					return
+			self._cl_play_group_number("podcast", {}, 1)
+		elif source == "audiobooks":
+			books = dialog._merged_library_books()
+			if not books:
+				ui.message(_("Nothing to play in this list"))
+				return
+			index = next((i for i, b in enumerate(books) if remembered and b.detail_url == remembered), 0)
+			dialog._getem_library_ctrl.SetSelection(index)
+			dialog._on_getem_library_selected(None)
+			dialog._play_getem_book(books[index])
+		else:
+			from . import jukebox
+			entries = jukebox.JukeboxManager().get_entries()
+			if not entries:
+				ui.message(_("Nothing to play in this list"))
+				return
+			index = next((i for i, e in enumerate(entries) if remembered and e.path == remembered), 0)
+			self._cl_play_jukebox_entry(dialog, entries[index])
+
+	def _cl_play_jukebox_entry(self, dialog, entry):
+		"""Play a jukebox entry; a folder resumes where it was last played."""
+		tracks = entry.tracks()
+		if not tracks:
+			# Translators: Spoken when trying to play a podcast, jukebox or library entry that has nothing playable.
+			ui.message(_("No playable audio in this item."))
+			return
+		if entry.kind == "folder":
+			start = 0
+			saved = self._player.get_jukebox_folder_position(entry.path)
+			if saved is not None and 0 <= saved[0] < len(tracks):
+				start = saved[0]
+			dialog._play_jukebox_folder_track(entry, tracks, start)
+		else:
+			dialog._play_jukebox_track(tracks[0])
+
+	def _cl_play_group_number(self, kind, station, number):
+		"""Shift+digits: the Nth podcast, jukebox entry or audio book part."""
+		dialog = self._cl_dialog()
+		if dialog is None:
+			return
+		if kind == "podcast":
+			feeds = dialog._podcast_manager.get_feeds()
+			new = self._cl_target(-1, 0, len(feeds), number)
+			if new is None:
+				return
+			# As with Ctrl+Win+Shift+F3 / F4: its first listed episode.
+			self._cl_with_episodes(dialog, feeds[new], lambda f: self._cl_play_episode(f, f.episodes[0]))
+		elif kind == "jukebox":
+			from . import jukebox
+			entries = jukebox.JukeboxManager().get_entries()
+			new = self._cl_target(-1, 0, len(entries), number)
+			if new is None:
+				return
+			self._cl_play_jukebox_entry(dialog, entries[new])
+		elif kind == "audiobook":
+			detail_url = station.get("getem_detail_url")
+			book = next(
+				(b for b in dialog._merged_library_books() if b.detail_url == detail_url),
+				None,
+			) if detail_url else None
+			if book is None:
+				# Translators: Spoken when the command layer's 10-item jump has no list to move in.
+				ui.message(_("Nothing to jump to"))
+				return
+			new = self._cl_target(-1, 0, len(book.chapters), number)
+			if new is not None:
+				dialog._start_getem_chapter(book, new)
+
 	def _cl_move_podcast(self, station, delta, number):
 		"""Move within the episodes of the podcast that is actually playing.
 
@@ -676,6 +939,9 @@ class CommandLayerMixin:
 			(f for f in dialog._podcast_manager.get_feeds() if f.url == feed_url),
 			None,
 		) if feed_url else None
+		if feed is not None and not feed.episodes:
+			self._cl_with_episodes(dialog, feed, lambda f: self._cl_move_podcast(station, delta, number))
+			return
 		episodes = list(feed.episodes) if feed is not None else []
 		playing_url = station.get("url") or station.get("podcast_resume_key")
 		current = next((i for i, ep in enumerate(episodes) if ep.url == playing_url), -1)
@@ -696,7 +962,44 @@ class CommandLayerMixin:
 			new = self._cl_target(current, delta, len(episodes), number)
 			if new is None:
 				return
-		episode = episodes[new]
+		self._cl_play_episode(feed, episodes[new])
+
+	def _cl_with_episodes(self, dialog, feed, then):
+		"""Call then(feed) once the feed has episodes.
+
+		A subscribed feed only has episodes after it has been fetched in
+		this session (the window fetches them when the Podcasts tab is
+		opened), so a feed that has none yet is refreshed first, in the
+		background, and then(feed) runs when that is done.
+		"""
+		if feed.episodes:
+			then(feed)
+			return
+		manager = dialog._podcast_manager
+		# Translators: Spoken when refreshing a single feed; %s is the feed title.
+		ui.message(_("Refreshing feed: %s") % feed.title)
+
+		def _work():
+			try:
+				updated, error = manager.refresh_feed(feed.url)
+			except Exception as e:
+				updated, error = None, e
+			wx.CallAfter(_done, updated, error)
+
+		def _done(updated, error):
+			if error:
+				# Translators: Spoken when refreshing a podcast feed fails; %s is the underlying error.
+				ui.message(_("Refresh failed: %s") % error)
+				return
+			target = updated or next((f for f in manager.get_feeds() if f.url == feed.url), feed)
+			if not target.episodes:
+				ui.message(_("No playable audio in this item."))
+				return
+			then(target)
+
+		threading.Thread(target=_work, daemon=True).start()
+
+	def _cl_play_episode(self, feed, episode):
 		# Same station dict the window builds in _on_episode_play().
 		station_dict = episode.to_dict()
 		station_dict["podcast_feed_url"] = feed.url
