@@ -17,6 +17,7 @@ freeAudio, ekran okuyucu NVDA için geliştirilmiş, tüm özellikleriyle donan�
 - **Ses yansıtma** — Aynı akışı, hoparlör ve kulaklık gibi iki ses çıkış aygıtına eş zamanlı olarak gönderin — bkz. [Ses Yansıtma](#ses-yansıtma).
 - **Obligato modu (sürekli fon müziği)** — Seçtiğiniz bir favori istasyonu, kendi çıkış aygıtında ve kendi ses seviyesinde, ana medyada ne çalıyor olursa olsun fonda çalın — bkz. [Obligato Modu](#obligato-modu).
 - **Zamanlayıcılar** — Favori bir istasyonun belirli bir saatte çalmaya başlamasını veya oynatmanın durmasını planlayın — bkz. [Zamanlayıcı](#zamanlayıcı).
+- **Komut Katmanı** — Windows'ta herhangi bir yerden freeAudio'yu tek, değiştirilmemiş tuşlarla kontrol edebileceğiniz isteğe bağlı bir klavye modu; Winamp tarzı bir taşıma (`Z` `X` `C` `V` `B`) ve pencereyi açmadan kullanılabilen her pencere kısayolu — bkz. [K[omut Katmanı](#command-layer).
 - **Derinlemesine klavye ve braille erişimi** — Her özelliğe tamamen klavyeden ulaşılabilir; Windows'ta her yerden çalışan genel kısayollar (pencereyi açmadan istasyon, bölüm, kitap ve parçalar arasında geçmek için `Ctrl+Win+F3` / `Ctrl+Win+F4` dahil), tek tek favori istasyonlar, müzik kutusu öğeleri ve sesli kitaplar için doğrudan kısayollar ve freeAudio'nun tüm sesli bildirimleri için isteğe bağlı braille çıkışı bulunur.
 
 ## Radio Browser Dizini
@@ -63,7 +64,7 @@ Bu kısayolların bazıları Windows'un kendi kullandığı kısayollarla çakı
 | `Ctrl+Win+O` | Podcastler sekmesini aç | İstasyon tarayıcısını (kapalıysa) açar veya öne getirir ve doğrudan **Podcastler** sekmesine geçer. |
 | `Ctrl+Win+L` | Sesli Kitaplar sekmesini aç | İstasyon tarayıcısını (kapalıysa) açar veya öne getirir ve doğrudan **Sesli Kitaplar** sekmesine geçer. |
 | `Ctrl+Win+U` | Müzik Kutusu sekmesini aç | İstasyon tarayıcısını (kapalıysa) açar veya öne getirir ve doğrudan **Müzik Kutusu** sekmesine, disk arama kutusu odaklanmış olarak geçer. |
-| `Ctrl+Win+P` | Duraklat / devam et | Çalan istasyon varsa duraklatır; duraklatılmışsa devam ettirir. Hiçbir şey çalmıyorsa ayarınıza bağlı olarak son istasyonu başlatır veya favoriler listesini açar. Hızlıca iki kez basıldığında seçtiğiniz bir sekmeye doğrudan atlar. Üç kez basıldığında ayarınıza bağlı olarak ayrı bir işlemi tetikleyebilir. |
+| `Ctrl+Win+P` | Duraklat / Devam Et | Çalıyorsa geçerli istasyonu duraklatır; duraklatılmışsa devam ettirir. Hiçbir şey çalmıyorsa, ayarınıza bağlı olarak son istasyonu başlatır veya favoriler listesini açar. Hızlı bir şekilde iki kez basmak, doğrudan seçtiğiniz bir sekmeye atlar. Üç kez basmak, ayarınıza bağlı olarak ayrı bir eylemi tetikleyebilir. Jukebox'tan kaldırdığınız bir dosya veya klasör artık tekrar oynatma için sunulmuyor. |
 | `Ctrl+Win+S` | Durdur | Çalan istasyonu tamamen durdurur ve oynatıcıyı sıfırlar. Ayarlar'daki tampon kaydetme seçeneği açıksa (bkz. [İstasyon Değiştirirken veya Durdururken Tamponu Kaydetme](#i̇stasyon-değiştirirken-veya-durdururken-tamponu-kaydetme)) istasyonun tamponu önce kayıt klasörüne kaydedilir. |
 | `Ctrl+Win+→` | Sonraki favori | Favoriler listesindeki bir sonraki istasyona geçer. Liste sonuna gelindiğinde başa döner. |
 | `Ctrl+Win+←` | Önceki favori | Favoriler listesindeki bir önceki istasyona geçer. Listenin başındayken sona atlar. |
@@ -90,6 +91,7 @@ Bu kısayolların bazıları Windows'un kendi kullandığı kısayollarla çakı
 | `Ctrl+Win+Alt+K` | Hassas ileri sarma (1 saniye) | Tam olarak 1 saniye ileri gider. Bir podcast, sesli kitap veya müzik kutusu parçasında dosyada 1 saniye ileri gider; canlı radyoda zaman kaydırma sırasında 1 saniye ileri gider. Bkz. [Hassas Sarma (1 Saniye)](#hassas-sarma-1-saniye). |
 | `Ctrl+Win+G` | Zamana git | Bir podcast bölümünde, sesli kitap bölümünde veya müzik kutusu parçasında, gidilecek zamanı yazabileceğiniz küçük bir pencere açar: saat:dakika:saniye (`1:02:03`), dakika:saniye (`23:45`) veya yalnızca saniye (`90`). Alan geçerli konum seçili olarak gelir, böylece doğrudan yazarak yerine yeni zamanı koyabilirsiniz; dosyanın uzunluğu biliniyorsa gösterilir. **Başa git** düğmesi doğrudan dosyanın başına atlar. Atlamak için `Enter` tuşuna basın; NVDA yeni geçen ve kalan süreyi bildirir. Anlaşılamayan ya da dosyanın sonuna eşit veya sonrasında olan bir zaman pencerede açıklanır ve yeniden yazmadan düzeltilebilir. Canlı radyoda kullanılamaz. Bkz. [Belirli Bir Zamana Gitme](#belirli-bir-zamana-gitme). |
 | `Ctrl+Win+T` | Zaman kaydırma tamponunu aç/kapat | Zaman kaydırma tamponunu anında etkinleştirir veya devre dışı bırakır; Ayarlar'daki onay kutusunu yansıtır. Devre dışı bırakıldığında zaman kaydırma modundaysa hemen canlıya döner ve arka plan yakalamayı durdurur. Podcast, sesli kitap veya müzik kutusu oynatmasında etkisi yoktur. |
+| *(atanmamış)* | Komut katmanını açıp kapatın | [k[omut katmanı ](#command-layer)'i açar veya kapatır. Bu katmanda, `Z`, `X`, `C`, `V` ve `B` gibi tek tuşlar oynatmayı kontrol eder. NVDA Menüsü → Tercihler → Giriş Hareketleri → freeAudio üzerinden bir tuş kombinasyonu atayın. |
 | *(atanmamış)* | Çıkış aygıtı seç | Kullanılabilir ana çıkış aygıtlarının bir listesini isteğe bağlı olarak açar. Liste yalnızca BASS birden fazla fiziksel çıkış aygıtı algıladığında gösterilir. NVDA Menüsü → Tercihler → Girdi Hareketleri → freeAudio bölümünden bir tuş kombinasyonu atanabilir. |
 | *(atanmamış)* | Bildirimleri sessize al / aç | Bildirim sessize alma ayarını anlık olarak değiştirir. NVDA Menüsü → Tercihler → Girdi Hareketleri → freeAudio bölümünden bir tuş kombinasyonu atanabilir. |
 | *(atanmamış)* | Favori istasyonu doğrudan çal | Favoriler listenizdeki her istasyon, NVDA Menüsü → Tercihler → Girdi Hareketleri → **freeAudio İstasyonları** kategorisinde ayrı bir girdi olarak görünür. Bir istasyona klavye kısayolu atayarak tarayıcıyı açmadan her yerden doğrudan çalmaya başlayabilirsiniz. |
@@ -120,6 +122,115 @@ Bilmeniz gerekenler:
 
 Diğer tüm freeAudio komutları gibi bunlar da NVDA Menüsü → Tercihler → Girdi Hareketleri → freeAudio bölümünden yeniden atanabilir.
 
+## Komut Katmanı
+
+Komut katmanı, Windows'ta herhangi bir yerden freeAudio'yu kontrol etmek için `Ctrl+Win` ön eki olmayan düz tuşların kullanıldığı bir klavye modudur. Oturup dinlemek için tasarlanmıştır: bir kez açın, ardından işiniz bitene kadar tek tuşları kullanın.
+
+Katmanın varsayılan bir tuş kombinasyonu yoktur. NVDA Menüsü → Tercihler → Giriş Hareketleri → freeAudio'da **freeAudio komut katmanını aç/kapat** için bir tuş kombinasyonu atayın. NVDA, katman başladığında yükselen bir bip sesi, bittiğinde ise düşen bir bip sesi çalar. "Komut katmanı açık/kapalı" duyuruları, **Bildirimleri Sessize Al** ayarını takip eder.
+
+### Katmanın Davranışı
+
+- **Katman, `Z`, `X`, `C`, `V` gibi oynatma komutlarını, ok tuşlarını veya ses tuşlarını kullanırken açık kalır, böylece istediğiniz sıklıkta basabilirsiniz.**
+
+- **Katman, bir komut yeni bir pencere, seçici veya klasör açtığında kendiliğinden kapanır,** böylece yeni pencere normal şekilde klavyeyi alır. Bunlar `R`, `F`, `L`, `O`, `U`, `W`, `G`, `F1`, `F9`, `F11`, `Ctrl+P`, `Ctrl+M` ve `Shift+M`'tir. `Esc` de onu kapatır.
+
+- **Katmanın kullanmadığı herhangi bir tuş** katmanı kapatır ve ardından normalde yaptığı işi yapar: bir harf yazılır, `Alt+Tab` pencere değiştirir, bir NVDA komutu çalıştırılır vb. Katman asla bir tuşu yutmaz.
+
+- **İki şey katmanı açık bırakır:** Kendi başlarına basılan değiştirici tuşlar (böylece `Shift+V` ve benzeri kombinasyonlar çalışır) ve sistem ses ve medya tuşları (sesi açma, sesi kısma, sessize alma, oynat/duraklat, durdur, sonraki ve önceki), bunlar her zamanki gibi çalışır.
+
+- **Katmana atadığınız tuş**, düz bir tuş olsa bile her zaman çalışır, bu nedenle katmanı kapatmak için kullanabilirsiniz.
+
+- NVDA'nın Giriş Yardımı açıkken, katman atlanır, böylece tuşları normal şekilde keşfedebilirsiniz.
+
+- Tüm komut katmanı `Numpad` kısayolları, NumLock açık veya kapalı olsa da aynı şekilde çalışır. Tuş takımı tuşları, NumLock kapalıyken bile `Home`, `End`, `Insert` veya `Page Up` gibi gezinme tuşları gönderse bile kendi komutlarını korur.
+
+### Taşıma Tuşları (Winamp Stili)
+
+| Tuş | İşlev |
+|---|---|
+| `Z` veya `Numpad4` | Önceki öğe (`Ctrl+Win+F3` ile aynı) |
+| `X` | Oynat: duraklatıldıysa devam eder veya son istasyonu başlatır; aksi takdirde "Zaten çalıyor" der |
+| `C`, `Space` veya `Numpad0` | Duraklat / devam et (`Ctrl+Win+P` ile aynı) |
+| `V` | Durdur |
+| `Shift+V` | Ses kısma ve durdurma: ses yaklaşık iki saniye içinde tamamen kesilir, oynatma durur ve ses tekrar yükselir |
+| `B` veya `Numpad6` | Sonraki öğe (`Ctrl+Win+F4` ile aynı) |
+| `Numpad1` / `Numpad3` | Çalmakta olan listede (istasyonlar, podcast bölümleri, sesli kitaplar veya müzik kutusu parçaları) 10 öğe geri/ileri atla. Atlama ilk veya son öğede durur ve bunu belirtir. |
+| `←` / `→` | Geri/ileri arama (`Ctrl+Win+J` / `Ctrl+Win+K` ile aynı) |
+| `Alt+←` / `Alt+→` | Hassas arama, 1 saniye |
+| `Ctrl+←` / `Ctrl+→` | Önceki / sonraki öğe (`F3` / `F4` ile aynı) |
+| `Shift+←` / `Shift+→` | Transpoze aşağı / yukarı (`Shift+Win+J` / `K` ile aynı) |
+| `Page Up` / `Page Down` | Çalma hızı yukarı / aşağı (`Ctrl+Win+Shift+K` / `J` ile aynı) |
+| `↑` / `↓` veya `Numpad8` / `Numpad2` | Sesi yukarı / aşağı |
+
+### Bir Öğeyi Numarasına Göre Çalma
+
+`1` ile `0` arasındaki rakam tuşlarını kullanarak bir sayı girin (harflerin üstündeki satır, sayısal tuş takımı değil). NVDA, yazdığınız her rakamı söyler; kısa bir duraklamadan sonra, o numaraya sahip öğe 1'den başlayarak çalınır. Hangi listede sayılacağı, `Numpad1` / `Numpad3`'te olduğu gibi, neyin çalındığına bağlıdır: **radyo** — başlatıldığı istasyon listesi; **podcast** — yayında numaralandırıldığı gibi o numaraya sahip bölüm (bölümleri numaralandırılmamış bir yayın için listedeki konum); **sesli kitap** — kütüphanenizdeki kitaplar; **müzik kutusu** — klasördeki parçalar. Örneğin, bir podcast çalarken `1` veya `2` yazmak 12. bölümü çalar. Var olmayan bir sayı girildiğinde ise "12. öğe yok" veya "Podcast için 12. bölüm yok" şeklinde bir duyuru yapılır ve hiçbir şey değişmez. Bunun yerine grup düzeyinde bir öğe seçmek için `Shift` tuşunu basılı tutarak sayıyı yazın: **Podcast** çalarken, abone olunan podcast'in numarası (listelenen ilk bölüm çalınır); **Müzik kutusu** açıkken, ana müzik kutusu listesindeki bir girişin numarası (klasör en son bıraktığınız yerden devam eder); **Sesli kitap** açıkken, çalınan kitabın bir bölümünün numarası. Radyoda grup bulunmadığından `Shift`'in bir önemi yoktur. En fazla beş basamaklı sayı girilebilir ve duraklama bitmeden katmanı kapatmak sayıyı iptal eder.
+
+### Home ve End Tuşları veya Sayısal Tuş Takımı Eksi ve Artı Tuşlarıyla Öğe Türünü Değiştirme
+
+`End` / `Numpad+` ve `Home` / `Numpad-`, freeAudio'nun çaldığı öğe türleri arasında ileri ve geri geçiş yapar: **Tüm İstasyonlar**, **Favoriler**, **Podcast'ler**, **Sesli Kitaplar** ve **Müzik Kutusu**, sonunda tekrar başa döner. Her adım, listedeki öğe sayısı ile duyurulur, örneğin "Podcast'ler, 8 öğe" ("Podcast'ler, 1 öğe" tek bir öğe için). Bir türün ötesine geçmek hiçbir şey çalmaz: son basıştan yaklaşık bir saniye sonra, durduğunuz tür çalmaya başlar. Bu, İstasyon Tarayıcısını açmadan radyodan podcast'e veya sesli kitaba geçmenizi sağlar ve diğer tüm katman tuşları (`Z`, `B`, `S`, `D`, sayılar, `Numpad1` / `Numpad3`) yeni türde çalışır.
+
+- **Başlangıç:** Bu NVDA oturumunda en son oynattığınız o türdeki öğe. Eğer yoksa, listedeki ilk öğe: İstasyon Tarayıcısının istasyon listesinin ilk istasyonu (boşsa önce pencerede arama yapın), geçerli kategorinin ilk favorisi, abone olunan ilk podcast'in listelenen ilk bölümü, kütüphanenizdeki ilk sesli kitap veya ilk müzik kutusu girişi. Podcast bölümleri, sesli kitaplar ve müzik kutusu klasörleri, diğer her yerde olduğu gibi, kaldığınız yerden devam eder. Abone olunan bir podcast'in bölümleri, ancak bu oturumda alındıktan sonra (Podcast'ler sekmesi açıldığında pencere bunu yapar) görüntülenir; bu nedenle henüz bölüm yoksa, freeAudio önce arka planda yeniler ("Akış yenileniyor: …") ve ardından oynatır. Podcast'ler için `Shift` ile yazılan numaralar için de aynı durum geçerlidir.
+
+- **Adım adım ilerleme, oynatılan öğeden başlar:** Favori bir podcast oynatılıyorsa, `End` Podcast'lere gider. Hiçbir şey oynatılmıyorsa, `End` Tüm istasyonlara ve `Home` Jukebox'a gider.
+
+- İkinci geçişten önce katmanı kapatmak, geçişi iptal eder.
+
+### İstasyon Tarayıcı Penceresinden Tuşlar
+
+Bunlar, İstasyon Tarayıcı kısayollarının komut katmanı karşılıklarıdır. Aktif bir liste yoksa, oynatılan öğeye göre işlem yaparlar; Podcast'ler için `Shift+F3` / `Shift+F4` ve `Numpad7` / `Numpad9`, yayınları değiştirir ve ilk bölümü başlatır, gerekirse yüklenmemiş bir yayını yeniler. Pencere bu oturumda hiç açılmadıysa, freeAudio onu göstermeden arka planda hazırlar.
+
+| Tuş | Fonksiyon |
+|---|---|
+| `F1` | Yardımı aç |
+| `F2` | Çalınanı duyur |
+| `F3` / `F4` | Önceki / sonraki öğe |
+| `Shift+F3` / `Shift+F4` | Önceki / sonraki yayın, bölüm veya giriş. Podcast'ler için, yeni yayının ilk bölümünü başlatır ve bölüm listesi yüklenmemişse önce yeniler. |
+| `F5` / `F6` | Sesi kıs / aç |
+| `F7` | Duraklat / devam et |
+| `F8` | Durdur |
+| `F9` | Favoriler sekmesini açın (favoriyi yeniden adlandırma işlemi pencerede yapılır) |
+| `F11` | Çıkış aygıtını seçin |
+| `F12` | Yer imi ekleyin |
+| `Ctrl+E` | Ekolayzırı açın veya kapatın |
+| `Ctrl+P` | Bir ekolayzır ön ayarı seçin |
+| `Ctrl+1` - `Ctrl+0` | On ses efektini açıp kapatın, [E[fekt Kısayolları](#effect-shortcuts) |
+
+### Ctrl+Win Kısayollarından Tuşlar
+
+| Tuş | Aynı işlev | İşlev |
+|---|---|---|
+| `R` | `Ctrl+Win+R` | İstasyon tarayıcısını açın |
+| `F` | `Ctrl+Win+F` | Favoriler sekmesini açın |
+| `O` | `Ctrl+Win+O` | Podcast'ler sekmesini açın |
+| `L` | `Ctrl+Win+L` | Sesli Kitaplar sekmesini açın |
+| `U` | `Ctrl+Win+U` | Jukebox sekmesini açın |
+| `W` | `Ctrl+Win+W` | Kayıtlar klasörünü açın |
+| `E` | `Ctrl+Win+E` | Kayıt |
+| `T` | `Ctrl+Win+T` | Zaman kaydırma arabelleğini açıp kapatın |
+| `I` veya `Numpad5` | `Ctrl+Win+I` | İstasyon bilgileri; Tekrarlanan basışlar aynı ayrıntıları, kopyalama ve tanıma işlemlerini verir |
+| `P` | `Ctrl+Win+P` | Duraklat / Devam Et |
+| `G` | `Ctrl+Win+G` | Zamana Git |
+| `J` / `K` | `Ctrl+Win+J` / `K` | Geri Sar / İleri Sar |
+| `Alt+J` / `Alt+K` | `Ctrl+Win+Alt+J` / `K` | Hassas Geri Sar / İleri Sar (1 saniye) |
+| `Shift+J` / `Shift+K` | `Ctrl+Win+Shift+J` / `K` | Oynatma Hızını Azalt / Artır |
+| `Ctrl+J` / `Ctrl+K` | `Shift+Win+J` / `K` | Transpoze aşağı / yukarı |
+| `S` / `D` veya `Numpad7` / `Numpad9` | `Ctrl+Win+Shift+F3` / `F4` | Önceki / sonraki yayın, bölüm veya giriş, penceredeki `Shift+F3` / `Shift+F4` gibi |
+| `Ctrl+Page Up` / `Ctrl+Page Down` | `Ctrl+Win+Page Up` / `Page Down` | Önceki / sonraki favori kategori |
+
+`F2`, `I` / `Numpad5` veya `P` tuşlarına art arda iki kez basmak, normal kısayolun çift basışıyla aynı işlevi görür ve ikinci basışta katman kendini kapatır. Bir an içinde üçüncü bir basış da aynı çoklu basışın bir parçası olarak sayılır (örneğin `Ctrl+Win+P`'e üç kez basılması).
+
+### Ek Tuşlar
+
+| Tuş | İşlev |
+|---|---|
+| `M` | Sesi kapat/aç. Kaydedilen ses seviyesi ayarı değiştirilmez. |
+| `N` | freeAudio bildirimlerini kapat/aç (bkz. [B[ildirimleri Kapat ](#mute-notifications)) |
+| `A` | Favorilere ekle veya oynatılan podcast bölümünü veya sesli kitabı indir (`Ctrl+Win+V` ile aynı) |
+| `Q` | İstasyon parça bilgisi gönderse bile Shazam müzik tanımayı hemen başlat (`Ctrl+Win+I`'e dört kez basmakla aynı); bkz. [M[üzik Tanıma](#music-recognition) |
+| `Ctrl+M` | Ses aynası (`Ctrl+Win+M` ile aynı) |
+| `Shift+M` | Zorunlu mod (`Ctrl+Win+Shift+M` ile aynı) |
+
 ## İstasyon Tarayıcısı
 
 freeAudio ayrıca NVDA Araçlar menüsüne **freeAudio** adlı bir alt menü ekler. Bu alt menüden İstasyon Tarayıcısı'nı ve freeAudio Ayarları'nı doğrudan açabilirsiniz.
@@ -129,6 +240,8 @@ freeAudio ayrıca NVDA Araçlar menüsüne **freeAudio** adlı bir alt menü ekl
 Tüm İstasyonlar sekmesi açıldığında Radio Browser'dan en çok oylanan 1000 istasyon otomatik olarak yüklenir. Ülke açılır listesinden bir ülke seçildiğinde liste o ülkenin istasyonlarıyla güncellenir. Arama alanına harf girilmesi anlık olarak Radio Browser'ın tamamında ad, ülke ve tür üzerinden eş zamanlı arama yapar.
 
 Arama yapıldığında, Radio Browser sonuçlarına TuneIn ve iHeartRadio'dan (mevcut olduklarında) istasyonlar da eklenir. Bu harici kaynaklar arka planda taranır ve sonuçları listeye otomatik olarak eklenir; böylece herhangi bir ek işlem yapmadan daha fazla istasyona erişebilirsiniz.
+
+Filtrelerin yanındaki **Sıralama** listesi üç sıralama seçeneği sunar: alfabetik, derecelendirmeye (oylara) göre ve **En iyi eşleşme**. En iyi eşleşme, arama metniyle aynı ada sahip istasyonları ilk sıraya, ardından arama metniyle başlayan adları, ardından arama metniyle başlayan bir kelime içeren adları ve geri kalanını alfabetik olarak sıralar. freeAudio, pencereyi bir sonraki açışınızda seçtiğiniz sırayı hatırlar. Aramadan sonra ilk istasyon zaten seçilidir, bu nedenle arama alanından `Tab`'e ve ardından `Enter`'e basarak çalabilirsiniz. Durum satırı, kaç istasyon bulunduğunu bildirir.
 
 Tarayıcı penceresinin alt kısmında sekmelerin dışında yer alan **Çıkış Cihazı** açılır listesi, o an BASS tarafından tanınan ses çıkış aygıtlarını listeler. Listeden bir aygıt seçildiğinde ses çıkışı anında o aygıta yönlendirilir ve seçim kalıcı olarak kaydedilir; bir sonraki oturumda aynı aygıt otomatik olarak kullanılır. Seçili aygıt sisteme bağlı değilse otomatik olarak sistem varsayılanına dönülür. İstasyon Tarayıcısı içindeyken herhangi bir yerden `F11` tuşuna basarak daha basit, isteğe bağlı bir aygıt seçicisi açabilirsiniz. Bu seçici otomatik olarak gösterilmez; yalnızca BASS birden fazla fiziksel çıkış aygıtı algıladığında açılır. Yalnızca bir aygıt varsa seçim yapmaya gerek yoktur ve freeAudio sistem varsayılan çıkışını kullanır.
 
@@ -153,6 +266,8 @@ Tüm İstasyonlar veya Favoriler listesinde bir istasyona sağ tıklayarak ya da
 - **Adresi Test Et** — seçili istasyonun akışının, oynatmayı başlatmadan şu an erişilebilir olup olmadığını denetler ve sonucu (erişilebilir ya da HTTP hatası veya ağ zaman aşımı gibi başarısızlık nedeni) seslendirir.
 
 Yalnızca geçerli sekme ve seçime uygun olan öğeler kullanılabilir olarak gösterilir.
+
+Yalnızca geçerli sekme ve seçime uygun öğeler gösterilir; geçerli olmayan girişler (örneğin, favori olmayan bir istasyonda İstasyonu Sil) menüden çıkarılır.
 
 ### Diyalog İçi Kısayollar
 
@@ -192,7 +307,7 @@ Aşağıdaki tuşlar yalnızca İstasyon Tarayıcısı penceresi etkinken çalı
 | `Ctrl+←` | Önceki bölüm / kitap / parça | Podcastler sekmesinde: bir önceki bölüme geçer ve çalar. Sesli Kitaplar sekmesinde: bir önceki kitaba geçer. Müzik Kutusu sekmesinde: seçili müzik kutusu öğesindeki bir önceki parçaya geçer ve çalar. |
 | `Enter` | Çal / Ekle | Bir istasyon veya bölüm listesinde: seçili öğeyi hemen çalmaya başlar. Müzik Kutusu sekmesinin arama sonuçlarında: seçili dosyayı müzik kutusu'na ekler. Müzik Kutusu sekmesinin öğe veya parça listesinde: odaklanan öğeyi doğrudan çalar. Tüm İstasyonlar ve Favoriler listelerinde `Shift+Enter`, seçili istasyonun o anda yayınladığı parçayı çalmayı başlatmadan seslendirir. |
 | `Boşluk` | Çal / Duraklat / Önizle | Çalan bir şey varsa duraklatır; yoksa seçili öğeyi çalmaya başlar. Müzik Kutusu sekmesinin arama sonuçlarında: seçili dosyanın önizlemesini açar/kapatır (çal/durdur). Müzik Kutusu sekmesinin öğe veya parça listesinde: çalıyorsa duraklatır, yoksa odaklanan öğeyi çalar. |
-| `Ctrl+Tab` | Sonraki sekme | Bir sonraki sekmeye geçer (Tüm İstasyonlar → Favoriler → Kayıt → Zamanlayıcı → Beğenilen Şarkılar → Podcastler → Sesli Kitaplar → Müzik Kutusu). |
+| `Ctrl+Tab` | Sonraki sekme | Sonraki sekmeye geçer (Tüm İstasyonlar → Favoriler → Kayıt → Zamanlayıcı → Beğenilen Şarkılar → Podcast'ler → Sesli Kitaplar → Jukebox → Ekolayzer). |
 | `Ctrl+Shift+Tab` | Önceki sekme | Bir önceki sekmeye döner. |
 | `Escape` | Gizle | Pencereyi gizler; eklenti arka planda çalmaya devam eder. |
 
@@ -220,6 +335,15 @@ Aşağıdaki tuşlar yalnızca İstasyon Tarayıcısı penceresi etkinken çalı
 
 Her kısayol, **Efektler** listesindeki ilgili öğeyi işaretlemek veya işaretini kaldırmakla aynı etkiyi yaratır: NVDA efektin açıldığını veya kapandığını bildirir, değişiklik otomatik olarak kaydedilir ve ilgili bandın kazanç denetimi (varsa) buna göre görünür veya gizlenir.
 
+#### Ekolayzır Kısayolları
+
+| Kısayol | İşlev | Açıklama |
+|---|---|---|
+| `Ctrl+E` | Ekolayzırı Aç/Kapat | Her sekmede: mevcut sekmeden ayrılmadan on bir bantlı ekolayzırı açar veya kapatır. NVDA, etkinleştirilip etkinleştirilmediğini bildirir. |
+| `Ctrl+P` | Ön Ayarı Seç | Her sekmede: ekolayzır ön ayarlarıyla bir iletişim kutusu açar. Birini seçmek onu uygular, kapalıysa ekolayzırı açar ve adını bildirir. Bkz. [O[n Bir Bantlı Ekolayzır](#eleven-band-equalizer). |
+| `Ctrl+S` | Ön Ayarı Kaydet | Ekolayzır sekmesinde: kaydırıcıları seçilen ön ayara kaydeder (**Özel** seçildiğinde Ön Ayarı Farklı Kaydet). |
+| `Ctrl+Shift+S` | Ön Ayarı Farklı Kaydet | Ekolayzır sekmesinde: bir ad ister ve kaydırıcıları yeni bir ön ayar olarak kaydeder. |
+
 #### Alt Kısayolları
 
 | Kısayol | İşlev | Açıklama |
@@ -234,6 +358,7 @@ Her kısayol, **Efektler** listesindeki ilgili öğeyi işaretlemek veya işaret
 | `Alt+6` | Podcastler | Podcastler sekmesine geçer. |
 | `Alt+7` | Sesli Kitaplar | Sesli Kitaplar sekmesine geçer. |
 | `Alt+8` | Müzik Kutusu | Müzik Kutusu sekmesine, disk arama kutusu odaklanmış olarak geçer. |
+| `Alt+9` | Ekolayzır | Ekolayzır sekmesine geçer. |
 | `Alt+K` | Kapat | Pencereyi kapatır; eklenti arka planda çalmaya devam eder. |
 
 ## Favoriler
@@ -266,7 +391,7 @@ Favoriler, Beğenilen Şarkılar, Sesli Kitaplar kitaplığı ve Müzik Kutusu l
 
 - Vurgulanan bir öğe üzerinde **`.`** (nokta) tuşuna basarak işaretleyin veya işareti kaldırın. Favori istasyonlar, eklenmiş bir seçim sayısı veya satırın ikinci bir yapay okunuşu olmadan, mevcut çevrilmiş "İşaretlendi: …" veya "İşaret kaldırıldı: …" iletisini bir kez kullanır. İşaretli bir öğenin satırı "(işaretli)" olarak etiketlenir; böylece listede gezinirken durumu net kalır.
 - Mevcut öğeden listedeki ilk öğeye kadar olan tüm öğeleri işaretlemek veya işaretini kaldırmak için **`Shift+Home`**, son öğeye kadar olanları işaretlemek veya işaretini kaldırmak için **`Shift+End`** tuşlarına basın. Aralığın işaretlenip işaretlenmeyeceği mevcut öğenin kendi durumuna göre belirlenir; böylece tüm aralık tek işlemde aynı yönde hareket eder. Ardından odak aralığın diğer ucuna taşınır ve NVDA kaç öğenin değiştiğini bildirir.
-- **`Delete`** tuşuna basarak işaretli tüm öğeleri tek seferde kaldırın. Hiçbir şey işaretli değilse, `Delete` yine de yalnızca o an seçili öğeyi kaldırır.
+- İşaretli tüm öğeleri aynı anda kaldırmak için **`Delete`**'e basın. Hiçbir şey işaretli değilse, `Delete` yine de önceki gibi yalnızca seçili öğeyi kaldırır; Sesli Kitaplar kütüphanesinde freeAudio önce onay ister.
 - Her listenin sağ tıklama bağlam menüsünde (Uygulamalar tuşu / `Shift+F10`), yalnızca en az bir öğe işaretliyken etkinleşen ve aynı işlemi yapan bir **Seçilenleri Kaldır** komutu bulunur.
 - Silme işleminden önce, kaç öğenin kaldırılacağını özetleyen tek bir onay iletişim kutusu açılır.
 
@@ -370,17 +495,33 @@ boyunca yazmaya karşı korunur. NVDA günlüğünü kontrol edin, dosyayı geri
 veya onarın ve favorileri yeniden kaydetmeden önce NVDA'yı yeniden başlatın. BOM
 içeren UTF-8 favori dosyaları kabul edilir.
 
-## On Bir Bantlı Ekolayzer
+## On Bir Bantlı Ekolayzır
 
-**Ekolayzer** sekmesi, İstasyon Tarayıcısı'ndaki son sekmedir. Etkinleştirmek veya devre dışı bırakmak için **Ekolayzer Açma/Kapama** seçeneğini kullanın. Devre dışı bırakmak bant ayarlarınızı korur.
+**Ekolayzır** sekmesi, İstasyon Tarayıcısındaki son sekmedir (tüm modüller etkinleştirildiğinde `Alt+9`). Etkinleştirmek veya devre dışı bırakmak için **Ekolayzır Açık/Kapalı** seçeneğini kullanın. Devre dışı bırakmak bant ayarlarınızı korur. `Ctrl+E`, herhangi bir sekmeden aynı işlemi yapar.
 
-On bir kaydırıcı **32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 12000 ve 16000 Hz** frekanslarını **−20 ile +20 dB** arasında 1 dB'lik adımlarla denetler. Bir kaydırıcıya ulaşmak için Tab ve Shift+Tab, ayarlamak için ok tuşlarını kullanın. NVDA, bir banda odaklanıldığında (Tab ile gezinme dahil) frekansı duyurur. Ok tuşuyla yapılan ayarlamalar, ikinci bir kuyruğa alınmış mesaj olmadan, yerel erişilebilir kaydırıcı üzerinden yalnızca dB cinsinden işaretli değeri duyurur. Değişiklikler oynatma sırasında hemen etkili olur.
+On bir kaydırıcı, **32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 12000 ve 16000 Hz** frekanslarını **-20 ile +20 dB** arasında 1 dB'lik adımlarla kontrol eder. Tab ve Shift+Tab tuşlarını kullanarak kaydırıcılara ulaşın, ardından NVDA'nın kendi ses kaydırıcıları gibi ayarlayın: `↑` ve `Page Up` değeri yükseltir, `↓` ve `Page Down` düşürür, `Page Up` ve `Page Down` her seferinde 3 dB hareket ettirir ve `Home` ve `End` en yüksek ve en düşük değere atlar. NVDA, Tab navigasyonu da dahil olmak üzere bir bant odak kazandığında frekansı duyurur. Ok tuşlarıyla yapılan ayarlamalar, ikinci bir kuyruğa alınmış mesaj olmadan, yerel olarak erişilebilir kaydırıcı aracılığıyla yalnızca dB cinsinden işaretli değeri duyurur. Değişiklikler oynatma sırasında geçerli olur.
 
-**Sıfırla** on bir bandın tamamını 0 dB'ye ayarlar. **Kaydet** ayarları NVDA yapılandırmasına yazar ve başarıyı ya da kaydetme hatasını duyurur. Ayarlar NVDA başlarken geri yüklenir. Ekolayzer, istasyonlar ve diğer medya için genel varsayılanları sağlar; kayıtlı grafik EQ profili olan bir öğe bu varsayılanları geçersiz kılar. Yüklenmiş bir istasyon eğrisini düzenlemek veya açıp kapatmak diğer bantlarını korur. **Kaydet**, o an görüntülenen eğriyi açıkça genel varsayılan olarak saklar. Mevcut kazanç ayarları, 16000 Hz dahil band konumlarını korur. Eski 62 Hz kazancı artık 64 Hz'i denetler. Yeni 32 Hz bandı 0 dB ile başlar; eski dokuz bantlı ayarlar ayrıca düz bir 12000 Hz bandı alır.
+**Ön Ayar** listesi, onay kutusu ve kaydırıcılar arasında yer alır. Bir ön ayar seçmek, on bir kaydırıcının tümünü eğrisine ayarlar ve ekolayzır kapalıysa açar. Dahili ön ayarlar şunlardır: Düz, Klasik, Kulüp, Dans, Bas Güçlendirme, Tiz Güçlendirme, Kulaklıklar, Canlı, Parti, Pop, Reggae, Rock, Ska, Yumuşak, Techno ve Konuşma (daha az gürültü ve daha net sesler, podcast'ler ve sesli kitaplar için kullanışlı), ardından kendiniz eklediğiniz ön ayarlar gelir. Bunlar başlangıç ​​noktalarıdır: dahili eğriler orta düzeydedir ve hiçbir bant +9 dB'nin üzerine çıkmaz. **Özel** seçeneği, kaydırıcıların bir ön ayara ait olmadığı anlamına gelir; tekrar seçmek, en son el yapımı eğrinizi geri getirir. Bir ön ayar seçiliyken bir kaydırıcıyı hareket ettirmek, o ön ayarı seçili tutar ve siz kaydedene veya başka birini seçene kadar "(değiştirildi)" olarak işaretler. Tüm on bir bandı 0 dB'ye geri ayarlamak için **Düz** seçeneğini seçin.
 
-Tüm bantlar 0 dB'deyken ekolayzer özgün ses seviyesini korur. Her kaydırıcı kendi tepe (peaking) filtresini, genel ses seviyesini otomatik olarak değiştirmeden ayarlar. Oynatma akışları ve DSP geri çağrıları 32 bit kayan nokta (float) kullanır; bu sayede EQ değerleri, son kanal ses seviyesi karıştırmasına kadar tam ölçeğin üzerinde korunur. Bu nedenle oynatma ses seviyesini düşürmek, kaçınılabilir dahili PCM16 kırpılmasını (clipping) önler; yeterince büyük artışlar yine de nihai çıkışı aşırı yükleyebilir. Sabit bir ön yükseltici (preamp), otomatik normalleştirme veya yeni bir sınırlayıcı (limiter) yoktur. Tuhaf (Weird) efekti, açık bir float-tampon dönüşümüyle özgün PCM16 alanındaki aktarımını korur.
+Ön ayarlar düzenlenebilir, silinebilir ve eklenebilir:
 
-Tarayıcı kapalıyken ekolayzeri açıp kapatmak için NVDA Menüsü → Tercihler → Girdi Hareketleri → **freeAudio** altında **Ekolayzırı Aç/Kapa** komutuna bir hareket atayın. Bu komutun varsayılan bir hareketi yoktur. Mevcut Bass, Treble ve Vocal Boost efektleri, on bir bantlı ekolayzerin yanında kullanılabilir kalır.
+- **`Ctrl+S`**, kaydırıcıları seçilen ön ayara kaydeder, dahili olanlar da dahil. **Özel** seçeneği seçildiğinde, Ön Ayarı Farklı Kaydet gibi çalışır.
+
+- **`Ctrl+Shift+S`** bir ad ister ve kaydırıcıları yeni bir ön ayar olarak kaydeder. Ad zaten kullanılıyorsa, değiştirilmeden önce sizden onay istenir.
+
+- Ön ayar listesinin bağlam menüsü (Uygulamalar tuşu, `Shift+F10` veya sağ tıklama) **Ön Ayarı Kaydet**, **Ön Ayarı Farklı Kaydet**, **Ön Ayarı Sil** ve **Varsayılan Ön Ayarları Geri Yükle** seçeneklerini sunar. Sil, onayladıktan sonra seçilen ön ayarı (yerleşik olanlar da dahil) kaldırır. Varsayılan Ön Ayarları Geri Yükle, silinen yerleşik ön ayarları geri getirir ve bunlarda yaptığınız değişiklikleri atar; oluşturduğunuz ön ayarlar saklanır.
+
+- Değişiklikleriniz NVDA'nın yapılandırma klasöründeki `freeAudio_eq_presets.json`'te saklanır. Bu nedenle, hiç değiştirmediğiniz yerleşik ön ayarlar, eklenti güncellemeleriyle hala iyileştirilebilir.
+
+- Bir ön ayar yalnızca kaydırıcıları doldurur. Bir istasyon için bir eğriyi saklamak için, onu istasyonun ses profiline kaydedin (bkz. [İ[stasyon Ses Profili](#station-audio-profile).
+
+`Ctrl+E` (ekolayzır açma/kapama) ve `Ctrl+P` (diyalogda bir ön ayar seçme) İstasyon Tarayıcısının her sekmesinde çalışır, böylece sekmeler arasında geçiş yapmadan ön ayarları değiştirebilirsiniz.
+
+Kaydırıcı değerleri, değiştirdikçe NVDA'nın yapılandırmasına uygulanır ve yazılır ve NVDA başlatıldığında geri yüklenir. Ekolayzır, istasyonlar ve diğer medya genelinde varsayılan değerler sağlar; kaydedilmiş bir grafik EQ profiline sahip bir öğe, bu varsayılan değerleri geçersiz kılar. Yüklenmiş bir istasyon eğrisini düzenlemek veya değiştirmek, diğer bantlarını korur. Mevcut kazanç ayarları, 16000 Hz dahil olmak üzere bant konumlarını korur. Eski 62 Hz kazancı artık 64 Hz'i kontrol eder. Yeni 32 Hz, 0 dB'den başlar; eski dokuz bantlı ayarlar ayrıca düz bir 12000 Hz bandı alır.
+
+Tüm bantlar 0 dB'de iken, ekolayzır orijinal ses seviyesini korur. Her kaydırıcı, genel ses seviyesini otomatik olarak değiştirmeden tepe filtrelerini ayarlar. Oynatma akışları ve DSP geri çağrıları 32 bit kayan noktalı sayı kullanır ve son kanal ses seviyesi karışımına kadar tam ölçeğin üzerindeki EQ değerlerini korur. Bu nedenle, daha düşük oynatma ses seviyesi, önlenebilir dahili PCM16 kırpılmasını önler; yeterince büyük artışlar yine de son çıkışı aşırı yükleyebilir. Sabit bir ön yükseltici, otomatik normalleştirme veya yeni bir sınırlayıcı yoktur. Weird, açık bir kayan noktalı tampon dönüştürme yoluyla orijinal PCM16 alan aktarımını korur.
+
+Tarayıcı kapalıyken ekolayzırı açıp kapatmak için, NVDA Menüsü → Tercihler → Giriş Hareketleri → **freeAudio** bölümünde **Ekolayzırı Aç/Kapat** komutuna bir hareket atayın. Bu komutun varsayılan bir hareketi yoktur. Mevcut Bas, Tiz ve Vokal Güçlendirme efektleri, on bir bantlı ekolayzırla birlikte kullanılabilir durumda kalır.
 
 ## Tuhaf (Weird) Efekti
 
@@ -590,6 +731,7 @@ Bir podcast akışını iki şekilde ekleyebilirsiniz:
 Bir aboneliğe karar vermeden önce, bir podcastin bölümlerini doğrudan arama sonuçlarından dinleyebilirsiniz. **Arama sonuçları** listesinde bir podcast seçtiğinizde freeAudio o akışı getirir ve bölümlerini — başlık ve yayın tarihiyle — altındaki **Seçili sonuçtaki bölümler** listesinde gösterir.
 
 - Bu önizleme listesinde bir bölüm seçip `Enter`'a basın ya da bağlam menüsünü açıp (Uygulamalar tuşu / `Shift+F10` veya sağ tık) **Önizle**'yi seçerek normal oynatıcı üzerinden çalmaya başlayabilirsiniz. Olağan tüm oynatma denetimleri (duraklat, ses seviyesi, zaman kaydırma vb.) diğer herhangi bir istasyon veya bölümde olduğu gibi burada da çalışır.
+- Önizleme listesindeki bölümlerden biri oynatılırken, `←` / `→` arama yapar ve `Shift+←` / `Shift+→` transpoze yapar, tıpkı abone olunan bölüm listesinde olduğu gibi.
 - Bir bölüm önizlenirken aynı bağlam menüsünde **Önizle** yerine **Önizlemeyi Durdur** görünür — bunu seçin ya da aynı bölümde tekrar `Enter`'a basarak durdurun.
 - Önizleme sizi herhangi bir şeye abone etmez; yalnızca karar vermeden önce dinlemek içindir. Önizleme listesinin kendisi geçicidir — farklı bir arama sonucu seçtiğinizde hemen değişir ve gerçek aboneliklerinizin aksine hiçbir yerde kalıcı olarak saklanmaz.
 
@@ -842,6 +984,8 @@ freeAudio'nun **Müzik Kutusu** sekmesi, bilgisayarınızda zaten bulunan ses do
 
 **Diski ara** alanına dosya adının herhangi bir bölümünü yazın ve `Enter`'a basın. freeAudio bağlı her sürücüyü — sabit diskler, USB sürücüler, hafıza kartları — tarayarak dosya adında arama metnini içeren ses dosyalarını (`.mp3`, `.wav`, `.ogg`, `.flac`, `.m4a`, `.m4b`, `.aac`, `.wma`, `.opus` ve birkaç biçim daha) arar. Arama arka planda çalışır, böylece NVDA yanıt vermeye devam eder. Ağ sürücüleri varsayılan olarak atlanır; çünkü bir ağ paylaşımını aramak bir saniyelik aramayı dakikalar süren bir aramaya dönüştürebilir ya da paylaşıma ulaşılamıyorsa takılıp kalabilir. Bunları dahil etmek için ayarlarda **Müzik kutusunda ararken ağ sürücülerini dahil et** seçeneğini açın.
 
+Büyük bir diskte arama yapmak biraz zaman alabilir. NVDA yaklaşık her 10 saniyede bir aramanın hala devam ettiğini ve şu ana kadar kaç dosyanın kontrol edildiğini bildirir. Her sonuç, dosya adını ve ardından bulunduğu klasörü gösterir, örneğin `song.mp3 – D:\Music\Album`.
+
 - Bir arama sonucunda **Boşluk**, önizlemeyi başlatır — normal oynatıcı üzerinden çalmaya başlar. Aynı dosya üzerinde tekrar **Boşluk**'a basmak önizlemeyi durdurur.
 - Bir arama sonucunda **Enter**, dosyayı müzik kutusu'na ekler.
 - Bağlam menüsü (Uygulamalar tuşu / `Shift+F10` veya sağ tık) aynı iki eylemi sunar: **Önizle** / **Önizlemeyi Durdur** ve **Müzik Kutusu'na Ekle**.
@@ -886,7 +1030,6 @@ Müzik Kutusu'ndan çalınan her parça, tam yerel-medya davranışına sahiptir
 - **Zamana git:** `Ctrl+Win+G` bir zaman ister (saat:dakika:saniye, dakika:saniye veya saniye) ve geçerli parça içinde doğrudan oraya atlar — bkz. [Belirli Bir Zamana Gitme](#belirli-bir-zamana-gitme).
 - **Oynatma hızı:** `Ctrl+Win+Shift+J` / `Ctrl+Win+Shift+K`, hızı 0.5x ile 2.0x arasında 0.1x adımlarla, perde korunarak ayarlar.
 - **Transpose:** `Shift+Win+J` / `Shift+Win+K`, hızı değiştirmeden perdeyi kaydırır — bkz. [Transpose (Perde Kaydırma)](#transpose-perde-kaydırma).
-
 
 > **Not:** Zaman kaydırma tamponu (canlı radyoyu geri sarmak için kullanılır) Müzik Kutusu parçaları için kasıtlı olarak **başlatılmaz** — bunlar zaten atlanabilir yerel dosyalardır, dolayısıyla arka plan yakalamanın bir amacı yoktur ve yalnızca disk alanı tüketir. Geri ve ileri sarma yine de çalışır, çünkü doğrudan çalınan dosya üzerinde işlem yaparlar.
 
@@ -1172,4 +1315,4 @@ freeAudio, yeni sürüm olup olmadığını GitHub üzerinden otomatik olarak ko
 
 ## Lisans
 
-GPL v2
+GPL v2

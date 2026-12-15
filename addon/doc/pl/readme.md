@@ -17,6 +17,7 @@ freeAudio to pełnowartościowy dodatek do czytnika ekranu NVDA, łączący radi
 - **Kopia dźwięku** — wysyłaj ten sam strumień jednocześnie na dwa urządzenia wyjściowe audio, na przykład na głośniki i słuchawki — zobacz [Kopia dźwięku](#kopia-dźwięku).
 - **Tryb Obligato (muzyka w tle)** — odtwarzaj w pętli wybraną ulubioną stację cicho w tle, na własnym urządzeniu wyjściowym i z własną głośnością, niezależnie od tego, co gra (lub nie gra) jako główne media — zobacz [Tryb Obligato](#tryb-obligato).
 - **Timery** — zaplanuj rozpoczęcie odtwarzania ulubionej stacji lub zatrzymanie odtwarzania o określonej godzinie — zobacz [Timer](#timer).
+- **Warstwa poleceń** — Opcjonalny tryb klawiatury, w którym pojedyncze, niezmodyfikowane klawisze sterują funkcją freeAudio z dowolnego miejsca w systemie Windows, z transportem w stylu Winampa (`Z` `X` `C` `V` `B`) i wszystkimi skrótami okiennymi dostępnymi bez otwierania okna — patrz [W[arstwa poleceń](#command-layer).
 - **Głęboki dostęp z klawiatury i brajla** — każda funkcja jest dostępna wyłącznie z klawiatury, z globalnymi skrótami działającymi z dowolnego miejsca w systemie Windows (w tym `Ctrl+Win+F3` / `Ctrl+Win+F4` do przeskakiwania między stacjami, odcinkami, książkami i utworami bez otwierania okna), bezpośrednimi skrótami do poszczególnych ulubionych stacji, pozycji Jukeboksa i audiobooków oraz opcjonalnym wyjściem brajlowskim dla wszystkich komunikatów głosowych freeAudio.
 
 ## Katalog Radio Browser
@@ -63,7 +64,7 @@ Niektóre z tych skrótów pokrywają się ze skrótami używanymi przez sam sys
 | `Ctrl+Win+O` | Otwórz kartę Podcasty | Otwiera przeglądarkę stacji (jeśli jest zamknięta) albo przenosi ją na wierzch i przełącza bezpośrednio na kartę **Podcasty**. |
 | `Ctrl+Win+L` | Otwórz kartę Audiobooki | Otwiera przeglądarkę stacji (jeśli jest zamknięta) albo przenosi ją na wierzch i przełącza bezpośrednio na kartę **Audiobooki**. |
 | `Ctrl+Win+U` | Otwórz kartę Jukebox | Otwiera przeglądarkę stacji (jeśli jest zamknięta) albo przenosi ją na wierzch i przełącza bezpośrednio na kartę **Jukebox**, z fokusem w polu wyszukiwania na urządzeniach. |
-| `Ctrl+Win+P` | Wstrzymaj / wznów | Wstrzymuje aktualną stację, jeśli gra; wznawia ją, jeśli jest wstrzymana. Jeśli nic nie gra, uruchamia ostatnią stację albo otwiera listę ulubionych, zależnie od ustawienia. Dwukrotne szybkie naciśnięcie przechodzi bezpośrednio do wybranej karty. Trzykrotne naciśnięcie może wywołać osobną akcję, zależnie od ustawienia. |
+| `Ctrl+Win+P` | Wstrzymuje / wznawia odtwarzanie | Wstrzymuje odtwarzanie bieżącej stacji; wznawia odtwarzanie po wstrzymaniu. Jeśli nic nie jest odtwarzane, uruchamia ostatnią stację lub otwiera listę ulubionych, w zależności od ustawienia. Dwukrotne szybkie naciśnięcie powoduje przejście bezpośrednio do wybranej karty. Trzykrotne naciśnięcie może wywołać osobną akcję, w zależności od ustawienia. Plik lub folder z szafy grającej, który został usunięty z szafy grającej, nie jest już dostępny do wznowienia. |
 | `Ctrl+Win+S` | Stop | Całkowicie zatrzymuje aktualną stację i resetuje odtwarzacz. Jeśli w Ustawieniach włączono zapisywanie bufora (zob. [Zapisywanie bufora przy zmianie stacji lub zatrzymaniu](#zapisywanie-bufora-przy-zmianie-stacji-lub-zatrzymaniu)), bufor stacji jest najpierw zapisywany w folderze nagrań. |
 | `Ctrl+Win+→` | Następna ulubiona | Przechodzi do następnej stacji na liście ulubionych. Po dojściu do końca wraca na początek listy. |
 | `Ctrl+Win+←` | Poprzednia ulubiona | Przechodzi do poprzedniej stacji na liście ulubionych. Na początku listy skacze na jej koniec. |
@@ -90,6 +91,7 @@ Niektóre z tych skrótów pokrywają się ze skrótami używanymi przez sam sys
 | `Ctrl+Win+Alt+K` | Dokładne przewijanie do przodu (1 sekunda) | Przewija do przodu dokładnie o 1 sekundę. W podcaście, audiobooku lub utworze z jukeboksa przesuwa o 1 sekundę do przodu w pliku; w radiu na żywo przesuwa o 1 sekundę do przodu w trybie time-shift. Zob. [Dokładne przewijanie (1 sekunda)](#dokładne-przewijanie-1-sekunda). |
 | `Ctrl+Win+G` | Przejdź do czasu | W odcinku podcastu, części audiobooka lub utworze z jukeboksa otwiera małe okno, w którym wpisujesz czas docelowy: godziny:minuty:sekundy (`1:02:03`), minuty:sekundy (`23:45`) lub same sekundy (`90`). Pole zawiera od razu bieżącą pozycję, już zaznaczoną, więc możesz ją po prostu nadpisać, a długość pliku jest pokazywana, jeśli jest znana. Przycisk **Przejdź na początek** przechodzi od razu na początek pliku. Naciśnij `Enter`, aby przejść; NVDA ogłosi nowy czas, który upłynął, i pozostały. Czas, który nie jest zrozumiały lub wypada na końcu pliku albo za nim, zostanie wyjaśniony w oknie i można go poprawić bez ponownego wpisywania. Niedostępne w radiu na żywo. Zob. [Przejście do wybranego czasu](#przejście-do-wybranego-czasu). |
 | `Ctrl+Win+T` | Przełącz bufor time-shift | Włącza lub wyłącza bufor time-shift na bieżąco, odzwierciedlając pole wyboru w Ustawieniach. Wyłączenie natychmiast wraca do live (jeśli w trybie time-shift) i zatrzymuje przechwytywanie w tle. Nie wpływa na odtwarzanie podcastów, audiobooków ani jukeboksa. |
+[| *(nieprzypisane)* | Przełącz warstwę poleceń | Włącza lub wyłącza warstwę poleceń ](#command-layer). W tej warstwie pojedyncze klawisze, takie jak `Z`, `X`, `C`, `V` i `B`, sterują odtwarzaniem. Przypisz kombinację klawiszy w menu NVDA → Preferencje → Gesty wprowadzania → freeAudio. |
 | *(nieprzypisane)* | Wybierz urządzenie wyjściowe | Otwiera na żądanie listę dostępnych głównych urządzeń wyjściowych. Lista pojawia się tylko wtedy, gdy BASS wykryje więcej niż jedno fizyczne urządzenie wyjściowe. Skrót można przypisać w menu NVDA → Preferencje → Zdarzenia wejścia → freeAudio. |
 | *(nieprzypisane)* | Przełącz wyciszenie powiadomień | Przełącza ustawienie Wycisz powiadomienia w locie. Przypisz skrót w menu NVDA → Preferencje → Zdarzenia wejścia → freeAudio. |
 | *(nieprzypisane)* | Odtwórz ulubioną stację bezpośrednio | Każda stacja z listy ulubionych pojawia się jako osobna pozycja w menu NVDA → Preferencje → Zdarzenia wejścia → **freeAudio Stations**. Przypisz skrót klawiszowy dowolnej stacji i uruchamiaj ją natychmiast z dowolnego miejsca, bez otwierania przeglądarki. |
@@ -120,6 +122,107 @@ Warto wiedzieć:
 
 Podobnie jak każde polecenie freeAudio, można je przypisać na nowo w menu NVDA → Preferencje → Zdarzenia wejścia → freeAudio.
 
+## Warstwa poleceń
+
+Warstwa poleceń to tryb klawiatury, w którym za pomocą zwykłych klawiszy, bez prefiksu `Ctrl+Win`, można sterować freeAudio z dowolnego miejsca w systemie Windows. Jest ona przeznaczona do słuchania na siedząco: włącz ją raz, a następnie używaj pojedynczych klawiszy, aż do zakończenia.
+
+Warstwa nie ma domyślnej kombinacji klawiszy. Przypisz ją do opcji **Przełącz warstwę poleceń freeAudio** w menu NVDA → Preferencje → Gesty wprowadzania → freeAudio. NVDA odtwarza narastający dźwięk na początku warstwy i opadający dźwięk na końcu. Powiadomienia o włączeniu/wyłączeniu warstwy poleceń są zgodne z ustawieniem **Wycisz powiadomienia**.
+
+### Jak zachowuje się warstwa
+
+- **Warstwa pozostaje włączona** podczas korzystania z poleceń odtwarzania, takich jak `Z`, `X`, `C`, `V`, klawiszy strzałek lub przycisków głośności, dzięki czemu możesz naciskać je tak często, jak chcesz.
+- **Warstwa wyłącza się** automatycznie, gdy polecenie otwiera nowe okno, selektor lub folder, dzięki czemu nowe okno otrzymuje normalną klawiaturę. Są to `R`, `F`, `L`, `O`, `U`, `W`, `G`, `F1`, `F9`, `F11`, `Ctrl+P`, `Ctrl+M` i `Shift+M`. `Esc` również ją wyłącza.
+- **Każdy klawisz nieużywany przez warstwę** wyłącza warstwę, a następnie wykonuje normalne czynności: wpisuje literę, `Alt+Tab` przełącza okna, uruchamia polecenie NVDA itd. Warstwa nigdy nie „połyka” klawisza.
+- **Dwie rzeczy powodują, że warstwa pozostaje włączona:** klawisze modyfikujące wciśnięte samodzielnie (dzięki czemu działa `Shift+V` i podobne kombinacje) oraz systemowe klawisze głośności i multimediów (zwiększanie, zmniejszanie, wyciszanie, odtwarzanie/pauza, zatrzymywanie, następny i poprzedni), które działają normalnie.
+- **Klawisz przypisany do warstwy** zawsze działa, nawet jeśli jest zwykłym klawiszem, więc można go użyć do wyłączenia warstwy.
+- Gdy pomoc NVDA jest włączona, warstwa jest pomijana, co pozwala na normalne przeglądanie klawiszy.
+- Wszystkie skróty klawiaturowe `Numpad` w warstwie poleceń działają tak samo, niezależnie od tego, czy klawisz NumLock jest włączony, czy wyłączony. Klawisze klawiatury zachowują swoje własne polecenia, nawet gdy wyłączony klawisz NumLock powoduje wysłanie klawiszy nawigacyjnych, takich jak `Home`, `End`, `Insert` lub `Page Up`.
+
+### Klawisze transportu (styl Winampa)
+
+| Klawisz | Funkcja |
+|---|---|
+| `Z` lub `Numpad4` | Poprzedni element (tak samo jak `Ctrl+Win+F3`) |
+| `X` | Odtwarzanie: wznawia odtwarzanie po wstrzymaniu lub uruchamia ostatnią stację; w przeciwnym razie wyświetla komunikat „Już odtwarzane” |
+| `C`, `Space` lub `Numpad0` | Pauza / wznowienie (tak samo jak `Ctrl+Win+P`) |
+| `V` | Stop |
+| `Shift+V` | Wyciszenie i zatrzymanie: głośność spada do wyciszenia w ciągu około dwóch sekund, odtwarzanie zostaje zatrzymane, a głośność zostaje przywrócona |
+| `B` lub `Numpad6` | Następny element (tak samo jak `Ctrl+Win+F4`) |
+| `Numpad1` / `Numpad3` | Przeskok o 10 elementów do tyłu/do przodu na odtwarzanej liście: stacje, odcinki podcastów, audiobooki lub utwory z jukeboxa. Przeskok zatrzymuje się na pierwszym lub ostatnim elemencie i informuje o tym. |
+| `←` / `→` | Przewijanie do tyłu/do przodu (tak samo jak `Ctrl+Win+J` / `Ctrl+Win+K`) |
+| `Alt+←` / `Alt+→` | Przewijanie precyzyjne, 1 sekunda |
+| `Ctrl+←` / `Ctrl+→` | Poprzedni/następny element (tak samo jak `F3` / `F4`) |
+| `Shift+←` / `Shift+→` | Transpozycja w dół/w górę (tak samo jak `Shift+Win+J` / `K`) |
+| `Page Up` / `Page Down` | Prędkość odtwarzania w górę/w dół (tak samo jak `Ctrl+Win+Shift+K` / `J`) |
+| `↑` / `↓` lub `Numpad8` / `Numpad2` | Zwiększanie/zmniejszanie głośności |
+
+### Odtwarzanie elementu według numeru
+
+Wpisz liczbę za pomocą klawiszy numerycznych od `1` do `0` (wiersz nad literami, nie klawiatura numeryczna). NVDA odczytuje każdą cyfrę podczas wpisywania; po krótkiej pauzie odtwarzany jest element o tym numerze, licząc od 1. Lista, do której jest doliczany, zależy od odtwarzanego elementu, podobnie jak w przypadku `Numpad1` / `Numpad3`: **radio** — lista stacji, z której rozpoczęto odtwarzanie; **podcast** — odcinek o tym numerze, numerowany w kanale (w przypadku kanału, którego odcinki nie są numerowane, pozycja na liście); **książka audio** — książki w bibliotece; **szafa grająca** — utwory w folderze. Na przykład, podczas odtwarzania podcastu, wpisanie `1` lub `2` powoduje odtworzenie odcinka 12. Wyświetlany jest nieistniejący numer („Brak elementu 12” lub „Brak odcinka 12” w przypadku podcastu) i nic się nie zmienia. Przytrzymaj `Shift` podczas wpisywania numeru, aby wybrać element na poziomie grupy: w przypadku odtwarzania **podcastu**, numer subskrybowanego podcastu, którego pierwszy odcinek jest odtwarzany; w przypadku **szafy grającej**, numer wpisu na głównej liście szafy grającej (folder wznawia odtwarzanie od miejsca, w którym został ostatnio przerwany); w przypadku **książki audio**, numer odtwarzanego fragmentu książki. Radio nie ma grup, więc `Shift` nie ma tu znaczenia. Można wpisać do pięciu cyfr, a wyłączenie warstwy przed zakończeniem pauzy anuluje numer.
+
+### Zmiana rodzaju elementu za pomocą przycisków Home i End lub minusa i plusa na klawiaturze numerycznej
+
+`End` / `Numpad+` i `Home` / `Numpad-` umożliwiają przechodzenie do przodu i do tyłu przez rodzaje elementów. Odtwarzane są następujące utwory: **Wszystkie stacje**, **Ulubione**, **Podcasty**, **Audiobooki** i **Jukebox**, zawijając się na końcach. Każdy krok jest ogłaszany liczbą elementów na liście, na przykład „Podcasty, 8 elementów” („Podcasty, 1 element” dla pojedynczego). Przejście do następnego rodzaju nie powoduje odtworzenia: około sekundę po ostatnim naciśnięciu uruchamia się rodzaj, na którym się zatrzymałeś. Umożliwia to przełączanie między radiem a podcastem lub audiobookiem bez otwierania Przeglądarki stacji, a wszystkie pozostałe klawisze warstw (`Z`, `B`, `S`, `D`, liczby, `Numpad1` / `Numpad3`) działają na nowym typie.
+
+- **Co się zaczyna:** element tego typu, który był ostatnio odtwarzany w tej sesji NVDA. Jeśli nie ma żadnego, pierwszy element na jego liście: pierwsza stacja na liście stacji Przeglądarki stacji (najpierw wyszukaj w oknie, jeśli jest puste), pierwszy ulubiony element w bieżącej kategorii, pierwszy wymieniony odcinek pierwszego subskrybowanego podcastu, pierwsza książka audio w bibliotece lub pierwszy wpis w szafie grającej. Odcinki podcastów, książki audio i foldery szafy grającej wznawiane są od miejsca, w którym zostały przerwane, tak jak wszędzie indziej. Subskrybowany podcast ma swoje odcinki dopiero po pobraniu w tej sesji (okno robi to po otwarciu zakładki Podcasty), więc jeśli nie ma ich jeszcze, freeAudio odświeża je najpierw w tle („Odświeżanie kanału:…”), a następnie odtwarza. To samo dotyczy liczb wpisywanych kodem `Shift` dla podcastów.
+- **Przechodzenie między podcastami rozpoczyna się od odtwarzanego elementu:** jeśli odtwarzany jest ulubiony element, `End` przechodzi do podcastów. Gdy nic nie jest odtwarzane, `End` przechodzi do wszystkich stacji, a `Home` do szafy grającej.
+- Wyłączenie warstwy przed upływem sekundy anuluje przełączenie.
+
+### Klawisze w oknie Przeglądarki stacji
+
+Są to odpowiedniki skrótów klawiszowych Przeglądarki stacji w warstwie poleceń. Bez aktywnej listy działają one na odtwarzanym elemencie; W przypadku podcastów `Shift+F3` / `Shift+F4` i `Numpad7` / `Numpad9` przełączają kanały i uruchamiają pierwszy odcinek, odświeżając w razie potrzeby pusty kanał. Jeśli okno nigdy nie zostało otwarte w tej sesji, freeAudio przygotowuje je w tle, nie wyświetlając go.
+
+| Klawisz | Funkcja |
+|---|---|
+| `F1` | Otwórz pomoc |
+| `F2` | Ogłoś, co jest odtwarzane |
+| `F3` / `F4` | Poprzedni / następny element |
+| `Shift+F3` / `Shift+F4` | Poprzedni / następny kanał, część lub wpis. W przypadku podcastów uruchamia pierwszy odcinek nowego kanału i odświeża go, jeśli lista odcinków nie została załadowana. |
+| `F5` / `F6` | Zmniejsz / zwiększ głośność |
+| `F7` | Wstrzymaj / wznów |
+| `F8` | Zatrzymaj |
+| `F9` | Otwórz zakładkę Ulubione (zmiana nazwy ulubionego elementu odbywa się w oknie) |
+| `F11` | Wybierz urządzenie wyjściowe |
+| `F12` | Dodaj zakładkę |
+| `Ctrl+E` | Włącz lub wyłącz korektor graficzny |
+| `Ctrl+P` | Wybierz preset korektora graficznego |
+| `Ctrl+1` do `Ctrl+0` | Przełączaj dziesięć efektów audio, jak w [S[króty klawiszowe efektów](#effect-shortcuts) |
+
+### Klawisze ze skrótów Ctrl+Win
+
+| Klawisz | Tak samo jak | Funkcja |
+|---|---|---|
+| `R` | `Ctrl+Win+R` | Otwórz przeglądarkę stacji |
+| `F` | `Ctrl+Win+F` | Otwórz zakładkę Ulubione |
+| `O` | `Ctrl+Win+O` | Otwórz zakładkę Podcasty |
+| `L` | `Ctrl+Win+L` | Otwórz zakładkę Książki audio |
+| `U` | `Ctrl+Win+U` | Otwórz zakładkę Jukebox |
+| `W` | `Ctrl+Win+W` | Otwórz folder nagrań |
+| `E` | `Ctrl+Win+E` | Nagrywanie |
+| `T` | `Ctrl+Win+T` | Przełącz bufor przesunięcia czasowego |
+| `I` lub `Numpad5` | `Ctrl+Win+I` | Informacje o stacji; wielokrotne naciśnięcia dają te same szczegóły, kopiowanie i rozpoznawanie |
+| `P` | `Ctrl+Win+P` | Pauza / wznowienie |
+| `G` | `Ctrl+Win+G` | Przejdź do czasu |
+| `J` / `K` | `Ctrl+Win+J` / `K` | Przewijanie do tyłu / do przodu |
+| `Alt+J` / `Alt+K` | `Ctrl+Win+Alt+J` / `K` | Precyzyjne przewijanie do tyłu / do przodu (1 sekunda) |
+| `Shift+J` / `Shift+K` | `Ctrl+Win+Shift+J` / `K` | Prędkość odtwarzania w dół / w górę |
+| `Ctrl+J` / `Ctrl+K` | `Shift+Win+J` / `K` | Transpozycja w dół / w górę |
+| `S` / `D` lub `Numpad7` / `Numpad9` | `Ctrl+Win+Shift+F3` / `F4` | Poprzedni / następny kanał, część lub wpis, np. `Shift+F3` / `Shift+F4` w oknie |
+| `Ctrl+Page Up` / `Ctrl+Page Down` | `Ctrl+Win+Page Up` / `Page Down` | Poprzednia / następna ulubiona kategoria |
+
+Naciśnięcie `F2`, `I` / `Numpad5` lub `P` dwa razy z rzędu działa tak samo, jak dwukrotne naciśnięcie z normalnym skrótem, a warstwa wyłącza się po drugim naciśnięciu. Trzecie naciśnięcie w ciągu chwili nadal liczy się jako część tego samego wielokrotnego naciśnięcia (na przykład `Ctrl+Win+P` naciśnięty trzy razy).
+
+### Dodatkowe klawisze
+
+| Klawisz | Funkcja |
+|---|---|
+| `M` | Wyciszenie / włączenie wyciszenia. Zapisane ustawienie głośności nie ulega zmianie. |
+| `N` | Wyciszenie / włączenie wyciszenia freeAudio notifications (patrz [W[yciszenie powiadomień ](#mute-notifications) |
+| `A` | Dodaj do ulubionych lub pobierz odtwarzany odcinek podcastu lub audiobooka (to samo co `Ctrl+Win+V`) |
+| `Q` | Natychmiastowe rozpoczęcie rozpoznawania muzyki w Shazam, nawet jeśli stacja wysyła informacje o utworze (to samo co czterokrotne naciśnięcie `Ctrl+Win+I`); patrz [R[ozpoznawanie muzyki](#music-recognition) |
+| `Ctrl+M` | Lustrzane odbicie dźwięku (to samo co `Ctrl+Win+M`) |
+| `Shift+M` | Tryb obligato (to samo co `Ctrl+Win+Shift+M`) |
+
 ## Przeglądarka stacji
 
 freeAudio dodaje też podmenu **freeAudio** do menu Narzędzia NVDA. Można z niego bezpośrednio otworzyć przeglądarkę stacji i ustawienia freeAudio.
@@ -129,6 +232,8 @@ Okno otwierane skrótem `Ctrl+Win+R` zawiera osiem kart: Wszystkie stacje, Ulubi
 Po otwarciu karty Wszystkie stacje automatycznie ładowanych jest 1000 najczęściej głosowanych stacji z Radio Browser. Wybranie kraju z listy rozwijanej aktualizuje listę i pokazuje stacje z tego kraju. Pisanie w polu wyszukiwania natychmiast uruchamia pełne wyszukiwanie w całej bazie Radio Browser, jednocześnie po nazwie, kraju i gatunku.
 
 Podczas wyszukiwania wyniki z Radio Browser są uzupełniane stacjami z TuneIn i iHeartRadio (gdy są dostępne). Te zewnętrzne źródła są przeszukiwane w tle, a ich wyniki są automatycznie dołączane do listy, dzięki czemu masz dostęp do jeszcze większej liczby stacji bez żadnych dodatkowych działań.
+
+Lista **Sortuj** obok filtrów oferuje trzy porządki: alfabetyczny, według oceny (głosów) i **Najlepsze dopasowanie**. W przypadku opcji „Najlepsze dopasowanie” stacje, których nazwa jest taka sama jak w wyszukiwanym tekście, są wyświetlane jako pierwsze, następnie nazwy zaczynające się od tego słowa, następnie nazwy ze słowem zaczynającym się od tego słowa, a pozostałe pozycje są wyświetlane alfabetycznie. FreeAudio zapamiętuje wybraną kolejność przy następnym otwarciu okna. Po zakończeniu wyszukiwania pierwsza stacja jest już wybrana, więc wystarczy nacisnąć `Tab` w polu wyszukiwania, a następnie `Enter`, aby ją odtworzyć. W pasku stanu wyświetlana jest liczba znalezionych stacji.
 
 Lista **Urządzenie wyjściowe** na dole okna przeglądarki, poza kartami, zawiera wszystkie urządzenia audio rozpoznane przez BASS. Wybranie urządzenia natychmiast przekierowuje na nie dźwięk i zapisuje wybór na stałe; to samo urządzenie będzie użyte automatycznie w następnej sesji. Jeśli wybrane urządzenie nie jest podłączone, dodatek sam wraca do domyślnego urządzenia systemowego. Naciśnij `F11`, aby z dowolnego miejsca w Przeglądarce stacji otworzyć prostsze okno wyboru urządzenia. Nie pojawia się ono automatycznie i jest otwierane tylko wtedy, gdy BASS wykryje więcej niż jedno fizyczne urządzenie wyjściowe. Gdy dostępne jest tylko jedno urządzenie, wybór nie jest potrzebny, a freeAudio korzysta z domyślnego urządzenia systemowego.
 
@@ -153,6 +258,8 @@ Kliknij prawym przyciskiem myszy stację na liście Wszystkie stacje lub Ulubion
 - **Testuj adres URL** — sprawdza, czy strumień wybranej stacji jest aktualnie dostępny, bez rozpoczynania odtwarzania, i ogłasza wynik (dostępny albo powód niepowodzenia, np. błąd HTTP lub przekroczenie limitu czasu sieci).
 
 Wyświetlane są tylko pozycje odpowiednie dla bieżącej karty i zaznaczenia.
+
+Wyświetlane są tylko pozycje, które dotyczą bieżącej karty i wybranego elementu; pozycje, które nie mają zastosowania (na przykład „Usuń stację” dla stacji, która nie jest ulubioną), są pomijane w menu.
 
 ### Skróty w oknie dialogowym
 
@@ -192,7 +299,7 @@ Poniższe klawisze działają tylko wtedy, gdy aktywne jest okno Przeglądarka s
 | `Ctrl+←` | Poprzedni odcinek / książka / utwór | Na karcie Podcasty: przechodzi do poprzedniego odcinka i go odtwarza. Na karcie Audiobooki: przechodzi do poprzedniej książki. Na karcie Jukebox: przechodzi do poprzedniego utworu w zaznaczonym elemencie jukeboksa i go odtwarza. |
 | `Enter` | Odtwórz / dodaj | Na liście stacji lub odcinków: natychmiast odtwarza zaznaczony element. W wynikach wyszukiwania na karcie Jukebox: dodaje zaznaczony plik do jukeboksa. Na liście elementów lub utworów na karcie Jukebox: odtwarza zaznaczony element bezpośrednio. Na listach Wszystkie stacje i Ulubione `Shift+Enter` odczytuje utwór, który wybrana stacja aktualnie nadaje, bez rozpoczynania odtwarzania. |
 | `Space` | Odtwórz / wstrzymaj / podgląd | Wstrzymuje, jeśli coś gra; w przeciwnym razie rozpoczyna odtwarzanie zaznaczonego elementu. W wynikach wyszukiwania na karcie Jukebox: przełącza podgląd (odtwarzanie/zatrzymanie) zaznaczonego pliku. Na liście elementów lub utworów na karcie Jukebox: wstrzymuje, jeśli coś gra, w przeciwnym razie odtwarza zaznaczony element. |
-| `Ctrl+Tab` | Następna karta | Przełącza na następną kartę (Wszystkie stacje → Ulubione → Nagrywanie → Timer → Polubione utwory → Podcasty → Audiobooki → Jukebox). |
+| `Ctrl+Tab` | Następna karta | Przełącza do następnej zakładki (Wszystkie stacje → Ulubione → Nagrywanie → Timer → Polubione utwory → Podcasty → Książki audio → Jukebox → Korektor dźwięku). |
 | `Ctrl+Shift+Tab` | Poprzednia karta | Przełącza na poprzednią kartę. |
 | `Escape` | Ukryj | Ukrywa okno; dodatek nadal odtwarza w tle. |
 
@@ -220,6 +327,15 @@ Poniższe klawisze działają tylko wtedy, gdy aktywne jest okno Przeglądarka s
 
 Każdy skrót odpowiada zaznaczeniu lub odznaczeniu odpowiedniej pozycji na liście **Efekty**: NVDA ogłasza, czy efekt został włączony czy wyłączony, zmiana jest zapisywana automatycznie, a kontrolka wzmocnienia dla danego pasma (jeśli dotyczy) pojawia się lub znika odpowiednio.
 
+#### Skróty korektora dźwięku
+
+| Skrót | Funkcja | Opis |
+|---|---|---|
+| `Ctrl+E` | Przełącz korektor dźwięku | Na każdej karcie: włącza lub wyłącza jedenastopasmowy korektor dźwięku bez opuszczania bieżącej karty. NVDA informuje, czy był włączony, czy wyłączony. |
+| `Ctrl+P` | Wybierz ustawienie | Na każdej karcie: otwiera okno dialogowe z ustawieniami korektora dźwięku. Wybranie jednego z nich powoduje jego zastosowanie, włączenie korektora dźwięku (jeśli był wyłączony) i odczytanie jego nazwy. Zobacz [J[edenastopasmowy korektor dźwięku](#eleven-band-equalizer). |
+| `Ctrl+S` | Zapisz ustawienie | Na karcie Korektor: zapisuje suwaki do wybranego ustawienia (opcja „Zapisz ustawienie jako” po wybraniu opcji **Niestandardowe**). |
+| `Ctrl+Shift+S` | Zapisz ustawienie jako | Na karcie Korektor: prosi o podanie nazwy i zapisuje suwaki jako nowe ustawienie. |
+
 #### Skróty Alt
 
 | Skrót | Funkcja | Opis |
@@ -234,6 +350,7 @@ Każdy skrót odpowiada zaznaczeniu lub odznaczeniu odpowiedniej pozycji na liś
 | `Alt+6` | Podcasty | Przełącza na kartę Podcasty. |
 | `Alt+7` | Audiobooki | Przełącza na kartę Audiobooki. |
 | `Alt+8` | Jukebox | Przełącza na kartę Jukebox, z fokusem w polu wyszukiwania na urządzeniach. |
+| `Alt+9` | Korektor | Przełącza na kartę Korektor. |
 | `Alt+K` | Zamknij | Zamyka okno; dodatek nadal odtwarza w tle. |
 
 ## Ulubione
@@ -313,7 +430,7 @@ Ulubione, Polubione utwory, biblioteka Audiobooków i lista Jukeboksa umożliwia
 
 - Naciśnij **`.`** (kropka) na wyróżnionym elemencie, aby go zaznaczyć lub odznaczyć. Ulubione stacje używają istniejącego przetłumaczonego komunikatu „Zaznaczono: …” lub „Odznaczono: …” jeden raz, bez dodanej liczby zaznaczonych i bez drugiego sztucznego odczytu wiersza. Wiersz zaznaczonego elementu jest oznaczany jako „(zaznaczony)”, dzięki czemu jego stan pozostaje czytelny, gdy poruszasz się dalej po liście.
 - Naciśnij **`Shift+Home`**, aby zaznaczyć lub odznaczyć wszystkie elementy od bieżącego do pierwszego na liście, albo **`Shift+End`**, aby zrobić to samo do ostatniego elementu. To, czy zakres zostanie zaznaczony, czy odznaczony, zależy od stanu bieżącego elementu, więc cały zakres zawsze zmienia się w jedną stronę w jednej akcji. Po wykonaniu fokus przechodzi na dalszy koniec zakresu, a NVDA ogłasza, ile elementów się zmieniło.
-- Naciśnij **`Delete`**, aby usunąć wszystkie zaznaczone elementy naraz. Jeśli nic nie jest zaznaczone, `Delete` nadal usuwa tylko aktualnie wybrany element, tak jak dotychczas.
+- Naciśnij **`Delete`**, aby usunąć wszystkie zaznaczone elementy jednocześnie. Jeśli nic nie jest zaznaczone, `Delete` nadal usuwa tylko aktualnie zaznaczony element, tak jak poprzednio; w bibliotece Audiobooków freeAudio najpierw prosi o potwierdzenie.
 - Menu kontekstowe każdej listy (klawisz Menu kontekstowe / `Shift+F10`) zawiera polecenie **Usuń zaznaczone**, aktywne tylko wtedy, gdy zaznaczony jest co najmniej jeden element, które robi to samo.
 - Przed usunięciem pojawia się jedno okno potwierdzenia podsumowujące, ile elementów zostanie usuniętych.
 
@@ -409,17 +526,28 @@ Oba przyciski profilu wymagają zaznaczonej ulubionej stacji.
 
 Jeśli nie można wczytać głównego pliku ulubionych, odwołania do kategorii są zachowywane, a plik jest chroniony przed zapisem do końca sesji. Sprawdź dziennik NVDA, przywróć lub napraw plik i uruchom ponownie NVDA, zanim ponownie zapiszesz ulubione. Pliki ulubionych UTF-8 z BOM są akceptowane.
 
-## Jedenastopasmowy korektor
+## Jedenastopasmowy korektor dźwięku
 
-Karta **Korektor** jest ostatnią kartą w przeglądarce stacji. Użyj **Korektor wł./wył.**, aby go włączyć lub wyłączyć. Wyłączenie zachowuje ustawienia pasm.
+Zakładka **Korektor dźwięku** to ostatnia zakładka w Przeglądarce Stacji (`Alt+9`, gdy wszystkie moduły są włączone). Użyj przycisku **Włącz/Wyłącz korektor dźwięku**, aby go włączyć lub wyłączyć. Wyłączenie go zachowuje ustawienia pasma. `Ctrl+E` działa tak samo z dowolnej zakładki.
 
-Jedenaście suwaków steruje pasmami **32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 12000 i 16000 Hz** w zakresie od **−20 do +20 dB** z krokiem 1 dB. Do suwaka dojdziesz klawiszami Tab i Shift+Tab, a ustawisz go strzałkami. NVDA ogłasza częstotliwość, gdy pasmo otrzymuje fokus, także podczas nawigacji klawiszem Tab. Zmiany strzałkami ogłaszają tylko wartość ze znakiem w dB przez natywny dostępny suwak, bez drugiego komunikatu w kolejce. Zmiany działają podczas odtwarzania.
+Jedenaście suwaków steruje częstotliwościami **32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 12000 i 16000 Hz**, od **−20 do +20 dB** w krokach co 1 dB. Użyj klawiszy Tab i Shift+Tab, aby przejść do suwaka, a następnie dostosuj go tak, jak własne suwaki głosowe NVDA: `↑` i `Page Up` podnoszą wartość, `↓` i `Page Down` ją obniżają, `Page Up` i `Page Down` przesuwają się o 3 dB, a `Home` i `End` przeskakują do najwyższej i najniższej wartości. NVDA ogłasza częstotliwość, gdy pasmo staje się fokusem, w tym nawigację za pomocą klawisza Tab. Regulacja strzałkami ogłasza tylko wartość ze znakiem w dB za pośrednictwem natywnego suwaka, bez drugiego komunikatu w kolejce. Zmiany są wprowadzane podczas odtwarzania.
 
-**Resetuj** ustawia wszystkie jedenaście pasm na 0 dB. **Zapisz** zapisuje ustawienia w konfiguracji NVDA i ogłasza powodzenie lub błąd zapisu. Ustawienia są przywracane przy uruchomieniu NVDA. Korektor dostarcza globalne wartości domyślne dla wszystkich stacji i innych multimediów; element z zapisanym profilem korektora graficznego nadpisuje te wartości domyślne. Edycja lub przełączenie wczytanej krzywej stacji zachowuje jej pozostałe pasma. **Zapisz** jawnie zapisuje aktualnie wyświetlaną krzywą jako globalną wartość domyślną. Istniejące ustawienia wzmocnienia zachowują położenie pasm, w tym 16000 Hz. Dawne wzmocnienie 62 Hz steruje teraz pasmem 64 Hz. Nowe pasmo 32 Hz zaczyna od 0 dB; starsze ustawienia dziewięciopasmowe otrzymują także płaskie pasmo 12000 Hz.
+Lista **Predefiniowanych ustawień** znajduje się pomiędzy polem wyboru a suwakami. Wybranie ustawienia predefiniowanego ustawia wszystkie jedenaście suwaków na jego krzywej, a jeśli korektor jest wyłączony, włącza go. Wbudowane presety to: Flat, Classical, Club, Dance, Bass Boost, Treble Boost, Headphones, Live, Party, Pop, Reggae, Rock, Ska, Soft, Techno i Speech (mniej dudnień i wyraźniejsze głosy, przydatne w podcastach i audiobookach), a następnie dowolne presety dodane samodzielnie. Są to punkty wyjścia: wbudowane krzywe są umiarkowane, a żadne pasmo nie przekracza +9 dB. Opcja **Custom** oznacza, że ​​suwaki nie należą do żadnego presetu; ponowne jej wybranie przywraca ostatnią ręcznie utworzoną krzywą. Przesunięcie suwaka, gdy wybrany jest preset, powoduje jego zaznaczenie i oznaczenie jako „(zmodyfikowany)” do momentu zapisania lub wybrania innego. Wybierz opcję **Flat**, aby ustawić wszystkie jedenaście pasm z powrotem na 0 dB.
 
-Gdy wszystkie pasma są na 0 dB, korektor zachowuje pierwotną głośność. Każdy suwak reguluje swój filtr szczytowy bez automatycznej zmiany ogólnej głośności. Strumienie odtwarzania i wywołania zwrotne DSP używają 32-bitowych liczb zmiennoprzecinkowych, zachowując wartości korektora powyżej pełnej skali aż do końcowego miksowania głośności kanałów. Niższa głośność odtwarzania zapobiega więc możliwemu do uniknięcia wewnętrznemu przesterowaniu PCM16; wystarczająco duże podbicia nadal mogą przeciążyć wyjście końcowe. Nie ma stałego przedwzmacniacza, automatycznej normalizacji ani nowego limitera. Efekt Dziwny zachowuje swoją pierwotną charakterystykę w dziedzinie PCM16 dzięki jawnej konwersji bufora zmiennoprzecinkowego.
+Presety można edytować, usuwać i dodawać:
 
-Aby przełączać korektor przy zamkniętej przeglądarce, przypisz gest do polecenia **Włącz lub wyłącz korektor** w menu NVDA → Preferencje → Zdarzenia wejścia → **freeAudio**. To polecenie nie ma domyślnego gestu. Istniejące efekty wzmocnienia basów, wysokich tonów i wokalu pozostają dostępne obok jedenastopasmowego korektora.
+- **`Ctrl+S`** zapisuje suwaki do wybranego presetu, w tym wbudowane. Po wybraniu opcji **Custom** działa to jak opcja Zapisz preset jako. - **`Ctrl+Shift+S`** pyta o nazwę i zapisuje suwaki jako nowy preset. Jeśli nazwa jest już używana, pojawi się pytanie przed jej zastąpieniem.
+- Menu kontekstowe listy presetów (klawisz Aplikacje, `Shift+F10` lub kliknięcie prawym przyciskiem myszy) oferuje opcje **Zapisz preset**, **Zapisz preset jako**, **Usuń preset** i **Przywróć domyślne presety**. Opcja Usuń usuwa wybrany preset po potwierdzeniu, również wbudowane presety. Opcja Przywróć domyślne presety przywraca usunięte wbudowane presety i anuluje wprowadzone w nich zmiany; utworzone presety pozostają zachowane.
+- Zmiany są zapisywane w pliku `freeAudio_eq_presets.json` w folderze konfiguracyjnym NVDA. Wbudowane presety, których nigdy nie zmieniałeś, nadal można ulepszyć za pomocą aktualizacji dodatków.
+- Preset wypełnia tylko suwaki. Aby zachować krzywą dla jednej stacji, zapisz ją w profilu audio stacji (patrz [P[rofil audio stacji ](#station-audio-profile).
+
+`Ctrl+E` (włączanie/wyłączanie korektora) i `Ctrl+P` (wybór presetu w oknie dialogowym) działają na każdej karcie Przeglądarki Stacji, dzięki czemu można zmieniać presety bez przełączania kart.
+
+Wartości suwaków są stosowane i zapisywane w konfiguracji NVDA w miarę ich zmiany i przywracane po uruchomieniu programu. Korektor zapewnia globalne ustawienia domyślne dla stacji i innych mediów; element z zapisanym profilem korektora graficznego zastępuje te ustawienia domyślne. Edycja lub przełączanie wczytanej krzywej stacji zachowuje jej pozostałe pasma. Istniejące ustawienia wzmocnienia zachowują swoje pozycje pasm, w tym 16000 Hz. Stare wzmocnienie 62 Hz kontroluje teraz 64 Hz. Nowe 32 Hz zaczyna się od 0 dB; starsze ustawienia dziewięciopasmowe również otrzymują płaskie pasmo 12000 Hz.
+
+Przy 0 dB we wszystkich pasmach korektor zachowuje oryginalną głośność. Każdy suwak dostosowuje swój filtr szczytowy bez automatycznej zmiany ogólnej głośności. Strumienie odtwarzania i wywołania zwrotne DSP wykorzystują 32-bitową wartość zmiennoprzecinkową, zachowując wartości korektora powyżej pełnej skali aż do końcowego miksowania głośności kanału. Niższa głośność odtwarzania zapobiega zatem możliwemu do uniknięcia wewnętrznemu przesterowaniu PCM16; wystarczająco duże wzmocnienia mogą nadal przeciążać wyjście końcowe. Nie ma stałego przedwzmacniacza, automatycznej normalizacji ani nowego limitera. Weird zachowuje swój oryginalny transfer domeny PCM16 poprzez jawną konwersję bufora zmiennoprzecinkowego.
+
+Aby przełączyć korektor, gdy przeglądarka jest zamknięta, przypisz gest do opcji **Przełącz korektor** w menu NVDA → Preferencje → Gesty wejściowe → **freeAudio**. To polecenie nie ma domyślnego gestu. Istniejące efekty Bass, Treble i Vocal Boost pozostają dostępne oprócz jedenastopasmowego korektora.
 
 ## Efekt Dziwny
 
@@ -629,6 +757,7 @@ Kanał podcastu można dodać na dwa sposoby:
 Zanim zdecydujesz się na subskrypcję, możesz odsłuchać odcinki podcastu bezpośrednio z wyników wyszukiwania. Za każdym razem, gdy zaznaczysz podcast na liście **Wyniki wyszukiwania**, freeAudio pobiera ten kanał i pokazuje jego odcinki — tytuł i datę publikacji — na liście **Odcinki w zaznaczonym wyniku** poniżej.
 
 - Zaznacz odcinek na liście podglądu i naciśnij `Enter` albo otwórz jego menu kontekstowe (klawisz Menu kontekstowe / `Shift+F10` lub prawy przycisk myszy) i wybierz **Podgląd**, aby zacząć go odtwarzać w normalnym odtwarzaczu. Wszystkie zwykłe kontrolki odtwarzania (pauza, głośność, time-shift itd.) działają na nim dokładnie tak samo jak na każdej innej stacji lub odcinku.
+- Podczas odtwarzania jednego z odcinków z listy podglądu, `←` / `→` przeszukuje i `Shift+←` / `Shift+→` transponuje również tam, tak samo jak na liście odcinków subskrybowanych.
 - Podczas podglądu odcinka to samo menu kontekstowe pokazuje **Zatrzymaj podgląd** zamiast **Podgląd** — wybierz tę pozycję albo naciśnij ponownie `Enter` na tym odcinku, aby zatrzymać.
 - Podgląd nie subskrybuje niczego; służy wyłącznie do posłuchania przed decyzją. Sama lista podglądu jest tymczasowa — jest zastępowana, gdy tylko zaznaczysz inny wynik wyszukiwania, i nie jest nigdzie zapisywana tak jak Twoje faktyczne subskrypcje.
 
@@ -881,6 +1010,8 @@ Przyciski **Dodaj plik…**, **Dodaj folder…**, **Usuń**, **Eksportuj Jukebox
 
 Wpisz dowolną część nazwy pliku w polu **Szukaj na urządzeniach** i naciśnij `Enter`. freeAudio przeszukuje każdy lokalnie podłączony dysk — dyski stałe, dyski USB, karty pamięci — w poszukiwaniu plików audio (`.mp3`, `.wav`, `.ogg`, `.flac`, `.m4a`, `.m4b`, `.aac`, `.wma`, `.opus` i kilku innych), których nazwa zawiera szukany tekst. Wyszukiwanie działa w tle, więc NVDA pozostaje responsywny. Dyski sieciowe są domyślnie pomijane, ponieważ przeszukiwanie udziału sieciowego może zamienić jednosekundowe wyszukiwanie w trwające minuty albo zawiesić je, jeśli udział jest nieosiągalny. Aby je uwzględnić, włącz w ustawieniach opcję **Uwzględniaj dyski sieciowe podczas wyszukiwania w jukeboksie**.
 
+Wyszukiwanie na dużym dysku może zająć trochę czasu. Co około 10 sekund NVDA informuje, że wyszukiwanie nadal trwa i ile plików zostało już sprawdzonych. Każdy wynik zawiera nazwę pliku, a następnie folder, w którym się znajduje, na przykład `song.mp3 – D:\Music\Album`.
+
 - **Space** na wyniku wyszukiwania uruchamia podgląd — rozpoczyna odtwarzanie w normalnym odtwarzaczu. Naciśnij **Space** ponownie na tym samym pliku, aby zatrzymać podgląd.
 - **Enter** na wyniku wyszukiwania dodaje go do jukeboksa.
 - Menu kontekstowe (klawisz Menu kontekstowe / `Shift+F10` lub prawy przycisk myszy) oferuje te same dwie akcje: **Podgląd** / **Zatrzymaj podgląd** i **Dodaj do Jukeboksa**.
@@ -925,7 +1056,6 @@ Każdy utwór odtwarzany z Jukeboksa otrzymuje pełne traktowanie lokalnych medi
 - **Przejście do czasu:** `Ctrl+Win+G` prosi o czas (godziny:minuty:sekundy, minuty:sekundy lub sekundy) i przechodzi bezpośrednio do niego w bieżącym utworze — zob. [Przejście do wybranego czasu](#przejście-do-wybranego-czasu).
 - **Prędkość odtwarzania:** `Ctrl+Win+Shift+J` / `Ctrl+Win+Shift+K` zmieniają prędkość co 0,1x od 0,5x do 2,0x, z zachowaniem wysokości dźwięku.
 - **Transpozycja:** `Shift+Win+J` / `Shift+Win+K` zmieniają wysokość dźwięku bez zmiany prędkości — zobacz [Transpozycja (zmiana wysokości dźwięku)](#transpozycja-zmiana-wysokości-dźwięku).
-
 
 > **Uwaga:** bufor time-shift (używany do cofania radia na żywo) celowo **nie** jest uruchamiany dla utworów z Jukeboksa — są to lokalne pliki, w których i tak można przewijać, więc przechwytywanie w tle nie miałoby sensu i tylko zajmowałoby miejsce na dysku. Cofanie i przewijanie do przodu nadal działają, ponieważ operują bezpośrednio na odtwarzanym pliku.
 
@@ -1211,4 +1341,4 @@ freeAudio automatycznie sprawdza nowe wersje przez GitHuba.
 
 ## Licencja
 
-GPL v2
+GPL v2

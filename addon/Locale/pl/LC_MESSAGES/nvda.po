@@ -609,9 +609,8 @@ msgstr "[notatka głosowa]"
 
 #. Translators: Placeholder item shown in the bookmarks list when the selected item has no bookmarks, so a screen reader has something to read.
 #: addon\globalPlugins\freeAudio\bookmarkUI.py:194
-#, fuzzy
 msgid "No bookmarks yet."
-msgstr "Tekst zakładki"
+msgstr "Nie ma jeszcze żadnych zakładek."
 
 #. Translators: Spoken after unmarking a bookmark; %s is its name.
 #. Translators: Spoken after unmarking a favourite station in the multi-select removal flow; %s is the station name.
@@ -820,23 +819,22 @@ msgstr "&Zapisz fragment między zaznaczonymi zakładkami"
 #. Translators: Name of an NVDA command; turns the freeAudio command layer on or off. In the layer, single keys such as Z, X, C, V and B control playback.
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:286
 msgid "Toggle the freeAudio command layer"
-msgstr ""
+msgstr "Przełącz warstwę poleceń freeAudio"
 
 #. Translators: Spoken when the freeAudio command layer is turned on.
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:300
 msgid "Command layer on"
-msgstr ""
+msgstr "Warstwa poleceń włączona"
 
 #. Translators: Spoken when the freeAudio command layer is turned off.
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:311
 msgid "Command layer off"
-msgstr ""
+msgstr "Warstwa poleceń wyłączona"
 
 #. Translators: Spoken when a command layer key needs the freeAudio window's controls but they could not be prepared.
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:519
-#, fuzzy
 msgid "Could not prepare the freeAudio window."
-msgstr "Nie można zapisać notatki głosowej"
+msgstr "Nie można przygotować okna freeAudio."
 
 #. Translators: Spoken if the bundled help document can't be located on disk.
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:542
@@ -881,16 +879,14 @@ msgstr "Odtwarzanie"
 # | msgid "Already in liked songs: %s"
 #. Translators: Spoken when the Play key of the command layer is pressed while something is already playing.
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:650
-#, fuzzy
 msgid "Already playing"
-msgstr "Już trwa pobieranie: %s"
+msgstr "Odtwarzanie już trwa"
 
 # | msgid "Recording: %s"
 #. Translators: Spoken when the command layer starts fading playback out before stopping.
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:692
-#, fuzzy
 msgid "Fading out"
-msgstr "Ładowanie: %s"
+msgstr "Płynne wyciszanie dźwięku"
 
 #. These reuse the Station Browser's tab labels, so they are
 #. already translated.
@@ -936,20 +932,19 @@ msgid "Jukebox"
 msgstr "Jukebox"
 
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:883
-#, fuzzy, python-format
+#, python-format
 msgid "%(name)s, %(count)d item"
 msgid_plural "%(name)s, %(count)d items"
-msgstr[0] "%(name)s (folder, utworów: %(count)d)"
-msgstr[1] "%(name)s (folder, utworów: %(count)d)"
-msgstr[2] "%(name)s (folder, utworów: %(count)d)"
+msgstr[0] "%(name)s, %(count)d szt"
+msgstr[1] "%(name)s, %(count)d sztuki"
+msgstr[2] "%(name)s, %(count)d szt"
 
 #. Translators: Spoken when Home / End switches to a kind of item whose list is empty.
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:934
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:952
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:962
-#, fuzzy
 msgid "Nothing to play in this list"
-msgstr "W tym elemencie nie ma audio do odtworzenia."
+msgstr "Na tej liście nie ma nic do odtworzenia"
 
 #. Translators: Spoken when trying to play a podcast, jukebox or library entry that has nothing playable.
 #. Translators: Spoken when trying to play a jukebox library entry that has no usable audio files.
@@ -969,7 +964,7 @@ msgstr "W tym elemencie nie ma audio do odtworzenia."
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:1024
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:1183
 msgid "Nothing to jump to"
-msgstr ""
+msgstr "Nie ma do czego skakać"
 
 # | msgid "Already listening live"
 #. Translators: Spoken when Shift+F3 is pressed on the first podcast feed.
@@ -992,9 +987,9 @@ msgstr "To już ostatni kanał"
 # | msgid "No results found"
 #. Translators: Spoken when a typed episode number does not exist in the playing podcast; %d is the number.
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:1083
-#, fuzzy, python-format
+#, python-format
 msgid "No episode %d"
-msgstr "Nie znaleziono odcinków"
+msgstr "Brak odcinka %d"
 
 # | msgid "Recording finished: %s"
 #. Translators: Spoken when refreshing a single feed; %s is the feed title.
@@ -1018,30 +1013,27 @@ msgstr "Odświeżanie nie powiodło się: %s"
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:1179
 #, python-format
 msgid "No item %d"
-msgstr ""
+msgstr "Brak pozycji %d"
 
 #. Translators: Spoken when the 10-item jump forward is pressed on the last item.
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:1191
-#, fuzzy
 msgid "Already at the last item"
-msgstr "To już ostatni element"
+msgstr "Już przy ostatniej pozycji"
 
 #. Translators: Spoken when the 10-item jump back is pressed on the first item.
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:1194
-#, fuzzy
 msgid "Already at the first item"
-msgstr "To już pierwszy element"
+msgstr "Już przy pierwszym elemencie"
 
 #. Translators: Spoken when the command layer unmutes the freeAudio output.
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:1212
-#, fuzzy
 msgid "Unmuted"
-msgstr "Bez tytułu"
+msgstr "Dźwięk włączony"
 
 #. Translators: Spoken when the command layer mutes the freeAudio output.
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:1218
 msgid "Muted"
-msgstr ""
+msgstr "Dźwięk wyciszony"
 
 #. Translators: Spoken when the command layer turns freeAudio notifications off.
 #. Notifications are now muted — speak this final confirmation before silencing.
@@ -1369,91 +1361,83 @@ msgstr "%+d dB"
 
 #. Translators: Equalizer preset name: every band at 0 dB.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:29
-#, fuzzy
 msgid "Flat"
-msgstr "Format"
+msgstr "Neutralny"
 
 #. Translators: Equalizer preset name for classical music.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:31
 msgid "Classical"
-msgstr ""
+msgstr "Klasyczny"
 
 #. Translators: Equalizer preset name for club music.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:33
 msgid "Club"
-msgstr ""
+msgstr "Klub"
 
 #. Translators: Equalizer preset name for dance music.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:35
-#, fuzzy
 msgid "Dance"
-msgstr "&Anuluj"
+msgstr "Taniec"
 
 #. Translators: Equalizer preset name that emphasizes low frequencies.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:37
-#, fuzzy
 msgid "Bass Boost"
-msgstr "EQ: wzmocnienie basu"
+msgstr "Wzmocnienie basu"
 
 #. Translators: Equalizer preset name that emphasizes high frequencies.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:39
-#, fuzzy
 msgid "Treble Boost"
-msgstr "EQ: wzmocnienie sopranów"
+msgstr "Wzmocnienie wysokich tonów"
 
 #. Translators: Equalizer preset name tuned for listening with headphones.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:41
 msgid "Headphones"
-msgstr ""
+msgstr "Słuchawki"
 
 #. Translators: Equalizer preset name for live concert recordings.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:43
 msgid "Live"
-msgstr ""
+msgstr "Na żywo"
 
 #. Translators: Equalizer preset name for party music (boosted lows and highs).
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:45
-#, fuzzy
 msgid "Party"
-msgstr "&Odtwórz"
+msgstr "Impreza"
 
 #. Translators: Equalizer preset name for pop music.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:47
 msgid "Pop"
-msgstr ""
+msgstr "Pop"
 
 #. Translators: Equalizer preset name for reggae music.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:49
 msgid "Reggae"
-msgstr ""
+msgstr "Reggae"
 
 #. Translators: Equalizer preset name for rock music.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:51
 msgid "Rock"
-msgstr ""
+msgstr "Rock"
 
 #. Translators: Equalizer preset name for ska music.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:53
 msgid "Ska"
-msgstr ""
+msgstr "Ska"
 
 #. Translators: Equalizer preset name for quiet, soft music.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:55
-#, fuzzy
 msgid "Soft"
-msgstr "Sortuj:"
+msgstr "Łagodny"
 
 #. Translators: Equalizer preset name for techno music.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:57
-#, fuzzy
 msgid "Techno"
-msgstr "Echo"
+msgstr "Techno"
 
 #. Translators: Equalizer preset name for spoken word such as podcasts and audio books (less rumble, clearer voices).
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:59
-#, fuzzy
 msgid "Speech"
-msgstr "Szukaj:"
+msgstr "Mowa"
 
 #. Translators: Label of the checkbox that turns the eleven-band graphic equalizer on or off.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:78
@@ -1464,9 +1448,8 @@ msgstr "Korektor wł./wył."
 #. Translators: Prompt of the dialog for choosing an equalizer preset.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:84
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:281
-#, fuzzy
 msgid "Preset:"
-msgstr "Resetuj"
+msgstr "Ustawienie wstępne:"
 
 #. Translators: Label (and accessible name) of one equalizer band slider. %g is the band's centre frequency in hertz, e.g. "64 Hz" or "12000 Hz".
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:97
@@ -1477,97 +1460,95 @@ msgstr "%g Hz"
 #. Translators: First entry of the equalizer Preset list; shown when the sliders do not match any preset.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:216
 msgid "Custom"
-msgstr ""
+msgstr "Niestandardowe"
 
 #. Translators: Name of an equalizer preset whose band values were changed after it was selected. %s is the preset name.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:237
 #, python-format
 msgid "%s (modified)"
-msgstr ""
+msgstr "%s (zmodyfikowany)"
 
 #. Translators: Title of the dialog for choosing an equalizer preset.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:283
 msgid "Choose Preset"
-msgstr ""
+msgstr "Wybierz opcję Gotowe"
 
 #. Translators: Spoken when the equalizer presets could not be written to disk. %s is the error text.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:300
-#, fuzzy, python-format
+#, python-format
 msgid "Could not save presets: %s"
-msgstr "Nie udało się zapisać kategorii: %s"
+msgstr "Nie można zapisać ustawień wstępnych: %s"
 
 #. Translators: Spoken after an equalizer preset was saved. %s is the preset name.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:315
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:359
-#, fuzzy, python-format
+#, python-format
 msgid "Preset saved: %s"
-msgstr "Zapisano fragment: %s"
+msgstr "Zapisano ustawienie wstępne: %s"
 
 #. Translators: Prompt of the dialog that asks for the name of an equalizer preset.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:323
 msgid "Preset name:"
-msgstr ""
+msgstr "Nazwa ustawienia:"
 
 #. Translators: Title of the dialog for saving the equalizer sliders as a preset under a new name.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:325
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:344
 msgid "Save Preset As"
-msgstr ""
+msgstr "Zapisz ustawienie wstępne jako"
 
 #. Translators: Question shown when saving an equalizer preset under a name that is already taken. %s is the preset name.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:343
 #, python-format
 msgid "A preset named \"%s\" already exists. Replace it?"
-msgstr ""
+msgstr "Ustawienie wstępne o nazwie „%s” już istnieje. Wymienić?"
 
 #. Translators: Question shown before deleting an equalizer preset. %s is the preset name.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:367
 #, python-format
 msgid "Delete preset \"%s\"?"
-msgstr ""
+msgstr "Usunąć ustawienie wstępne „%s”?"
 
 #. Translators: Equalizer preset menu item that deletes the selected preset.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:368
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:437
-#, fuzzy
 msgid "&Delete Preset"
-msgstr "&Usuń wybrane"
+msgstr "&Usuń ustawienie wstępne"
 
 # | msgid "Station added: %s"
 #. Translators: Spoken after an equalizer preset was deleted. %s is the preset name.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:383
-#, fuzzy, python-format
+#, python-format
 msgid "Preset deleted: %s"
-msgstr "Dodano kanał: %s"
+msgstr "Ustawienie wstępne usunięte: %s"
 
 #. Translators: Question shown before restoring the built-in equalizer presets.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:388
 msgid ""
 "Restore the built-in presets? Changes you made to them are lost and deleted "
 "ones come back. Presets you created are kept."
-msgstr ""
+msgstr "Przywrócić wbudowane ustawienia wstępne? Zmiany, które w nich wprowadziłeś, zostaną utracone, a usunięte zostaną przywrócone. Utworzone ustawienia wstępne zostaną zachowane."
 
 #. Translators: Equalizer preset menu item that brings back the built-in presets.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:389
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:440
 msgid "&Restore Default Presets"
-msgstr ""
+msgstr "&Przywróć domyślne ustawienia wstępne"
 
 #. Translators: Spoken after the built-in equalizer presets were restored.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:402
-#, fuzzy
 msgid "Default presets restored"
-msgstr "Domyślny (systemowy)"
+msgstr "Przywrócono domyślne ustawienia wstępne"
 
 #. Translators: Equalizer preset menu item; the part after the tab is the keyboard shortcut and must stay as is.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:433
 msgid "&Save Preset"
-msgstr ""
+msgstr "&Zapisz ustawienie wstępne"
 
 #. Translators: Equalizer preset menu item; the part after the tab is the keyboard shortcut and must stay as is.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:435
 msgid "Save Preset &As..."
-msgstr ""
+msgstr "&Zapisz ustawienie wstępne jako..."
 
 #. Shown as this book's narrator (see GutenbergAudiobook.__init__) instead
 #. of leaving the field blank the way LibriVox does (which credits a
@@ -2301,9 +2282,9 @@ msgstr "Typ: %s"
 
 #. Translators: Field:value line for the language of an audio book; %s is the language name.
 #: addon\globalPlugins\freeAudio\radioDialog.py:597
-#, fuzzy, python-format
+#, python-format
 msgid "Language: %s"
-msgstr "Język"
+msgstr "Język: %s"
 
 # | msgid "Duration (minutes):"
 #. Translators: Field:value line for the total length of an audio book, as h:mm:ss.
@@ -2613,7 +2594,7 @@ msgstr "Według oceny"
 #. Translators: Sort-order choice for the All Stations list: stations whose name equals or starts with the search text come first, then the rest alphabetically.
 #: addon\globalPlugins\freeAudio\radioDialog.py:1316
 msgid "Best match"
-msgstr ""
+msgstr "Najlepsze dopasowanie"
 
 #. Country combo
 #. Translators: Label for the country filter combo box.
@@ -2942,9 +2923,8 @@ msgstr "%s — %s — %s, %d min, %s"
 
 #. Translators: Placeholder item shown in the scheduled-recordings list when there are none, so a screen reader has something to read.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2222
-#, fuzzy
 msgid "No scheduled recordings yet."
-msgstr "Nadchodzące zaplanowane nagrania:"
+msgstr "Nie ma jeszcze zaplanowanych nagrań."
 
 #. Translators: Spoken when the recording-schedule station filter matches nothing.
 #. Translators: Spoken when the timer station filter matches nothing.
@@ -3058,29 +3038,24 @@ msgstr "Odświeżanie listy stacji..."
 #. The previous list (if any) is untouched, so there is nothing to re-run.
 #. Translators: Spoken when a manual catalog refresh could not download the station list.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2597
-#, fuzzy
 msgid ""
 "Could not update the station list. Please check your internet connection."
-msgstr ""
-"Nie udało się połączyć z katalogiem GETEM. Sprawdź połączenie z internetem."
+msgstr "Nie można zaktualizować listy stacji. Sprawdź swoje połączenie internetowe."
 
 #. Translators: Status-line text shown after a manual catalog refresh failed.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2599
-#, fuzzy
 msgid "Station list update failed."
-msgstr "Lista stacji zaktualizowana."
+msgstr "Aktualizacja listy stacji nie powiodła się."
 
 #. Translators: Spoken when a manual catalog refresh only managed to download part of the station list.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2607
-#, fuzzy
 msgid "Station list partially updated"
-msgstr "Lista stacji zaktualizowana"
+msgstr "Lista stacji częściowo zaktualizowana"
 
 #. Translators: Status-line text shown after a manual catalog refresh only downloaded part of the station list.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2609
-#, fuzzy
 msgid "Station list partially updated."
-msgstr "Lista stacji zaktualizowana."
+msgstr "Lista stacji częściowo zaktualizowana."
 
 #. Translators: Spoken when a manual catalog refresh finishes successfully.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2612
@@ -3094,44 +3069,43 @@ msgstr "Lista stacji zaktualizowana."
 
 #. Translators: Placeholder item shown in the All Stations list when no station matches, so a screen reader has something to read.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2731
-#, fuzzy
 msgid "No stations found."
-msgstr "Nie znaleziono stacji"
+msgstr "Nie znaleziono żadnych stacji."
 
 #. Translators: Status-line text on the All Stations tab when both a search term and a country filter are active (singular); %(query)s is the typed search text, %(country)s the selected country, %(count)d the number of matching stations.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2740
-#, fuzzy, python-format
+#, python-format
 msgid "\"%(query)s\" in %(country)s: %(count)d station found"
 msgid_plural "\"%(query)s\" in %(country)s: %(count)d stations found"
-msgstr[0] "\"%(query)s\" w %(country)s: %(count)d"
-msgstr[1] "\"%(query)s\" w %(country)s: %(count)d"
-msgstr[2] "\"%(query)s\" w %(country)s: %(count)d"
+msgstr[0] "„%(query)s” w %(country)s: Znaleziono %(count)d stację"
+msgstr[1] "„%(query)s” w %(country)s: znaleziono %(count)d stacje"
+msgstr[2] "„%(query)s” w %(country)s: znaleziono %(count)d stacji"
 
 #. Translators: Status-line text when only a country filter is active (no search text); %(count)d is the number of stations, %(country)s the selected country.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2743
-#, fuzzy, python-format
+#, python-format
 msgid "%(count)d station in %(country)s"
 msgid_plural "%(count)d stations in %(country)s"
-msgstr[0] "%(count)d stacji w %(country)s"
-msgstr[1] "%(count)d stacji w %(country)s"
+msgstr[0] "%(count)d stacja w %(country)s"
+msgstr[1] "%(count)d stacje w %(country)s"
 msgstr[2] "%(count)d stacji w %(country)s"
 
 #. Translators: Status-line text when only a search term is active (no country filter); %(query)s is the typed search text, %(count)d the number of matches.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2746
-#, fuzzy, python-format
+#, python-format
 msgid "\"%(query)s\": %(count)d station found"
 msgid_plural "\"%(query)s\": %(count)d stations found"
-msgstr[0] "\"%(query)s\": %(count)d"
-msgstr[1] "\"%(query)s\": %(count)d"
-msgstr[2] "\"%(query)s\": %(count)d"
+msgstr[0] "„%(query)s”: Znaleziono %(count)d stację"
+msgstr[1] "„%(query)s”: znaleziono %(count)d stacje"
+msgstr[2] "„%(query)s”: Znaleziono %(count)d stacji"
 
 #. Translators: Status-line text when neither a search term nor a country filter is active; %(count)d is the total number of stations shown.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2749
-#, fuzzy, python-format
+#, python-format
 msgid "%(count)d station"
 msgid_plural "%(count)d stations"
-msgstr[0] "%(count)d stacji"
-msgstr[1] "%(count)d stacji"
+msgstr[0] "%(count)d stacja"
+msgstr[1] "%(count)d stacje"
 msgstr[2] "%(count)d stacji"
 
 #. Translators: Appended to the status line when the result-limit cap was hit but the true total is known; %(shown)d is how many are displayed, %(total)d the actual total available.
@@ -3160,9 +3134,8 @@ msgstr ""
 #. Names the source on purpose: TuneIn/iHeartRadio results may still arrive afterwards.
 #. Translators: Spoken and shown when the Radio Browser server could not be reached for a station search, as opposed to finding no matches.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2907
-#, fuzzy
 msgid "Could not reach the Radio Browser server."
-msgstr "Nie można odczytać pliku: %(error)s"
+msgstr "Nie można połączyć się z serwerem Radio Browser."
 
 #: addon\globalPlugins\freeAudio\radioDialog.py:3411
 msgid "Volume only"
@@ -3978,9 +3951,8 @@ msgstr "Uśpienie %(time)s"
 
 #. Translators: Placeholder item shown in the pending-timers list when there are no timers, so a screen reader has something to read.
 #: addon\globalPlugins\freeAudio\radioDialog.py:5989
-#, fuzzy
 msgid "No timers yet."
-msgstr "Brak polubionych utworów."
+msgstr "Nie ma jeszcze timerów."
 
 #. Translators: Spoken when adding a timer but the timer subsystem failed to initialise.
 #: addon\globalPlugins\freeAudio\radioDialog.py:6030
@@ -4251,15 +4223,14 @@ msgstr "Po&bierz odcinek"
 #: addon\globalPlugins\freeAudio\radioDialog.py:6758
 msgid "{title} ({count} episode)"
 msgid_plural "{title} ({count} episodes)"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "{title} ({count} odcinek)"
+msgstr[1] "{title} ({count} odcinki)"
+msgstr[2] "{title} ({count} odcinków)"
 
 #. Translators: Placeholder item shown in the podcast subscriptions list when there are none, so a screen reader has something to read.
 #: addon\globalPlugins\freeAudio\radioDialog.py:6762
-#, fuzzy
 msgid "No subscriptions yet."
-msgstr "Subskrypcje podcastów"
+msgstr "Nie ma jeszcze subskrypcji."
 
 #. Translators: Spoken when refreshing every subscribed podcast feed at once (as opposed to a single feed).
 #: addon\globalPlugins\freeAudio\radioDialog.py:6801
@@ -4323,9 +4294,8 @@ msgstr[2] "%d odcinków"
 # | msgid "No results found."
 #. Translators: Placeholder item shown in the episode list when the selected podcast has no (matching) episodes, so a screen reader has something to read.
 #: addon\globalPlugins\freeAudio\radioDialog.py:6950
-#, fuzzy
 msgid "No episodes yet."
-msgstr "Nie znaleziono odcinków."
+msgstr "Nie ma jeszcze odcinków."
 
 # | msgid "No results found"
 #. Translators: Spoken when the episode filter matches nothing.
@@ -4420,12 +4390,12 @@ msgstr "Nie znaleziono podcastów."
 # | msgid "No results found."
 #. Translators: Spoken after a podcast keyword search finds results; %d is the count.
 #: addon\globalPlugins\freeAudio\radioDialog.py:7483
-#, fuzzy, python-format
+#, python-format
 msgid "%d podcast found."
 msgid_plural "%d podcasts found."
-msgstr[0] "Znaleziono podcastów: %d."
-msgstr[1] "Znaleziono podcastów: %d."
-msgstr[2] "Znaleziono podcastów: %d."
+msgstr[0] "Znaleziono %d podcast."
+msgstr[1] "Znaleziono %d podcasty."
+msgstr[2] "Znaleziono %d podcastów."
 
 # | msgid "This station has no URL."
 #. Translators: Placeholder row shown in the episode-preview list when the selected search result has no usable feed link.
@@ -4580,12 +4550,12 @@ msgstr "Nie znaleziono audiobooków."
 # | msgid "No audio output devices found"
 #. Translators: Spoken after an audio-book search finds results; %d is the count.
 #: addon\globalPlugins\freeAudio\radioDialog.py:8361
-#, fuzzy, python-format
+#, python-format
 msgid "%d audio book found."
 msgid_plural "%d audio books found."
-msgstr[0] "Znaleziono audiobooków: %d."
-msgstr[1] "Znaleziono audiobooków: %d."
-msgstr[2] "Znaleziono audiobooków: %d."
+msgstr[0] "Znaleziono %d książkę audio."
+msgstr[1] "Znaleziono %d audiobooki."
+msgstr[2] "Znaleziono %d audiobooków."
 
 #. Translators: Spoken when trying to add a search result that is already saved.
 #: addon\globalPlugins\freeAudio\radioDialog.py:8428
@@ -4627,15 +4597,14 @@ msgstr "&Kopiuj adres URL"
 # | msgid "URL is empty."
 #. Translators: Placeholder item shown in the audio book library when it is empty, so a screen reader has something to read.
 #: addon\globalPlugins\freeAudio\radioDialog.py:8562
-#, fuzzy
 msgid "The library is empty."
-msgstr "Biblioteka jest pusta"
+msgstr "Biblioteka jest pusta."
 
 #. Translators: Body of the confirmation dialog shown when Delete is pressed on an audio book in the library; %s is the book title.
 #: addon\globalPlugins\freeAudio\radioDialog.py:8600
-#, fuzzy, python-format
+#, python-format
 msgid "Do you want to remove \"%s\" from the library?"
-msgstr "Czy chcesz usunąć \"%s\" z jukeboksa?"
+msgstr "Czy chcesz usunąć „%s” z biblioteki?"
 
 #. Translators: Title of the confirmation dialog for removing one audio book from the library (same as the bulk-remove dialog).
 #. Translators: Title of the bulk-remove confirmation dialog for audio books.
@@ -4828,9 +4797,9 @@ msgstr "Wyszukiwanie na urządzeniach: \"%s\"..."
 #, python-format
 msgid "Still searching, %d file checked"
 msgid_plural "Still searching, %d files checked"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Nadal szukam, sprawdzono %d plik"
+msgstr[1] "Nadal szukam, sprawdzono %d pliki"
+msgstr[2] "Nadal szukam, sprawdzono %d plików"
 
 #. Translators: Placeholder row shown in the results list when a device search finds nothing.
 #. Translators: Spoken alongside the placeholder row above.
@@ -4841,9 +4810,9 @@ msgstr "Nie znaleziono pasujących plików audio."
 
 #. Translators: One jukebox device-search result: file name, then the folder it is in; %(name)s is the file name, %(folder)s the containing folder.
 #: addon\globalPlugins\freeAudio\radioDialog.py:9484
-#, fuzzy, python-format
+#, python-format
 msgid "%(name)s – %(folder)s"
-msgstr "%(name)s (folder, utworów: %(count)d)"
+msgstr "%(name)s – %(folder)s"
 
 #. Translators: Plural forms spoken after a successful device search; %d is how many audio files were found.
 #: addon\globalPlugins\freeAudio\radioDialog.py:9488
@@ -4872,12 +4841,12 @@ msgstr "&Dodaj do jukeboksa"
 #. Translators: Placeholder item shown in the jukebox library list when it is empty, so a screen reader has something to read.
 #: addon\globalPlugins\freeAudio\radioDialog.py:9587
 msgid "The jukebox is empty."
-msgstr ""
+msgstr "Szafa grająca jest pusta."
 
 #. Translators: Placeholder item shown in the jukebox tracks list when no entry is selected or it contains no tracks, so a screen reader has something to read.
 #: addon\globalPlugins\freeAudio\radioDialog.py:9649
 msgid "No tracks."
-msgstr ""
+msgstr "Brak śladów."
 
 #. Translators: Body of the bulk-remove confirmation dialog for jukebox entries; %d is how many entries are marked.
 #: addon\globalPlugins\freeAudio\radioDialog.py:9886
@@ -5361,13 +5330,10 @@ msgstr ""
 
 #. Translators: Checkbox label for the time-shift/rewind feature setting.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:89
-#, fuzzy
 msgid ""
 "Enable t&ime-shift buffer (rewind live radio, no effect on podcasts and "
 "audio books)"
-msgstr ""
-"&Włącz bufor time-shift (przewijanie radia na żywo, bez wpływu na podcasty i "
-"audiobooki)"
+msgstr "&Włącz bufor time-shift (przewijanie radia na żywo; nie wpływa na podcasty i audiobooki)"
 
 # | msgid "Time-shift buffer %s"
 #. Translators: Label for the time-shift buffer-length choice control.
@@ -5408,13 +5374,10 @@ msgstr ""
 
 #. Translators: Checkbox label; when ticked, the time-shift buffer is saved to the recordings folder whenever the station is changed or playback is stopped, instead of being deleted.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:130
-#, fuzzy
 msgid ""
 "Save the time-shift buffer to the recordings folder &when switching stations "
 "or stopping"
-msgstr ""
-"&Zapisuj bufor przesunięcia czasowego do folderu nagrań przy zmianie stacji "
-"lub zatrzymaniu"
+msgstr "&Zapisz bufor time-shift w folderze nagrań podczas przełączania stacji lub zatrzymywania odtwarzania"
 
 #. --- Audio output device (BASS only) ---
 #. (index, name) list — populated from BASS
@@ -5456,7 +5419,6 @@ msgstr "Efekty dźwiękowe (tylko backend BASS):"
 
 #. Translators: Label for the audio-effects checklist control.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:205
-#, fuzzy
 msgid "&Audio effects:"
 msgstr "&Efekty dźwiękowe:"
 
@@ -5475,9 +5437,8 @@ msgstr "Wzmocnienie &wokalu (dB):"
 
 #. Translators: Label for the station-switch transition (crossfade) choice control.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:240
-#, fuzzy
 msgid "Station swit&ch transition (BASS backend only):"
-msgstr "Sposób &przełączania stacji (tylko backend BASS):"
+msgstr "&Przejście na zmianę stacji (tylko backend BASS):"
 
 #. Translators: Checkbox label for auto-resuming the last-played station when NVDA starts.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:261
@@ -5486,15 +5447,13 @@ msgstr "&Wznów ostatnią stację przy uruchamianiu NVDA"
 
 #. Translators: Checkbox label for the track-change announcement setting (same feature as the toggleAnnounceTrackChanges command).
 #: addon\globalPlugins\freeAudio\settingsPanel.py:268
-#, fuzzy
 msgid "Auto-announce track chan&ges (ICY metadata)"
-msgstr "&Automatycznie ogłaszaj zmiany utworów (metadane ICY)"
+msgstr "&Automatyczne ogłaszanie zmian w utworach (metadane ICY)"
 
 #. Translators: Label for the choice between NVDA's own synth and a separate SAPI5 voice for track-change announcements.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:276
-#, fuzzy
 msgid "Track c&hange voice:"
-msgstr "&Głos dla zmiany utworu:"
+msgstr "&Śledź zmianę głosu:"
 
 #. Translators: The two voice-source choices for track-change announcements: NVDA's current synthesizer, or a separately selected SAPI5 voice.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:281
@@ -5508,7 +5467,6 @@ msgstr "SAPI5"
 #. SAPI5 voice selector — populated on a background thread to avoid blocking UI.
 #. Translators: Label for the specific SAPI5 voice picker, enabled only when SAPI5 is chosen above.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:293
-#, fuzzy
 msgid "&SAPI5 voice:"
 msgstr "&Głos SAPI5:"
 
@@ -5521,21 +5479,18 @@ msgstr "Domyślny (systemowy)"
 
 #. Translators: Checkbox label for the mute-notifications setting (same feature as the toggleMuteNotifications command).
 #: addon\globalPlugins\freeAudio\settingsPanel.py:342
-#, fuzzy
 msgid "Mute &notifications (station changes, playback, recording)"
-msgstr "&Wycisz powiadomienia (zmiany stacji, odtwarzanie, nagrywanie)"
+msgstr "&Wyciszenie powiadomień (zmiany stacji, odtwarzanie, nagrywanie)"
 
 #. Translators: Checkbox label for whether freeAudio notifications also show on a connected braille display.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:352
-#, fuzzy
 msgid "Show freeAudio messages on the braille dis&play"
-msgstr "&Pokazuj komunikaty freeAudio na linijce brajlowskiej"
+msgstr "&Pokazuj komunikaty freeAudio na monitorze brajlowskim"
 
 #. Translators: Checkbox label for the save-liked-songs setting (same feature as the toggleSaveLikedSongs command).
 #: addon\globalPlugins\freeAudio\settingsPanel.py:360
-#, fuzzy
 msgid "Save &liked songs to a text file"
-msgstr "&Zapisuj polubione utwory do pliku tekstowego"
+msgstr "&Zapisuj ulubione utwory w pliku tekstowym"
 
 #. Translators: Label for the choice controlling what a single Ctrl+Win+P press does when nothing is currently playing.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:368
@@ -5635,9 +5590,8 @@ msgstr "(puste = domyślnie: Documents\\freeAudio Recordings)"
 
 #. Translators: Button label; opens a folder-picker to choose the recordings folder.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:467
-#, fuzzy
 msgid "Browse &folder..."
-msgstr "Przeglą&daj folder..."
+msgstr "&Przeglądaj folder..."
 
 #. Translators: Label for the modules checklist (which optional tabs/features are shown at all).
 #: addon\globalPlugins\freeAudio\settingsPanel.py:495
@@ -5646,15 +5600,13 @@ msgstr "&Moduły:"
 
 #. Translators: Checkbox label for whether the jukebox disk search also scans network drives (off by default - see the comment above about search time).
 #: addon\globalPlugins\freeAudio\settingsPanel.py:515
-#, fuzzy
 msgid "Include network drives when searching the &jukebox"
-msgstr "Uwzględniaj dyski &sieciowe podczas wyszukiwania w jukeboksie"
+msgstr "&Uwzględnij dyski sieciowe podczas przeszukiwania szafy grającej"
 
 #. Translators: Label for the audio-book-sources checklist (which catalogs to search/show).
 #: addon\globalPlugins\freeAudio\settingsPanel.py:544
-#, fuzzy
 msgid "Au&dio book sources:"
-msgstr "Ź&ródła audiobooków:"
+msgstr "&Źródła książek audio:"
 
 #. --- GETEM audio books account ---
 #. Credentials are not part of config.conf (which is stored as
@@ -5710,33 +5662,27 @@ msgstr "Przepływność nagrań MP3:"
 
 #. Translators: Checkbox label for skipping the pre-playback internet reachability check.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:624
-#, fuzzy
 msgid ""
 "Disable internet connectivit&y check before playing (recommended if DNS is "
 "blocked)"
-msgstr ""
-"&Wyłącz sprawdzanie połączenia internetowego przed odtwarzaniem (zalecane, "
-"jeśli DNS jest blokowany)"
+msgstr "&Wyłącz sprawdzanie połączenia internetowego przed odtwarzaniem (zalecane, jeśli DNS jest blokowany)"
 
 #. Translators: Checkbox label for the automatic update-check setting.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:635
-#, fuzzy
 msgid "Automatically check for updates &on startup"
-msgstr "&Automatycznie sprawdzaj aktualizacje przy uruchamianiu"
+msgstr "&Automatycznie sprawdzaj dostępność aktualizacji przy uruchomieniu"
 
 #. Translators: Button label; triggers an immediate manual update check.
 #. Translators: Restores the button's normal label once the manual update check finishes.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:643
 #: addon\globalPlugins\freeAudio\settingsPanel.py:804
-#, fuzzy
 msgid "Chec&k for Updates Now"
-msgstr "Sprawdź aktualizacje &teraz"
+msgstr "&Sprawdź teraz dostępność aktualizacji"
 
 #. Translators: Button label; opens a dialog to reset freeAudio's settings and delete the data it has saved.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:648
-#, fuzzy
 msgid "Clean &up: reset settings and delete saved data..."
-msgstr "&Czyszczenie: przywróć ustawienia i usuń zapisane dane..."
+msgstr "&Oczyść: zresetuj ustawienia i usuń zapisane dane..."
 
 #. Translators: Title of the file-picker dialog for choosing ffmpeg.exe.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:780
@@ -5770,9 +5716,8 @@ msgstr "Przejdź do czasu"
 
 #. Translators: Button in the "go to time" dialog that jumps to the very beginning of the current file.
 #: addon\globalPlugins\freeAudio\timeshiftMixin.py:124
-#, fuzzy
 msgid "Go to &start"
-msgstr "Przejdź do czasu"
+msgstr "&Przejdź do startu"
 
 # ── Kayıt sekmesi (radioDialog.py)
 # ───────────────────────────────────────────
@@ -6320,9 +6265,8 @@ msgstr "Nie udało się odtworzyć %s"
 
 #. Translators: Menu item that opens the freeAudio station browser dialog
 #: addon\globalPlugins\freeAudio\__init__.py:1075
-#, fuzzy
 msgid "Station &Browser..."
-msgstr "&Przeglądarka stacji...\tCtrl+Win+R"
+msgstr "&Przeglądarka stacji..."
 
 #. Translators: Menu item that opens freeAudio settings in NVDA preferences
 #: addon\globalPlugins\freeAudio\__init__.py:1084
@@ -6699,6 +6643,90 @@ msgid ""
 "- Deleting audio books requires confirmation. Removed jukebox entries are no "
 "longer offered for resuming playback.\n"
 msgstr ""
+"\n"
+"## Zmiany od wersji 25.7\n"
+"\n"
+"### Warstwa poleceń\n"
+"\n"
+"Dodano opcjonalny tryb klawiatury do sterowania freeAudio z dowolnego miejsca w systemie Windows bez otwierania przeglądarki Station. Przypisz skrót do**Przełącz warstwę poleceń freeAudio**w ustawieniach gestów wejściowych NVDA; nie jest przypisany żaden domyślny przełącznik.\n"
+"\n"
+"Gdy warstwa jest aktywna, wymienione skróty kontrolują freeAudio. Polecenia otwierające okno lub okno dialogowe najpierw wyłączają warstwę. Nieprzypisane klucze przechodzą do systemu Windows lub NVDA, a systemowe klawisze multimediów nadal działają normalnie. Pomoc dotycząca wprowadzania danych omija warstwę. Wszystkie skróty numeryczne warstwy poleceń działają tak samo przy włączonej i wyłączonej funkcji NumLock.\n"
+"\n"
+"#### Odtwarzanie i nawigacja\n"
+"\n"
+"| Skrót | Akcja |\n"
+"|---|---|\n"
+"| `Z`, `Numpad4`, `F3`, `Ctrl+←` | Poprzedni element |\n"
+"| `B`, `Numpad6`, `F4`, `Ctrl+→` | Następna pozycja |\n"
+"| `Shift+F3`, `S`, `Numpad7` | Poprzednia grupa |\n"
+"| `Shift+F4`, `D`, `Numpad9` | Następna grupa |\n"
+"| `Numpad1` / `Numpad3` | Skocz o 10 elementów do tyłu/do przodu |\n"
+"| `Home` / `Numpad-` | Przejdź do poprzedniego źródła |\n"
+"| `End` / `Numpad+` | Przejdź do następnego źródła |\n"
+"| `←` / `→`, `J` / `K` | Przewiń do tyłu / do przodu |\n"
+"| `Alt+←` / `Alt+→`, `Alt+J` / `Alt+K` | Dobrze szukać |\n"
+"| `Shift+←` / `Shift+→`, `Ctrl+J` / `Ctrl+K` | Transpozycja tonu w dół/w górę |\n"
+"| `Page Up` / `Page Down`, `Shift+J` / `Shift+K` | Prędkość odtwarzania w górę/w dół |\n"
+"| `↑` / `↓`, `Numpad8` / `Numpad2`, `F5` / `F6` | Zwiększanie/zmniejszanie głośności |\n"
+"\n"
+"Nawigacja między grupami zależy od tego, co jest odtwarzane: podcasty przełączają kanał i uruchamiają pierwszy odcinek nowego kanału, w razie potrzeby go odświeżając; audiobooki przełączają część; jukebox przełącza wpis. W przypadku radia zmieniana jest stacja.\n"
+"\n"
+"#### Sterowanie odtwarzaniem i informacje\n"
+"\n"
+"| Skrót | Akcja |\n"
+"|---|---|\n"
+"| `X` | Odtwórz lub wznów; ogłasza, czy odtwarzanie już trwa |\n"
+"| `C`, `Space`, `Numpad0`, `P` | Wstrzymaj / wznów |\n"
+"| `V`, `F8` | Zatrzymaj się |\n"
+"| `Shift+V` | Zniknij i zatrzymaj się |\n"
+"| `F2` | Ogłoś, co gra |\n"
+"| `I`, `Numpad5` | Ogłoś, co jest grane; wielokrotne naciśnięcia powodują wyświetlenie szczegółów, skopiowanie informacji o utworze lub rozpoczęcie rozpoznawania muzyki |\n"
+"\n"
+"#### Przeglądarka Station i polecenia FreeAudio\n"
+"\n"
+"| Skrót | Akcja |\n"
+"|---|---|\n"
+"| `F1` | Otwórz pomoc |\n"
+"| `F`, `F9` | Otwórz Ulubione |\n"
+"| `R` | Otwórz przeglądarkę stacji |\n"
+"| `O` / `L` / `U` | Otwórz podcasty / książki audio / szafę grającą |\n"
+"| `W` | Otwórz folder nagrań |\n"
+"| `E` | Rozpocznij lub zatrzymaj nagrywanie; powtarzane naciśnięcia wybierz nagranie bieżącego utworu lub każdego utworu |\n"
+"| `T` | Przełącz buforowanie z przesunięciem w czasie |\n"
+"| `G` | Przejdź do momentu w odtwarzanym podcaście, książce audio lub ścieżce z szafy grającej |\n"
+"| `F7` | Wstrzymaj / wznów |\n"
+"| `F11` | Wybierz urządzenie wyjściowe |\n"
+"| `F12` | Dodaj zakładkę |\n"
+"| `Ctrl+E` | Przełącz korektor |\n"
+"| `Ctrl+P` | Wybierz ustawienie wstępne korektora |\n"
+"| `Ctrl+Page Up` / `Ctrl+Page Down` | Poprzednia / następna kategoria Ulubione |\n"
+"\n"
+"#### Inne polecenia i wprowadzanie liczb\n"
+"\n"
+"| Skrót | Akcja |\n"
+"|---|---|\n"
+"| `M` | Wycisz lub włącz dźwięk freeAudio |\n"
+"| `N` | Przełącz powiadomienia freeAudio |\n"
+"| `A` | Dodaj odtwarzaną stację do ulubionych albo pobierz odtwarzany odcinek podcastu lub audiobook. |\n"
+"| `Q` | Wymuś rozpoznawanie muzyki |\n"
+"| `Ctrl+M` / `Shift+M` | Przełącz dublowanie dźwięku / tryb Obowiązkowy |\n"
+"| `1`–`0` w głównym wierszu liczb | Wpisz numer pozycji; po krótkiej chwili zostanie ona odtworzona. |\n"
+"| `Shift+1`–`Shift+0` | Wprowadź numer grupy: kanał podcastu, wpis w szafie grającej lub część książki audio |\n"
+"| `Ctrl+1`–`Ctrl+0` | Przełącz efekty dźwiękowe |\n"
+"| `Esc` | Wyłącz warstwę poleceń |\n"
+"\n"
+"### Ustawienia wstępne korektora i nawigacja w przeglądarce\n"
+"\n"
+"Rozszerzone zarządzanie presetami dla istniejącego jedenastopasmowego korektora. Ustawienia wstępne można edytować i zapisywać, można tworzyć własne ustawienia wstępne, a ustawienia wstępne można usuwać lub przywracać do ustawień domyślnych. `Ctrl+E` i `Ctrl+P` działają z dowolnej karty przeglądarki stacji; `Ctrl+S` zapisuje wybrane ustawienie wstępne, a `Ctrl+Shift+S` zapisuje ustawienie wstępne pod nową nazwą. Nawigacja po zakładkach obejmuje wszystkie dziewięć stron, w tym istniejącą kartę Korektor.\n"
+"\n"
+"### Inne ulepszenia\n"
+"\n"
+"- Dodano**Najlepsze dopasowanie**do sortowania stacji i wyjaśniono wybór wyników wyszukiwania.\n"
+"- Odcinki podcastów przeglądane w wynikach wyszukiwania można teraz wyszukiwać i transponować podczas odtwarzania.\n"
+"- Wyszukiwania w Jukebox ogłaszają postęp na dużych dyskach i obejmują ścieżkę folderu każdego wyniku.\n"
+"- Menu kontekstowe pomijają akcje, które nie dotyczą wybranego elementu.\n"
+"- Usunięcie książek audio wymaga potwierdzenia. Usunięte wpisy z szafy grającej nie są już dostępne do wznowienia odtwarzania.\n"
+""
 
 #~ msgid ""
 #~ "\n"

@@ -17,6 +17,7 @@ freeAudio est une extension complète pour le lecteur d'écran NVDA, comprenant 
 - **Miroir audio** — Diffuser le même flux audio simultanément vers deux périphériques de sortie, tels que des haut-parleurs et écouteurs — consultez la section [Miroir Audio](#audio-mirror).
 - **Mode Obligato (musique de fond)** — Diffuser discrètement une station favorite en arrière-plan, sur son propre périphérique de sortie et à son propre volume, quel que soit le média principal diffusé (ou non) — consultez la section [Mode Obligato](#obligato-mode).
 - **Minuteries** — Planifiez le démarrage d'une station favorite ou l'arrêt de la lecture à une heure précise — consultez la section [Minuterie](#timer).
+- **Couche de commandes** — Mode clavier optionnel permettant de contrôler freeAudio depuis n'importe où sous Windows à l'aide de touches uniques et non modifiées. Ce mode offre un transport de type Winamp (`Z` `X` `C` `V` `B`) et permet d'accéder à tous les raccourcis clavier sans ouvrir la fenêtre. Voir [C[ouche de commandes](#command-layer).
 - **Accès au clavier étendu et au braille** — Toutes les fonctionnalités sont accessibles entièrement au clavier, grâce à des raccourcis globaux fonctionnant partout sous Windows (y compris `Ctrl+Win+F3` / `Ctrl+Win+F4` pour passer d'une station, d'un épisode, d'un livre ou d'une piste à l'autre sans ouvrir la fenêtre), des touches de raccourci directes pour les stations favorites individuelles, les entrées du jukebox et les livres audio, et une sortie braille optionnelle pour toutes les notifications vocales de freeAudio.
 
 ## L'Annuaire de Radio Browser
@@ -63,7 +64,7 @@ Certains de ces raccourcis sont identiques à ceux utilisés par Windows lui-mê
 | `Ctrl+Win+O` | Ouvrir l'onglet Podcasts | Ouvre le navigateur de stations (s'il est fermé) ou le met au premier plan, et bascule directement vers l'onglet **Podcasts**. |
 | `Ctrl+Win+L` | Ouvrir l'onglet Livres audio | Ouvre le navigateur de stations (s'il est fermé) ou le met au premier plan, et bascule directement vers l'onglet **Livres audio**. |
 | `Ctrl+Win+U` | Ouvrir l'onglet Jukebox | Ouvre le navigateur de stations (s'il est fermé) ou le met au premier plan, et bascule directement vers l'onglet **Jukebox**, focalisé sur la boîte de recherche d'appareils. |
-| `Ctrl+Win+P` | Mettre en pause / reprendre | Met en pause la station actuelle si elle est en cours de lecture ; reprend en cas de pause. Si rien ne joue, démarre la dernière station ou ouvre la liste des favoris en fonction de votre réglage. En appuyant deux fois de suite, vous accédez directement à un onglet de votre choix. Appuyer trois fois peut déclencher une action distincte en fonction de votre réglage. |
+| `Ctrl+Win+P` | Pause / Reprise | Met en pause la station en cours de lecture ; reprend la lecture si la station est en pause. Si aucune station n'est en cours de lecture, lance la dernière station ou ouvre la liste des favoris selon vos paramètres. Deux pressions rapides permettent d'accéder directement à l'onglet de votre choix. Trois pressions peuvent déclencher une action différente selon vos paramètres. Un fichier ou dossier que vous avez supprimé du jukebox n'est plus disponible pour la reprise de lecture. |
 | `Ctrl+Win+S` | Arrêter | Arrête complètement la station actuelle et réinitialise le lecteur. Si l'option [enregistrement du tampon de contrôle du direct](#saving-the-buffer-when-you-switch-station-or-stop) est activée dans les paramètres, le tampon de la station est d'abord enregistré dans le dossier des enregistrements. |
 | `Ctrl+Win+→` | Suivant favori | Passe à la station suivante dans la liste des favoris. Revient  au début et à la fin de la liste. |
 | `Ctrl+Win+←` | Favoris précédent | Passe à la station précédente dans la liste des favoris. Saute à la fin quand on est au début. |
@@ -90,6 +91,7 @@ Certains de ces raccourcis sont identiques à ceux utilisés par Windows lui-mê
 | `Ctrl+Win+Alt+K` | Avance pas à pas (1 seconde) | Avance d'exactement 1 seconde. Dans un podcast, un livre audio ou un morceau du jukebox il effectue une recherche en avant de 1 seconde dans le fichier; dans la radio en direct il avance de 1 seconde lors du contrôle du direct. Consultez la section [Recherche Précise (1 Seconde)](#fine-seeking-1-second). |
 | `Ctrl+Windows+G` | Aller au temps | Sur un épisode de podcast, une partie du livre audio ou un morceau du jukebox, ouvre une petite boîte de dialogue où vous saisissez le temps auquel accéder : heures:minutes:secondes (`1:02:03`), minutes:secondes (`23:45`) ou simplement en secondes (`90`). Le champ s'ouvre avec la position actuelle déjà sélectionnée, la saisie la remplace donc directement, et la durée du fichier est affichée lorsqu'elle est connue. Un bouton **Aller au début** permet de revenir directement au début du fichier. Appuyez sur `Entrée` pour valider ; NVDA annonce le nouveau temps écoulé et le temps restant. Un temps incompréhensible, ou situé à la fin du fichier ou au-delà, est expliqué dans la boîte de dialogue et peut être corrigé sans avoir à tout ressaisir. Non disponible pour la radio en direct. Consultez la section [Aller au temps](#go-to-time). |
 | `Ctrl+Win+T` | Basculer la mémoire tampon de contrôle du direct | Active ou désactive la mémoire tampon de contrôle du direct instantanément, reflétant la case à cocher dans les Paramètres. La désactiver renvoie immédiatement au direct si vous étiez en mode décalage et arrête la capture en arrière-plan. Aucun effet sur la lecture de podcasts, de livres audio ou du jukebox. |
+| *(non attribué)* | Activer/désactiver la couche de commandes | Active ou désactive la couche de commandes . Dans cette couche, des touches individuelles telles que `Z`, `X`, `C`, `V` et `B` contrôlent la lecture. Attribuez une combinaison de touches via le menu NVDA → Préférences → Gestes d'entrée → freeAudio. |
 | *(non assigné)* | Sélectionner le périphérique de sortie | Ouvre une liste à la demande des principaux périphériques de sortie disponibles. La liste s'affiche uniquement lorsque le BASS détecte plus d'un périphérique de sortie physique. Assigner une combinaison de touches via NVDA Menu → Préférences → Gestes de commandes → freeAudio. |
 | *(non assigné)* | Activer/désactiver les notifications muettes | Active/désactive le paramètre Muet des notifications à la volée. Assigner une combinaison de touches via NVDA Menu → Préférences → Gestes de commandes → freeAudio. |
 | *(non assigné)* | Lire une station favorite directement | Chaque station de la liste des favoris apparaît comme une entrée distincte dans le Menu NVDA → Préférences → Gestes de commandes → **Stations freeAudio**. Assigner n'importe quel raccourci clavier à une station pour la démarrer instantanément depuis n'importe où, sans ouvrir le navigateur. |
@@ -120,6 +122,114 @@ Informations importantes:
 
 Comme chaque commande de freeAudio, celles-ci peuvent être réassignées depuis le Menu NVDA → Préférences → Gestes de commandes → freeAudio.
 
+## Couche de commandes
+
+La couche de commandes est un mode clavier permettant de contrôler freeAudio depuis n'importe quel endroit de Windows à l'aide de touches simples, sans préfixe `Ctrl+Win`. Elle est conçue pour une écoute prolongée : activez-la une fois, puis utilisez les touches une par une jusqu'à la fin de votre écoute.
+
+Aucune combinaison de touches n'est associée à cette couche. Attribuez-en une à l'option **Activer/Désactiver la couche de commandes freeAudio** dans le menu NVDA → Préférences → Gestes d'entrée → freeAudio. NVDA émet un bip ascendant au démarrage de la couche et un bip descendant à sa désactivation. Les annonces « Activation/Désactivation de la couche de commandes » suivent le paramètre **Désactiver les notifications**.
+
+### Fonctionnement du calque
+
+- **Le calque reste actif** lorsque vous utilisez des commandes de lecture telles que `Z`, `X`, `C`, `V`, les touches fléchées ou les touches de volume. Vous pouvez donc les utiliser autant de fois que vous le souhaitez.
+
+- **Le calque se désactive automatiquement** lorsqu'une commande ouvre une nouvelle fenêtre, un sélecteur ou un dossier. La nouvelle fenêtre utilise alors le clavier normalement. Il s'agit des codes `R`, `F`, `L`, `O`, `U`, `W`, `G`, `F1`, `F9`, `F11`, `Ctrl+P`, `Ctrl+M` et `Shift+M`. Le code `Esc` permet également de désactiver la couche.
+
+- **Toute touche non utilisée par la couche** désactive cette dernière, puis elle reprend son fonctionnement normal : saisie d'une lettre, changement de fenêtre (`Alt+Tab`), exécution d'une commande NVDA, etc. La couche ne bloque jamais une touche. Deux éléments maintiennent la couche active : les touches de modification enfoncées seules (donc `Shift+V` et les combinaisons similaires fonctionnent), et les touches de volume et multimédias du système (volume +, volume -, muet, lecture/pause, arrêt, suivant et précédent), qui fonctionnent normalement.
+
+La touche que vous avez assignée à la couche fonctionne toujours, même s’il s’agit d’une touche standard. Vous pouvez donc l’utiliser pour désactiver la couche.
+
+Lorsque l’aide à la saisie de NVDA est activée, la couche est ignorée, ce qui vous permet d’explorer les touches normalement.
+
+Tous les raccourcis de la couche de commandes `Numpad` fonctionnent de la même manière, que le verrouillage numérique soit activé ou non. Les touches du pavé numérique conservent leurs commandes propres, même lorsque le verrouillage numérique désactivé leur permet d’envoyer des touches de navigation telles que `Home`, `End`, `Insert` ou `Page Up`.
+
+### Touches de transport (style Winamp)
+
+| Touche | Fonction |
+|---|---|
+| `Z` ou `Numpad4` | Élément précédent (identique à `Ctrl+Win+F3`) |
+| `X` | Lecture : reprend si la lecture est en pause, ou démarre sur la dernière station ; affiche « Déjà en cours de lecture » ​​sinon |
+| `C`, `Space` ou `Numpad0` | Pause / reprise (identique à `Ctrl+Win+P`) |
+| `V` | Arrêt |
+| `Shift+V` | Fondu enchaîné et arrêt : le volume diminue progressivement jusqu’au silence pendant environ deux secondes, la lecture s’arrête, puis le volume est rétabli |
+| `B` ou `Numpad6` | Élément suivant (identique à `Ctrl+Win+F4`) |
+| `Numpad1` / `Numpad3` | Avancer/reculer de 10 éléments dans la liste en cours de lecture : stations, épisodes de podcast, livres audio ou titres de jukebox. L’arrêt se fait au premier ou au dernier élément. |
+| `←` / `→` | Avancer/reculer (identique à `Ctrl+Win+J` / `Ctrl+Win+K`) |
+| `Alt+←` / `Alt+→` | Recherche précise, 1 seconde |
+| `Ctrl+←` / `Ctrl+→` | Élément précédent/suivant (identique à `F3` / `F4`) |
+| `Shift+←` / `Shift+→` | Transposer vers le bas / vers le haut (identique à `Shift+Win+J` / `K`) |
+| `Page Up` / `Page Down` | Accélérer / ralentir la lecture (identique à `Ctrl+Win+Shift+K` / `J`) |
+| `↑` / `↓` ou `Numpad8` / `Numpad2` | Augmenter / diminuer le volume |
+
+### Lecture d'un élément par son numéro
+
+Saisissez un nombre avec les touches numériques `1` à `0` (la rangée au-dessus des lettres, et non le pavé numérique). NVDA énonce chaque chiffre au fur et à mesure de sa saisie ; après une courte pause, l’élément correspondant est lu, en comptant à partir de 1. La liste dans laquelle il est comptabilisé dépend de ce qui est lu, comme pour `Numpad1` / `Numpad3` : **radio** — la liste des stations à partir de laquelle la lecture a commencé ; **podcast** — l’épisode correspondant à ce numéro, tel qu’il apparaît dans le flux (pour un flux dont les épisodes ne sont pas numérotés, la position dans la liste) ; **livre audio** — les livres de votre bibliothèque ; **jukebox** — les pistes du dossier. Par exemple, pendant la lecture d'un podcast, saisir `1` `2` lance l'épisode 12. Un numéro inexistant est annoncé (« Élément 12 inexistant » ou « Épisode 12 inexistant » pour un podcast) et rien ne change. Maintenez `Shift` enfoncé tout en saisissant le numéro pour sélectionner un élément du groupe : pendant la lecture d'un **podcast**, le numéro d'un podcast auquel vous êtes abonné, dont le premier épisode est lu ; avec le **jukebox**, le numéro d'une entrée de la liste principale (la lecture d'un dossier reprend là où vous l'aviez laissée) ; avec un **livre audio**, le numéro de la partie en cours de lecture. La radio n'a pas de groupes, donc `Shift` est sans effet. Vous pouvez saisir jusqu'à cinq chiffres, et éteindre la couche avant la fin de la pause annule le numéro.
+
+### Changement de type d'élément avec les touches Début et Fin ou les touches Plus et Moins du pavé numérique
+
+Les codes `End` / `Numpad+` et `Home` / `Numpad-` permettent de naviguer entre les types d'éléments audio disponibles : **Toutes les stations**, **Favoris**, **Podcasts**, **Livres audio** et **Jukebox**, avec un retour en arrière. Chaque étape est annoncée par le nombre d'éléments qu'elle contient, par exemple « Podcasts, 8 éléments » (« Podcasts, 1 élément » pour un seul élément). Si vous passez à un type d'élément, la lecture reprend environ une seconde après la dernière pression. Cela vous permet de passer de la radio à un podcast ou un livre audio sans ouvrir le navigateur de stations. Toutes les autres touches de raccourci (`Z`, `B`, `S`, `D`, les chiffres, `Numpad1` / `Numpad3`) fonctionnent alors avec le nouveau type de contenu.
+
+- **Ce qui démarre :** le dernier élément de ce type que vous avez écouté dans cette session NVDA. S'il n'y en a pas, le premier élément de sa liste : la première station de la liste du navigateur (faites d'abord une recherche dans la fenêtre si elle est vide), le premier favori de la catégorie actuelle, le premier épisode du premier podcast auquel vous êtes abonné, le premier livre audio de votre bibliothèque ou le premier titre de la playlist. La lecture des épisodes de podcasts, des livres audio et des dossiers de la playlist reprend là où vous l'aviez interrompue, comme pour tout autre contenu. Un podcast auquel vous êtes abonné ne contient ses épisodes qu'après avoir été chargé dans cette session (la fenêtre effectue cette opération lorsque l'onglet Podcasts est ouvert). Par conséquent, s'il n'y a pas encore d'épisodes, freeAudio les actualise d'abord en arrière-plan (« Actualisation du flux : … »), puis lance la lecture. Le même principe s'applique aux numéros saisis avec `Shift` pour les podcasts.
+
+- **La navigation commence à partir de l'élément en cours de lecture :** si un favori est en cours de lecture, `End` ouvre la section Podcasts. Si aucun élément n'est en cours de lecture, `End` ouvre la section Toutes les stations et `Home` ouvre la section Jukebox.
+
+- Désactiver la couche avant la fin de la deuxième séquence annule la commutation.
+
+### Touches de la fenêtre du navigateur de stations
+
+Ce sont les équivalents, pour la couche de commandes, des raccourcis du navigateur de stations. Sans liste active, elles agissent sur l'élément en cours de lecture. Pour les podcasts, les codes `Shift+F3` / `Shift+F4` et `Numpad7` / `Numpad9` permettent de basculer entre les flux et de lancer le premier épisode, en actualisant le flux non chargé si nécessaire. Si la fenêtre n'a jamais été ouverte lors de cette session, freeAudio la prépare en arrière-plan sans l'afficher.
+
+| Touche | Fonction |
+|---|---|
+| `F1` | Ouvrir l'aide |
+| `F2` | Annoncer la lecture |
+| `F3` / `F4` | Élément précédent / suivant |
+| `Shift+F3` / `Shift+F4` | Flux, partie ou entrée précédent / suivant. Pour les podcasts, lance le premier épisode du nouveau flux et le rafraîchit si la liste des épisodes n'est pas chargée. |
+| `F5` / `F6` | Baisser / Augmenter le volume |
+| `F7` | Pause / Reprise |
+| `F8` | Arrêter |
+| `F9` | Ouvrir l'onglet Favoris (renommer un favori se fait dans la fenêtre) |
+| `F11` | Choisir le périphérique de sortie |
+| `F12` | Ajouter un signet |
+| `Ctrl+E` | Activer ou désactiver l'égaliseur |
+| `Ctrl+P` | Choisir un préréglage d'égaliseur |
+| `Ctrl+1` à `Ctrl+0` | Activer/désactiver les dix effets audio, comme dans [R[accourcis d'effets](#effect-shortcuts) |
+
+### Touches des raccourcis Ctrl+Win
+
+| Touche | Identique à | Fonction |
+|---|---|---|
+| `R` | `Ctrl+Win+R` | Ouvrir le navigateur de stations |
+| `F` | `Ctrl+Win+F` | Ouvrir l'onglet Favoris |
+| `O` | `Ctrl+Win+O` | Ouvrir l'onglet Podcasts |
+| `L` | `Ctrl+Win+L` | Ouvrir l'onglet Livres audio |
+| `U` | `Ctrl+Win+U` | Ouvrir l'onglet Jukebox |
+| `W` | `Ctrl+Win+W` | Ouvrir le dossier Enregistrements |
+| `E` | `Ctrl+Win+E` | Enregistrement |
+| `T` | `Ctrl+Win+T` | Activer/désactiver le tampon de décalage temporel |
+| `I` ou `Numpad5` | `Ctrl+Win+I` | Informations sur la station ; appuyer plusieurs fois permet d'afficher les mêmes informations, actions de copie et de reconnaissance |
+| `P` | `Ctrl+Win+P` | Pause / Reprise |
+| `G` | `Ctrl+Win+G` | Aller à l'instant précis |
+| `J` / `K` | `Ctrl+Win+J` / `K` | Retour arrière / Avance rapide |
+| `Alt+J` / `Alt+K` | `Ctrl+Win+Alt+J` / `K` | Avance/retour rapide précis (1 seconde) |
+| `Shift+J` / `Shift+K` | `Ctrl+Win+Shift+J` / `K` | Ralentir/Augmenter la vitesse de lecture |
+| `Ctrl+J` / `Ctrl+K` | `Shift+Win+J` / `K` | Transposer (vers le bas / vers le haut) |
+| `S` / `D` ou `Numpad7` / `Numpad9` | `Ctrl+Win+Shift+F3` / `F4` | Flux, section ou entrée précédent/suivant, comme `Shift+F3` / `Shift+F4` dans la fenêtre |
+
+| `Ctrl+Page Up` / `Ctrl+Page Down` | `Ctrl+Win+Page Up` / `Page Down` | Catégorie favorite précédente/suivante |
+
+Appuyer deux fois de suite sur `F2`, `I` / `Numpad5` ou `P` produit le même effet qu'un double appui avec le raccourci habituel : le calque se désactive automatiquement à la deuxième pression. Une troisième pression effectuée dans l'intervalle est comptabilisée comme faisant partie de la même combinaison de pressions (par exemple, trois pressions sur `Ctrl+Win+P`).
+
+### Touches supplémentaires
+
+| Touche | Fonction |
+|---|---|
+| `M` | Couper/rétablir le son. Le réglage du volume enregistré est conservé. |
+| `N` | Couper/rétablir le son des notifications freeAudio (voir [C[ouper les notifications](#mute-notifications)) |
+| `A` | Ajouter aux favoris ou télécharger l'épisode de podcast ou le livre audio en cours de lecture (identique à `Ctrl+Win+V`) |
+| `Q` | Lancer immédiatement la reconnaissance musicale Shazam, même si la station envoie des informations sur le morceau (identique à appuyer quatre fois sur `Ctrl+Win+I`) ; voir [R[econnaissance musicale](#music-recognition) |
+| `Ctrl+M` | Duplication audio (identique à `Ctrl+Win+M`) |
+| `Shift+M` | Mode obligatoire (identique à `Ctrl+Win+Shift+M`) |
+
 ## Navigateur de Stations
 
 freeAudio ajoute également un sous-menu **freeAudio** au menu Outils NVDA. De là, vous pouvez ouvrir directement le Navigateur de Stations et les Paramètres de freeAudio.
@@ -129,6 +239,8 @@ La fenêtre ouverte avec `Ctrl+Win+R` contient huit onglets : Toutes les station
 Lorsque l'onglet Toutes les stations s'ouvre, le top 1 000 des stations les plus votées sont automatiquement chargées à partir de Radio Browser. La sélection d'un pays dans la liste déroulante met à jour la liste pour montrer les stations de ce pays. Taper dans le champ de recherche effectue instantanément une recherche complète dans toute la base de données de Radio Browser simultanément par nom, pays et genre.
 
 Lors de la recherche, les résultats de Radio Browser sont complétés par les stations de TuneIn et iHeartRadio (si disponibles). Ces sources externes sont recherchées en arrière-plan et leurs résultats sont automatiquement fusionnés dans la liste, vous donnant accès à encore plus de stations sans aucune action supplémentaire.
+
+La liste **Trier** à côté des filtres propose trois ordres : alphabétique, par note (votes) et **Meilleure correspondance**. La fonction « Meilleure correspondance » affiche d'abord les stations dont le nom correspond à la requête, puis celles dont le nom commence par ce nom, puis celles dont le nom contient un mot commençant par ce nom, et enfin les dernières par ordre alphabétique. freeAudio mémorise votre choix pour la prochaine ouverture de la fenêtre. Après une recherche, la première station est déjà sélectionnée ; vous pouvez donc appuyer sur `Tab` dans le champ de recherche, puis sur `Enter` pour l'écouter. La barre d'état indique le nombre de stations trouvées.
 
 La liste déroulante **Périphérique de sortie** en bas de la fenêtre du navigateur — en dehors des onglets — répertorie tous les périphériques de sortie audio reconnus par BASS. La sélection d'un périphérique redirige immédiatement la sortie audio vers celui-ci et enregistre le choix de manière permanente ; le même périphérique est utilisé automatiquement lors de la session suivante. Si le périphérique sélectionné n'est pas connecté, l'extension revient automatiquement au valeur système par défaut. Appuyez sur `F11` pour ouvrir un sélecteur de périphérique à la demande plus simple depuis n'importe où dans le Navigateur de stations. Le sélecteur ne s'affiche pas automatiquement et s'ouvre uniquement lorsque le BASS détecte plusieurs périphériques de sortie physiques. Lorsqu'un seul est disponible, aucune sélection n'est nécessaire et freeAudio utilise la sortie par défaut du système.
 
@@ -153,6 +265,8 @@ Cliquez avec le bouton droit sur une station dans la liste  Toutes les stations 
 - **Tester l'URL** — vérifie si le flux de la station sélectionnée est actuellement accessible sans démarrer la lecture et annonce le résultat (accessible ou la raison de l'échec, comme une erreur HTTP ou un délai d'attente du réseau).
 
 Seuls les éléments pertinents pour l'onglet et la sélection actuels sont affichés comme disponibles.
+
+Seuls les éléments correspondant à l'onglet et à la sélection actuels sont affichés ; les options non pertinentes (par exemple, « Supprimer la station » pour une station qui n'est pas favorite) sont omises du menu.
 
 ### Raccourcis dans la boîte de dialogue
 
@@ -192,7 +306,7 @@ Les touches suivantes fonctionnent uniquement lorsque la fenêtre Navigateur de 
 | `Ctrl+←` | Épisode précédent / livre / morceau | Dans l'onglet Podcasts: passe à l'épisode précédent et le joue. Dans l'onglet Livres audio: passe au livre précédent. Dans l'onglet Jukebox: passe au morceau précédent dans l'élément sélectionné du jukebox et le joue. |
 | `Entrée` | Lecture / Ajouter | Dans une liste de stations ou d'épisodes: commence immédiatement la lecture de l'élément sélectionné. Dans les résultats de recherche de l'onglet Jukebox: ajoute le fichier sélectionné au jukebox. Dans la liste des entrées ou des morceaux de l'onglet Jukebox: commence directement la lecture de l'élément focalisé. Dans les listes Toutes les stations et Favoris, `Shift+Enter` annonce le titre que la station sélectionnée diffuse actuellement, sans lancer la lecture. |
 | `Espace` | Lecture / Pause / Aperçu | Met en pause si quelque chose est en train de jouer ; sinon, commence la lecture de l'élément sélectionné. Dans l'onglet Jukebox, dans les résultats de recherche de l'onglet Jukebox: active/désactive l'aperçu (lecture/arrêter) du fichier sélectionné. Dans la liste des entrées ou des morceaux de l'onglet Jukebox: met en pause la lecture si elle est en cours ; sinon, commence la lecture de l'élément focalisé. |
-| `Ctrl+Tab` | Onglet suivant | Passe à l'onglet suivant (Toutes les stations → Favoris → Enregistrement → Minuterie → Morceaux aimés → Podcasts → Livres audio → Jukebox). |
+| `Ctrl+Tab` | Onglet suivant | Passe à l'onglet suivant (Toutes les stations → Favoris → Enregistrement → Minuteur → Morceaux aimés → Podcasts → Livres audio → Jukebox → Égaliseur). |
 | `Ctrl+Shift+Tab` | Onglet précédent | Passe à l'onglet précédent. |
 | `Echap` | Cacher | Cache la fenêtre ; l'extension continue de jouer en arrière-plan. |
 
@@ -220,6 +334,15 @@ Les touches suivantes fonctionnent uniquement lorsque la fenêtre Navigateur de 
 
 Chaque raccourci reflète cocher ou décocher dans l'entrée correspondante dans la liste **Effets**: NVDA annonce si l'effet a été activé ou désactivé, la modification est enregistrée automatiquement et le contrôle de gain de l'EQ pour cette bande (le cas échéant) apparaît ou disparaît en conséquence.
 
+#### Raccourcis de l'égaliseur
+
+| Raccourci | Fonction | Description |
+|---|---|---|
+| `Ctrl+E` | Activer/Désactiver l'égaliseur | Sur chaque onglet : active ou désactive l'égaliseur onze bandes sans quitter l'onglet actuel. NVDA annonce s'il est activé ou désactivé. |
+| `Ctrl+P` | Choisir un préréglage | Sur chaque onglet : ouvre une boîte de dialogue avec les préréglages de l'égaliseur. En choisir un l'applique, active l'égaliseur s'il était désactivé et annonce son nom. Voir [É[galiseur onze bandes](#eleven-band-equalizer). |
+| `Ctrl+S` | Enregistrer le préréglage | Dans l'onglet Égaliseur : enregistre les curseurs dans le préréglage sélectionné (Enregistrer le préréglage sous lorsque **Personnalisé** est sélectionné). |
+| `Ctrl+Shift+S` | Enregistrer le préréglage sous | Dans l'onglet Égaliseur : demande un nom et enregistre les curseurs comme nouveau préréglage. |
+
 #### Raccourcis de la Touche Alt
 
 | Raccourci | Fonction | Description |
@@ -234,6 +357,7 @@ Chaque raccourci reflète cocher ou décocher dans l'entrée correspondante dans
 | `Alt+6` | Podcasts | Passe à l'onglet Podcasts. |
 | `Alt+7` | Livres audio | Passe à l'onglet Livres audio. |
 | `Alt+8` | Jukebox | Passe à l'onglet Jukebox, focalisé sur la boîte de recherche d'appareils. |
+| `Alt+9` | Égaliseur | Bascule vers l'onglet Égaliseur. |
 | `Alt+K` | Fermer | Ferme la fenêtre ; l'extension continue de jouer en arrière-plan. |
 
 ## Favoris
@@ -312,7 +436,7 @@ Dans la liste des Favoris, des Morceaux aimés, de la bibliothèque de Livres au
 
 - Appuyez sur le **`.`** (point) sur un élément sélectionné pour le marquer ou le désélectionner. Les stations favorites utilisent le message traduit "Marqué: …" ou "Non marqué: …" une seule fois, sans ajout de nombre de sélections ni de seconde lecture synthétique de la ligne. La ligne d'un élément marqué est étiquetée  "(marqué)" son statut reste donc clair pendant que vous parcourez la liste.
 - Appuyez sur **`Shift+Début`** pour marquer ou démarquer chaque élément depuis l'élément actuel jusqu'au premier élément de la liste, ou **`Shift+Fin`** pour faire de même jusqu'au dernier élément. Le fait que la plage soit marquée ou non dépend de l'état de l'élément courant ; ainsi, en une seule action, toute la plage se déplace de la même manière. Le focus se déplace ensuite à l'extrémité de la plage, et NVDA annonce le nombre d'éléments modifiés.
-- Appuyez sur **`Supprimer`** pour supprimer tous les éléments marqués en une seule fois. Si rien n'est marqué, `Supprimer` supprime toujours uniquement l'élément actuellement sélectionné, comme auparavant.
+- Appuyez sur **`Delete`** pour supprimer tous les éléments sélectionnés en une seule fois. Si aucun élément n'est sélectionné, `Delete` supprime toujours uniquement l'élément actuellement sélectionné, comme précédemment ; dans la bibliothèque Livres audio, freeAudio demande d'abord une confirmation.
 - Le menu contextuel accessible par clic droit (Touche Applications / `Shift+F10`) de chaque liste comprend une commande **Supprimer la sélection**, activé uniquement lorsqu'au moins un élément est marqué, qui fait la même chose.
 - Avant toute suppression, une simple boîte de dialogue de confirmation récapitule le nombre d'éléments qui vont être supprimés.
 
@@ -407,17 +531,31 @@ Les deux boutons de profil nécessitent qu'une station favorite soit sélectionn
 
 Si le fichier principal des favoris ne peut pas être chargé, les références des catégories sont conservées et le fichier est protégé en écriture pour la session en cours. Vérifiez le journal de NVDA, restaurez ou réparez le fichier, puis redémarrez NVDA avant d'enregistrer à nouveau des favoris. Les fichiers de favoris encodés en UTF-8 avec BOM sont acceptés.
 
-## Égaliseur à Onze Bandes
+## Égaliseur à onze bandes
 
-L'onglet **Égaliseur** est le dernier onglet du Navigateur de stations. Utilisez **Égaliseur activé/désactivé** pour l'activer ou le désactiver. Le désactiver conserve les réglages de vos bandes.
+L'onglet **Égaliseur** est le dernier du navigateur de stations (`Alt+9` lorsque tous les modules sont activés). Utilisez **Activer/Désactiver l'égaliseur** pour l'activer ou le désactiver. La désactivation conserve vos réglages de bande. `Ctrl+E` permet d'effectuer la même action depuis n'importe quel onglet.
 
-Les onze curseurs contrôlent **32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 12000 et 16000 Hz**, de **−20 à +20 dB** par pas de 1 dB. Utilisez Tab et Shift+Tab pour atteindre un curseur, puis les touches fléchées pour l'ajuster. NVDA annonce la fréquence Lorsqu'une bande obtient le focus, y compris lors de la navigation par onglets, les ajustements par flèche n'affichent que la valeur signée en dB via le curseur natif accessible, sans message supplémentaire. Les modifications prennent effet pendant la lecture.
+Les onze curseurs contrôlent les fréquences **32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 12000 et 16000 Hz**, de **−20 à +20 dB** par pas de 1 dB. Utilisez la touche Tab et Maj+Tab pour accéder à un curseur, puis ajustez-le comme les curseurs vocaux de NVDA : `↑` et `Page Up` augmentent la valeur, `↓` et `Page Down` la diminuent, `Page Up` et `Page Down` se déplacent par paliers de 3 dB, et `Home` et `End` permettent d’atteindre les valeurs maximale et minimale. NVDA annonce la fréquence lorsqu’une bande est sélectionnée, y compris lors de la navigation par Tab. Les ajustements par flèche annoncent uniquement la valeur signée en dB via le curseur natif, sans message supplémentaire. Les modifications sont prises en compte pendant la lecture.
 
-**Réinitialiser** règle les onze bandes sur 0 dB. **Enregistrer** écrit les paramètres dans la configuration de NVDA et annonce la réussite ou une erreur d'enregistrement. Les paramètres sont restaurés au démarrage de NVDA. L'égaliseur s'applique globalement à l'ensemble des stations et des autres médias; un élément doté d'un profil d'égalisation graphique enregistré remplace les valeurs par défaut. Modifier ou activer/désactiver la courbe d'une station chargée préserve ses autres bandes. La fonction **Enregistrer** enregistre explicitement la courbe actuellement affichée comme courbe par défaut globale. Les réglages de gain existants conservent leurs positions de bande, y compris 16 000 Hz. L'ancien gain de 62 Hz contrôle désormais la bande de 64 Hz. La nouvelle bande de 32 Hz commence à 0 dB ; les anciens réglages à neuf bandes bénéficient également d'une bande plate à 12 000 Hz.
+La liste **Préréglages** se trouve entre la case à cocher et les curseurs. Sélectionner un préréglage applique sa courbe aux onze curseurs et, si l’égaliseur est désactivé, l’active. Les préréglages intégrés sont : Plat, Classique, Club, Dance, Amplification des basses, Amplification des aigus, Casque, Live, Fête, Pop, Reggae, Rock, Ska, Doux, Techno et Parole (moins de bruits parasites et voix plus claires, idéal pour les podcasts et les livres audio), suivis des préréglages que vous ajoutez vous-même. Ce sont des points de départ : les courbes intégrées sont modérées et aucune bande ne dépasse +9 dB. **Personnalisé** signifie que les curseurs ne font partie d'aucun préréglage ; en le sélectionnant à nouveau, vous rétablissez votre dernière courbe personnalisée. Déplacer un curseur lorsqu'un préréglage est sélectionné maintient ce préréglage sélectionné et le marque comme « (modifié) » jusqu'à ce que vous l'enregistriez ou en choisissiez un autre. Choisissez **Plat** pour remettre les onze bandes à 0 dB.
 
-Avec toutes les bandes à 0 dB, l'égaliseur préserve le volume d'origine. Chaque curseur ajuste son filtre de crête sans modifier automatiquement le volume global. Les flux de lecture et les rappels (callbacks) DSP utilisent des nombres à virgule flottante 32 bits, conservant les valeurs d'égalisation (EQ) au-dessus de la pleine échelle jusqu'au mixage final du volume par canal. Un volume de lecture plus faible empêche donc tout écrêtage interne évitable en PCM16 ; des amplifications suffisamment importantes peuvent toutefois encore saturer la sortie finale. Il n'y a ni préamplificateur fixe, ni normalisation automatique, ni nouveau limiteur. Weird conserve son transfert d'origine dans le domaine PCM16 grâce à une conversion explicite du tampon en virgule flottante.
+Les préréglages peuvent être modifiés, supprimés et ajoutés :
 
-Pour activer ou désactiver l'égaliseur lorsque le navigateur est fermé, assignez un geste à **Activer/désactiver l'Égaliseur** dans NVDA Menu → Préférences → Gestes de commandes → **freeAudio**. Cette commande n'a pas de geste par défaut. Les effets existants Bass, Treble et Vocal Boost sont toujours disponibles, tout comme l'égaliseur à onze bandes.
+- **`Ctrl+S`** enregistre les curseurs dans le préréglage sélectionné, y compris les préréglages intégrés. Lorsque **Personnalisé** est sélectionné, cela fonctionne comme « Enregistrer le préréglage sous… ». - **`Ctrl+Shift+S`** vous demande un nom et enregistre les curseurs comme nouveau préréglage. Si le nom est déjà utilisé, une confirmation vous sera demandée avant son remplacement.
+
+- Le menu contextuel de la liste des préréglages (touche Applications, `Shift+F10` ou clic droit) propose les options **Enregistrer le préréglage**, **Enregistrer le préréglage sous**, **Supprimer le préréglage** et **Restaurer les préréglages par défaut**. L'option Supprimer efface le préréglage sélectionné après confirmation, y compris les préréglages intégrés. L'option Restaurer les préréglages par défaut rétablit les préréglages intégrés supprimés et annule vos modifications ; les préréglages que vous avez créés sont conservés.
+
+- Vos modifications sont enregistrées dans le dossier de configuration de NVDA (`freeAudio_eq_presets.json`). Les préréglages intégrés que vous n'avez jamais modifiés peuvent donc être améliorés par les mises à jour des modules complémentaires.
+
+- Un préréglage remplit uniquement les curseurs. Pour conserver une courbe pour une station, enregistrez-la dans le profil audio de la station (voir [P[rofil audio de la station](#station-audio-profile)).
+
+Les commandes `Ctrl+E` (activation/désactivation de l'égaliseur) et `Ctrl+P` (sélection d'un préréglage dans une boîte de dialogue) sont accessibles depuis tous les onglets du navigateur de stations. Vous pouvez ainsi modifier les préréglages sans changer d'onglet.
+
+Les valeurs des curseurs sont appliquées et enregistrées dans la configuration de NVDA au fur et à mesure de leur modification, puis restaurées au démarrage de NVDA. L'égaliseur applique des valeurs par défaut globales à l'ensemble des stations et autres médias ; un élément disposant d'un profil d'égalisation graphique enregistré remplace ces valeurs par défaut. La modification ou l'activation/désactivation d'une courbe de station chargée préserve ses autres bandes. Les réglages de gain existants conservent leurs positions de bande, y compris à 16 000 Hz. L'ancien gain à 62 Hz contrôle désormais la bande à 64 Hz. La nouvelle bande à 32 Hz commence à 0 dB ; les anciens réglages à neuf bandes bénéficient également d'une bande plate à 12 000 Hz.
+
+Lorsque toutes les bandes sont à 0 dB, l'égaliseur préserve le volume d'origine. Chaque curseur ajuste son filtre de crête sans modifier automatiquement le volume global. Les flux de lecture et les rappels DSP utilisent des valeurs flottantes 32 bits, conservant les valeurs d'égalisation supérieures à la pleine échelle jusqu'au mixage final des volumes des canaux. Un volume de lecture plus faible évite ainsi l'écrêtage interne du PCM16 ; des amplifications suffisamment importantes peuvent toutefois saturer la sortie finale. Il n'y a pas de préampli fixe, de normalisation automatique ni de nouveau limiteur. Weird conserve son transfert original dans le domaine PCM16 grâce à une conversion explicite vers un tampon flottant.
+
+Pour activer/désactiver l'égaliseur lorsque le navigateur est fermé, attribuez un geste à **Activer/Désactiver l'égaliseur** dans le menu NVDA → Préférences → Gestes d'entrée → **freeAudio**. Cette commande n'a pas de geste par défaut. Les effets Bass, Treble et Vocal Boost existants restent disponibles, ainsi que l'égaliseur à onze bandes.
 
 ## Effet Étrange
 
@@ -627,6 +765,7 @@ Vous pouvez ajouter un flux de podcast de deux manières:
 Avant de souscrire à un abonnement, vous pouvez écouter les épisodes d'un podcast directement à partir des résultats de recherche. Chaque fois que vous sélectionnez un podcast dans la liste  **Résultats de recherche**, freeAudio récupère ce flux et affiche ses épisodes (titre et date de publication) dans la liste  **Épisodes dans le résultat sélectionné** ci-dessous.
 
 - Sélectionnez un épisode dans cette liste d'aperçu et appuyez sur `Entrée`, ou ouvrez son menu contextuel (touche Applications / `Shift+F10`, ou clic droit) et choisissez **Aperçu**, pour commencer à le lire via le lecteur normal. Toutes les commandes de lecture habituelles  (pause, volume, contrôle du direct, etc.) fonctionnent exactement comme sur n'importe quelle autre station ou épisode.
+- Pendant la lecture d'un épisode de la liste de prévisualisation, les commandes `←` / `→` permettent également la recherche et `Shift+←` / `Shift+→` la transposition, comme pour la liste des épisodes auxquels vous êtes abonné.
 - Pendant la prévisualisation d'un épisode, le même menu contextuel affiche **Arrêter l'aperçu** à la place de **Aperçu** — choisissez-le ou appuyez à nouveau sur `Entrée` sur cet épisode pour arrêter.
 - La prévisualisation ne vous abonne à rien ; c'est uniquement pour écouter avant de vous décider. La liste d'aperçu elle-même est temporaire — elle est remplacée dès que vous sélectionnez un résultat de recherche différent, et elle ne persiste nulle part comme le font vos abonnements réels.
 
@@ -879,6 +1018,8 @@ Les boutons **Ajouter un fichier…**, **Ajouter un dossier…**, **Supprimer**,
 
 Saisissez une partie d'un nom de fichier dans le champ **Rechercher sur les appareils** et appuyez sur `Entrée`. freeAudio recherche sur tous les appareils connectés localement — disques durs, clés USB, cartes mémoire, lecteurs réseau mappés — à la recherche de fichiers audio (`.mp3`, `.wav`, `.ogg`, `.flac`, `.m4a`, `.m4b`, `.aac`, `.wma`, `.opus`, et plusieurs autres) dont le nom de fichier contient le texte recherché. La recherche s'effectue en arrière-plan, NVDA continue donc de fonctionner sans problème. Les lecteurs réseau sont ignorés par défaut, car la recherche sur un partage réseau peut prendre plusieurs minutes, voire se bloquer si le partage est inaccessible. Pour les inclure, activez **Inclure les lecteurs réseau lors de la recherche dans le jukebox** dans les paramètres.
 
+Une recherche sur un disque de grande capacité peut prendre un certain temps. Toutes les 10 secondes environ, NVDA annonce que la recherche est toujours en cours et indique le nombre de fichiers analysés. Chaque résultat affiche le nom du fichier suivi du dossier dans lequel il se trouve, par exemple `song.mp3 – D:\Music\Album`.
+
 - **Espace** sur un résultat de recherche pour le prévisualiser — et lancez la lecture avec le lecteur habituel. Appuyez de nouveau sur **Espace** sur le même fichier pour arrêter l'aperçu.
 - **Entrée** sur un résultat de recherche pour l'ajouter à votre jukebox.
 - Le menu contextuel (Touche Applications / `Shift+F10`, ou clic droit) propose les deux mêmes actions: **Aperçu** / **Arrêter l'aperçu** et **Ajouter au Jukebox**.
@@ -923,7 +1064,6 @@ Chaque morceau lue  depuis le Jukebox bénéficie d'un traitement du médias loc
 - **Aller au temps:** `Ctrl+Win+G` demande un temps (`H:MM:SS`, `M:SS` ou en secondes) et y saute directement dans la piste en cours — consultez la section [Aller au Temps](#go-to-time).
 - **Vitesse de lecture:** `Ctrl+Win+Shift+J` / `Ctrl+Win+Shift+K` ajuste la vitesse par incréments de 0.1x depuis 0.5x à 2.0x, en conservant la hauteur.
 - **Transposition:** `Shift+Win+J` / `Shift+Win+K` modifie la hauteur sans changer la vitesse — consultez la section [Transposition (Changement de la Hauteur)](#transpose-pitch-shift).
-
 
 > **Remarque:** La mémoire tampon de contrôle du direct (utilisée pour rembobiner la radio en direct) **n'est pas** initialisée pour les morceaux du Jukebox — ces derniers étant déjà des fichiers locaux consultables, la capture en arrière-plan est inutile et consommerait inutilement de l'espace disque. Le retour en arrière et avance rapide fonctionnent toujours car ils agissent directement sur le fichier en cours de lecture.
 

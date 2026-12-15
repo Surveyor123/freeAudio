@@ -592,9 +592,8 @@ msgstr "[语音备注]"
 
 #. Translators: Placeholder item shown in the bookmarks list when the selected item has no bookmarks, so a screen reader has something to read.
 #: addon\globalPlugins\freeAudio\bookmarkUI.py:194
-#, fuzzy
 msgid "No bookmarks yet."
-msgstr "书签文字"
+msgstr "还没有书签。"
 
 #. Translators: Spoken after unmarking a bookmark; %s is its name.
 #. Translators: Spoken after unmarking a favourite station in the multi-select removal flow; %s is the station name.
@@ -796,23 +795,22 @@ msgstr "保存已标记书签之间的音频片段(&E)"
 #. Translators: Name of an NVDA command; turns the freeAudio command layer on or off. In the layer, single keys such as Z, X, C, V and B control playback.
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:286
 msgid "Toggle the freeAudio command layer"
-msgstr ""
+msgstr "切换 freeAudio 命令层"
 
 #. Translators: Spoken when the freeAudio command layer is turned on.
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:300
 msgid "Command layer on"
-msgstr ""
+msgstr "命令层开启"
 
 #. Translators: Spoken when the freeAudio command layer is turned off.
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:311
 msgid "Command layer off"
-msgstr ""
+msgstr "命令层关闭"
 
 #. Translators: Spoken when a command layer key needs the freeAudio window's controls but they could not be prepared.
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:519
-#, fuzzy
 msgid "Could not prepare the freeAudio window."
-msgstr "无法保存语音备注"
+msgstr "无法准备 freeAudio 窗口。"
 
 #. Translators: Spoken if the bundled help document can't be located on disk.
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:542
@@ -855,15 +853,13 @@ msgstr "正在播放"
 
 #. Translators: Spoken when the Play key of the command layer is pressed while something is already playing.
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:650
-#, fuzzy
 msgid "Already playing"
-msgstr "已下载：%s"
+msgstr "正在播放"
 
 #. Translators: Spoken when the command layer starts fading playback out before stopping.
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:692
-#, fuzzy
 msgid "Fading out"
-msgstr "正在加载：%s"
+msgstr "正在淡出"
 
 #. These reuse the Station Browser's tab labels, so they are
 #. already translated.
@@ -909,18 +905,17 @@ msgid "Jukebox"
 msgstr "点唱机"
 
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:883
-#, fuzzy, python-format
+#, python-format
 msgid "%(name)s, %(count)d item"
 msgid_plural "%(name)s, %(count)d items"
-msgstr[0] "%(name)s（文件夹，共 %(count)d 首曲目）"
+msgstr[0] "%(name)s, %(count)d 件"
 
 #. Translators: Spoken when Home / End switches to a kind of item whose list is empty.
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:934
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:952
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:962
-#, fuzzy
 msgid "Nothing to play in this list"
-msgstr "此项目中没有可播放的音频。"
+msgstr "此列表中没有可播放的内容"
 
 #. Translators: Spoken when trying to play a podcast, jukebox or library entry that has nothing playable.
 #. Translators: Spoken when trying to play a jukebox library entry that has no usable audio files.
@@ -940,7 +935,7 @@ msgstr "此项目中没有可播放的音频。"
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:1024
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:1183
 msgid "Nothing to jump to"
-msgstr ""
+msgstr "没有什么可跳转的"
 
 #. Translators: Spoken when Shift+F3 is pressed on the first podcast feed.
 #. Translators: Spoken when cycling to the previous podcast feed while already on the first one.
@@ -960,9 +955,9 @@ msgstr "已经是最后一个订阅源了"
 
 #. Translators: Spoken when a typed episode number does not exist in the playing podcast; %d is the number.
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:1083
-#, fuzzy, python-format
+#, python-format
 msgid "No episode %d"
-msgstr "未找到单集"
+msgstr "无集 %d"
 
 #. Translators: Spoken when refreshing a single feed; %s is the feed title.
 #. Translators: Spoken when manually refreshing a single feed (as opposed to all feeds); %s is the feed title.
@@ -984,32 +979,29 @@ msgstr "刷新失败：%s"
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:1179
 #, python-format
 msgid "No item %d"
-msgstr ""
+msgstr "没有商品 %d"
 
 # | msgid "Already listening live"
 #. Translators: Spoken when the 10-item jump forward is pressed on the last item.
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:1191
-#, fuzzy
 msgid "Already at the last item"
-msgstr "已经是最后一项了"
+msgstr "已经在最后一项了"
 
 # | msgid "Already listening live"
 #. Translators: Spoken when the 10-item jump back is pressed on the first item.
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:1194
-#, fuzzy
 msgid "Already at the first item"
-msgstr "已经是第一项了"
+msgstr "已经在第一项"
 
 #. Translators: Spoken when the command layer unmutes the freeAudio output.
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:1212
-#, fuzzy
 msgid "Unmuted"
-msgstr "无标题"
+msgstr "已取消静音"
 
 #. Translators: Spoken when the command layer mutes the freeAudio output.
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:1218
 msgid "Muted"
-msgstr ""
+msgstr "已静音"
 
 #. Translators: Spoken when the command layer turns freeAudio notifications off.
 #. Notifications are now muted — speak this final confirmation before silencing.
@@ -1308,92 +1300,84 @@ msgstr "%+d dB"
 
 #. Translators: Equalizer preset name: every band at 0 dB.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:29
-#, fuzzy
 msgid "Flat"
-msgstr "格式"
+msgstr "平直"
 
 #. Translators: Equalizer preset name for classical music.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:31
 msgid "Classical"
-msgstr ""
+msgstr "古典"
 
 #. Translators: Equalizer preset name for club music.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:33
 msgid "Club"
-msgstr ""
+msgstr "俱乐部"
 
 #. Translators: Equalizer preset name for dance music.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:35
-#, fuzzy
 msgid "Dance"
-msgstr "取消(&C)"
+msgstr "舞蹈"
 
 #. Translators: Equalizer preset name that emphasizes low frequencies.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:37
-#, fuzzy
 msgid "Bass Boost"
-msgstr "EQ: 低音增强"
+msgstr "低音增强"
 
 #. Translators: Equalizer preset name that emphasizes high frequencies.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:39
-#, fuzzy
 msgid "Treble Boost"
-msgstr "EQ: 高音增强"
+msgstr "高音增强"
 
 #. Translators: Equalizer preset name tuned for listening with headphones.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:41
 msgid "Headphones"
-msgstr ""
+msgstr "耳机"
 
 #. Translators: Equalizer preset name for live concert recordings.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:43
 msgid "Live"
-msgstr ""
+msgstr "直播"
 
 # | msgid "Playing"
 #. Translators: Equalizer preset name for party music (boosted lows and highs).
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:45
-#, fuzzy
 msgid "Party"
-msgstr "播放(&P)"
+msgstr "派对"
 
 #. Translators: Equalizer preset name for pop music.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:47
 msgid "Pop"
-msgstr ""
+msgstr "流行音乐"
 
 #. Translators: Equalizer preset name for reggae music.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:49
 msgid "Reggae"
-msgstr ""
+msgstr "雷鬼音乐"
 
 #. Translators: Equalizer preset name for rock music.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:51
 msgid "Rock"
-msgstr ""
+msgstr "摇滚"
 
 #. Translators: Equalizer preset name for ska music.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:53
 msgid "Ska"
-msgstr ""
+msgstr "斯卡"
 
 #. Translators: Equalizer preset name for quiet, soft music.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:55
-#, fuzzy
 msgid "Soft"
-msgstr "排序:"
+msgstr "软"
 
 #. Translators: Equalizer preset name for techno music.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:57
-#, fuzzy
 msgid "Techno"
-msgstr "回声"
+msgstr "电子舞曲"
 
 #. Translators: Equalizer preset name for spoken word such as podcasts and audio books (less rumble, clearer voices).
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:59
-#, fuzzy
 msgid "Speech"
-msgstr "搜索:"
+msgstr "人声"
 
 #. Translators: Label of the checkbox that turns the eleven-band graphic equalizer on or off.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:78
@@ -1404,9 +1388,8 @@ msgstr "均衡器开/关"
 #. Translators: Prompt of the dialog for choosing an equalizer preset.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:84
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:281
-#, fuzzy
 msgid "Preset:"
-msgstr "重置"
+msgstr "预设："
 
 #. Translators: Label (and accessible name) of one equalizer band slider. %g is the band's centre frequency in hertz, e.g. "64 Hz" or "12000 Hz".
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:97
@@ -1417,97 +1400,95 @@ msgstr "%g Hz"
 #. Translators: First entry of the equalizer Preset list; shown when the sliders do not match any preset.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:216
 msgid "Custom"
-msgstr ""
+msgstr "定制"
 
 #. Translators: Name of an equalizer preset whose band values were changed after it was selected. %s is the preset name.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:237
 #, python-format
 msgid "%s (modified)"
-msgstr ""
+msgstr "%s（改装）"
 
 #. Translators: Title of the dialog for choosing an equalizer preset.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:283
 msgid "Choose Preset"
-msgstr ""
+msgstr "选择预设"
 
 #. Translators: Spoken when the equalizer presets could not be written to disk. %s is the error text.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:300
-#, fuzzy, python-format
+#, python-format
 msgid "Could not save presets: %s"
-msgstr "无法保存分类：%s"
+msgstr "无法保存预设：%s"
 
 # | msgid "Removed: %s"
 #. Translators: Spoken after an equalizer preset was saved. %s is the preset name.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:315
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:359
-#, fuzzy, python-format
+#, python-format
 msgid "Preset saved: %s"
-msgstr "音频片段已保存：%s"
+msgstr "已保存预设：%s"
 
 #. Translators: Prompt of the dialog that asks for the name of an equalizer preset.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:323
 msgid "Preset name:"
-msgstr ""
+msgstr "预设名称："
 
 #. Translators: Title of the dialog for saving the equalizer sliders as a preset under a new name.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:325
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:344
 msgid "Save Preset As"
-msgstr ""
+msgstr "将预设另存为"
 
 #. Translators: Question shown when saving an equalizer preset under a name that is already taken. %s is the preset name.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:343
 #, python-format
 msgid "A preset named \"%s\" already exists. Replace it?"
-msgstr ""
+msgstr "名为“%s”的预设已存在。更换吗？"
 
 #. Translators: Question shown before deleting an equalizer preset. %s is the preset name.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:367
 #, python-format
 msgid "Delete preset \"%s\"?"
-msgstr ""
+msgstr "删除预设“%s”？"
 
 #. Translators: Equalizer preset menu item that deletes the selected preset.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:368
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:437
-#, fuzzy
 msgid "&Delete Preset"
-msgstr "删除选中项(&D)"
+msgstr "&删除预设"
 
 #. Translators: Spoken after an equalizer preset was deleted. %s is the preset name.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:383
-#, fuzzy, python-format
+#, python-format
 msgid "Preset deleted: %s"
-msgstr "已添加订阅源：%s"
+msgstr "已删除预设：%s"
 
 #. Translators: Question shown before restoring the built-in equalizer presets.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:388
 msgid ""
 "Restore the built-in presets? Changes you made to them are lost and deleted "
 "ones come back. Presets you created are kept."
-msgstr ""
+msgstr "恢复内置预设？您对它们所做的更改将丢失，而删除的更改将恢复。您创建的预设将被保留。"
 
 #. Translators: Equalizer preset menu item that brings back the built-in presets.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:389
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:440
 msgid "&Restore Default Presets"
-msgstr ""
+msgstr "&恢复默认预设"
 
 #. Translators: Spoken after the built-in equalizer presets were restored.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:402
-#, fuzzy
 msgid "Default presets restored"
-msgstr "默认 (系统)"
+msgstr "恢复默认预设"
 
 #. Translators: Equalizer preset menu item; the part after the tab is the keyboard shortcut and must stay as is.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:433
 msgid "&Save Preset"
-msgstr ""
+msgstr "&保存预设"
 
 #. Translators: Equalizer preset menu item; the part after the tab is the keyboard shortcut and must stay as is.
 #: addon\globalPlugins\freeAudio\graphicEqualizer.py:435
 msgid "Save Preset &As..."
-msgstr ""
+msgstr "&将预设另存为..."
 
 #. Shown as this book's narrator (see GutenbergAudiobook.__init__) instead
 #. of leaving the field blank the way LibriVox does (which credits a
@@ -2211,9 +2192,9 @@ msgstr "类型：%s"
 
 #. Translators: Field:value line for the language of an audio book; %s is the language name.
 #: addon\globalPlugins\freeAudio\radioDialog.py:597
-#, fuzzy, python-format
+#, python-format
 msgid "Language: %s"
-msgstr "语言"
+msgstr "语言：%s"
 
 #. Translators: Field:value line for the total length of an audio book, as h:mm:ss.
 #. Translators: Field:value line for the episode's duration.
@@ -2513,7 +2494,7 @@ msgstr "按评分"
 #. Translators: Sort-order choice for the All Stations list: stations whose name equals or starts with the search text come first, then the rest alphabetically.
 #: addon\globalPlugins\freeAudio\radioDialog.py:1316
 msgid "Best match"
-msgstr ""
+msgstr "最佳匹配"
 
 #. Country combo
 #. Translators: Label for the country filter combo box.
@@ -2840,9 +2821,8 @@ msgstr "%s — %s — %s，%d 分钟，%s"
 
 #. Translators: Placeholder item shown in the scheduled-recordings list when there are none, so a screen reader has something to read.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2222
-#, fuzzy
 msgid "No scheduled recordings yet."
-msgstr "即将到来的计划录音:"
+msgstr "尚未安排录制。"
 
 #. Translators: Spoken when the recording-schedule station filter matches nothing.
 #. Translators: Spoken when the timer station filter matches nothing.
@@ -2953,28 +2933,24 @@ msgstr "正在刷新电台列表..."
 #. The previous list (if any) is untouched, so there is nothing to re-run.
 #. Translators: Spoken when a manual catalog refresh could not download the station list.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2597
-#, fuzzy
 msgid ""
 "Could not update the station list. Please check your internet connection."
-msgstr "无法连接到 GETEM 的目录。请检查您的互联网连接。"
+msgstr "无法更新电台列表。请检查您的互联网连接。"
 
 #. Translators: Status-line text shown after a manual catalog refresh failed.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2599
-#, fuzzy
 msgid "Station list update failed."
-msgstr "电台列表已更新。"
+msgstr "电台列表更新失败。"
 
 #. Translators: Spoken when a manual catalog refresh only managed to download part of the station list.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2607
-#, fuzzy
 msgid "Station list partially updated"
-msgstr "电台列表已更新"
+msgstr "电台列表部分更新"
 
 #. Translators: Status-line text shown after a manual catalog refresh only downloaded part of the station list.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2609
-#, fuzzy
 msgid "Station list partially updated."
-msgstr "电台列表已更新。"
+msgstr "电台列表部分更新。"
 
 #. Translators: Spoken when a manual catalog refresh finishes successfully.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2612
@@ -2988,37 +2964,36 @@ msgstr "电台列表已更新。"
 
 #. Translators: Placeholder item shown in the All Stations list when no station matches, so a screen reader has something to read.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2731
-#, fuzzy
 msgid "No stations found."
-msgstr "未找到电台"
+msgstr "没有找到电台。"
 
 #. Translators: Status-line text on the All Stations tab when both a search term and a country filter are active (singular); %(query)s is the typed search text, %(country)s the selected country, %(count)d the number of matching stations.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2740
-#, fuzzy, python-format
+#, python-format
 msgid "\"%(query)s\" in %(country)s: %(count)d station found"
 msgid_plural "\"%(query)s\" in %(country)s: %(count)d stations found"
-msgstr[0] "\"%(query)s\" 在 %(country)s: %(count)d"
+msgstr[0] "%(country)s 中的“%(query)s”：找到 %(count)d 个电台"
 
 #. Translators: Status-line text when only a country filter is active (no search text); %(count)d is the number of stations, %(country)s the selected country.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2743
-#, fuzzy, python-format
+#, python-format
 msgid "%(count)d station in %(country)s"
 msgid_plural "%(count)d stations in %(country)s"
-msgstr[0] "%(count)d 个电台在 %(country)s"
+msgstr[0] "%(country)s %(count)d个站"
 
 #. Translators: Status-line text when only a search term is active (no country filter); %(query)s is the typed search text, %(count)d the number of matches.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2746
-#, fuzzy, python-format
+#, python-format
 msgid "\"%(query)s\": %(count)d station found"
 msgid_plural "\"%(query)s\": %(count)d stations found"
-msgstr[0] "\"%(query)s\": %(count)d"
+msgstr[0] "“%(query)s”：找到 %(count)d 个电台"
 
 #. Translators: Status-line text when neither a search term nor a country filter is active; %(count)d is the total number of stations shown.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2749
-#, fuzzy, python-format
+#, python-format
 msgid "%(count)d station"
 msgid_plural "%(count)d stations"
-msgstr[0] "%(count)d 个电台"
+msgstr[0] "%(count)d站"
 
 #. Translators: Appended to the status line when the result-limit cap was hit but the true total is known; %(shown)d is how many are displayed, %(total)d the actual total available.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2767
@@ -3043,9 +3018,8 @@ msgstr "无法连接到电台目录。请检查您的网络连接。"
 #. Names the source on purpose: TuneIn/iHeartRadio results may still arrive afterwards.
 #. Translators: Spoken and shown when the Radio Browser server could not be reached for a station search, as opposed to finding no matches.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2907
-#, fuzzy
 msgid "Could not reach the Radio Browser server."
-msgstr "无法读取文件: %(error)s"
+msgstr "无法到达无线电浏览器服务器。"
 
 #: addon\globalPlugins\freeAudio\radioDialog.py:3411
 msgid "Volume only"
@@ -3810,9 +3784,8 @@ msgstr "睡眠 %(time)s"
 
 #. Translators: Placeholder item shown in the pending-timers list when there are no timers, so a screen reader has something to read.
 #: addon\globalPlugins\freeAudio\radioDialog.py:5989
-#, fuzzy
 msgid "No timers yet."
-msgstr "暂无收藏的歌曲。"
+msgstr "还没有计时器。"
 
 #. Translators: Spoken when adding a timer but the timer subsystem failed to initialise.
 #: addon\globalPlugins\freeAudio\radioDialog.py:6030
@@ -4071,13 +4044,12 @@ msgstr "下载单集(&D)"
 #: addon\globalPlugins\freeAudio\radioDialog.py:6758
 msgid "{title} ({count} episode)"
 msgid_plural "{title} ({count} episodes)"
-msgstr[0] ""
+msgstr[0] "{title} ({count} 集)"
 
 #. Translators: Placeholder item shown in the podcast subscriptions list when there are none, so a screen reader has something to read.
 #: addon\globalPlugins\freeAudio\radioDialog.py:6762
-#, fuzzy
 msgid "No subscriptions yet."
-msgstr "播客订阅"
+msgstr "还没有订阅。"
 
 #. Translators: Spoken when refreshing every subscribed podcast feed at once (as opposed to a single feed).
 #: addon\globalPlugins\freeAudio\radioDialog.py:6801
@@ -4133,9 +4105,8 @@ msgstr[0] "%d 首单集"
 
 #. Translators: Placeholder item shown in the episode list when the selected podcast has no (matching) episodes, so a screen reader has something to read.
 #: addon\globalPlugins\freeAudio\radioDialog.py:6950
-#, fuzzy
 msgid "No episodes yet."
-msgstr "未找到单集。"
+msgstr "还没有剧集。"
 
 #. Translators: Spoken when the episode filter matches nothing.
 #: addon\globalPlugins\freeAudio\radioDialog.py:6971
@@ -4220,7 +4191,7 @@ msgstr "未找到播客。"
 
 #. Translators: Spoken after a podcast keyword search finds results; %d is the count.
 #: addon\globalPlugins\freeAudio\radioDialog.py:7483
-#, fuzzy, python-format
+#, python-format
 msgid "%d podcast found."
 msgid_plural "%d podcasts found."
 msgstr[0] "找到 %d 个播客。"
@@ -4362,10 +4333,10 @@ msgstr "未找到有声书。"
 
 #. Translators: Spoken after an audio-book search finds results; %d is the count.
 #: addon\globalPlugins\freeAudio\radioDialog.py:8361
-#, fuzzy, python-format
+#, python-format
 msgid "%d audio book found."
 msgid_plural "%d audio books found."
-msgstr[0] "找到 %d 本有声书。"
+msgstr[0] "找到 %d 本有声读物。"
 
 #. Translators: Spoken when trying to add a search result that is already saved.
 #: addon\globalPlugins\freeAudio\radioDialog.py:8428
@@ -4404,16 +4375,15 @@ msgstr "复制URL(&C)"
 
 #. Translators: Placeholder item shown in the audio book library when it is empty, so a screen reader has something to read.
 #: addon\globalPlugins\freeAudio\radioDialog.py:8562
-#, fuzzy
 msgid "The library is empty."
-msgstr "书库是空的"
+msgstr "图书馆空无一人。"
 
 # | msgid "Do you want to remove \"%s\" from liked songs?"
 #. Translators: Body of the confirmation dialog shown when Delete is pressed on an audio book in the library; %s is the book title.
 #: addon\globalPlugins\freeAudio\radioDialog.py:8600
-#, fuzzy, python-format
+#, python-format
 msgid "Do you want to remove \"%s\" from the library?"
-msgstr "你想从点唱机中删除 %s 吗？"
+msgstr "您想从库中删除“%s”吗？"
 
 #. Translators: Title of the confirmation dialog for removing one audio book from the library (same as the bulk-remove dialog).
 #. Translators: Title of the bulk-remove confirmation dialog for audio books.
@@ -4596,7 +4566,7 @@ msgstr "正在设备上搜索“%s”。……"
 #, python-format
 msgid "Still searching, %d file checked"
 msgid_plural "Still searching, %d files checked"
-msgstr[0] ""
+msgstr[0] "仍在搜索，已检查 %d 个文件"
 
 # | msgid "No audio output devices found"
 #. Translators: Placeholder row shown in the results list when a device search finds nothing.
@@ -4608,9 +4578,9 @@ msgstr "找不到匹配的音频文件。"
 
 #. Translators: One jukebox device-search result: file name, then the folder it is in; %(name)s is the file name, %(folder)s the containing folder.
 #: addon\globalPlugins\freeAudio\radioDialog.py:9484
-#, fuzzy, python-format
+#, python-format
 msgid "%(name)s – %(folder)s"
-msgstr "%(name)s（文件夹，共 %(count)d 首曲目）"
+msgstr "%(name)s – %(folder)s"
 
 # | msgid "Help file not found."
 #. Translators: Plural forms spoken after a successful device search; %d is how many audio files were found.
@@ -4640,12 +4610,12 @@ msgstr "添加到点唱机(&A)"
 #. Translators: Placeholder item shown in the jukebox library list when it is empty, so a screen reader has something to read.
 #: addon\globalPlugins\freeAudio\radioDialog.py:9587
 msgid "The jukebox is empty."
-msgstr ""
+msgstr "自动点唱机是空的。"
 
 #. Translators: Placeholder item shown in the jukebox tracks list when no entry is selected or it contains no tracks, so a screen reader has something to read.
 #: addon\globalPlugins\freeAudio\radioDialog.py:9649
 msgid "No tracks."
-msgstr ""
+msgstr "没有踪迹。"
 
 # | msgid "Do you want to remove \"%s\" from liked songs?"
 #. Translators: Body of the bulk-remove confirmation dialog for jukebox entries; %d is how many entries are marked.
@@ -5116,11 +5086,10 @@ msgstr ""
 
 #. Translators: Checkbox label for the time-shift/rewind feature setting.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:89
-#, fuzzy
 msgid ""
 "Enable t&ime-shift buffer (rewind live radio, no effect on podcasts and "
 "audio books)"
-msgstr "启用时移缓存(&E)（可倒回直播电台，对播客和有声书无效）"
+msgstr "&启用时移缓冲（可回听直播电台；对播客和有声书无影响）"
 
 #. Translators: Label for the time-shift buffer-length choice control.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:97
@@ -5159,11 +5128,10 @@ msgstr ""
 
 #. Translators: Checkbox label; when ticked, the time-shift buffer is saved to the recordings folder whenever the station is changed or playback is stopped, instead of being deleted.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:130
-#, fuzzy
 msgid ""
 "Save the time-shift buffer to the recordings folder &when switching stations "
 "or stopping"
-msgstr "切换电台或停止时将时移缓冲保存到录音文件夹(&S)"
+msgstr "&切换电台或停止播放时，将时移缓冲保存到录音文件夹"
 
 #. --- Audio output device (BASS only) ---
 #. (index, name) list — populated from BASS
@@ -5205,9 +5173,8 @@ msgstr "音频特效 (仅限 BASS 后端):"
 
 #. Translators: Label for the audio-effects checklist control.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:205
-#, fuzzy
 msgid "&Audio effects:"
-msgstr "音频特效(&E):"
+msgstr "&音频效果："
 
 #. Translators: Labels for the three EQ gain spin controls, shown only for whichever bands are checked above (continues for treble and vocal on the next two lines).
 #: addon\globalPlugins\freeAudio\settingsPanel.py:223
@@ -5224,9 +5191,8 @@ msgstr "人声增益(&V)（分贝）："
 
 #. Translators: Label for the station-switch transition (crossfade) choice control.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:240
-#, fuzzy
 msgid "Station swit&ch transition (BASS backend only):"
-msgstr "电台切换过渡(&S)(仅限 BASS 后端):"
+msgstr "&电台切换转换（仅限 BASS 后端）："
 
 #. Translators: Checkbox label for auto-resuming the last-played station when NVDA starts.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:261
@@ -5235,15 +5201,13 @@ msgstr "NVDA 启动时恢复上次播放的电台(&R)"
 
 #. Translators: Checkbox label for the track-change announcement setting (same feature as the toggleAnnounceTrackChanges command).
 #: addon\globalPlugins\freeAudio\settingsPanel.py:268
-#, fuzzy
 msgid "Auto-announce track chan&ges (ICY metadata)"
-msgstr "自动播报曲目更改（ICY 元数据）(&A)"
+msgstr "&自动公布曲目更改（ICY 元数据）"
 
 #. Translators: Label for the choice between NVDA's own synth and a separate SAPI5 voice for track-change announcements.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:276
-#, fuzzy
 msgid "Track c&hange voice:"
-msgstr "曲目更改播报语音(&V)："
+msgstr "&音轨改变声音："
 
 #. Translators: The two voice-source choices for track-change announcements: NVDA's current synthesizer, or a separately selected SAPI5 voice.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:281
@@ -5257,9 +5221,8 @@ msgstr "SAPI5"
 #. SAPI5 voice selector — populated on a background thread to avoid blocking UI.
 #. Translators: Label for the specific SAPI5 voice picker, enabled only when SAPI5 is chosen above.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:293
-#, fuzzy
 msgid "&SAPI5 voice:"
-msgstr "SAPI5 语音:"
+msgstr "&SAPI5语音："
 
 #. Translators: Placeholder/first entry in the SAPI5 voice list, meaning 'use whatever the system's default SAPI5 voice is' rather than a specific named voice.
 #. Translators: First entry in the SAPI5 voice list once real voices have loaded, meaning 'use the system default SAPI5 voice'.
@@ -5270,21 +5233,18 @@ msgstr "默认 (系统)"
 
 #. Translators: Checkbox label for the mute-notifications setting (same feature as the toggleMuteNotifications command).
 #: addon\globalPlugins\freeAudio\settingsPanel.py:342
-#, fuzzy
 msgid "Mute &notifications (station changes, playback, recording)"
-msgstr "静音通知(&M) （电台更改、播放、录音）"
+msgstr "&静音通知（电台更改、播放、录音）"
 
 #. Translators: Checkbox label for whether freeAudio notifications also show on a connected braille display.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:352
-#, fuzzy
 msgid "Show freeAudio messages on the braille dis&play"
-msgstr "在盲文显示器上显示自由之声消息(&S)"
+msgstr "&在盲文显示器上显示免费音频消息"
 
 #. Translators: Checkbox label for the save-liked-songs setting (same feature as the toggleSaveLikedSongs command).
 #: addon\globalPlugins\freeAudio\settingsPanel.py:360
-#, fuzzy
 msgid "Save &liked songs to a text file"
-msgstr "将收藏的歌曲保存到文本文件(&S)"
+msgstr "&将喜欢的歌曲保存到文本文件"
 
 #. Translators: Label for the choice controlling what a single Ctrl+Win+P press does when nothing is currently playing.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:368
@@ -5382,9 +5342,8 @@ msgstr "（留空 = 默认：Documents\\freeAudio Recordings）"
 
 #. Translators: Button label; opens a folder-picker to choose the recordings folder.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:467
-#, fuzzy
 msgid "Browse &folder..."
-msgstr "浏览文件夹(&S)..."
+msgstr "&浏览文件夹..."
 
 #. Translators: Label for the modules checklist (which optional tabs/features are shown at all).
 #: addon\globalPlugins\freeAudio\settingsPanel.py:495
@@ -5393,15 +5352,13 @@ msgstr "模块(&M)："
 
 #. Translators: Checkbox label for whether the jukebox disk search also scans network drives (off by default - see the comment above about search time).
 #: addon\globalPlugins\freeAudio\settingsPanel.py:515
-#, fuzzy
 msgid "Include network drives when searching the &jukebox"
-msgstr "搜索点唱机时包括网络驱动器(&N)"
+msgstr "&搜索点唱机时包括网络驱动器"
 
 #. Translators: Label for the audio-book-sources checklist (which catalogs to search/show).
 #: addon\globalPlugins\freeAudio\settingsPanel.py:544
-#, fuzzy
 msgid "Au&dio book sources:"
-msgstr "有声书来源(&S)："
+msgstr "&有声读物来源："
 
 #. --- GETEM audio books account ---
 #. Credentials are not part of config.conf (which is stored as
@@ -5457,31 +5414,27 @@ msgstr "MP3录制比特率："
 
 #. Translators: Checkbox label for skipping the pre-playback internet reachability check.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:624
-#, fuzzy
 msgid ""
 "Disable internet connectivit&y check before playing (recommended if DNS is "
 "blocked)"
-msgstr "播放前禁用互联网连接检查(&D)（如果 DNS 被封锁，建议启用）"
+msgstr "&播放前禁用互联网连接检查（如果 DNS 被屏蔽，建议禁用）"
 
 #. Translators: Checkbox label for the automatic update-check setting.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:635
-#, fuzzy
 msgid "Automatically check for updates &on startup"
-msgstr "&启动时自动检查更新(&A)"
+msgstr "&启动时自动检查更新"
 
 #. Translators: Button label; triggers an immediate manual update check.
 #. Translators: Restores the button's normal label once the manual update check finishes.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:643
 #: addon\globalPlugins\freeAudio\settingsPanel.py:804
-#, fuzzy
 msgid "Chec&k for Updates Now"
-msgstr "立即检查更新(&N)"
+msgstr "&立即检查更新"
 
 #. Translators: Button label; opens a dialog to reset freeAudio's settings and delete the data it has saved.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:648
-#, fuzzy
 msgid "Clean &up: reset settings and delete saved data..."
-msgstr "清理：重置设置并删除已保存的数据(&C)……"
+msgstr "&清理：重置设置并删除保存的数据..."
 
 #. Translators: Title of the file-picker dialog for choosing ffmpeg.exe.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:780
@@ -5515,9 +5468,8 @@ msgstr "跳转到时间"
 
 #. Translators: Button in the "go to time" dialog that jumps to the very beginning of the current file.
 #: addon\globalPlugins\freeAudio\timeshiftMixin.py:124
-#, fuzzy
 msgid "Go to &start"
-msgstr "跳转到时间"
+msgstr "&开始吧"
 
 #. Translators: Spoken if seeking to the start of an audio-book part/jukebox track (the boundary clamp itself) fails.
 #. No dedicated "Start of track" wording here - the elapsed/
@@ -6033,9 +5985,8 @@ msgstr "无法播放 %s"
 
 #. Translators: Menu item that opens the freeAudio station browser dialog
 #: addon\globalPlugins\freeAudio\__init__.py:1075
-#, fuzzy
 msgid "Station &Browser..."
-msgstr "电台浏览器(&B)...\tCtrl+Win+R"
+msgstr "&站浏览器..."
 
 #. Translators: Menu item that opens freeAudio settings in NVDA preferences
 #: addon\globalPlugins\freeAudio\__init__.py:1084
@@ -6405,6 +6356,90 @@ msgid ""
 "- Deleting audio books requires confirmation. Removed jukebox entries are no "
 "longer offered for resuming playback.\n"
 msgstr ""
+"\n"
+"## 自 25.7 起的变化\n"
+"\n"
+"### 命令层\n"
+"\n"
+"添加了可选的键盘模式，用于从 Windows 中的任何位置控制 freeAudio，而无需打开 Station 浏览器。为**切换 freeAudio 命令层**；未分配默认切换。\n"
+"\n"
+"当图层处于活动状态时，列出的快捷方式可控制 freeAudio。打开窗口或对话框的命令首先关闭图层。未分配的密钥将传递到 Windows 或 NVDA，并且系统媒体密钥继续正常工作。输入帮助绕过该层。无论 NumLock 打开或关闭，所有命令层数字键盘快捷键的工作方式都是相同的。\n"
+"\n"
+"#### 播放和导航\n"
+"\n"
+"|快捷方式|行动|\n"
+"|---|---|\n"
+"| `Z`、`Numpad4`、`F3`、`Ctrl+←` |上一条 |\n"
+"| `B`、`Numpad6`、`F4`、`Ctrl+→` |下一项 |\n"
+"| `Shift+F3`、`S`、`Numpad7` |上一组 |\n"
+"| `Shift+F4`、`D`、`Numpad9` |下一组|\n"
+"| `Numpad1` / `Numpad3` |向后/向前跳转 10 项 |\n"
+"| `Home` / `Numpad-` |切换到上一个来源 |\n"
+"| `End` / `Numpad+` |切换到下一个来源 |\n"
+"| `←` / `→`、`J` / `K` |快退/快进|\n"
+"| `Alt+←` / `Alt+→`、`Alt+J` / `Alt+K` |细寻|\n"
+"| `Shift+←` / `Shift+→`、`Ctrl+J` / `Ctrl+K` |向下/向上移调音高 |\n"
+"| `Page Up` / `Page Down`、`Shift+J` / `Shift+K` |播放速度加快/减慢|\n"
+"| `↑` / `↓`、`Numpad8` / `Numpad2`、`F5` / `F6` |音量调高/调低 |\n"
+"\n"
+"组导航取决于当前正在播放的内容：播客会切换到其他订阅源并播放新订阅源的第一集，必要时先刷新；有声书会切换章节；点唱机播放会切换曲目。收听电台时则切换电台。\n"
+"\n"
+"#### 播放控制和信息\n"
+"\n"
+"|快捷方式|行动|\n"
+"|---|---|\n"
+"| `X` |播放或继续；宣布播放是否已在运行 |\n"
+"| `C`、`Space`、`Numpad0`、`P` |暂停/恢复|\n"
+"| `V`、`F8` |停止|\n"
+"| `Shift+V` |淡出并停止 |\n"
+"| `F2` |宣布正在播放的节目 |\n"
+"| `I`、`Numpad5` |宣布正在播放的内容；重复按下可提供详细信息、复制曲目信息或启动音乐识别 |\n"
+"\n"
+"#### Station 浏览器和 FreeAudio 命令\n"
+"\n"
+"|快捷方式|行动|\n"
+"|---|---|\n"
+"| `F1` |打开帮助 |\n"
+"| `F`、`F9` |打开收藏夹 |\n"
+"| `R` |打开电台浏览器 |\n"
+"| `O` / `L` / `U` |打开播客/有声读物/点唱机|\n"
+"| `W` |打开录音文件夹 |\n"
+"| `E` |开始或停止录音；重复按选择当前歌曲或每首歌曲录音 |\n"
+"| `T` |切换时移缓冲 |\n"
+"| `G` |转到正在播放的播客、有声读物或点唱机曲目中的某个时间 |\n"
+"| `F7` |暂停/恢复|\n"
+"| `F11` |选择输出设备 |\n"
+"| `F12` |添加书签 |\n"
+"| `Ctrl+E` |切换均衡器 |\n"
+"| `Ctrl+P` |选择均衡器预设 |\n"
+"| `Ctrl+Page Up` / `Ctrl+Page Down` |上一个/下一个 收藏夹类别 |\n"
+"\n"
+"#### 其他命令和数字输入\n"
+"\n"
+"|快捷方式|行动|\n"
+"|---|---|\n"
+"| `M` | 静音或取消 freeAudio 的静音 |\n"
+"| `N` | 切换 freeAudio 通知 |\n"
+"| `A` | 将当前播放的电台添加到收藏夹，或下载正在播放的播客节目/有声书。 |\n"
+"| `Q` |强制音乐识别 |\n"
+"| `Ctrl+M` / `Shift+M` |切换音频镜像/Obligato 模式 |\n"
+"| 主号码行上的 `1`–`0` | 输入条目编号；短暂停顿后将播放该条目。 |\n"
+"| `Shift+1`–`Shift+0` |输入群组编号：播客提要、自动点唱机条目或有声读物部分 |\n"
+"| `Ctrl+1`–`Ctrl+0` |切换音频效果 |\n"
+"| `Esc` |关闭命令层 |\n"
+"\n"
+"### 均衡器预设和浏览器导航\n"
+"\n"
+"扩展了现有十一频段均衡器的预设管理。可以编辑和保存预设，可以创建自定义预设，还可以删除预设或将其恢复为默认值。 `Ctrl+E` 和 `Ctrl+P` 可在任何工作站浏览器选项卡上工作； `Ctrl+S` 保存选定的预设，`Ctrl+Shift+S` 以新名称保存预设。选项卡导航涵盖所有九个页面，包括现有的均衡器选项卡。\n"
+"\n"
+"### 其他改进\n"
+"\n"
+"- 在电台排序中添加了**最佳匹配**，并澄清了搜索结果选择。\n"
+"- 现在可以在播放期间搜索和转置从搜索结果预览的播客剧集。\n"
+"- Jukebox 搜索会公布大磁盘上的进度，并包括每个结果的文件夹路径。\n"
+"- 上下文菜单省略不适用于所选项目的操作。\n"
+"- 删除有声读物需要确认。已删除的自动唱片点唱机条目不再可用于恢复播放。\n"
+""
 
 #~ msgid ""
 #~ "\n"

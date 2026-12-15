@@ -17,6 +17,7 @@ freeAudio is een volledig uitgeruste add-on voor internetradio, podcasts, luiste
 - **Audio duplicatie** — Stuur dezelfde stream tegelijk naar twee audio-uitvoerapparaten, zoals luidsprekers en een hoofdtelefoon — zie [Audio duplicatie](#audio-duplicatie).
 - **Obligato-modus (achtergrondmuziek)** — Herhaal een gekozen favoriet station zacht op de achtergrond, op een eigen uitvoerapparaat en volume, ongeacht wat er als hoofdmedia speelt (of niet speelt) — zie [Obligato-modus](#obligato-modus).
 - **Timers** — Plan dat een favoriet station begint te spelen, of plan dat het afspelen stopt, op een specifiek tijdstip — zie [Timer](#timer).
+- **Opdrachtlaag** — Een optionele toetsenbordmodus waarin afzonderlijke, ongewijzigde toetsen freeAudio overal in Windows bedienen, met een Winamp-achtige transportfunctie (`Z` `X` `C` `V` `B`) en alle venstersneltoetsen beschikbaar zonder het venster te openen — zie [O[pdrachtlaag](#command-layer).
 - **Diepe toetsenbord- en braille-toegang** — Elke functie is volledig bereikbaar vanaf het toetsenbord, met globale sneltoetsen die overal in Windows werken (inclusief `Ctrl+Win+F3` / `Ctrl+Win+F4` om tussen stations, afleveringen, boeken en nummers te wisselen zonder het venster te openen), directe sneltoetsen voor individuele favoriete stations, jukeboxitems en luisterboeken, en optionele braille-uitvoer voor alle gesproken meldingen van freeAudio.
 
 ## Radio Browser-directory
@@ -63,7 +64,7 @@ Sommige van deze sneltoetsen overlappen met sneltoetsen die Windows zelf gebruik
 | `Ctrl+Win+O` | Tabblad Podcasts openen | Opent de stationsverkenner (indien gesloten) of brengt deze naar de voorgrond, en schakelt direct naar het tabblad **Podcasts**. |
 | `Ctrl+Win+L` | Tabblad Luisterboeken openen | Opent de stationsverkenner (indien gesloten) of brengt deze naar de voorgrond, en schakelt direct naar het tabblad **Luisterboeken**. |
 | `Ctrl+Win+U` | Tabblad Jukebox openen | Opent de stationsverkenner (indien gesloten) of brengt deze naar de voorgrond, en schakelt direct naar het tabblad **Jukebox**, met focus op het zoekveld voor apparaten. |
-| `Ctrl+Win+P` | Pauze / hervatten | Pauzeert het huidige station indien het speelt; hervat indien gepauzeerd. Als er niets speelt, wordt het laatste station gestart of de favorietenlijst geopend, afhankelijk van je instelling. Twee keer snel achter elkaar drukken springt direct naar een tabblad naar keuze. Drie keer drukken kan een aparte actie activeren, afhankelijk van je instelling. |
+| `Ctrl+Win+P` | Pauze / hervatten | Pauzeert het huidige station als het wordt afgespeeld; hervat als het is gepauzeerd. Als er niets wordt afgespeeld, start het het laatst afgespeelde station of opent de favorietenlijst, afhankelijk van uw instelling. Door twee keer snel achter elkaar te drukken, springt u direct naar een tabblad naar keuze. Door drie keer te drukken, kan een aparte actie worden geactiveerd, afhankelijk van uw instelling. Een jukeboxbestand of -map die u uit de jukebox hebt verwijderd, wordt niet langer aangeboden om te hervatten. |
 | `Ctrl+Win+S` | Stoppen | Stopt het huidige station volledig en reset de speler. Als het opslaan van de buffer in de Instellingen is ingeschakeld (zie [De buffer opslaan bij wisselen van station of stoppen](#de-buffer-opslaan-bij-wisselen-van-station-of-stoppen)), wordt de buffer van het station eerst in de opnamemap opgeslagen. |
 | `Ctrl+Win+→` | Volgende favoriet | Gaat naar het volgende station in de favorietenlijst. Begint weer bij het begin aan het einde van de lijst. |
 | `Ctrl+Win+←` | Vorige favoriet | Gaat naar het vorige station in de favorietenlijst. Springt naar het einde aan het begin van de lijst. |
@@ -90,6 +91,7 @@ Sommige van deze sneltoetsen overlappen met sneltoetsen die Windows zelf gebruik
 | `Ctrl+Win+Alt+K` | Nauwkeurig vooruitspoelen (1 seconde) | Gaat precies 1 seconde vooruit. Op een podcast, luisterboek of jukeboxnummer zoekt het 1 seconde vooruit in het bestand; op live radio gaat het 1 seconde vooruit tijdens tijdverschuiving. Zie [Nauwkeurig zoeken (1 seconde)](#nauwkeurig-zoeken-1-seconde). |
 | `Ctrl+Win+G` | Naar tijdstip gaan | Opent bij een podcastaflevering, een luisterboekdeel of een jukeboxnummer een klein venster waarin je het gewenste tijdstip typt: uren:minuten:seconden (`1:02:03`), minuten:seconden (`23:45`) of alleen seconden (`90`). Het veld bevat meteen de huidige positie, al geselecteerd, zodat je er gewoon overheen kunt typen, en de lengte van het bestand wordt getoond als die bekend is. De knop **Naar begin gaan** springt direct naar het begin van het bestand. Druk op `Enter` om te springen; NVDA kondigt de nieuwe verstreken en resterende tijd aan. Een tijd die niet begrepen wordt of op of na het einde van het bestand ligt, wordt in het venster uitgelegd en kan zonder opnieuw typen worden gecorrigeerd. Niet beschikbaar voor live radio. Zie [Naar een tijdstip gaan](#naar-een-tijdstip-gaan). |
 | `Ctrl+Win+T` | Tijdverschuivingsbuffer in-/uitschakelen | Schakelt de tijdverschuivingsbuffer direct in of uit, overeenkomstig het selectievakje in de instellingen. Uitschakelen keert bij Tijdverschuiving direct terug naar live afspelen en stopt de achtergrondopname. Geen effect op podcast-, luisterboek- of jukeboxafspelingen. |
+| *(niet toegewezen)* | Schakel de commandolaag in/uit | Schakelt de [c[ommandolaag](#command-layer) in of uit. In de laag bedienen afzonderlijke toetsen zoals `Z`, `X`, `C`, `V` en `B` de weergave. Wijs een toetscombinatie toe via NVDA Menu → Voorkeuren → Invoergebaren → freeAudio. |
 | *(niet toegewezen)* | Uitvoerapparaat selecteren | Opent een lijst op aanvraag van de beschikbare hoofd-uitvoerapparaten. De lijst wordt alleen getoond wanneer BASS meer dan één fysiek uitvoerapparaat detecteert. Wijs een toetsencombinatie toe via NVDA-menu → Opties → Invoerhandelingen → freeAudio. |
 | *(niet toegewezen)* | Meldingen dempen in-/uitschakelen | Schakelt de instelling Meldingen dempen direct in of uit. Wijs een toetsencombinatie toe via NVDA-menu → Opties → Invoerhandelingen → freeAudio. |
 | *(niet toegewezen)* | Favoriet station direct afspelen | Elk station in je favorietenlijst verschijnt als een apart item in NVDA-menu → Opties → Invoerhandelingen → **freeAudio Stations**. Wijs een sneltoets toe aan een station om het direct af te spelen vanaf elke locatie, zonder de stationsverkenner te openen. |
@@ -120,6 +122,115 @@ Goed om te weten:
 
 Net als elk freeAudio-commando kunnen deze worden opnieuw toegewezen via NVDA-menu → Opties → Invoerhandelingen → freeAudio.
 
+## Command Layer
+
+De command layer is een toetsenbordmodus waarin gewone toetsen, zonder het voorvoegsel `Ctrl+Win`, freeAudio overal in Windows bedienen. Het is bedoeld om te luisteren terwijl je zit: schakel het één keer in en gebruik vervolgens afzonderlijke toetsen totdat je klaar bent.
+
+De layer heeft geen standaard toetsencombinatie. Wijs er een toe aan **De freeAudio command layer in-/uitschakelen** in het NVDA-menu → Voorkeuren → Invoergebaren → freeAudio. NVDA laat een oplopend piepje horen wanneer de layer start en een aflopend piepje wanneer deze stopt. De meldingen "Command layer aan/uit" volgen de instelling **Meldingen dempen**.
+
+### Hoe de laag zich gedraagt
+
+- **De laag blijft actief** terwijl u afspeelcommando's gebruikt zoals `Z`, `X`, `C`, `V`, de pijltjestoetsen of de volumetoetsen, zodat u deze zo vaak kunt indrukken als u wilt.
+
+- **De laag wordt automatisch uitgeschakeld** wanneer een commando een nieuw venster, selectiekader of map opent, zodat het nieuwe venster normaal gesproken het toetsenbord krijgt. Dit zijn `R`, `F`, `L`, `O`, `U`, `W`, `G`, `F1`, `F9`, `F11`, `Ctrl+P`, `Ctrl+M` en `Shift+M`. `Esc` schakelt het ook uit.
+
+- **Elke toets die de laag niet gebruikt** schakelt de laag uit en doet vervolgens wat hij normaal doet: een letter wordt getypt, `Alt+Tab` schakelt tussen vensters, een NVDA-opdracht wordt uitgevoerd, enzovoort. De laag negeert nooit een toets.
+
+- **Twee dingen zorgen ervoor dat de laag actief blijft:** het indrukken van modificatietoetsen (dus `Shift+V` en vergelijkbare combinaties werken), en de systeemvolume- en mediatoetsen (volume omhoog, volume omlaag, dempen, afspelen/pauzeren, stoppen, volgende en vorige), die zoals gebruikelijk werken.
+
+- **De toets die je aan de laag hebt toegewezen** werkt altijd, zelfs als het een gewone toets is, dus je kunt deze gebruiken om de laag uit te schakelen.
+
+- Zolang de invoerhulp van NVDA is ingeschakeld, wordt de laag omzeild, zodat je de toetsen normaal kunt verkennen.
+
+- Alle sneltoetsen van de opdrachtlaag `Numpad` werken hetzelfde, ongeacht of NumLock is ingeschakeld of uitgeschakeld. De toetsen op het numerieke toetsenbord behouden hun eigen commando's, zelfs wanneer NumLock is uitgeschakeld en ze navigatietoetsen zoals `Home`, `End`, `Insert` of `Page Up` verzenden.
+
+### Transporttoetsen (Winamp-stijl)
+
+| Toets | Functie |
+|---|---|
+| `Z` of `Numpad4` | Vorig item (hetzelfde als `Ctrl+Win+F3`) |
+| `X` | Afspelen: hervat indien gepauzeerd, of start het laatst afgespeelde station; anders wordt "Wordt al afgespeeld" weergegeven |
+| `C`, `Space` of `Numpad0` | Pauze / hervatten (hetzelfde als `Ctrl+Win+P`) |
+| `V` | Stop |
+| `Shift+V` | Vervagen en stoppen: het volume daalt gedurende ongeveer twee seconden naar nul, de weergave stopt en het volume wordt hersteld |
+| `B` of `Numpad6` | Volgend item (hetzelfde als `Ctrl+Win+F4`) |
+| `Numpad1` / `Numpad3` | Spring 10 items terug/vooruit binnen de lijst die wordt afgespeeld: stations, podcastafleveringen, audioboeken of jukeboxnummers. De sprong stopt bij het eerste of laatste item en geeft dit aan. |
+| `←` / `→` | Terug/vooruit zoeken (hetzelfde als `Ctrl+Win+J` / `Ctrl+Win+K`) |
+| `Alt+←` / `Alt+→` | Nauwkeurig zoeken, 1 seconde |
+| `Ctrl+←` / `Ctrl+→` | Vorig / volgend item (hetzelfde als `F3` / `F4`) |
+| `Shift+←` / `Shift+→` | Transponeren omlaag / omhoog (hetzelfde als `Shift+Win+J` / `K`) |
+| `Page Up` / `Page Down` | Afspeelsnelheid omhoog / omlaag (hetzelfde als `Ctrl+Win+Shift+K` / `J`) |
+| `↑` / `↓` of `Numpad8` / `Numpad2` | Volume omhoog / omlaag |
+
+### Een item afspelen op nummer
+
+Typ een nummer met de cijfertoetsen `1` tot en met `0` (de rij boven de letters, niet het numerieke toetsenbord). NVDA spreekt elk cijfer uit terwijl u het typt; na een korte pauze wordt het item met dat nummer afgespeeld, tellend vanaf 1. In welke lijst er wordt geteld, hangt af van wat er wordt afgespeeld, net als bij `Numpad1` / `Numpad3`: **radio** — de zenderlijst waar het is gestart; **podcast** — de aflevering met dat nummer, zoals genummerd in de feed (voor een feed waarvan de afleveringen niet genummerd zijn, de positie in de lijst); **audioboek** — de boeken in uw bibliotheek; **jukebox** — de nummers van de map. Bijvoorbeeld, als er een podcast wordt afgespeeld, typt u `1` of `2` om aflevering 12 af te spelen. Er wordt een nummer aangekondigd dat niet bestaat ("Geen item 12" of "Geen aflevering 12" voor een podcast) en er verandert niets. Houd `Shift` ingedrukt terwijl u het nummer typt om in plaats daarvan een item op groepsniveau te selecteren: bij een **podcast** wordt het nummer van een geabonneerde podcast afgespeeld, waarvan de eerste aflevering wordt afgespeeld; bij de **jukebox** wordt het nummer van een item in de hoofdlijst van de jukebox afgespeeld (een map gaat verder waar u gebleven was); bij een **luisterboek** wordt het nummer van een deel van het boek afgespeeld. Radio heeft geen groepen, dus `Shift` heeft daar geen effect. Er kunnen maximaal vijf cijfers worden getypt en het uitschakelen van de laag voordat de pauze eindigt, annuleert het nummer.
+
+### Het type item wijzigen met Home en End of Numpad Min en Plus
+
+`End` / `Numpad+` en `Home` / `Numpad-` bladeren door de verschillende itemtypen die freeAudio afspeelt: **Alle zenders**, **Favorieten**, **Podcasts**, **Audioboeken** en **Jukebox**, waarbij de lijst aan het einde weer terugkeert. Elke stap wordt aangekondigd met het aantal items in die lijst, bijvoorbeeld "Podcasts, 8 items" ("Podcasts, 1 item" voor één item). Als u een type overslaat, wordt er niets afgespeeld: ongeveer een seconde na de laatste druk op de toets start het type waarop u bent gestopt. Hiermee kunt u overschakelen van radio naar een podcast of luisterboek zonder de zenderbrowser te openen. Alle andere laagtoetsen (`Z`, `B`, `S`, `D`, de nummers `Numpad1` / `Numpad3`) werken dan ook voor het nieuwe type.
+
+- **Wat start:** het item van dat type dat u het laatst in deze NVDA-sessie hebt afgespeeld. Als er geen is, het eerste item in de lijst: het eerste station in de zenderlijst van de zenderbrowser (zoek eerst in het venster als het leeg is), de eerste favoriet van de huidige categorie, de eerste aflevering van de eerste podcast waarop u geabonneerd bent, het eerste luisterboek in uw bibliotheek of het eerste item in de jukebox. Podcastafleveringen, luisterboeken en jukeboxmappen worden hervat vanaf het punt waar u was gebleven, net als elders. Een geabonneerde podcast heeft pas afleveringen nadat deze in deze sessie zijn opgehaald (het venster doet dit wanneer het tabblad Podcasts wordt geopend). Als er nog geen afleveringen zijn, vernieuwt freeAudio de podcast eerst op de achtergrond ("Feed vernieuwen: …") en speelt deze vervolgens af. Hetzelfde geldt voor nummers die worden ingevoerd met `Shift` voor podcasts.
+
+- **Het overschakelen begint bij het item dat wordt afgespeeld:** als een favoriet item wordt afgespeeld, gaat `End` naar Podcasts. Als er niets wordt afgespeeld, gaat `End` naar Alle stations en `Home` naar Jukebox.
+
+- Het uitschakelen van de laag voordat de seconde is verstreken, annuleert de overschakeling.
+
+### Toetsen vanuit het venster Stationsbrowser
+
+Dit zijn de equivalenten van de sneltoetsen van de Stationsbrowser op commandoniveau. Zonder een actieve lijst werken ze op wat er wordt afgespeeld; Voor podcasts schakelen `Shift+F3` / `Shift+F4` en `Numpad7` / `Numpad9` over naar een andere feed en starten de eerste aflevering. Indien nodig wordt een nog niet geladen feed vernieuwd. Als het venster in deze sessie nog nooit is geopend, bereidt freeAudio het op de achtergrond voor zonder het weer te geven.
+
+| Toets | Functie |
+|---|---|
+| `F1` | Help openen |
+| `F2` | Aankondigen wat er wordt afgespeeld |
+| `F3` / `F4` | Vorig / volgend item |
+| `Shift+F3` / `Shift+F4` | Vorige / volgende feed, deel of item. Voor podcasts start de eerste aflevering van de nieuwe feed en vernieuwt deze eerst als de afleveringslijst nog niet is geladen. |
+| `F5` / `F6` | Volume lager / hoger |
+| `F7` | Pauzeren / hervatten |
+| `F8` | Stoppen |
+| `F9` | Open het tabblad Favorieten (een favoriet hernoemen kan in het venster) |
+| `F11` | Kies het uitvoerapparaat |
+| `F12` | Voeg een bladwijzer toe |
+| `Ctrl+E` | Schakel de equalizer in of uit |
+| `Ctrl+P` | Kies een equalizer-preset |
+| `Ctrl+1` tot `Ctrl+0` | Schakel de tien audio-effecten in of uit, zoals in [E[ffect Shortcuts](#effect-shortcuts) |
+
+### Toetsen van de Ctrl+Win-sneltoetsen
+
+| Toets | Zelfde als | Functie |
+|---|---|---|
+| `R` | `Ctrl+Win+R` | Open de zenderbrowser |
+| `F` | `Ctrl+Win+F` | Tabblad Favorieten openen |
+| `O` | `Ctrl+Win+O` | Tabblad Podcasts openen |
+| `L` | `Ctrl+Win+L` | Tabblad Audioboeken openen |
+| `U` | `Ctrl+Win+U` | Tabblad Jukebox openen |
+| `W` | `Ctrl+Win+W` | Map met opnames openen |
+| `E` | `Ctrl+Win+E` | Opname |
+| `T` | `Ctrl+Win+T` | Tijdverschuivingsbuffer in-/uitschakelen |
+| `I` of `Numpad5` | `Ctrl+Win+I` | Zenderinfo; Herhaaldelijk drukken geeft dezelfde details, kopieer- en herkenningsacties |
+| `P` | `Ctrl+Win+P` | Pauze / hervatten |
+| `G` | `Ctrl+Win+G` | Ga naar tijd |
+| `J` / `K` | `Ctrl+Win+J` / `K` | Terugspoelen / vooruitspoelen |
+| `Alt+J` / `Alt+K` | `Ctrl+Win+Alt+J` / `K` | Nauwkeurig terugspoelen / vooruitspoelen (1 seconde) |
+| `Shift+J` / `Shift+K` | `Ctrl+Win+Shift+J` / `K` | Afspeelsnelheid verlagen / verhogen |
+| `Ctrl+J` / `Ctrl+K` | `Shift+Win+J` / `K` | Omlaag/omhoog transponeren |
+| `S` / `D` of `Numpad7` / `Numpad9` | `Ctrl+Win+Shift+F3` / `F4` | Vorige/volgende feed, deel of item, zoals `Shift+F3` / `Shift+F4` in het venster |
+| `Ctrl+Page Up` / `Ctrl+Page Down` | `Ctrl+Win+Page Up` / `Page Down` | Vorige/volgende favoriete categorie |
+
+Door twee keer achter elkaar op `F2`, `I` / `Numpad5` of `P` te drukken, gebeurt hetzelfde als bij een dubbele druk met de normale sneltoets: de laag wordt bij de tweede druk uitgeschakeld. Een derde druk binnen een seconde telt nog steeds als onderdeel van dezelfde multi-drukactie (bijvoorbeeld drie keer op `Ctrl+Win+P` drukken).
+
+### Extra toetsen
+
+| Toets | Functie |
+|---|---|
+| `M` | Dempen/dempen opheffen. De opgeslagen volume-instelling blijft behouden. |
+| `N` | Dempen/dempen opheffen voor freeAudio-meldingen (zie [Meldingen dempen]](#mute-notifications)) |
+| `A` | Voeg toe aan favorieten, of download de podcastaflevering of het audioboek (hetzelfde als `Ctrl+Win+V`) |
+| `Q` | Start direct Shazam-muziekherkenning, zelfs als het station trackinformatie verzendt (hetzelfde als vier keer op `Ctrl+Win+I` drukken); zie [M[uziekherkenning](#music-recognition) |
+| `Ctrl+M` | Audiospiegeling (hetzelfde als `Ctrl+Win+M`) |
+| `Shift+M` | Verplichte modus (hetzelfde als `Ctrl+Win+Shift+M`) |
+
 ## Stationsverkenner
 
 freeAudio voegt ook een **freeAudio**-submenu toe aan het NVDA-menu Extra. Van daaruit kun je direct de Stationsverkenner en freeAudio-instellingen openen.
@@ -129,6 +240,8 @@ Het venster dat met `Ctrl+Win+R` wordt geopend, bevat acht tabbladen: Alle stati
 Wanneer het tabblad Alle stations opent, worden de 1.000 meest gestemde stations automatisch geladen vanuit Radio Browser. Het selecteren van een land in de vervolgkeuzelijst werkt de lijst bij om de stations van dat land te tonen. Typen in het zoekveld voert direct een volledige zoekopdracht uit over de gehele Radio Browser-database op naam, land en genre.
 
 Bij het zoeken worden resultaten van Radio Browser aangevuld met stations van TuneIn en iHeartRadio (indien beschikbaar). Deze externe bronnen worden op de achtergrond doorzocht en hun resultaten worden automatisch in de lijst samengevoegd, zodat je toegang krijgt tot nog meer stations zonder extra actie.
+
+De **Sorteer**-lijst naast de filters biedt drie sorteeropties: alfabetisch, op beoordeling (stemmen) en **Beste overeenkomst**. De functie 'Beste overeenkomst' geeft stations weer waarvan de naam gelijk is aan de zoektekst. Daarna volgen namen die ermee beginnen, vervolgens namen met een woord dat ermee begint, en de rest in alfabetische volgorde. freeAudio onthoudt de volgorde die u kiest voor de volgende keer dat u het venster opent. Na een zoekopdracht is het eerste station al geselecteerd, zodat u `Tab` in het zoekveld kunt indrukken en vervolgens `Enter` om het af te spelen. De statusbalk geeft aan hoeveel stations er zijn gevonden.
 
 De **Uitvoerapparaat** vervolgkeuzelijst onderaan de stationsverkenner — buiten de tabbladen — bevat alle door BASS herkende audio-uitvoerapparaten. Het selecteren van een apparaat leidt de audio-uitvoer direct daarnaartoe en slaat de keuze permanent op; hetzelfde apparaat wordt automatisch in de volgende sessie gebruikt. Als het geselecteerde apparaat niet is verbonden, valt de add-on automatisch terug op de systeemstandaard. Druk op `F11` om een eenvoudigere apparaatkiezer op aanvraag te openen vanuit de hele stationsverkenner. De kiezer wordt niet automatisch getoond en opent alleen wanneer BASS meer dan één fysiek uitvoerapparaat detecteert. Wanneer er maar één beschikbaar is, is geen selectie nodig en gebruikt freeAudio de standaarduitvoer van het systeem.
 
@@ -153,6 +266,8 @@ Klik met de rechtermuisknop op een station in de lijst Alle stations of Favoriet
 - **URL testen** — controleert of de stream van het geselecteerde station momenteel bereikbaar is zonder afspelen te starten, en kondigt het resultaat aan (bereikbaar, of de reden van mislukking, zoals een HTTP-fout of netwerktime-out).
 
 Alleen de items die relevant zijn voor het huidige tabblad en de huidige selectie worden als beschikbaar getoond.
+
+Alleen de items die van toepassing zijn op het huidige tabblad en de selectie worden weergegeven; items die niet van toepassing zijn (bijvoorbeeld 'Station verwijderen' bij een station dat geen favoriet is) worden niet in het menu weergegeven.
 
 ### In-dialoog sneltoetsen
 
@@ -192,7 +307,7 @@ De volgende toetsen werken alleen terwijl het Stationsverkenner-venster actief i
 | `Ctrl+←` | Vorige aflevering / boek / nummer | Op het tabblad Podcasts: gaat naar de vorige aflevering en speelt deze af. Op het tabblad Luisterboeken: gaat naar het vorige boek. Op het tabblad Jukebox: gaat naar het vorige nummer in het geselecteerde jukeboxitem en speelt het af. |
 | `Enter` | Afspelen / Toevoegen | Op een station- of afleveringenlijst: start direct het afspelen van het geselecteerde item. Op de zoekresultaten van het tabblad Jukebox: voegt het geselecteerde bestand toe aan de jukebox. Op de items- of nummerlijst van het tabblad Jukebox: speelt het gefocuste item direct af. In de lijsten Alle zenders en Favorieten leest `Shift+Enter` het nummer voor dat de geselecteerde zender op dit moment uitzendt, zonder het afspelen te starten. |
 | `Space` | Afspelen / Pauze / Voorbeeld | Pauzeert als er iets speelt; anders start het afspelen van het geselecteerde item. Op de zoekresultaten van het tabblad Jukebox: schakelt het voorbeeld (afspelen/stoppen) van het geselecteerde bestand. Op de items- of nummerlijst van het tabblad Jukebox: pauzeert als er iets speelt, anders speelt het gefocuste item af. |
-| `Ctrl+Tab` | Volgend tabblad | Schakelt naar het volgende tabblad (Alle stations → Favorieten → Opname → Timer → Gelikete nummers → Podcasts → Luisterboeken → Jukebox). |
+| `Ctrl+Tab` | Volgend tabblad | Schakelt over naar het volgende tabblad (Alle zenders → Favorieten → Opnemen → Timer → Gelikete nummers → Podcasts → Audioboeken → Jukebox → Equalizer). |
 | `Ctrl+Shift+Tab` | Vorig tabblad | Schakelt naar het vorige tabblad. |
 | `Escape` | Verbergen | Verbergt het venster; de add-on blijft op de achtergrond doorspelen. |
 
@@ -220,6 +335,15 @@ De volgende toetsen werken alleen terwijl het Stationsverkenner-venster actief i
 
 Elke sneltoets komt overeen met het aan- of uitvinken van het bijbehorende item in de **Effecten**-lijst: NVDA meldt of het effect is in- of uitgeschakeld, de wijziging wordt automatisch opgeslagen en de gain-regeling voor die band (indien van toepassing) verschijnt of verdwijnt dienovereenkomstig.
 
+#### Sneltoetsen voor de equalizer
+
+| Sneltoets | Functie | Beschrijving |
+|---|---|---|
+| `Ctrl+E` | Equalizer in-/uitschakelen | Op elk tabblad: schakelt de elfbands-equalizer in of uit zonder het huidige tabblad te verlaten. NVDA kondigt aan of deze is in- of uitgeschakeld. |
+| `Ctrl+P` | Voorinstelling kiezen | Op elk tabblad: opent een dialoogvenster met de equalizer-voorinstellingen. Door er een te kiezen, wordt deze toegepast, wordt de equalizer ingeschakeld als deze was uitgeschakeld en wordt de naam ervan aangekondigd. Zie [E[lfbands-equalizer](#eleven-band-equalizer). |
+| `Ctrl+S` | Voorinstelling opslaan | Op het tabblad Equalizer: slaat de schuifregelaars op in de geselecteerde voorinstelling (Voorinstelling opslaan als wanneer **Aangepast** is geselecteerd). |
+| `Ctrl+Shift+S` | Voorinstelling opslaan als | Op het tabblad Equalizer: vraagt ​​om een ​​naam en slaat de schuifregelaars op als een nieuwe voorinstelling. |
+
 #### Alt-toets sneltoetsen
 
 | Sneltoets | Functie | Beschrijving |
@@ -234,6 +358,7 @@ Elke sneltoets komt overeen met het aan- of uitvinken van het bijbehorende item 
 | `Alt+6` | Podcasts | Schakelt naar het tabblad Podcasts. |
 | `Alt+7` | Luisterboeken | Schakelt naar het tabblad Luisterboeken. |
 | `Alt+8` | Jukebox | Schakelt naar het tabblad Jukebox, met focus op het zoekveld voor apparaten. |
+| `Alt+9` | Equalizer | Schakelt over naar het tabblad Equalizer. |
 | `Alt+K` | Sluiten | Sluit het venster; de add-on blijft op de achtergrond doorspelen. |
 
 ## Favorieten
@@ -318,7 +443,7 @@ Favorieten, Gelikete nummers, de Luisterboekenbibliotheek en de Jukeboxlijst ond
 
 - Druk op **`.`** (punt) op een gemarkeerd item om het te markeren of de markering op te heffen. Favoriete stations gebruiken het bestaande vertaalde bericht "Gemarkeerd: …" of "Markering opgeheven: …" één keer, zonder toegevoegd aantal geselecteerde items of een tweede synthetische voorlezing van de rij. De rij van een gemarkeerd item wordt aangeduid als "(gemarkeerd)", zodat de status duidelijk blijft terwijl je door de lijst blijft pijlen.
 - Druk op **`Shift+Home`** om elk item vanaf het huidige tot het eerste item in de lijst te markeren of de markering op te heffen, of **`Shift+End`** om hetzelfde te doen tot het laatste item. Of het bereik wordt gemarkeerd of de markering wordt opgeheven, wordt bepaald door de huidige status van het item, zodat het hele bereik altijd dezelfde kant op beweegt in één actie. De focus verplaatst zich daarna naar het verre einde van het bereik, en NVDA kondigt aan hoeveel items zijn gewijzigd.
-- Druk op **`Delete`** om alle gemarkeerde items in één keer te verwijderen. Als er niets is gemarkeerd, verwijdert `Delete` nog steeds alleen het momenteel geselecteerde item, zoals voorheen.
+- Druk op **`Delete`** om alle gemarkeerde items in één keer te verwijderen. Als er niets is gemarkeerd, verwijdert `Delete` nog steeds alleen het momenteel geselecteerde item, zoals voorheen; in de Audioboekenbibliotheek vraagt ​​freeAudio eerst om bevestiging.
 - Het contextmenu met rechtermuisknop (Toepassingentoets / `Shift+F10`) van elke lijst bevat een **Geselecteerde verwijderen**-commando, dat alleen is ingeschakeld wanneer ten minste één item is gemarkeerd, en dat hetzelfde doet.
 - Voordat er iets wordt verwijderd, vat een enkel bevestigingsdialoogvenster samen hoeveel items op het punt staan te worden verwijderd.
 
@@ -419,17 +544,33 @@ Beide profielknoppen vereisen een geselecteerd favoriet station.
 
 Als het hoofdbestand met favorieten niet kan worden geladen, blijven categorieverwijzingen behouden en wordt het bestand voor die sessie tegen schrijven beschermd. Controleer het NVDA-logboek, herstel of repareer het bestand en start NVDA opnieuw voordat je weer favorieten opslaat. UTF-8-favorietenbestanden met een BOM worden geaccepteerd.
 
-## Elfbands-equalizer
+## Elfbands equalizer
 
-Het tabblad **Equalizer** is het laatste tabblad in de stationsverkenner. Gebruik **Equalizer aan/uit** om hem in of uit te schakelen. Uitschakelen behoudt je bandinstellingen.
+Het tabblad **Equalizer** is het laatste tabblad in de zenderbrowser (`Alt+9` wanneer alle modules zijn ingeschakeld). Gebruik **Equalizer aan/uit** om deze in of uit te schakelen. Als u deze uitschakelt, blijven uw bandinstellingen behouden. `Ctrl+E` doet hetzelfde vanuit elk tabblad.
 
-De elf schuifregelaars bedienen **32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 12000 en 16000 Hz**, van **−20 tot +20 dB** in stappen van 1 dB. Gebruik Tab en Shift+Tab om een schuifregelaar te bereiken en de pijltjestoetsen om hem aan te passen. NVDA kondigt de frequentie aan wanneer een band de focus krijgt, ook bij navigatie met Tab. Aanpassingen met de pijltjestoetsen kondigen alleen de waarde met teken in dB aan via de eigen toegankelijke schuifregelaar, zonder tweede bericht in de wachtrij. Wijzigingen werken direct tijdens het afspelen.
+De elf schuifregelaars regelen **32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 12000 en 16000 Hz**, van **-20 tot +20 dB** in stappen van 1 dB. Gebruik Tab en Shift+Tab om een ​​schuifregelaar te openen en pas deze vervolgens aan zoals de spraakgestuurde schuifregelaars van NVDA: `↑` en `Page Up` verhogen de waarde, `↓` en `Page Down` verlagen deze, `Page Up` en `Page Down` bewegen met 3 dB per keer, en `Home` en `End` springen naar respectievelijk de hoogste en laagste waarde. NVDA kondigt de frequentie aan wanneer een band wordt geselecteerd, ook bij het navigeren met Tab. Bij het aanpassen met de pijltjes wordt alleen de waarde in dB aangegeven via de direct toegankelijke schuifregelaar, zonder een tweede bericht in de wachtrij. Wijzigingen worden tijdens het afspelen van kracht.
 
-**Opnieuw instellen** zet alle elf de banden op 0 dB. **Opslaan** schrijft de instellingen naar de configuratie van NVDA en meldt succes of een opslagfout. De instellingen worden hersteld wanneer NVDA start. De equalizer levert globale standaardwaarden voor alle stations en andere media; een item met een opgeslagen profiel voor grafische EQ overschrijft die standaardwaarden. Het bewerken of in-/uitschakelen van de curve van een geladen station behoudt de andere banden. **Opslaan** slaat de momenteel weergegeven curve expliciet op als globale standaardwaarde. Bestaande versterkingsinstellingen behouden hun bandposities, inclusief 16000 Hz. De oude 62 Hz-versterking bestuurt nu 64 Hz. Nieuw 32 Hz begint op 0 dB; oude instellingen met negen banden krijgen ook een vlakke 12000 Hz-band.
+De lijst met **Voorinstellingen** bevindt zich tussen het selectievakje en de schuifregelaars. Door een voorinstelling te kiezen, worden alle elf schuifregelaars ingesteld op de bijbehorende curve en, indien de equalizer is uitgeschakeld, wordt deze ingeschakeld. De ingebouwde presets zijn Flat, Classical, Club, Dance, Bass Boost, Treble Boost, Headphones, Live, Party, Pop, Reggae, Rock, Ska, Soft, Techno en Speech (minder brom en helderdere stemmen, handig voor podcasts en audioboeken), gevolgd door eventuele presets die je zelf toevoegt. Dit zijn uitgangspunten: de ingebouwde curves zijn gematigd en geen enkele band gaat boven de +9 dB. **Custom** betekent dat de schuifregelaars niet bij een preset horen; als je deze opnieuw selecteert, wordt je laatst handmatig ingestelde curve hersteld. Als je een schuifregelaar verplaatst terwijl een preset is geselecteerd, blijft die preset geselecteerd en wordt deze gemarkeerd als "(gewijzigd)" totdat je hem opslaat of een andere kiest. Kies **Flat** om alle elf banden terug te zetten naar 0 dB.
 
-Met alle banden op 0 dB behoudt de equalizer het oorspronkelijke volume. Elke schuifregelaar past zijn piekfilter aan zonder automatisch het totale volume te wijzigen. Afspeelstreams en DSP-callbacks gebruiken 32-bits float, waardoor EQ-waarden boven de volle schaal behouden blijven tot de uiteindelijke kanaalvolumemenging. Een lager afspeelvolume voorkomt daarom vermijdbare interne PCM16-clipping; voldoende grote versterkingen kunnen de uiteindelijke uitvoer nog steeds overbelasten. Er is geen vaste preamp, geen automatische normalisatie en geen nieuwe limiter. Vreemd behoudt zijn oorspronkelijke overdracht in het PCM16-domein via een expliciete conversie van float-buffers.
+Presets kunnen worden bewerkt, verwijderd en toegevoegd:
 
-Om de equalizer te schakelen terwijl de verkenner gesloten is, wijs je een handeling toe aan **Equalizer in- of uitschakelen** in NVDA-menu → Opties → Invoerhandelingen → **freeAudio**. Deze opdracht heeft geen standaardhandeling. De bestaande effecten Basversterking, Hoogfrequentieversterking en Stemversterking blijven beschikbaar naast de elfbands-equalizer.
+- **`Ctrl+S`** slaat de schuifregelaars op in de geselecteerde preset, inclusief de ingebouwde. Met **Custom** geselecteerd werkt het hetzelfde als 'Preset opslaan als'.
+
+- **`Ctrl+Shift+S`** vraagt ​​om een ​​naam en slaat de schuifregelaars op als een nieuwe preset. Als de naam al in gebruik is, wordt u gevraagd voordat deze wordt vervangen.
+
+- Het contextmenu van de presetlijst (Toepassingstoets, `Shift+F10` of rechtermuisklik) biedt **Preset opslaan**, **Preset opslaan als**, **Preset verwijderen** en **Standaardpresets herstellen**. Verwijderen verwijdert de geselecteerde preset na bevestiging, inclusief ingebouwde presets. Standaardpresets herstellen herstelt verwijderde ingebouwde presets en negeert uw wijzigingen daarin; presets die u zelf hebt gemaakt, blijven behouden.
+
+- Uw wijzigingen worden opgeslagen in `freeAudio_eq_presets.json` in de configuratiemap van NVDA. Ingebouwde presets die u nooit hebt gewijzigd, kunnen daarom nog steeds worden verbeterd door add-on-updates.
+
+- Een preset vult alleen de schuifregelaars. Om een ​​curve voor één station te bewaren, slaat u deze op in het audioprofiel van het station (zie [S[tation Audio Profile](#station-audio-profile)).
+
+`Ctrl+E` (equalizer aan/uit) en `Ctrl+P` (een preset kiezen in een dialoogvenster) werken op elk tabblad van de Station Browser, zodat u presets kunt wijzigen zonder van tabblad te wisselen.
+
+De schuifregelaarwaarden worden toegepast en opgeslagen in de NVDA-configuratie zodra u ze wijzigt, en worden hersteld wanneer NVDA start. De equalizer biedt globale standaardinstellingen voor alle stations en andere media; een item met een opgeslagen grafisch-equalizerprofiel overschrijft deze standaardinstellingen. Het bewerken of in- of uitschakelen van een geladen stationcurve behoudt de andere frequentiebanden. Bestaande versterkingsinstellingen behouden hun bandposities, inclusief 16000 Hz. De oude versterking van 62 Hz regelt nu 64 Hz. De nieuwe 32 Hz begint bij 0 dB; oude negenbandsinstellingen krijgen ook een vlakke 12000 Hz-band.
+
+Met alle banden op 0 dB behoudt de equalizer het oorspronkelijke volume. Elke schuifregelaar past zijn piekfilter aan zonder het algehele volume automatisch te wijzigen. Afspeelstreams en DSP-callbacks gebruiken 32-bits float, waardoor EQ-waarden boven de maximale schaal behouden blijven tot de uiteindelijke kanaalvolumemix. Een lager afspeelvolume voorkomt daardoor onnodige interne PCM16-clipping; voldoende grote boosts kunnen de uiteindelijke output echter nog steeds overbelasten. Er is geen vaste voorversterker, automatische normalisatie of nieuwe limiter. Weird behoudt zijn oorspronkelijke PCM16-domeinoverdracht door middel van een expliciete float-bufferconversie.
+
+Om de equalizer in/uit te schakelen terwijl de browser gesloten is, wijs je een gebaar toe aan **Equalizer in-/uitschakelen** in NVDA Menu → Voorkeuren → Invoergebaren → **freeAudio**. Deze opdracht heeft geen standaardgebaar. De bestaande bas-, treble- en stemversterkingseffecten blijven beschikbaar naast de elfbands-equalizer.
 
 ## Effect Vreemd
 
@@ -639,6 +780,7 @@ Je kunt een podcastfeed op twee manieren toevoegen:
 Voordat je je vastlegt op een abonnement, kun je naar de afleveringen van een podcast luisteren rechtstreeks vanuit de zoekresultaten. Telkens wanneer je een podcast selecteert in de lijst **Zoekresultaten**, haalt freeAudio die feed op en toont de afleveringen — titel en publicatiedatum — in de lijst **Afleveringen in geselecteerd resultaat** eronder.
 
 - Selecteer een aflevering in die voorbeeldlijst en druk op `Enter`, of open het contextmenu (Toepassingentoets / `Shift+F10`, of rechtermuisknop) en kies **Voorbeeld**, om deze via de normale speler af te spelen. Alle gebruikelijke afspeelbediening (pauze, volume, tijdverschuiving, enz.) werkt erop precies zoals op elk ander station of elke andere aflevering.
+- Terwijl een van de afleveringen in de previewlijst wordt afgespeeld, zoeken `←` / `→` en worden `Shift+←` / `Shift+→` daar ook naartoe verplaatst, net als in de lijst met geabonneerde afleveringen.
 - Terwijl een aflevering wordt bekeken, toont hetzelfde contextmenu **Stop voorbeeld** in plaats van **Voorbeeld** — kies het, of druk nogmaals op `Enter` op die aflevering, om te stoppen.
 - Een voorbeeld bekijken abonneert je nergens op; het is puur om te luisteren voordat je besluit. De voorbeeldlijst zelf is tijdelijk — deze wordt vervangen zodra je een ander zoekresultaat selecteert, en wordt nergens bewaard zoals je werkelijke abonnementen.
 
@@ -891,6 +1033,8 @@ De knoppen **Bestand toevoegen…**, **Map toevoegen…**, **Verwijderen**, **Ju
 
 Typ een willekeurig deel van een bestandsnaam in het veld **Zoek op apparaten** en druk op `Enter`. freeAudio doorloopt elke lokaal aangesloten schijf — vaste schijven, USB-schijven en geheugenkaarten — op zoek naar audiobestanden (`.mp3`, `.wav`, `.ogg`, `.flac`, `.m4a`, `.m4b`, `.aac`, `.wma`, `.opus` en nog enkele meer) waarvan de bestandsnaam de zoektekst bevat. De zoekopdracht draait op de achtergrond, zodat NVDA responsief blijft. Netwerkschijven worden standaard overgeslagen, omdat het doorzoeken van een netwerkshare een zoekopdracht van één seconde kan veranderen in een die minuten duurt, of kan vastlopen als de share niet bereikbaar is. Om ze mee te nemen, schakel je **Neem netwerkstations mee in de zoekopdracht in de jukebox** in de instellingen in.
 
+Een zoekopdracht op een grote schijf kan even duren. Ongeveer elke 10 seconden meldt NVDA dat de zoekopdracht nog steeds bezig is en hoeveel bestanden er tot nu toe zijn gecontroleerd. Elk resultaat toont de bestandsnaam gevolgd door de map waarin het zich bevindt, bijvoorbeeld `song.mp3 – D:\Music\Album`.
+
 - **Space** op een zoekresultaat bekijkt het — start het afspelen via de normale speler. Druk nogmaals op **Space** op hetzelfde bestand om het voorbeeld te stoppen.
 - **Enter** op een zoekresultaat voegt het toe aan je jukebox.
 - Het contextmenu (Toepassingentoets / `Shift+F10`, of rechtermuisknop) biedt dezelfde twee acties: **Voorbeeld** / **Stop voorbeeld** en **Toevoegen aan jukebox**.
@@ -935,7 +1079,6 @@ Elk nummer dat vanuit de Jukebox wordt afgespeeld, krijgt de volledige lokale-me
 - **Naar een tijdstip gaan:** `Ctrl+Win+G` vraagt om een tijdstip (uren:minuten:seconden, minuten:seconden of seconden) en springt er direct naartoe binnen het huidige nummer — zie [Naar een tijdstip gaan](#naar-een-tijdstip-gaan).
 - **Afspeelsnelheid:** `Ctrl+Win+Shift+J` / `Ctrl+Win+Shift+K` passen de snelheid aan in stappen van 0,1x van 0,5x tot 2,0x, met behoud van toonhoogte.
 - **Transponeren:** `Shift+Win+J` / `Shift+Win+K` verschuiven de toonhoogte zonder de snelheid te wijzigen — zie [Transponeren (toonhoogteverschuiving)](#transponeren-toonhoogteverschuiving).
-
 
 > **Opmerking:** De tijdverschuivingsbuffer (gebruikt voor het terugspoelen van live radio) wordt opzettelijk **niet** gestart voor Jukebox-nummers — het zijn al doorzoekbare lokale bestanden, dus een achtergrondopname heeft geen doel en zou alleen schijfruimte verbruiken. Terugspoelen en vooruitspoelen werken nog steeds omdat ze direct op het afgespeelde bestand inwerken.
 
@@ -1221,4 +1364,4 @@ freeAudio controleert automatisch op nieuwe versies via GitHub.
 
 ## Licentie
 
-GPL v2
+GPL v2
