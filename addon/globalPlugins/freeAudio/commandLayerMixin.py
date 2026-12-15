@@ -89,8 +89,8 @@ def _build_commands():
 		("kb:f2", "_cl_whats_playing", _DOUBLE),
 		("kb:f3", "script_navPrevItem", False),
 		("kb:f4", "script_navNextItem", False),
-		("kb:shift+f3", "script_navPrevGroup", False),
-		("kb:shift+f4", "script_navNextGroup", False),
+		("kb:shift+f3", "_cl_group:-1", False),
+		("kb:shift+f4", "_cl_group:1", False),
 		("kb:f5", "script_volumeDown", False),
 		("kb:f6", "script_volumeUp", False),
 		("kb:f7", "_cl_pause_resume", False),
@@ -127,9 +127,11 @@ def _build_commands():
 		# --- Winamp-style transport ---
 		("kb:z", "script_navPrevItem", False),
 		("kb:numpad4", "script_navPrevItem", False),
+		("kb:numpad5", "script_whatsPlaying", _DOUBLE),
 		("kb:x", "_cl_play", False),
 		("kb:c", "script_pauseResume", False),
 		("kb:space", "script_pauseResume", False),
+		("kb:numpad0", "script_pauseResume", False),
 		("kb:v", "script_stop", False),
 		("kb:shift+v", "_cl_fade_stop", False),
 		("kb:b", "script_navNextItem", False),
@@ -146,6 +148,10 @@ def _build_commands():
 		("kb:shift+rightArrow", "script_transposeUp", False),
 		("kb:s", "script_navPrevGroup", False),
 		("kb:d", "script_navNextGroup", False),
+		("kb:numpad7", "_cl_group:-1", False),
+		("kb:numpad9", "_cl_group:1", False),
+		("kb:numpad8", "script_volumeUp", False),
+		("kb:numpad2", "script_volumeDown", False),
 		("kb:pageUp", "script_playbackRateUp", False),
 		("kb:pageDown", "script_playbackRateDown", False),
 		("kb:upArrow", "script_volumeUp", False),
@@ -163,6 +169,8 @@ def _build_commands():
 		# --- Switching the kind of item that is played ---
 		("kb:home", "_cl_source:-1", False),
 		("kb:end", "_cl_source:1", False),
+		("kb:numpadMinus", "_cl_source:-1", False),
+		("kb:numpadPlus", "_cl_source:1", False),
 
 		# --- Leaving the layer ---
 		("kb:escape", "_cl_escape", False),
@@ -220,6 +228,32 @@ _NUMBER_MAX_DIGITS = 5
 # this long is started.
 _SOURCES = ("stations", "favorites", "podcasts", "audiobooks", "jukebox")
 _SOURCE_SWITCH_DELAY_MS = 1000
+
+# With NumLock off, the numpad keys send navigation/editing keys instead of
+# digits (they are not "extended", unlike the separate navigation block).
+# Virtual-key code -> the numpad digit it stands for. Numpad 5 sends VK_CLEAR;
+# Numpad 0 sends VK_INSERT.
+_NUMPAD_NAV_VKS = {
+	0x23: 1,  # End
+	0x28: 2,  # Down
+	0x22: 3,  # Page Down
+	0x25: 4,  # Left
+	0x0C: 5,  # Clear
+	0x27: 6,  # Right
+	0x24: 7,  # Home
+	0x26: 8,  # Up
+	0x21: 9,  # Page Up
+	0x2D: 0,  # Insert
+}
+
+# NumLock-on virtual-key codes for the keypad digits.
+_NUMPAD_DIGIT_VKS = {0x60 + digit: digit for digit in range(10)}
+
+# NVDA adds NumLock as a gesture modifier for these keys when NumLock is on.
+_NUMPAD_OPERATOR_VKS = {
+	0x6B: "Plus",   # Add
+	0x6D: "Minus",  # Subtract
+}
 
 _FADE_STEPS = 12
 _FADE_INTERVAL_MS = 150
@@ -313,6 +347,9 @@ class CommandLayerMixin:
 		except Exception:
 			return base
 		table = _command_table()
+		# Checked first: with NumLock off the numpad 4 key also looks like the
+		# Left arrow key, which has a different meaning.
+		identifiers = self._cl_numpad_identifiers(gesture, identifiers) + tuple(identifiers)
 		for identifier in identifiers:
 			entry = table.get(identifier)
 			if entry is not None:
@@ -322,6 +359,42 @@ class CommandLayerMixin:
 		# Any other key closes the layer, then does what it normally does.
 		self._cl_exit()
 		return base
+
+	@staticmethod
+	def _cl_numpad_identifiers(gesture, identifiers):
+		"""Canonical numpad identifier, regardless of NumLock state.
+
+		NumLock-off digit keys arrive as navigation/editing virtual keys. With
+		NumLock on, digits have their own virtual keys, while NVDA marks keypad
+		plus/minus with a NumLock modifier. Normalize these to the same physical
+		key names used by the command table.
+		"""
+		vk_code = getattr(gesture, "vkCode", None)
+		if vk_code in _NUMPAD_DIGIT_VKS:
+			key_name = "numpad%d" % _NUMPAD_DIGIT_VKS[vk_code]
+			drop_numlock = False
+		elif vk_code in _NUMPAD_OPERATOR_VKS:
+			key_name = "numpad%s" % _NUMPAD_OPERATOR_VKS[vk_code]
+			drop_numlock = True
+		else:
+			digit = _NUMPAD_NAV_VKS.get(vk_code)
+			if digit is None or getattr(gesture, "isExtended", True):
+				return ()
+			key_name = "numpad%d" % digit
+			drop_numlock = False
+		try:
+			base = next(i for i in reversed(identifiers) if i.startswith("kb:"))
+		except StopIteration:
+			return ()
+		parts = base.split(":", 1)[1].split("+")
+		modifiers = parts[:-1]
+		if drop_numlock:
+			modifiers = [modifier for modifier in modifiers if modifier != "numlock"]
+		prefix = "kb:" + ("+".join(modifiers) + "+" if modifiers else "")
+		try:
+			return (inputCore.normalizeGestureIdentifier(prefix + key_name),)
+		except Exception:
+			return ()
 
 	def _cl_tail_script(self, gesture):
 		"""Keep a double-press key's multi-press going after the layer closed.
@@ -336,7 +409,9 @@ class CommandLayerMixin:
 		if not isinstance(gesture, keyboardHandler.KeyboardInputGesture):
 			return None
 		try:
-			if ident not in gesture.normalizedIdentifiers:
+			identifiers = gesture.normalizedIdentifiers
+			identifiers = self._cl_numpad_identifiers(gesture, identifiers) + tuple(identifiers)
+			if ident not in identifiers:
 				return None
 		except Exception:
 			return None
@@ -694,6 +769,22 @@ class CommandLayerMixin:
 		except Exception:
 			log.error("freeAudio: command layer item move failed", exc_info=True)
 
+	def _cl_group(self, gesture, arg):
+		"""Shift+F3/F4: move to the previous/next group-level item.
+
+		For podcasts, use the command layer's feed-refresh path too, so a feed
+		whose episodes have not been loaded yet can still be started here.
+		Other media keep the shared global navigation behaviour.
+		"""
+		delta = int(arg)
+		station = self._player.get_current_station() or {}
+		if station.get("media_kind") == "podcast":
+			self._cl_move_podcast_feed(station, delta)
+		elif delta < 0:
+			self.script_navPrevGroup(gesture)
+		else:
+			self.script_navNextGroup(gesture)
+
 	# ------------------------------------------------------------------
 	# Home / End: switch the kind of item that is played
 	# ------------------------------------------------------------------
@@ -921,6 +1012,41 @@ class CommandLayerMixin:
 			new = self._cl_target(-1, 0, len(book.chapters), number)
 			if new is not None:
 				dialog._start_getem_chapter(book, new)
+
+	def _cl_move_podcast_feed(self, station, delta):
+		"""Play the previous/next subscribed podcast's first episode."""
+		dialog = self._cl_dialog()
+		if dialog is None:
+			return
+		feeds = dialog._podcast_manager.get_feeds()
+		if not feeds:
+			# Translators: Spoken when the command layer's group navigation has no podcast feeds to move in.
+			ui.message(_("Nothing to jump to"))
+			return
+		feed_url = (
+			station.get("podcast_feed_url")
+			or config.conf["freeAudio"].get("last_station_podcast_feed_url", "")
+			or ""
+		).strip()
+		current = next((i for i, feed in enumerate(feeds) if feed.url == feed_url), -1)
+		if current < 0:
+			new = 0 if delta > 0 else len(feeds) - 1
+		else:
+			new = current + delta
+			if new < 0:
+				# Translators: Spoken when Shift+F3 is pressed on the first podcast feed.
+				ui.message(_("Already at first feed"))
+				return
+			if new >= len(feeds):
+				# Translators: Spoken when Shift+F4 is pressed on the last podcast feed.
+				ui.message(_("Already at last feed"))
+				return
+		feed = feeds[new]
+		self._cl_with_episodes(
+			dialog,
+			feed,
+			lambda updated: self._cl_play_episode(updated, updated.episodes[0]),
+		)
 
 	def _cl_move_podcast(self, station, delta, number):
 		"""Move within the episodes of the podcast that is actually playing.

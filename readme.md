@@ -136,7 +136,7 @@ The layer has no default key combination. Assign one to **Toggle the freeAudio c
 - **Two things leave the layer on:** modifier keys pressed on their own (so `Shift+V` and similar combinations work), and the system volume and media keys (volume up, volume down, mute, play/pause, stop, next and previous), which work as usual.
 - **The key you assigned to the layer** always works, even if it is a plain key, so you can use it to turn the layer off.
 - While NVDA's Input Help is on, the layer is bypassed so you can explore keys normally.
-- The `Numpad` keys need NumLock to be on.
+- All command-layer `Numpad` shortcuts work the same whether NumLock is on or off. The keypad keys keep their own commands even when NumLock off makes them send navigation keys such as `Home`, `End`, `Insert` or `Page Up`.
 
 ### Transport Keys (Winamp Style)
 
@@ -144,7 +144,7 @@ The layer has no default key combination. Assign one to **Toggle the freeAudio c
 |---|---|
 | `Z` or `Numpad4` | Previous item (same as `Ctrl+Win+F3`) |
 | `X` | Play: resumes if paused, or starts the last station; says "Already playing" otherwise |
-| `C` or `Space` | Pause / resume (same as `Ctrl+Win+P`) |
+| `C`, `Space` or `Numpad0` | Pause / resume (same as `Ctrl+Win+P`) |
 | `V` | Stop |
 | `Shift+V` | Fade out and stop: the volume falls to silence over about two seconds, playback stops, and the volume is restored |
 | `B` or `Numpad6` | Next item (same as `Ctrl+Win+F4`) |
@@ -154,15 +154,15 @@ The layer has no default key combination. Assign one to **Toggle the freeAudio c
 | `Ctrl+←` / `Ctrl+→` | Previous / next item (same as `F3` / `F4`) |
 | `Shift+←` / `Shift+→` | Transpose down / up (same as `Shift+Win+J` / `K`) |
 | `Page Up` / `Page Down` | Playback speed up / down (same as `Ctrl+Win+Shift+K` / `J`) |
-| `↑` / `↓` | Volume up / down |
+| `↑` / `↓` or `Numpad8` / `Numpad2` | Volume up / down |
 
 ### Playing an Item by Number
 
 Type a number with the digit keys `1` to `0` (the row above the letters, not the numpad). NVDA says each digit as you type it; after a short pause the item with that number is played, counting from 1. Which list it counts in depends on what is playing, the same as `Numpad1` / `Numpad3`: **radio** — the station list it was started from; **podcast** — the episode with that number, as numbered in the feed (for a feed whose episodes are not numbered, the position in the list); **audio book** — the books in your library; **jukebox** — the tracks of the folder. For example, with a podcast playing, typing `1` `2` plays episode 12. A number that does not exist is announced ("No item 12", or "No episode 12" for a podcast) and nothing changes. Hold `Shift` while typing the number to pick a group-level item instead: with a **podcast** playing, the number of a subscribed podcast, whose first listed episode is played; with the **jukebox**, the number of an entry in the main jukebox list (a folder resumes where you last left it); with an **audio book**, the number of a part of the book that is playing. Radio has no groups, so `Shift` makes no difference there. Up to five digits can be typed, and turning the layer off before the pause ends cancels the number.
 
-### Switching the Kind of Item With Home and End
+### Switching the Kind of Item With Home and End or Numpad Minus and Plus
 
-`End` and `Home` step forward and back through the kinds of item freeAudio plays: **All Stations**, **Favourites**, **Podcasts**, **Audio Books** and **Jukebox**, wrapping around at the ends. Each step is announced with the number of items in that list, for example "Podcasts, 8 items" ("Podcasts, 1 item" for a single one). Stepping past a kind plays nothing: about a second after the last press, the kind you stopped on starts. That lets you change from radio to a podcast or audio book without opening the Station Browser, and all the other layer keys (`Z`, `B`, `S`, `D`, the numbers, `Numpad1` / `Numpad3`) then work on the new kind.
+`End` / `Numpad+` and `Home` / `Numpad-` step forward and back through the kinds of item freeAudio plays: **All Stations**, **Favourites**, **Podcasts**, **Audio Books** and **Jukebox**, wrapping around at the ends. Each step is announced with the number of items in that list, for example "Podcasts, 8 items" ("Podcasts, 1 item" for a single one). Stepping past a kind plays nothing: about a second after the last press, the kind you stopped on starts. That lets you change from radio to a podcast or audio book without opening the Station Browser, and all the other layer keys (`Z`, `B`, `S`, `D`, the numbers, `Numpad1` / `Numpad3`) then work on the new kind.
 
 - **What starts:** the item of that kind you played last in this NVDA session. If there is none, the first item of its list: the first station of the Station Browser's station list (search in the window first if it is empty), the first favourite of the current category, the first listed episode of the first subscribed podcast, the first audio book in your library, or the first jukebox entry. Podcast episodes, audio books and jukebox folders resume where you left off, as they do anywhere else. A subscribed podcast only has its episodes after it has been fetched in this session (the window does that when the Podcasts tab is opened), so if it has none yet, freeAudio refreshes it first, in the background ("Refreshing feed: …"), and then plays. The same applies to numbers typed with `Shift` for podcasts.
 - **Stepping starts from the playing item:** if a favourite is playing, `End` goes to Podcasts. With nothing playing, `End` goes to All stations and `Home` to Jukebox.
@@ -170,14 +170,14 @@ Type a number with the digit keys `1` to `0` (the row above the letters, not the
 
 ### Keys From the Station Browser Window
 
-These do what they do inside the Station Browser, without the window being open. If the window has never been opened in this session, freeAudio prepares it in the background without showing it.
+These are the command-layer equivalents of the Station Browser shortcuts. Without an active list, they act on what is playing; for podcasts, `Shift+F3` / `Shift+F4` and `Numpad7` / `Numpad9` switch feeds and start the first episode, refreshing an unloaded feed if needed. If the window has never been opened in this session, freeAudio prepares it in the background without showing it.
 
 | Key | Function |
 |---|---|
 | `F1` | Open the help |
 | `F2` | Announce what is playing |
 | `F3` / `F4` | Previous / next item |
-| `Shift+F3` / `Shift+F4` | Previous / next feed, part or entry |
+| `Shift+F3` / `Shift+F4` | Previous / next feed, part or entry. For podcasts, starts the first episode of the new feed and refreshes it first if its episode list has not been loaded. |
 | `F5` / `F6` | Volume down / up |
 | `F7` | Pause / resume |
 | `F8` | Stop |
@@ -200,17 +200,17 @@ These do what they do inside the Station Browser, without the window being open.
 | `W` | `Ctrl+Win+W` | Open the recordings folder |
 | `E` | `Ctrl+Win+E` | Recording |
 | `T` | `Ctrl+Win+T` | Toggle the time-shift buffer |
-| `I` | `Ctrl+Win+I` | Station info |
+| `I` or `Numpad5` | `Ctrl+Win+I` | Station info; repeated presses give the same details, copy and recognition actions |
 | `P` | `Ctrl+Win+P` | Pause / resume |
 | `G` | `Ctrl+Win+G` | Go to time |
 | `J` / `K` | `Ctrl+Win+J` / `K` | Rewind / fast-forward |
 | `Alt+J` / `Alt+K` | `Ctrl+Win+Alt+J` / `K` | Fine rewind / forward (1 second) |
 | `Shift+J` / `Shift+K` | `Ctrl+Win+Shift+J` / `K` | Playback speed down / up |
 | `Ctrl+J` / `Ctrl+K` | `Shift+Win+J` / `K` | Transpose down / up |
-| `S` / `D` | `Ctrl+Win+Shift+F3` / `F4` | Previous / next feed, part or entry, like `Shift+F3` / `Shift+F4` in the window |
+| `S` / `D` or `Numpad7` / `Numpad9` | `Ctrl+Win+Shift+F3` / `F4` | Previous / next feed, part or entry, like `Shift+F3` / `Shift+F4` in the window |
 | `Ctrl+Page Up` / `Ctrl+Page Down` | `Ctrl+Win+Page Up` / `Page Down` | Previous / next favourite category |
 
-Pressing `F2`, `I` or `P` twice in a row does what the double press does with the normal shortcut, and the layer turns itself off at the second press. A third press within a moment still counts as part of the same multi-press (for example `Ctrl+Win+P` pressed three times).
+Pressing `F2`, `I` / `Numpad5` or `P` twice in a row does what the double press does with the normal shortcut, and the layer turns itself off at the second press. A third press within a moment still counts as part of the same multi-press (for example `Ctrl+Win+P` pressed three times).
 
 ### Extra Keys
 
