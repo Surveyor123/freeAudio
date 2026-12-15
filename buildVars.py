@@ -19,35 +19,93 @@ addon_info = AddonInfo(
 	addon_description=_("""freeAudio is an internet radio, podcast, audio-book, and local music add-on for NVDA that provides seamless access to thousands of internet radio stations via the Radio Browser open directory, RSS/Atom podcast feeds, the libriVox + GETEM digital library for the visually impaired, and your own local audio files and folders through its built-in jukebox. It features a fully accessible station browser with search, country filter, favourites management, and per-station, per-podcast, per-audio-book, and per-jukebox-track audio profiles. Podcast episodes, audio book chapters, and jukebox tracks resume automatically from where you left off - jukebox folders even pick up on the last track you were playing - with adjustable pitch-preserving playback speed and independent pitch-shift (semitone transpose). Playback is handled by BASS, with support for volume control, audio effects, output device selection, and simultaneous audio mirroring to a second device. Additional features include instant and scheduled recording, time-shift rewind of live radio, sleep and alarm timers, automatic ICY metadata announcements, Shazam-based music recognition, and a liked-songs log with lyrics lookup. All controls and shortcuts are designed for NVDA accessibility."""),
 	
 	# version
-	addon_version="2026.25.7",
+	addon_version="2026.26.0",
 	
 	# Brief changelog for this version
 	# Translators: what's new content for the add-on version
 	addon_changelog=_("""
-# Release Notes for 2026.25.7
+## Changes Since 25.7
 
-### New Features
+### Command Layer
 
-- **Favourite categories**: Organise stations into custom categories without duplicating station records. A station can belong to several categories, and deleting a category does not delete its stations. Categories keep their own order and cursor positions, support copying multiple marked stations, and can be managed from the category list context menu (New, Rename, Delete, Move up, Move down). The comma key reorganises the category list.
-- **Per-station audio profiles**: Save volume, effects and EQ independently for each station, with six save combinations. Unsaved groups use global defaults. The EQ page's Save stores global defaults; Save Audio Profile stores the station profile.
-- **Eleven-band equalizer**: Bands are 32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 12000 and 16000 Hz. Adds a 32 Hz band and replaces 62 Hz with 64 Hz. Existing nine/ten-band settings are retained through compatibility mapping.
-- **Floating-point audio headroom**: Playback and DSP paths stay in floating point so boosted audio is not clipped before final volume is applied. No automatic limiter, compressor, normalisation or fixed attenuation is added; large boosts can still clip the final output.
+Added an optional keyboard mode for controlling freeAudio from anywhere in Windows without opening the Station Browser. Assign a shortcut to **Toggle the freeAudio command layer** in NVDA’s Input Gestures settings; no default toggle is assigned.
 
-* New: "Go to time" command (Ctrl+Win+G). While a podcast, audio book or jukebox file is playing, it asks for a time (H:MM:SS, M:SS or seconds) and jumps straight to it.
-  - The dialog starts with the current position and shows the file's length.
-  - Invalid times, or times past the end of the file, are explained and can be corrected without retyping.
-  - The new position is announced as elapsed and remaining time.
+While the layer is active, listed shortcuts control freeAudio. Commands that open a window or dialog turn the layer off first. Unassigned keys pass through to Windows or NVDA, and system media keys continue to work normally. Input Help bypasses the layer. All command-layer numpad shortcuts work the same with NumLock on or off.
 
-* New: "Save the time-shift buffer to the recordings folder when switching stations or stopping" option in the freeAudio settings (off by default). When enabled, the buffer of the station you are leaving is kept as a normal recording instead of being deleted.
-  - Saved files use the same folder, file naming and output format settings as instant recordings.
-  - Requires the time-shift buffer to be enabled. Buffers shorter than 10 seconds are not saved.
-  - Automatic stops (such as a lost connection) and closing NVDA do not save the buffer.
+#### Playback and Navigation
 
-### Improvements
+| Shortcut | Action |
+|---|---|
+| `Z`, `Numpad4`, `F3`, `Ctrl+←` | Previous item |
+| `B`, `Numpad6`, `F4`, `Ctrl+→` | Next item |
+| `Shift+F3`, `S`, `Numpad7` | Previous group |
+| `Shift+F4`, `D`, `Numpad9` | Next group |
+| `Numpad1` / `Numpad3` | Jump 10 items backward / forward |
+| `Home` / `Numpad-` | Switch to the previous source |
+| `End` / `Numpad+` | Switch to the next source |
+| `←` / `→`, `J` / `K` | Rewind / fast-forward |
+| `Alt+←` / `Alt+→`, `Alt+J` / `Alt+K` | Fine seek |
+| `Shift+←` / `Shift+→`, `Ctrl+J` / `Ctrl+K` | Transpose pitch down / up |
+| `Page Up` / `Page Down`, `Shift+J` / `Shift+K` | Playback speed up / down |
+| `↑` / `↓`, `Numpad8` / `Numpad2`, `F5` / `F6` | Volume up / down |
 
-- Copy/Paste station commands can be found in the favourites list context menu (including Paste into an empty category); Ctrl+C/Ctrl+V and multi-station copying are available as well.
-- Shorter period-key marking announcement, reusing existing "Marked"/"Unmarked" strings and suppressing redundant selection speech.
-- Favourites/category data protected after a master-file load error; UTF-8 BOM favourites files accepted.
+Group navigation depends on what is playing: podcasts switch feeds and start the new feed’s first episode, refreshing it if needed; audio books switch parts; jukebox playback switches entries. For radio, it switches stations.
+
+#### Playback Controls and Information
+
+| Shortcut | Action |
+|---|---|
+| `X` | Play or resume; announces if playback is already running |
+| `C`, `Space`, `Numpad0`, `P` | Pause / resume |
+| `V`, `F8` | Stop |
+| `Shift+V` | Fade out and stop |
+| `F2` | Announce what is playing |
+| `I`, `Numpad5` | Announce what is playing; repeated presses give details, copy track information, or start music recognition |
+
+#### Station Browser and FreeAudio Commands
+
+| Shortcut | Action |
+|---|---|
+| `F1` | Open help |
+| `F`, `F9` | Open Favourites |
+| `R` | Open the Station Browser |
+| `O` / `L` / `U` | Open Podcasts / Audio Books / Jukebox |
+| `W` | Open the recordings folder |
+| `E` | Start or stop recording; repeated presses select current-song or every-song recording |
+| `T` | Toggle time-shift buffering |
+| `G` | Go to a time in the playing podcast, audio book, or jukebox track |
+| `F7` | Pause / resume |
+| `F11` | Choose the output device |
+| `F12` | Add a bookmark |
+| `Ctrl+E` | Toggle the equalizer |
+| `Ctrl+P` | Choose an equalizer preset |
+| `Ctrl+Page Up` / `Ctrl+Page Down` | Previous / next Favourites category |
+
+#### Other Commands and Number Entry
+
+| Shortcut | Action |
+|---|---|
+| `M` | Mute / unmute freeAudio |
+| `N` | Toggle freeAudio notifications |
+| `A` | Add the playing station to Favourites, or download the playing podcast episode / audio book |
+| `Q` | Force music recognition |
+| `Ctrl+M` / `Shift+M` | Toggle audio mirroring / Obligato mode |
+| `1`–`0` on the main number row | Enter an item number; it plays after a short pause |
+| `Shift+1`–`Shift+0` | Enter a group number: podcast feed, jukebox entry, or audio book part |
+| `Ctrl+1`–`Ctrl+0` | Toggle audio effects |
+| `Esc` | Turn off the command layer |
+
+### Equalizer Presets and Browser Navigation
+
+Expanded preset management for the existing eleven-band equalizer. Presets can be edited and saved, custom presets can be created, and presets can be deleted or restored to their defaults. `Ctrl+E` and `Ctrl+P` work from any Station Browser tab; `Ctrl+S` saves the selected preset and `Ctrl+Shift+S` saves a preset under a new name. Tab navigation covers all nine pages, including the existing Equalizer tab.
+
+### Other Improvements
+
+- Added **Best Match** to station sorting and clarified search result selection.
+- Podcast episodes previewed from search results can now be seeked and transposed during playback.
+- Jukebox searches announce progress on large disks and include each result’s folder path.
+- Context menus omit actions that do not apply to the selected item.
+- Deleting audio books requires confirmation. Removed jukebox entries are no longer offered for resuming playback.
 """),
 	
 	# Author(s)

@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: 'freeAudio' '2026.25.7'\n"
+"Project-Id-Version: 'freeAudio' '2026.26.0'\n"
 "Report-Msgid-Bugs-To: 'nvda-translations@groups.io'\n"
-"POT-Creation-Date: 2026-12-15 06:53+0300\n"
+"POT-Creation-Date: 2026-12-15 10:32+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -148,7 +148,7 @@ msgstr ""
 #: addon\globalPlugins\freeAudio\audioFxMixin.py:294
 #: addon\globalPlugins\freeAudio\audioFxMixin.py:319
 #: addon\globalPlugins\freeAudio\bookmarkMixin.py:40
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:254
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:288
 #: addon\globalPlugins\freeAudio\legacyMigration.py:185
 #: addon\globalPlugins\freeAudio\miscTogglesMixin.py:35
 #: addon\globalPlugins\freeAudio\miscTogglesMixin.py:54
@@ -792,27 +792,27 @@ msgid "Save &Excerpt Between Marked Bookmarks"
 msgstr ""
 
 #. Translators: Name of an NVDA command; turns the freeAudio command layer on or off. In the layer, single keys such as Z, X, C, V and B control playback.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:252
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:286
 msgid "Toggle the freeAudio command layer"
 msgstr ""
 
 #. Translators: Spoken when the freeAudio command layer is turned on.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:266
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:300
 msgid "Command layer on"
 msgstr ""
 
 #. Translators: Spoken when the freeAudio command layer is turned off.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:277
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:311
 msgid "Command layer off"
 msgstr ""
 
 #. Translators: Spoken when a command layer key needs the freeAudio window's controls but they could not be prepared.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:444
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:519
 msgid "Could not prepare the freeAudio window."
 msgstr ""
 
 #. Translators: Spoken if the bundled help document can't be located on disk.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:467
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:542
 #: addon\globalPlugins\freeAudio\radioDialog.py:4354
 msgid "Help file not found."
 msgstr ""
@@ -827,7 +827,7 @@ msgstr ""
 #. Translators: Same "Paused" wording as elsewhere; spoken here when Space pauses playback from the audio-book library list.
 #. Translators: Same "Paused" wording as elsewhere; spoken here when Space pauses playback from the jukebox library list.
 #. Translators: Same "Paused" wording as elsewhere; spoken here when Space pauses playback from the jukebox tracks list.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:477
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:552
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:193
 #: addon\globalPlugins\freeAudio\radioDialog.py:3709
 #: addon\globalPlugins\freeAudio\radioDialog.py:4661
@@ -843,20 +843,20 @@ msgstr ""
 #. Translators: Spoken when the command layer resumes playback.
 #. Translators: Spoken when the pause/resume command resumes playback.
 #. Translators: Spoken when F7 resumes playback from inside the dialog.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:481
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:579
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:556
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:654
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:197
 #: addon\globalPlugins\freeAudio\radioDialog.py:4666
 msgid "Playing"
 msgstr ""
 
 #. Translators: Spoken when the Play key of the command layer is pressed while something is already playing.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:575
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:650
 msgid "Already playing"
 msgstr ""
 
 #. Translators: Spoken when the command layer starts fading playback out before stopping.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:617
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:692
 msgid "Fading out"
 msgstr ""
 
@@ -868,14 +868,14 @@ msgstr ""
 #. positional over however many tabs actually exist - see
 #. _tab_order there.
 #. Translators: Tab label for the main catalog browser (all stations from Radio Browser/TuneIn/iHeart, searchable).
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:707
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:798
 #: addon\globalPlugins\freeAudio\radioDialog.py:803
 msgid "All Stations"
 msgstr ""
 
 #. Translators: Tab label for the user's saved favourite stations.
 #. Translators: Accessible name for the favourites list.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:708
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:799
 #: addon\globalPlugins\freeAudio\radioDialog.py:805
 #: addon\globalPlugins\freeAudio\radioDialog.py:1250
 msgid "Favourites"
@@ -883,27 +883,27 @@ msgstr ""
 
 #. Translators: Tab label for podcast subscriptions and episodes.
 #. Translators: Names in the modules checklist below (which optional tabs are shown in the station browser dialog).
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:709
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:800
 #: addon\globalPlugins\freeAudio\radioDialog.py:819
 #: addon\globalPlugins\freeAudio\settingsPanel.py:491
 msgid "Podcasts"
 msgstr ""
 
 #. Translators: Tab label for the audio-book library (GETEM/LibriVox/Project Gutenberg).
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:710
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:801
 #: addon\globalPlugins\freeAudio\radioDialog.py:823
 #: addon\globalPlugins\freeAudio\settingsPanel.py:491
 msgid "Audio Books"
 msgstr ""
 
 #. Translators: Tab label for the local jukebox (user-added audio files/folders).
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:711
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:802
 #: addon\globalPlugins\freeAudio\radioDialog.py:827
 #: addon\globalPlugins\freeAudio\settingsPanel.py:491
 msgid "Jukebox"
 msgstr ""
 
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:792
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:883
 #, python-format
 msgid "%(name)s, %(count)d item"
 msgid_plural "%(name)s, %(count)d items"
@@ -911,17 +911,17 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. Translators: Spoken when Home / End switches to a kind of item whose list is empty.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:843
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:861
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:871
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:934
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:952
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:962
 msgid "Nothing to play in this list"
 msgstr ""
 
 #. Translators: Spoken when trying to play a podcast, jukebox or library entry that has nothing playable.
 #. Translators: Spoken when trying to play a jukebox library entry that has no usable audio files.
 #. Translators: Spoken when a jukebox entry's Input Gestures shortcut is triggered but the entry has no usable audio files.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:881
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:996
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:972
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1122
 #: addon\globalPlugins\freeAudio\radioDialog.py:3876
 #: addon\globalPlugins\freeAudio\radioDialog.py:9801
 #: addon\globalPlugins\freeAudio\__init__.py:906
@@ -929,20 +929,39 @@ msgid "No playable audio in this item."
 msgstr ""
 
 #. Translators: Spoken when the command layer's 10-item jump has no list to move in.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:919
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1057
+#. Translators: Spoken when the command layer's group navigation has no podcast feeds to move in.
+#. Translators: Spoken when the command layer's 10-item jump has no list to move in.
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1010
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1024
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1183
 msgid "Nothing to jump to"
 msgstr ""
 
+#. Translators: Spoken when Shift+F3 is pressed on the first podcast feed.
+#. Translators: Spoken when cycling to the previous podcast feed while already on the first one.
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1038
+#: addon\globalPlugins\freeAudio\playbackCoreMixin.py:846
+#: addon\globalPlugins\freeAudio\radioDialog.py:7679
+msgid "Already at first feed"
+msgstr ""
+
+#. Translators: Spoken when Shift+F4 is pressed on the last podcast feed.
+#. Translators: Spoken when cycling to the next podcast feed while already on the last one.
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1042
+#: addon\globalPlugins\freeAudio\playbackCoreMixin.py:848
+#: addon\globalPlugins\freeAudio\radioDialog.py:7704
+msgid "Already at last feed"
+msgstr ""
+
 #. Translators: Spoken when a typed episode number does not exist in the playing podcast; %d is the number.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:957
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1083
 #, python-format
 msgid "No episode %d"
 msgstr ""
 
 #. Translators: Spoken when refreshing a single feed; %s is the feed title.
 #. Translators: Spoken when manually refreshing a single feed (as opposed to all feeds); %s is the feed title.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:980
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1106
 #: addon\globalPlugins\freeAudio\radioDialog.py:7003
 #, python-format
 msgid "Refreshing feed: %s"
@@ -950,49 +969,49 @@ msgstr ""
 
 #. Translators: Spoken when refreshing a podcast feed fails; %s is the underlying error.
 #. Translators: Spoken when manually refreshing a podcast feed fails; %s is the underlying error.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:992
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1118
 #: addon\globalPlugins\freeAudio\radioDialog.py:7014
 #, python-format
 msgid "Refresh failed: %s"
 msgstr ""
 
 #. Translators: Spoken when an item number typed in the command layer is not in the list; %d is the number.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1053
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1179
 #, python-format
 msgid "No item %d"
 msgstr ""
 
 #. Translators: Spoken when the 10-item jump forward is pressed on the last item.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1065
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1191
 msgid "Already at the last item"
 msgstr ""
 
 #. Translators: Spoken when the 10-item jump back is pressed on the first item.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1068
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1194
 msgid "Already at the first item"
 msgstr ""
 
 #. Translators: Spoken when the command layer unmutes the freeAudio output.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1086
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1212
 msgid "Unmuted"
 msgstr ""
 
 #. Translators: Spoken when the command layer mutes the freeAudio output.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1092
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1218
 msgid "Muted"
 msgstr ""
 
 #. Translators: Spoken when the command layer turns freeAudio notifications off.
 #. Notifications are now muted — speak this final confirmation before silencing.
 #. Translators: Spoken once, right before notifications go silent, to confirm the toggle happened (further notifications are suppressed after this).
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1110
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1236
 #: addon\globalPlugins\freeAudio\miscTogglesMixin.py:44
 msgid "Notifications muted"
 msgstr ""
 
 #. Translators: Spoken when the command layer turns freeAudio notifications on.
 #. Translators: Spoken when notifications are turned back on.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1113
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1239
 #: addon\globalPlugins\freeAudio\miscTogglesMixin.py:47
 msgid "Notifications unmuted"
 msgstr ""
@@ -1833,18 +1852,6 @@ msgstr ""
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:825
 #: addon\globalPlugins\freeAudio\radioDialog.py:7667
 msgid "Already at last episode"
-msgstr ""
-
-#. Translators: Spoken when cycling to the previous podcast feed while already on the first one.
-#: addon\globalPlugins\freeAudio\playbackCoreMixin.py:846
-#: addon\globalPlugins\freeAudio\radioDialog.py:7679
-msgid "Already at first feed"
-msgstr ""
-
-#. Translators: Spoken when cycling to the next podcast feed while already on the last one.
-#: addon\globalPlugins\freeAudio\playbackCoreMixin.py:848
-#: addon\globalPlugins\freeAudio\radioDialog.py:7704
-msgid "Already at last feed"
 msgstr ""
 
 #. Translators: Spoken when previous/next book is pressed with no books in the audio-book library.
@@ -6165,56 +6172,110 @@ msgstr ""
 #: buildVars.py:26
 msgid ""
 "\n"
-"# Release Notes for 2026.25.7\n"
+"## Changes Since 25.7\n"
 "\n"
-"### New Features\n"
+"### Command Layer\n"
 "\n"
-"- **Favourite categories**: Organise stations into custom categories without "
-"duplicating station records. A station can belong to several categories, and "
-"deleting a category does not delete its stations. Categories keep their own "
-"order and cursor positions, support copying multiple marked stations, and "
-"can be managed from the category list context menu (New, Rename, Delete, "
-"Move up, Move down). The comma key reorganises the category list.\n"
-"- **Per-station audio profiles**: Save volume, effects and EQ independently "
-"for each station, with six save combinations. Unsaved groups use global "
-"defaults. The EQ page's Save stores global defaults; Save Audio Profile "
-"stores the station profile.\n"
-"- **Eleven-band equalizer**: Bands are 32, 64, 125, 250, 500, 1000, 2000, "
-"4000, 8000, 12000 and 16000 Hz. Adds a 32 Hz band and replaces 62 Hz with 64 "
-"Hz. Existing nine/ten-band settings are retained through compatibility "
-"mapping.\n"
-"- **Floating-point audio headroom**: Playback and DSP paths stay in floating "
-"point so boosted audio is not clipped before final volume is applied. No "
-"automatic limiter, compressor, normalisation or fixed attenuation is added; "
-"large boosts can still clip the final output.\n"
+"Added an optional keyboard mode for controlling freeAudio from anywhere in "
+"Windows without opening the Station Browser. Assign a shortcut to **Toggle "
+"the freeAudio command layer** in NVDA’s Input Gestures settings; no default "
+"toggle is assigned.\n"
 "\n"
-"* New: \"Go to time\" command (Ctrl+Win+G). While a podcast, audio book or "
-"jukebox file is playing, it asks for a time (H:MM:SS, M:SS or seconds) and "
-"jumps straight to it.\n"
-"  - The dialog starts with the current position and shows the file's "
-"length.\n"
-"  - Invalid times, or times past the end of the file, are explained and can "
-"be corrected without retyping.\n"
-"  - The new position is announced as elapsed and remaining time.\n"
+"While the layer is active, listed shortcuts control freeAudio. Commands that "
+"open a window or dialog turn the layer off first. Unassigned keys pass "
+"through to Windows or NVDA, and system media keys continue to work normally. "
+"Input Help bypasses the layer. All command-layer numpad shortcuts work the "
+"same with NumLock on or off.\n"
 "\n"
-"* New: \"Save the time-shift buffer to the recordings folder when switching "
-"stations or stopping\" option in the freeAudio settings (off by default). "
-"When enabled, the buffer of the station you are leaving is kept as a normal "
-"recording instead of being deleted.\n"
-"  - Saved files use the same folder, file naming and output format settings "
-"as instant recordings.\n"
-"  - Requires the time-shift buffer to be enabled. Buffers shorter than 10 "
-"seconds are not saved.\n"
-"  - Automatic stops (such as a lost connection) and closing NVDA do not save "
-"the buffer.\n"
+"#### Playback and Navigation\n"
 "\n"
-"### Improvements\n"
+"| Shortcut | Action |\n"
+"|---|---|\n"
+"| `Z`, `Numpad4`, `F3`, `Ctrl+←` | Previous item |\n"
+"| `B`, `Numpad6`, `F4`, `Ctrl+→` | Next item |\n"
+"| `Shift+F3`, `S`, `Numpad7` | Previous group |\n"
+"| `Shift+F4`, `D`, `Numpad9` | Next group |\n"
+"| `Numpad1` / `Numpad3` | Jump 10 items backward / forward |\n"
+"| `Home` / `Numpad-` | Switch to the previous source |\n"
+"| `End` / `Numpad+` | Switch to the next source |\n"
+"| `←` / `→`, `J` / `K` | Rewind / fast-forward |\n"
+"| `Alt+←` / `Alt+→`, `Alt+J` / `Alt+K` | Fine seek |\n"
+"| `Shift+←` / `Shift+→`, `Ctrl+J` / `Ctrl+K` | Transpose pitch down / up |\n"
+"| `Page Up` / `Page Down`, `Shift+J` / `Shift+K` | Playback speed up / down "
+"|\n"
+"| `↑` / `↓`, `Numpad8` / `Numpad2`, `F5` / `F6` | Volume up / down |\n"
 "\n"
-"- Copy/Paste station commands can be found in the favourites list context "
-"menu (including Paste into an empty category); Ctrl+C/Ctrl+V and multi-"
-"station copying are available as well.\n"
-"- Shorter period-key marking announcement, reusing existing \"Marked\"/"
-"\"Unmarked\" strings and suppressing redundant selection speech.\n"
-"- Favourites/category data protected after a master-file load error; UTF-8 "
-"BOM favourites files accepted.\n"
+"Group navigation depends on what is playing: podcasts switch feeds and start "
+"the new feed’s first episode, refreshing it if needed; audio books switch "
+"parts; jukebox playback switches entries. For radio, it switches stations.\n"
+"\n"
+"#### Playback Controls and Information\n"
+"\n"
+"| Shortcut | Action |\n"
+"|---|---|\n"
+"| `X` | Play or resume; announces if playback is already running |\n"
+"| `C`, `Space`, `Numpad0`, `P` | Pause / resume |\n"
+"| `V`, `F8` | Stop |\n"
+"| `Shift+V` | Fade out and stop |\n"
+"| `F2` | Announce what is playing |\n"
+"| `I`, `Numpad5` | Announce what is playing; repeated presses give details, "
+"copy track information, or start music recognition |\n"
+"\n"
+"#### Station Browser and FreeAudio Commands\n"
+"\n"
+"| Shortcut | Action |\n"
+"|---|---|\n"
+"| `F1` | Open help |\n"
+"| `F`, `F9` | Open Favourites |\n"
+"| `R` | Open the Station Browser |\n"
+"| `O` / `L` / `U` | Open Podcasts / Audio Books / Jukebox |\n"
+"| `W` | Open the recordings folder |\n"
+"| `E` | Start or stop recording; repeated presses select current-song or "
+"every-song recording |\n"
+"| `T` | Toggle time-shift buffering |\n"
+"| `G` | Go to a time in the playing podcast, audio book, or jukebox track |\n"
+"| `F7` | Pause / resume |\n"
+"| `F11` | Choose the output device |\n"
+"| `F12` | Add a bookmark |\n"
+"| `Ctrl+E` | Toggle the equalizer |\n"
+"| `Ctrl+P` | Choose an equalizer preset |\n"
+"| `Ctrl+Page Up` / `Ctrl+Page Down` | Previous / next Favourites category |\n"
+"\n"
+"#### Other Commands and Number Entry\n"
+"\n"
+"| Shortcut | Action |\n"
+"|---|---|\n"
+"| `M` | Mute / unmute freeAudio |\n"
+"| `N` | Toggle freeAudio notifications |\n"
+"| `A` | Add the playing station to Favourites, or download the playing "
+"podcast episode / audio book |\n"
+"| `Q` | Force music recognition |\n"
+"| `Ctrl+M` / `Shift+M` | Toggle audio mirroring / Obligato mode |\n"
+"| `1`–`0` on the main number row | Enter an item number; it plays after a "
+"short pause |\n"
+"| `Shift+1`–`Shift+0` | Enter a group number: podcast feed, jukebox entry, "
+"or audio book part |\n"
+"| `Ctrl+1`–`Ctrl+0` | Toggle audio effects |\n"
+"| `Esc` | Turn off the command layer |\n"
+"\n"
+"### Equalizer Presets and Browser Navigation\n"
+"\n"
+"Expanded preset management for the existing eleven-band equalizer. Presets "
+"can be edited and saved, custom presets can be created, and presets can be "
+"deleted or restored to their defaults. `Ctrl+E` and `Ctrl+P` work from any "
+"Station Browser tab; `Ctrl+S` saves the selected preset and `Ctrl+Shift+S` "
+"saves a preset under a new name. Tab navigation covers all nine pages, "
+"including the existing Equalizer tab.\n"
+"\n"
+"### Other Improvements\n"
+"\n"
+"- Added **Best Match** to station sorting and clarified search result "
+"selection.\n"
+"- Podcast episodes previewed from search results can now be seeked and "
+"transposed during playback.\n"
+"- Jukebox searches announce progress on large disks and include each "
+"result’s folder path.\n"
+"- Context menus omit actions that do not apply to the selected item.\n"
+"- Deleting audio books requires confirmation. Removed jukebox entries are no "
+"longer offered for resuming playback.\n"
 msgstr ""
