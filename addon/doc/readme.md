@@ -126,7 +126,7 @@ Like every freeAudio command, these can be reassigned from NVDA Menu → Prefere
 
 The command layer is a keyboard mode in which plain keys, with no `Ctrl+Win` prefix, control freeAudio from anywhere in Windows. It is meant for sitting down to listen: turn it on once, then use single keys until you are done.
 
-The layer has no default key combination. Assign one to **Toggle the freeAudio command layer** in NVDA Menu → Preferences → Input Gestures → freeAudio. NVDA plays a rising beep and says "Command layer on" when the layer starts, and a falling beep when it ends.
+The layer has no default key combination. Assign one to **Toggle the freeAudio command layer** in NVDA Menu → Preferences → Input Gestures → freeAudio. NVDA plays a rising beep when the layer starts and a falling beep when it ends. The "Command layer on/off" announcements follow the **Mute Notifications** setting.
 
 ### How the Layer Behaves
 

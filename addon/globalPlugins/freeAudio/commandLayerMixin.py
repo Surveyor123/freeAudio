@@ -297,7 +297,7 @@ class CommandLayerMixin:
 		self._cl_active = True
 		tones.beep(880, 40)
 		# Translators: Spoken when the freeAudio command layer is turned on.
-		ui.message(_("Command layer on"))
+		_notify(_("Command layer on"))
 
 	def _cl_exit(self, announce=False):
 		if not self._cl_active:
@@ -308,7 +308,7 @@ class CommandLayerMixin:
 		tones.beep(440, 40)
 		if announce:
 			# Translators: Spoken when the freeAudio command layer is turned off.
-			ui.message(_("Command layer off"))
+			_notify(_("Command layer off"))
 
 	def _cl_escape(self, gesture=None):
 		self._cl_exit(announce=True)
