@@ -17,7 +17,7 @@ freeAudio je plnohodnotný doplněk internetového rádia, podcastů, audioknih 
 - **Zrcadlení zvuku** - Odesílejte stejný datový tok do dvou zvukových výstupních zařízení najednou, například do reproduktorů i sluchátek zároveň - viz [Zrcadlo zvuku](#zrcadlo-zvuku).
 - **Režim Obligato (hudba na pozadí)** - Opakovaně přehrávejte zvolenou oblíbenou stanici tiše na pozadí, na vlastním výstupním zařízení a s vlastní hlasitostí, bez ohledu na to, co (nebo zda vůbec něco) hraje jako hlavní médium - viz [Režim hudby na pozadí (Obligato)](#režim-hudby-na-pozadí-obligato).
 - **Časovače** - Naplánujte spuštění přehrávání oblíbené stanice, nebo naplánujte zastavení přehrávání, v konkrétní čas - viz [Časovač](#časovač).
-- **Vrstva příkazů** — Volitelný režim klávesnice, ve kterém jednotlivé, neupravené klávesy ovládají freeAudio z libovolného místa ve Windows s transportem ve stylu Winampu (`Z` `X` `C` `V` `B`) a každá zkratka okna je dostupná bez nutnosti otevírání okna — viz [V[rstva příkazů](#command-layer).
+- **Příkazová vrstva** — volitelný režim klávesnice, ve kterém samostatné klávesy bez modifikátorů ovládají freeAudio odkudkoli ve Windows, s ovládáním přehrávání ve stylu Winampu (`Z` `X` `C` `V` `B`) a se všemi zkratkami okna dostupnými bez jeho otevření — viz [Příkazová vrstva](#příkazová-vrstva).
 - **Rozsáhlý přístup z klávesnice a přes braillský řádek** - Ke každé funkci se dostanete zcela z klávesnice, s globálními zkratkami fungujícími odkudkoli ve Windows (včetně `Ctrl+Win+F3` / `Ctrl+Win+F4` pro přeskakování mezi stanicemi, epizodami, knihami a skladbami bez otevření okna), přímými klávesovými zkratkami pro jednotlivé oblíbené stanice, položky jukeboxu a audioknihy a volitelným braillským výstupem pro všechna mluvená oznámení freeAudia.
 
 ## Adresář Radio Browser
@@ -64,7 +64,7 @@ Některé z těchto zkratek se překrývají se zkratkami, které používá sá
 | `Ctrl+Win+O` | Otevřít kartu Podcasty | Otevře prohlížeč stanic (pokud je zavřený) nebo jej přenese do popředí a přepne přímo na kartu **Podcasty**. |
 | `Ctrl+Win+L` | Otevřít kartu Audioknihy | Otevře prohlížeč stanic (pokud je zavřený) nebo jej přenese do popředí a přepne přímo na kartu **Audioknihy**. |
 | `Ctrl+Win+U` | Otevřít kartu Jukebox | Otevře prohlížeč stanic (pokud je zavřený) nebo jej přenese do popředí a přepne přímo na kartu **Jukebox**, zaměřenou na vyhledávací pole disku. |
-| `Ctrl+Win+P` | Pozastavení / obnovení | Pozastaví aktuální stanici, pokud se přehrává; obnoví, pokud je pozastaveno. Pokud se nic nepřehrává, spustí se poslední stanice nebo se otevře seznam oblíbených v závislosti na vašem nastavení. Dvojitým stisknutím v rychlém sledu se přeskočí přímo na vámi vybranou kartu. Trojím stisknutím lze v závislosti na vašem nastavení spustit samostatnou akci. Soubor nebo složka jukeboxu, které jste z jukeboxu odstranili, se již nenabízí k obnovení. |
+| `Ctrl+Win+P` | Pozastavit / obnovit | Pozastaví aktuální stanici, pokud se přehrává; obnoví, pokud je pozastavena. Pokud nic nepřehrává, spustí poslední stanici nebo otevře seznam oblíbených stanic v závislosti na vašem nastavení. Dvěma rychlými stisky za sebou přejdete přímo na zvolenou kartu. Třikrát stisknout tlačítko může v závislosti na nastavení spustit samostatnou akci. Soubor nebo složka jukeboxu, které jste z jukeboxu odebrali, se již nenabízejí k obnovení přehrávání. |
 | `Ctrl+Win+S` | Stop | Úplně zastaví aktuální stanici a resetuje přehrávač. Pokud je v Nastavení zapnuto ukládání vyrovnávací paměti (viz [Ukládání vyrovnávací paměti při přepnutí stanice nebo zastavení](#ukládání-vyrovnávací-paměti-při-přepnutí-stanice-nebo-zastavení)), uloží se vyrovnávací paměť stanice nejprve do složky nahrávek. |
 | `Ctrl+Win+→` | Další oblíbená stanice | Přesune na další stanici v seznamu oblíbených. Na konci seznamu se vrátí na začátek. |
 | `Ctrl+Win+←` | Předchozí oblíbená stanice | Přesune na předchozí stanici v seznamu oblíbených. Přeskočí na konec, když je na začátku. |
@@ -91,8 +91,8 @@ Některé z těchto zkratek se překrývají se zkratkami, které používá sá
 | `Ctrl+Win+Alt+K` | Jemné přetočení vpřed (1 sekunda) | Přetočí vpřed přesně o 1 sekundu. U podcastu, audioknihy nebo skladby v jukeboxu se posune o 1 sekundu vpřed v souboru; u živého rádia se posune o 1 sekundu vpřed v režimu časového posunu. Viz [Jemné přetáčení (1 sekunda)](#jemné-přetáčení-1-sekunda). |
 | `Ctrl+Win+G` | Přejít na čas | U epizody podcastu, části audioknihy nebo skladby v jukeboxu otevře malé okno, kam zadáte cílový čas: hodiny:minuty:sekundy (`1:02:03`), minuty:sekundy (`23:45`) nebo jen sekundy (`90`). Pole obsahuje hned aktuální pozici, už označenou, takže ji stačí přepsat, a délka souboru se zobrazí, pokud je známa. Tlačítko **Přejít na začátek** skočí rovnou na začátek souboru. Přechod provedete klávesou `Enter`; NVDA oznámí nový uplynulý a zbývající čas. Čas, kterému nelze porozumět nebo který leží na konci souboru či za ním, okno vysvětlí a lze ho opravit bez nového psaní. U živého rádia není k dispozici. Viz [Přechod na zadaný čas](#přechod-na-zadaný-čas). |
 | `Ctrl+Win+T` | Přepnout vyrovnávací paměť časového posunu | Okamžitě zapne nebo vypne vyrovnávací paměť časového posunu, v souladu se zaškrtávacím políčkem v Nastavení. Vypnutí okamžitě vrátí zpět na živé vysílání a zastaví zachytávání na pozadí. Nemá vliv na přehrávání podcastů, audioknih nebo jukeboxu. |
-| *(nepřiřazeno)* | Přepnout vrstvu příkazů | Zapne nebo vypne vrstvu příkazů . Ve vrstvě ovládají přehrávání jednotlivé klávesy, jako například `Z`, `X`, `C`, `V` a `B`. Přiřaďte kombinaci kláves pomocí nabídky NVDA → Předvolby → Vstupní gesta → freeAudio. |
 | *(nepřiřazeno)* | Vybrat výstupní zařízení | Otevře na vyžádání seznam dostupných hlavních výstupních zařízení. Seznam se zobrazí pouze v případě, že BASS rozpozná více než jedno fyzické výstupní zařízení. Přiřazení kombinace kláves pomocí NVDA Menu → Předvolby → Vstupní gesta → freeAudio. |
+| *(nepřiřazeno)* | Přepnout příkazovou vrstvu | Zapne nebo vypne [Příkazová vrstva](#příkazová-vrstva). V této vrstvě samostatné klávesy, například `Z`, `X`, `C`, `V` a `B`, ovládají přehrávání. Přiřazení kombinace kláves pomocí NVDA Menu → Předvolby → Vstupní gesta → freeAudio. |
 | *(nepřiřazeno)* | Přepnout oznámení o ztlumení | Přepíná nastavení oznámení o ztlumení za chodu. Přiřazení kombinace kláves pomocí NVDA Menu → Předvolby → Vstupní gesta → freeAudio. |
 | *(nepřiřazeno)* | Přehrát oblíbenou stanici přímo | Každá stanice v seznamu oblíbených se zobrazuje jako samostatná položka v nabídce NVDA → Předvolby → Vstupní gesta → **freeAudio Stations**. Přiřaďte klávesovou zkratku libovolné stanici a spusťte ji okamžitě odkudkoli bez nutnosti otevírat prohlížeč. |
 | *(nepřiřazeno)* | Přehrát položku jukeboxu přímo | Každý soubor nebo složka v seznamu jukeboxu se zobrazuje jako samostatná položka v nabídce NVDA → Předvolby → Vstupní gesta → **freeAudio Jukebox**. Viz [Přímé klávesové zkratky pro položky jukeboxu](#přímé-klávesové-zkratky-pro-položky-jukeboxu). |
@@ -122,118 +122,118 @@ Co je dobré vědět:
 
 Stejně jako všechny příkazy freeAudia lze i tyto změnit v nabídce NVDA → Předvolby → Vstupní gesta → freeAudio.
 
-## Vrstva příkazů
+## Příkazová vrstva
 
-Vrstva příkazů je režim klávesnice, ve kterém obyčejné klávesy bez předpony `Ctrl+Win` ovládají freeAudio z libovolného místa ve Windows. Je určena pro poslech vsedě: zapněte ji jednou a poté používejte jednotlivé klávesy, dokud neskončíte.
+Příkazová vrstva je režim klávesnice, ve kterém obyčejné klávesy bez předpony `Ctrl+Win` ovládají freeAudio odkudkoli ve Windows. Je určena k posezení u poslechu: jednou ji zapnete a pak používáte samostatné klávesy, dokud neskončíte.
 
-Vrstva nemá žádnou výchozí kombinaci kláves. Přiřaďte jednu z nich k **Přepínání vrstvy příkazů freeAudio** v nabídce NVDA → Předvolby → Vstupní gesta → freeAudio. NVDA přehraje stoupající pípnutí na začátku vrstvy a klesající pípnutí na jejím konci. Oznámení „Zapnutí/vypnutí vrstvy příkazů“ následují po nastavení **Ztlumit oznámení**.
+Vrstva nemá výchozí kombinaci kláves. Přiřaďte ji příkazu **Přepnout příkazovou vrstvu freeAudio** v NVDA Menu → Předvolby → Vstupní gesta → freeAudio. NVDA přehraje stoupající pípnutí, když vrstva začne, a klesající, když skončí. Oznámení „Příkazová vrstva zapnuta/vypnuta“ se řídí nastavením **Ztlumit oznámení**.
 
-### Jak se vrstva chová
+### Chování vrstvy
 
-- **Vrstva zůstává zapnutá**, když používáte příkazy pro přehrávání, jako například `Z`, `X`, `C`, `V`, klávesy se šipkami nebo klávesy pro ovládání hlasitosti, takže je můžete stisknout tak často, jak chcete.
-- **Vrstva se sama vypne**, když příkaz otevře nové okno, nástroj pro výběr nebo složku, takže nové okno dostane klávesnici normálně. Jsou to `R`, `F`, `L`, `O`, `U`, `W`, `G`, `F1`, `F9`, `F11`, `Ctrl+P`, `Ctrl+M` a `Shift+M`. `Esc` ji také vypne.
-- **Libovolná klávesa, kterou vrstva nepoužívá** vrstvu vypne a poté provede to, co obvykle dělá: napíše písmeno, `Alt+Tab` přepne okna, spustí se příkaz NVDA atd. Vrstva nikdy nepřijme klávesu.
-- **Vrstvu ponechávají zapnutou dvě věci:** modifikační klávesy stisknuté samostatně (takže fungují `Shift+V` a podobné kombinace) a systémové klávesy pro regulaci hlasitosti a médií (zvýšení hlasitosti, snížení hlasitosti, ztlumení, přehrávání/pozastavení, zastavení, další a předchozí), které fungují jako obvykle.
-- **Klávesa, kterou jste vrstvě přiřadili**, funguje vždy, i když je to obyčejná klávesa, takže ji můžete použít k vypnutí vrstvy.
-- Pokud je zapnutá nápověda pro vstup v NVDA, vrstva se vynechá, takže můžete klávesy procházet normálně.
-- Všechny klávesové zkratky `Numpad` na vrstvě příkazů fungují stejně, ať už je NumLock zapnutý nebo vypnutý. Klávesy numerické klávesnice si zachovávají vlastní příkazy, i když je NumLock vypnutý a odesílají navigační klávesy, jako například `Home`, `End`, `Insert` nebo `Page Up`.
+- **Vrstva zůstává zapnutá**, dokud používáte příkazy přehrávání, například `Z`, `X`, `C`, `V`, klávesy šipek nebo klávesy hlasitosti, takže je můžete mačkat, kolikrát chcete.
+- **Vrstva se sama vypne**, když příkaz otevře nové okno, výběr nebo složku, aby nové okno dostávalo klávesnici normálně. Jde o klávesy `R`, `F`, `L`, `O`, `U`, `W`, `G`, `F1`, `F9`, `F11`, `Ctrl+P`, `Ctrl+M` a `Shift+M`. Vypne ji také `Esc`.
+- **Každá klávesa, kterou vrstva nepoužívá**, vrstvu vypne a poté udělá to, co obvykle: písmeno se napíše, `Alt+Tab` přepne okna, spustí se příkaz NVDA a tak dále. Vrstva žádnou klávesu nepohltí.
+- **Dvě věci nechávají vrstvu zapnutou:** samostatně stisknuté modifikační klávesy (takže fungují kombinace jako `Shift+V`) a systémové klávesy hlasitosti a médií (hlasitěji, tišeji, ztlumit, přehrát/pozastavit, zastavit, další a předchozí), které fungují jako obvykle.
+- **Klávesa, kterou jste vrstvě přiřadili**, funguje vždy, i když je to obyčejná klávesa, takže ji můžete použít i k vypnutí vrstvy.
+- Když je zapnutá nápověda ke vstupu NVDA, vrstva se obchází, abyste mohli klávesy normálně zkoumat.
+- Všechny zkratky `Numpad` příkazové vrstvy fungují stejně, ať je NumLock zapnutý, nebo vypnutý. Klávesy numerické klávesnice si zachovávají vlastní příkazy, i když je vypnutý NumLock nutí odesílat navigační klávesy, například `Home`, `End`, `Insert` nebo `Page Up`.
 
-### Transportní klávesy (styl Winampu)
+### Klávesy přehrávání (styl Winampu)
 
 | Klávesa | Funkce |
 |---|---|
-| `Z` nebo `Numpad4` | Předchozí položka (stejná jako `Ctrl+Win+F3`) |
-| `X` | Přehrávání: obnoví přehrávání, pokud bylo pozastaveno, nebo spustí poslední stanici; jinak se zobrazí zpráva „Již se přehrává“ |
-| `C`, `Space` nebo `Numpad0` | Pozastavení / obnovení (stejné jako `Ctrl+Win+P`) |
-| `V` | Zastavení |
-| `Shift+V` | Zeslabení a zastavení: hlasitost se po dobu přibližně dvou sekund ztiší, přehrávání se zastaví a hlasitost se obnoví |
-| `B` nebo `Numpad6` | Další položka (stejná jako `Ctrl+Win+F4`) |
-| `Numpad1` / `Numpad3` | Přeskočí o 10 položek zpět/vpřed v přehrávaném seznamu: stanice, epizody podcastů, audioknihy nebo skladby z jukeboxu. Skok se zastaví na první nebo poslední položce a zobrazí se zpráva. |
-| `←` / `→` | Přehrávání zpět/vpřed (stejné jako `Ctrl+Win+J` / `Ctrl+Win+K`) |
-| `Alt+←` / `Alt+→` | Jemné vyhledávání, 1 sekunda |
-| `Ctrl+←` / `Ctrl+→` | Předchozí/následující položka (stejné jako `F3` / `F4`) |
-| `Shift+←` / `Shift+→` | Transpozice dolů / nahoru (stejné jako `Shift+Win+J` / `K`) |
-| `Page Up` / `Page Down` | Zrychlení přehrávání nahoru / dolů (stejné jako `Ctrl+Win+Shift+K` / `J`) |
-| `↑` / `↓` nebo `Numpad8` / `Numpad2` | Zvýšení / snížení hlasitosti |
+| `Z` nebo `Numpad4` | Předchozí položka (stejně jako `Ctrl+Win+F3`) |
+| `X` | Přehrát: pokračuje, pokud je pozastaveno, nebo spustí poslední stanici; jinak řekne „Již hraje“ |
+| `C`, `Mezerník` nebo `Numpad0` | Pozastavit / obnovit (stejně jako `Ctrl+Win+P`) |
+| `V` | Zastavit |
+| `Shift+V` | Ztlumit a zastavit: hlasitost klesne během asi dvou sekund do ticha, přehrávání se zastaví a hlasitost se obnoví |
+| `B` nebo `Numpad6` | Další položka (stejně jako `Ctrl+Win+F4`) |
+| `Numpad1` / `Numpad3` | Skok o 10 položek zpět / vpřed v přehrávaném seznamu: stanic, epizod podcastu, audioknih nebo skladeb jukeboxu. Skok se zastaví na první nebo poslední položce a oznámí to. |
+| `←` / `→` | Přetočit zpět / vpřed (stejně jako `Ctrl+Win+J` / `Ctrl+Win+K`) |
+| `Alt+←` / `Alt+→` | Jemné přetáčení, 1 sekunda |
+| `Ctrl+←` / `Ctrl+→` | Předchozí / další položka (stejně jako `F3` / `F4`) |
+| `Shift+←` / `Shift+→` | Transpozice níže / výše (stejně jako `Shift+Win+J` / `K`) |
+| `Page Up` / `Page Down` | Rychlejší / pomalejší přehrávání (stejně jako `Ctrl+Win+Shift+K` / `J`) |
+| `↑` / `↓` nebo `Numpad8` / `Numpad2` | Hlasitěji / tišeji |
 
-### Přehrávání položky podle čísla
+### Přehrání položky podle čísla
 
-Zadejte číslo pomocí číselných kláves `1` až `0` (řádek nad písmeny, nikoli numerická klávesnice). NVDA při psaní hlásí každou číslici; po krátké pauze se přehraje položka s tímto číslem, počítáno od 1. Do kterého seznamu se počítá, závisí na přehrávaném obsahu, stejně jako u `Numpad1` / `Numpad3`: **rádio** — seznam stanic, ze kterých bylo spuštěno; **podcast** — epizoda s tímto číslem, jak je očíslována v kanálu (u kanálu, jehož epizody nejsou číslovány, pozice v seznamu); **audiokniha** — knihy ve vaší knihovně; **jukebox** — skladby ve složce. Například při přehrávání podcastu stisknutím klávesy `1` a klávesy `2` se přehraje 12. epizoda. Oznámí se neexistující číslo („Žádná položka 12“ nebo „Žádná epizoda 12“ pro podcast) a nic se nezmění. Podržením klávesy `Shift` při psaní čísla se místo toho vybere položka na úrovni skupiny: u přehrávaného **podcastu** číslo odebíraného podcastu, jehož první uvedená epizoda se přehraje; u **jukeboxu** číslo položky v hlavním seznamu jukeboxu (složka se obnoví tam, kde jste ji naposledy přerušili); u **audioknihy** číslo části knihy, která se přehrává. Rádio nemá žádné skupiny, takže `Shift` zde nehraje roli. Lze zadat až pět číslic a vypnutí vrstvy před koncem pauzy číslo zruší.
+Zadejte číslo číselnými klávesami `1` až `0` (řada nad písmeny, ne numerická klávesnice). NVDA vyslovuje každou číslici, jak ji píšete; po krátké pauze se přehraje položka s tímto číslem, počítáno od 1. V jakém seznamu se počítá, závisí na tom, co hraje, stejně jako u `Numpad1` / `Numpad3`: **rádio** — seznam stanic, ze kterého bylo spuštěno; **podcast** — epizoda s tímto číslem, jak je očíslována v kanálu (u kanálu, jehož epizody nejsou číslovány, pozice v seznamu); **audiokniha** — knihy ve vaší knihovně; **jukebox** — skladby složky. Například když hraje podcast, zadání `1` `2` přehraje epizodu 12. Neexistující číslo se oznámí („Položka 12 neexistuje“, nebo „Epizoda 12 neexistuje“ u podcastu) a nic se nezmění. Podržíte-li při zadávání čísla `Shift`, vybere se místo toho položka na úrovni skupiny: když hraje **podcast**, číslo odebíraného podcastu, jehož první uvedená epizoda se přehraje; u **jukeboxu** číslo záznamu v hlavním seznamu jukeboxu (složka pokračuje tam, kde jste skončili); u **audioknihy** číslo části právě přehrávané knihy. Rádio skupiny nemá, takže `Shift` tam nic nemění. Lze zadat až pět číslic a vypnutí vrstvy před koncem pauzy číslo zruší.
 
-### Přepínání typu položky pomocí kláves Home a End nebo minus a plus na numerické klávesnici
+### Přepínání druhu položky klávesami Home a End nebo Numpad Minus a Plus
 
-`End` / `Numpad+` a `Home` / `Numpad-` procházejí typy položek vpřed a vzad. FreeAudio přehrává: **Všechny stanice**, **Oblíbené**, **Podcasty**, **Audio knihy** a **Jukebox**, přičemž se na konci přehrávají dokola. Každý krok je oznámen počtem položek v daném seznamu, například „Podcasty, 8 položek“ („Podcasty, 1 položka“ pro jednu položku). Překročením typu se nic nepřehraje: přibližně sekundu po posledním stisknutí se spustí typ, na kterém jste přehrávali, na kterém jste přehrávali. To vám umožní přepnout z rádia na podcast nebo audioknihu bez nutnosti otevírat Prohlížeč stanic a všechny ostatní klávesy vrstev (`Z`, `B`, `S`, `D`, čísla, `Numpad1` / `Numpad3`) pak pracují na novém druhu.
+`End` / `Numpad+` a `Home` / `Numpad-` procházejí vpřed a zpět druhy položek, které freeAudio přehrává: **Všechny stanice**, **Oblíbené**, **Podcasty**, **Audioknihy** a **Jukebox**, na koncích se zalomí. Každý krok se oznámí s počtem položek v daném seznamu, například „Podcasty, 8 položek“ („Podcasty, 1 položka“ u jediné). Přechod přes některý druh nic nepřehraje: asi sekundu po posledním stisku se spustí druh, na kterém jste se zastavili. Můžete tak přejít z rádia na podcast nebo audioknihu bez otevření Prohlížeče stanic a všechny ostatní klávesy vrstvy (`Z`, `B`, `S`, `D`, čísla, `Numpad1` / `Numpad3`) pak fungují na novém druhu.
 
-- **Co začíná:** položka daného druhu, kterou jste v této relaci NVDA přehrávali naposledy. Pokud žádná není, první položka v jejím seznamu: první stanice v seznamu stanic Prohlížeče stanic (pokud je prázdné, vyhledejte nejprve v okně), první oblíbená položka aktuální kategorie, první uvedená epizoda prvního odebíraného podcastu, první audiokniha ve vaší knihovně nebo první položka jukeboxu. Epizody podcastů, audioknihy a složky jukeboxu pokračují tam, kde jste skončili, stejně jako kdekoli jinde. Předplacený podcast má své epizody až poté, co byly v této relaci načteny (okno to provede při otevření karty Podcasty), takže pokud ještě žádné nemá, freeAudio je nejprve obnoví na pozadí („Obnovení kanálu: …“) a poté se přehraje. Totéž platí pro čísla zadaná pomocí `Shift` pro podcasty.
-- **Krokování začíná od přehrávané položky:** pokud se přehrává oblíbená položka, `End` přejde na Podcasty. Pokud se nic nepřehrává, `End` přejde na Všechny stanice a `Home` na Jukebox.
-- Vypnutí vrstvy před druhým průchodem zruší přepínání.
+- **Co se spustí:** položka daného druhu, kterou jste v této relaci NVDA přehrávali naposledy. Pokud žádná není, první položka jeho seznamu: první stanice ze seznamu stanic Prohlížeče stanic (je-li prázdný, nejprve v okně vyhledejte), první oblíbená stanice aktuální kategorie, první uvedená epizoda prvního odebíraného podcastu, první audiokniha ve vaší knihovně nebo první záznam jukeboxu. Epizody podcastů, audioknihy a složky jukeboxu pokračují tam, kde jste skončili, stejně jako všude jinde. Odebíraný podcast má epizody až po jejich stažení v této relaci (okno to dělá při otevření karty Podcasty), takže pokud je ještě nemá, freeAudio ho nejprve na pozadí obnoví („Obnovuje se kanál: …“) a poté přehraje. Totéž platí pro čísla podcastů zadaná se `Shift`.
+- **Procházení začíná od přehrávané položky:** když hraje oblíbená stanice, `End` přejde na Podcasty. Když nic nehraje, `End` přejde na Všechny stanice a `Home` na Jukebox.
+- Vypnutí vrstvy dříve, než uplyne ta sekunda, přepnutí zruší.
 
 ### Klávesy z okna Prohlížeče stanic
 
-Toto jsou ekvivalenty klávesových zkratek Prohlížeče stanic na úrovni příkazů. Bez aktivního seznamu fungují na základě přehrávané položky; U podcastů `Shift+F3` / `Shift+F4` a `Numpad7` / `Numpad9` přepínají kanály a spouštějí první epizodu, přičemž v případě potřeby obnovují uvolněný kanál. Pokud okno v této relaci nebylo nikdy otevřeno, freeAudio jej připraví na pozadí, aniž by ho zobrazovalo.
+Jsou to ekvivalenty zkratek Prohlížeče stanic v příkazové vrstvě. Bez aktivního seznamu působí na to, co hraje; u podcastů `Shift+F3` / `Shift+F4` a `Numpad7` / `Numpad9` přepínají kanály a spouštějí první epizodu, případně obnoví nenačtený kanál. Pokud okno v této relaci nikdy nebylo otevřeno, freeAudio je připraví na pozadí, aniž by je zobrazilo.
 
 | Klávesa | Funkce |
 |---|---|
-| `F1` | Otevřít nápovědu |
-| `F2` | Oznámit, co se přehrává |
+| `F1` | Otevře nápovědu |
+| `F2` | Oznámí, co hraje |
 | `F3` / `F4` | Předchozí / další položka |
-| `Shift+F3` / `Shift+F4` | Předchozí / další kanál, část nebo záznam. U podcastů spustí první epizodu nového kanálu a nejprve jej obnoví, pokud nebyl načten seznam epizod. |
-| `F5` / `F6` | Snížení / zvýšení hlasitosti |
-| `F7` | Pozastavení / obnovení |
+| `Shift+F3` / `Shift+F4` | Předchozí / další kanál, část nebo záznam. U podcastů spustí první epizodu nového kanálu a nejprve jej obnoví, pokud nemá načtený seznam epizod. |
+| `F5` / `F6` | Tišeji / hlasitěji |
+| `F7` | Pozastavit / obnovit |
 | `F8` | Zastavit |
-| `F9` | Otevření karty Oblíbené (přejmenování oblíbené položky se provádí v okně) |
-| `F11` | Výběr výstupního zařízení |
-| `F12` | Přidání záložky |
-| `Ctrl+E` | Zapnutí nebo vypnutí ekvalizéru |
-| `Ctrl+P` | Výběr předvolby ekvalizéru |
-| `Ctrl+1` až `Ctrl+0` | Přepínání deseti zvukových efektů, jako v [Z[kratky efektů](#effect-shortcuts) |
+| `F9` | Otevře kartu Oblíbené (přejmenování oblíbené stanice se provádí v okně) |
+| `F11` | Vybere výstupní zařízení |
+| `F12` | Přidá záložku |
+| `Ctrl+E` | Zapne nebo vypne ekvalizér |
+| `Ctrl+P` | Vybere předvolbu ekvalizéru |
+| `Ctrl+1` až `Ctrl+0` | Přepíná deset zvukových efektů, jako v [Klávesové zkratky pro efekty](#klávesové-zkratky-pro-efekty) |
 
 ### Klávesy ze zkratek Ctrl+Win
 
 | Klávesa | Stejné jako | Funkce |
 |---|---|---|
-| `R` | `Ctrl+Win+R` | Otevření prohlížeče stanic |
-| `F` | `Ctrl+Win+F` | Otevření karty Oblíbené |
-| `O` | `Ctrl+Win+O` | Otevřít kartu Podcasty |
-| `L` | `Ctrl+Win+L` | Otevřít kartu Audioknihy |
-| `U` | `Ctrl+Win+U` | Otevřít kartu Jukebox |
-| `W` | `Ctrl+Win+W` | Otevřít složku nahrávek |
+| `R` | `Ctrl+Win+R` | Otevře prohlížeč stanic |
+| `F` | `Ctrl+Win+F` | Otevře kartu Oblíbené |
+| `O` | `Ctrl+Win+O` | Otevře kartu Podcasty |
+| `L` | `Ctrl+Win+L` | Otevře kartu Audioknihy |
+| `U` | `Ctrl+Win+U` | Otevře kartu Jukebox |
+| `W` | `Ctrl+Win+W` | Otevře složku nahrávek |
 | `E` | `Ctrl+Win+E` | Nahrávání |
-| `T` | `Ctrl+Win+T` | Přepnout vyrovnávací paměť časového posunu |
-| `I` nebo `Numpad5` | `Ctrl+Win+I` | Informace o stanici; opakované stisknutí zobrazuje stejné podrobnosti, akce kopírování a rozpoznávání |
+| `T` | `Ctrl+Win+T` | Zapne / vypne vyrovnávací paměť časového posunu |
+| `I` nebo `Numpad5` | `Ctrl+Win+I` | Informace o stanici; opakované stisky dávají stejné podrobnosti, akce kopírování a rozpoznávání |
 | `P` | `Ctrl+Win+P` | Pozastavit / obnovit |
 | `G` | `Ctrl+Win+G` | Přejít na čas |
-| `J` / `K` | `Ctrl+Win+J` / `K` | Přetočení zpět / vpřed |
+| `J` / `K` | `Ctrl+Win+J` / `K` | Přetočit zpět / vpřed |
 | `Alt+J` / `Alt+K` | `Ctrl+Win+Alt+J` / `K` | Jemné přetočení zpět / vpřed (1 sekunda) |
-| `Shift+J` / `Shift+K` | `Ctrl+Win+Shift+J` / `K` | Rychlost přehrávání dolů / nahoru |
-| `Ctrl+J` / `Ctrl+K` | `Shift+Win+J` / `K` | Transpozice dolů / nahoru |
-| `S` / `D` nebo `Numpad7` / `Numpad9` | `Ctrl+Win+Shift+F3` / `F4` | Předchozí / další kanál, část nebo položka, například `Shift+F3` / `Shift+F4` v okně |
-| `Ctrl+Page Up` / `Ctrl+Page Down` | `Ctrl+Win+Page Up` / `Page Down` | Předchozí / další oblíbená kategorie |
+| `Shift+J` / `Shift+K` | `Ctrl+Win+Shift+J` / `K` | Pomalejší / rychlejší přehrávání |
+| `Ctrl+J` / `Ctrl+K` | `Shift+Win+J` / `K` | Transpozice níže / výše |
+| `S` / `D` nebo `Numpad7` / `Numpad9` | `Ctrl+Win+Shift+F3` / `F4` | Předchozí / další kanál, část nebo záznam, jako `Shift+F3` / `Shift+F4` v okně |
+| `Ctrl+Page Up` / `Ctrl+Page Down` | `Ctrl+Win+Page Up` / `Page Down` | Předchozí / další kategorie oblíbených |
 
-Dvakrát za sebou stisknete `F2`, `I` / `Numpad5` nebo `P`, což se stane dvojitým stisknutím u běžné zkratky a vrstva se při druhém stisknutí sama vypne. Třetí stisknutí během okamžiku se stále počítá jako součást stejného vícenásobného stisknutí (například `Ctrl+Win+P` stisknuto třikrát).
+Dvojí stisknutí `F2`, `I` / `Numpad5` nebo `P` za sebou udělá to, co dvojí stisknutí běžné zkratky, a vrstva se při druhém stisku sama vypne. Třetí stisk v krátké chvíli se stále počítá jako součást téhož vícenásobného stisku (například `Ctrl+Win+P` stisknuté třikrát).
 
 ### Další klávesy
 
 | Klávesa | Funkce |
 |---|---|
-| `M` | Ztlumit / zapnout zvuk. Uložené nastavení hlasitosti se nezmění. |
-| `N` | Ztlumit / zapnout zvuk zdarmaZvuková oznámení (viz [O[známení o ztlumení zvuku](#mute-notifications)) |
-| `A` | Přidat k oblíbeným nebo stáhnout přehrávanou epizodu podcastu či audioknihu (stejné jako `Ctrl+Win+V`) |
-| `Q` | Okamžitě spustit rozpoznávání hudby Shazam, i když stanice odesílá informace o skladbě (stejné jako čtyřikrát stisknout `Ctrl+Win+I`); viz [R[ozpoznávání hudby](#music-recognition) |
-| `Ctrl+M` | Zvukové zrcadlo (stejné jako `Ctrl+Win+M`) |
-| `Shift+M` | Povinný režim (stejný jako `Ctrl+Win+Shift+M`) |
+| `M` | Ztlumí / obnoví zvuk. Uložené nastavení hlasitosti se nemění. |
+| `N` | Ztlumí / obnoví oznámení freeAudio (viz [Ztlumit oznámení](#ztlumit-oznámení)) |
+| `A` | Přidá do oblíbených nebo stáhne přehrávanou epizodu podcastu či audioknihu (stejně jako `Ctrl+Win+V`) |
+| `Q` | Okamžitě spustí rozpoznávání hudby Shazam, i když stanice posílá informace o skladbě (stejně jako čtyřikrát stisknuté `Ctrl+Win+I`); viz [Rozpoznávání hudby](#rozpoznávání-hudby) |
+| `Ctrl+M` | Zrcadlení zvuku (stejně jako `Ctrl+Win+M`) |
+| `Shift+M` | Režim Obligato (stejně jako `Ctrl+Win+Shift+M`) |
 
 ## Prohlížeč stanic
 
 Aplikace freeAudio přidává do nabídky NVDA menu nástroje také podnabídku **freeAudio**. Z ní můžete přímo otevřít Průzkumníka stanic a Nastavení FreeRadia.
 
-Okno otevřené pomocí `Ctrl+Win+R` obsahuje osm záložek: Všechny stanice, Oblíbené, Nahrávání, Časovač, Oblíbené skladby, Podcasty, Audioknihy a Jukebox. Mezi kartami můžete přecházet pomocí `Ctrl+Tab` nebo pomocí kláves `Alt+1` až `Alt+8`. Karty Podcasty, Audioknihy a Jukebox lze vypnout nastavením **Moduly** (viz [Nastavení](#nastavení)); vypnuté karty se nezobrazují.
+Okno otevřené pomocí `Ctrl+Win+R` obsahuje devět karet: Všechny stanice, Oblíbené, Nahrávání, Časovač, Oblíbené skladby, Podcasty, Audioknihy, Jukebox a Ekvalizér. Mezi kartami můžete přecházet pomocí `Ctrl+Tab` nebo pomocí kláves `Alt+1` až `Alt+9`; zkratky fungují na každé kartě, včetně Ekvalizéru. Karty Podcasty, Audioknihy a Jukebox lze vypnout nastavením **Moduly** (viz [Nastavení](#nastavení)); vypnuté karty se nezobrazují a karty za nimi se posunou o jedno číslo nahoru.
 
 Po otevření karty Všechny stanice se automaticky načte 1 000 nejčastěji volených stanic z Prohlížeče rádií. Výběrem země z rozbalovacího seznamu se seznam aktualizuje a zobrazí se stanice dané země. Zadáním do vyhledávacího pole se okamžitě provede kompletní vyhledávání v celé databázi aplikace Radio Browser současně podle názvu, země a žánru.
 
 Při vyhledávání jsou výsledky z Radio Browser doplněny o stanice z TuneIn a iHeartRadio (jsou-li k dispozici). Tyto externí zdroje jsou prohledávány na pozadí a jejich výsledky jsou automaticky sloučeny do seznamu, což vám poskytuje přístup k ještě více stanicím bez jakékoli další akce.
 
-Seznam **Řazení** vedle filtrů nabízí tři pořadí: abecedně, podle hodnocení (hlasů) a **Nejlepší shoda**. Nejlepší shoda umístí stanice, jejichž název se shoduje s hledaným textem, na první místo, poté názvy, které jím začínají, pak názvy se slovem, které jím začíná, a zbytek abecedně. freeAudio si pamatuje pořadí, které zvolíte, pro příští otevření okna. Po vyhledávání je první stanice již vybrána, takže můžete stisknout `Tab` ve vyhledávacím poli a poté `Enter` pro její přehrání. Stavový řádek oznámí, kolik stanic bylo nalezeno.
+Seznam **Řazení** vedle filtrů nabízí tři pořadí: abecední, podle hodnocení (hlasů) a **Nejlepší shoda**. Nejlepší shoda řadí na začátek stanice, jejichž název se rovná hledanému textu, poté názvy, které jím začínají, poté názvy se slovem, které jím začíná, a zbytek abecedně. freeAudio si zvolené pořadí pamatuje pro příští otevření okna. Po vyhledávání je první stanice již vybrána, takže můžete v poli hledání stisknout `Tab` a poté `Enter` a přehrát ji. Stavový řádek oznámí, kolik stanic bylo nalezeno.
 
 V rozbalovacím seznamu **Výstupní zařízení** v dolní části okna prohlížeče - mimo karty - jsou uvedena všechna výstupní zvuková zařízení rozpoznaná rozhraním BASS. Výběrem zařízení se na něj okamžitě přesměruje zvukový výstup a volba se trvale uloží; stejné zařízení se automaticky použije při příští relaci. Pokud vybrané zařízení není připojeno, doplněk se automaticky vrátí k výchozímu nastavení systému. Stisknutím `F11` kdekoli v Prohlížeči stanic otevřete jednodušší výběr zařízení na vyžádání. Tento výběr se nezobrazuje automaticky a otevře se pouze v případě, že BASS rozpozná více než jedno fyzické výstupní zařízení. Pokud je k dispozici pouze jedno zařízení, výběr není potřeba a freeAudio použije výchozí systémový výstup.
 
@@ -257,9 +257,7 @@ Klepnutím pravým tlačítkem na stanici v seznamu Všechny stanice nebo Oblíb
 - **Uložit zvukový profil pro tuto stanici** / **Vymazat zvukový profil** *(karta Oblíbené)* — viz Zvukový profil stanice.
 - **Otestovat adresu URL** — zkontroluje, zda je datový tok vybrané stanice aktuálně dostupný, aniž by spustil přehrávání, a oznámí výsledek (dostupné, nebo důvod selhání, například chybu HTTP nebo vypršení časového limitu).
 
-Zobrazí se pouze položky relevantní pro aktuální kartu a výběr.
-
-Zobrazují se pouze položky, které se vztahují k aktuální kartě a výběru; položky, které se nevztahují (například Smazat stanici u stanice, která není oblíbená), jsou vynechány z nabídky.
+Zobrazí se pouze položky, které se vztahují na aktuální kartu a výběr; položky, které se nevztahují (například Smazat stanici u stanice, která není oblíbená), jsou z nabídky vynechány.
 
 ### Zkratky v dialogovém okně
 
@@ -331,10 +329,10 @@ Každá zkratka odpovídá zaškrtnutí nebo odškrtnutí příslušné položky
 
 | Zkratka | Funkce | Popis |
 |---|---|---|
-| `Ctrl+E` | Přepnout ekvalizér | Na každé kartě: zapne nebo vypne jedenáctipásmový ekvalizér bez opuštění aktuální karty. NVDA oznámí, zda byl povolen nebo zakázán. |
-| `Ctrl+P` | Vybrat předvolbu | Na každé kartě: otevře dialog s předvolbami ekvalizéru. Výběr jedné z nich ji aplikuje, zapne ekvalizér, pokud byl vypnutý, a oznámí její název. Viz [J[edenáctipásmový ekvalizér](#eleven-band-equalizer). |
-| `Ctrl+S` | Uložit předvolbu | Na kartě Ekvalizér: uloží posuvníky do vybrané předvolby (Uložit předvolbu jako, pokud je vybrána možnost **Vlastní**). |
-| `Ctrl+Shift+S` | Uložit předvolbu jako | Na kartě Ekvalizér: zeptá se na název a uloží posuvníky jako novou předvolbu. |
+| `Ctrl+E` | Přepnout ekvalizér | Na každé kartě: zapne nebo vypne jedenáctipásmový ekvalizér, aniž byste opustili aktuální kartu. NVDA oznámí, zda byl zapnut, nebo vypnut. |
+| `Ctrl+P` | Vybrat předvolbu | Na každé kartě: otevře dialog s předvolbami ekvalizéru. Výběr předvolby ji použije, zapne ekvalizér, pokud byl vypnutý, a oznámí její název. Viz [Jedenáctipásmový ekvalizér](#jedenáctipásmový-ekvalizér). |
+| `Ctrl+S` | Uložit předvolbu | Na kartě Ekvalizér: uloží posuvníky do vybrané předvolby (Uložit předvolbu jako, pokud je vybrána **Vlastní**). |
+| `Ctrl+Shift+S` | Uložit předvolbu jako | Na kartě Ekvalizér: požádá o název a uloží posuvníky jako novou předvolbu. |
 
 #### Klávesové zkratky Alt
 
@@ -429,7 +427,7 @@ Oblíbené, oblíbené skladby, knihovna audioknih a seznam jukeboxu podporují 
 
 - Stiskněte **`.`** (tečku) na zvýrazněné položce pro její označení nebo zrušení označení. Oblíbené stanice jednou použijí stávající přeloženou zprávu „Označeno: …“ nebo „Označení zrušeno: …“, bez přidaného počtu vybraných položek a bez druhého syntetického přečtení řádku. Řádek označené položky je označen jako „(označeno)“, aby byl její stav jasný při procházení seznamu.
 - Stisknutím **`Shift+Home`** označíte nebo odznačíte všechny položky od aktuální až po první položku v seznamu, nebo **`Shift+End`** totéž dolů po poslední položku. Zda bude rozsah označen nebo odznačen, se rozhoduje podle aktuálního stavu aktuální položky, takže se celý rozsah vždy v jednom kroku pohybuje stejným směrem. Fokus se poté přesune na vzdálenější konec rozsahu a NVDA oznámí, kolik položek se změnilo.
-- Stisknutím **`Delete`** odstraníte všechny označené položky najednou. Pokud nic není označeno, `Delete` stále odstraní pouze aktuálně vybranou položku, stejně jako předtím; v knihovně audioknih freeAudio nejprve požádá o potvrzení.
+- Stiskněte **`Delete`** pro odstranění všech označených položek najednou. Pokud není nic označeno, `Delete` stále odstraní pouze aktuálně vybranou položku, jako dříve; v knihovně Audioknih freeAudio nejprve požádá o potvrzení.
 - Kontextová nabídka pravého tlačítka (klávesa Nabídka / `Shift+F10`) každého seznamu obsahuje příkaz **Odstranit vybrané**, aktivní pouze tehdy, je-li označena alespoň jedna položka, který dělá totéž.
 - Před jakýmkoli odstraněním se zobrazí jedno potvrzovací dialogové okno shrnující, kolik položek bude odstraněno.
 
@@ -526,28 +524,27 @@ Pokud nelze načíst hlavní soubor oblíbených, odkazy na kategorie se zachova
 
 ## Jedenáctipásmový ekvalizér
 
-Karta **Ekvalizér** je poslední kartou v Prohlížeči stanic (`Alt+9`, pokud jsou povoleny všechny moduly). Pomocí **Ekvalizéru Zapnuto/Vypnuto** jej můžete zapnout nebo vypnout. Jeho vypnutím zachováte nastavení pásma. `Ctrl+E` provede totéž z jakékoli karty.
+Karta **Ekvalizér** je poslední kartou v prohlížeči stanic (`Alt+9`, když jsou povoleny všechny moduly). Pomocí **Ekvalizér zap./vyp.** ho zapnete nebo vypnete. Vypnutím zůstanou nastavení pásem zachována. `Ctrl+E` dělá totéž z kterékoli karty.
 
-Jedenáct posuvníků ovládá **32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 12000 a 16000 Hz**, od **−20 do +20 dB** v krocích po 1 dB. Pomocí kláves Tab a Shift+Tab se dostanete k posuvníku a poté jej upravte podobně jako u hlasových posuvníků NVDA: `↑` a `Page Up` zvyšují hodnotu, `↓` a `Page Down` ji snižují, `Page Up` a `Page Down` se posouvají o 3 dB najednou a `Home` a `End` skáčou na nejvyšší a nejnižší hodnotu. NVDA oznamuje frekvenci, když se pásmo dostane do fokusu, včetně navigace pomocí Tab. Úpravy šipkami oznamují pouze hodnotu se znaménkem v dB prostřednictvím nativního přístupného posuvníku, bez druhé zprávy ve frontě. Změny se projeví během přehrávání.
+Jedenáct posuvníků ovládá pásma **32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 12000 a 16000 Hz**, od **−20 do +20 dB** v krocích po 1 dB. K posuvníku se dostanete pomocí Tab a Shift+Tab a poté jej upravujete jako vlastní posuvníky hlasu NVDA: `↑` a `Page Up` hodnotu zvyšují, `↓` a `Page Down` ji snižují, `Page Up` a `Page Down` ji mění o 3 dB najednou a `Home` a `End` skočí na nejvyšší a nejnižší hodnotu. NVDA oznámí frekvenci, když pásmo získá fokus, včetně navigace klávesou Tab. Úpravy šipkami oznamují pouze hodnotu se znaménkem v dB prostřednictvím nativního přístupného posuvníku, bez druhé zprávy ve frontě. Změny se projeví během přehrávání.
 
-Seznam **Preset** se nachází mezi zaškrtávacím políčkem a posuvníky. Výběrem presetu se nastaví všech jedenáct posuvníků na jejich křivku a pokud je ekvalizér vypnutý, zapne se. Vestavěné předvolby jsou Neutrální, Klasické, Klub, Tanec, Zesílení basů, Zesílení výšek, Sluchátka, Živě, Párty, Pop, Reggae, Rock, Ska, Měkký, Techno a Řeč (méně dunění a čistší hlasy, praktické pro podcasty a audioknihy), následované libovolnými předvolbami, které si sami přidáte. Jsou to výchozí body: vestavěné křivky jsou střední a žádné pásmo nepřesahuje +9 dB. **Vlastní** znamená, že posuvníky nepatří k žádné předvolbě; jejím opětovným výběrem se vrátíte k poslední ručně vytvořené křivce. Pohybem posuvníku, když je předvolba vybrána, zůstane daná předvolba vybrána a označena jako „(upravená)“, dokud ji neuložíte nebo nevyberete jinou. Volbou **Neutrální** nastavíte všech jedenáct pásem zpět na 0 dB.
+Seznam **Předvolba** je mezi zaškrtávacím polem a posuvníky. Výběr předvolby nastaví všech jedenáct posuvníků na její křivku a pokud je ekvalizér vypnutý, zapne ho. Vestavěné předvolby jsou Plochá, Klasika, Klub, Dance, Zesílení basů, Zesílení výšek, Sluchátka, Živě, Party, Pop, Reggae, Rock, Ska, Jemná, Techno a Řeč (méně dunění a srozumitelnější hlasy, užitečné pro podcasty a audioknihy), následované předvolbami, které si sami přidáte. Jsou to výchozí body: vestavěné křivky jsou mírné a žádné pásmo nepřesahuje +9 dB. **Vlastní** znamená, že posuvníky nepatří k žádné předvolbě; opětovný výběr vrátí vaši poslední ručně vytvořenou křivku. Pohyb posuvníku při vybrané předvolbě ponechá předvolbu vybranou a označí ji „(upraveno)“, dokud ji neuložíte nebo nevyberete jinou. Volbou **Plochá** nastavíte všech jedenáct pásem zpět na 0 dB.
 
 Předvolby lze upravovat, mazat a přidávat:
 
-- **`Ctrl+S`** ukládá posuvníky do vybrané předvolby, včetně vestavěných. S vybranou volbou **Vlastní** to funguje jako Uložit předvolbu jako.
+- **`Ctrl+S`** uloží posuvníky do vybrané předvolby, včetně vestavěných. Při vybrané **Vlastní** funguje jako Uložit předvolbu jako.
+- **`Ctrl+Shift+S`** požádá o název a uloží posuvníky jako novou předvolbu. Pokud je název již použit, budete před nahrazením dotázáni.
+- Kontextová nabídka seznamu předvoleb (klávesa Aplikace, `Shift+F10` nebo pravé tlačítko myši) nabízí **Uložit předvolbu**, **Uložit předvolbu jako**, **Smazat předvolbu** a **Obnovit výchozí předvolby**. Smazat odstraní vybranou předvolbu po potvrzení, i vestavěnou. Obnovit výchozí předvolby vrátí smazané vestavěné předvolby a zahodí vaše změny v nich; předvolby, které jste vytvořili, zůstanou zachovány.
+- Vaše změny se ukládají do souboru `freeAudio_eq_presets.json` ve složce konfigurace NVDA. Vestavěné předvolby, které jste nikdy nezměnili, tak mohou být aktualizacemi doplňku dále vylepšovány.
+- Předvolba pouze vyplní posuvníky. Chcete-li zachovat křivku pro jednu stanici, uložte ji do zvukového profilu stanice (viz [Zvukový profil stanice](#zvukový-profil-stanice)).
 
-- **`Ctrl+Shift+S`** se zeptá na název a uloží posuvníky jako nový preset. Pokud je název již použit, budete před jeho nahrazením dotázáni.
-- Kontextová nabídka seznamu presetů (klávesa Aplikace, `Shift+F10` nebo kliknutí pravým tlačítkem myši) nabízí možnosti **Uložit preset**, **Uložit preset jako**, **Smazat preset** a **Obnovit výchozí presety**. Volba Smazat po potvrzení odstraní vybraný preset, a to i vestavěné presety. Obnovit výchozí presety obnoví smazané vestavěné presety a zahodí provedené změny; vámi vytvořené presety zůstanou zachovány.
-- Vaše změny jsou uloženy v `freeAudio_eq_presets.json` v konfigurační složce NVDA. Vestavěné presety, které jste nikdy nezměnili, lze proto stále vylepšit aktualizacemi doplňků.
-- Preset vyplní pouze posuvníky. Chcete-li zachovat křivku pro jednu stanici, uložte ji do zvukového profilu stanice (viz [Z[vukový profil stanice](#station-audio-profile).
+`Ctrl+E` (zapnout/vypnout ekvalizér) a `Ctrl+P` (výběr předvolby v dialogu) fungují na každé kartě Prohlížeče stanic, takže můžete měnit předvolby bez přepínání karet.
 
-`Ctrl+E` (ekvalizér zapnout/vypnout) a `Ctrl+P` (výběr předvolby v dialogovém okně) fungují na všech záložkách prohlížeče stanic, takže můžete předvolby měnit bez přepínání záložek.
+Hodnoty posuvníků se používají a zapisují do konfigurace NVDA průběžně, jak je měníte, a při spuštění NVDA se obnovují. Ekvalizér poskytuje globální výchozí hodnoty pro stanice a další média; položka s uloženým profilem grafického ekvalizéru tyto výchozí hodnoty přepíše. Úprava nebo přepnutí načtené křivky stanice zachová její ostatní pásma. Stávající nastavení zesílení zachovávají pozice pásem, včetně 16000 Hz. Dřívější zesílení 62 Hz nyní ovládá 64 Hz. Nové 32 Hz začíná na 0 dB; starší devítipásmová nastavení dostanou také plochý pás 12000 Hz.
 
-Hodnoty posuvníků se při změně aplikují a zapíší do konfigurace NVDA a obnoví se při spuštění NVDA. Ekvalizér poskytuje globální výchozí nastavení pro všechny stanice a další média; položka s uloženým profilem grafického ekvalizéru tato výchozí nastavení přepíše. Úpravou nebo přepnutím načtené křivky stanice se zachovají její ostatní pásma. Stávající nastavení zesílení si zachovají své pozice v pásmech, včetně 16 000 Hz. Staré zesílení 62 Hz nyní ovládá 64 Hz. Nové 32 Hz začíná na 0 dB; starší devítipásmová nastavení také dostávají ploché pásmo 12 000 Hz.
+Při všech pásmech na 0 dB ekvalizér zachovává původní hlasitost. Každý posuvník upravuje svůj zvýrazňovací filtr, aniž by automaticky měnil celkovou hlasitost. Přehrávané streamy a DSP callbacky používají 32bitový float, takže hodnoty EQ nad plnou úrovní se zachovají až do závěrného míchání hlasitosti kanálů. Nižší hlasitost přehrávání proto brání zbytečnému vnitřnímu ořezání PCM16; dostatečně velká zesílení však mohou stále přetížit konečný výstup. Neexistuje pevný předzesilovač, automatická normalizace ani nový limiter. Efekt Podivný zachovává svůj původní přenos v doméně PCM16 prostřednictvím explicitního převodu float bufferu.
 
-Se všemi pásmy na 0 dB ekvalizér zachovává původní hlasitost. Každý posuvník upravuje svůj filtr pro zvýraznění špiček, aniž by automaticky měnil celkovou hlasitost. Přehrávané streamy a zpětná volání DSP používají 32bitové float, čímž zachovávají hodnoty ekvalizéru nad plným rozsahem až do finálního mixu hlasitosti kanálu. Nižší hlasitost přehrávání proto zabraňuje zamezitelnému internímu ořezávání PCM16; dostatečně velké boosty mohou stále přetížit konečný výstup. Neexistuje žádný pevný předzesilovač, automatická normalizace ani nový limiter. Weird si zachovává svůj původní přenos domény PCM16 prostřednictvím explicitní konverze float-bufferu.
-
-Chcete-li přepnout ekvalizér, když je prohlížeč zavřený, přiřaďte gesto k příkazu **Přepnout ekvalizér** v nabídce NVDA → Předvolby → Vstupní gesta → **freeAudio**. Tento příkaz nemá žádné výchozí gesto. Stávající efekty basů, výšek a zesílení hlasu zůstávají k dispozici spolu s jedenáctipásmovým ekvalizérem.
+Chcete-li ekvalizér přepínat při zavřeném prohlížeči, přiřaďte gesto příkazu **Zapnout/vypnout ekvalizér** v nabídce NVDA → Předvolby → Vstupní gesta → **freeAudio**. Tento příkaz nemá výchozí gesto. Stávající efekty zesílení basů, výšek a vokálů zůstávají dostupné vedle jedenáctipásmového ekvalizéru.
 
 ## Efekt Podivný
 
@@ -757,7 +754,7 @@ Kanál podcastu můžete přidat dvěma způsoby:
 Před přihlášením k odběru si můžete poslechnout epizody podcastu přímo z výsledků hledání. Kdykoli vyberete podcast v seznamu **Výsledky hledání**, freeAudio daný kanál načte a jeho epizody — název a datum vydání — zobrazí v seznamu **Epizody vybraného výsledku** níže.
 
 - Vyberte epizodu v tomto náhledovém seznamu a stiskněte `Enter`, nebo otevřete její kontextovou nabídku (klávesa Nabídka / `Shift+F10`, případně kliknutí pravým tlačítkem) a zvolte **Náhled**, čímž ji začnete přehrávat pomocí běžného přehrávače. Všechny obvyklé ovládací prvky přehrávání (pozastavení, hlasitost, časový posun atd.) na ní fungují stejně jako na jakékoli jiné stanici nebo epizodě.
-- Během přehrávání jedné z epizod v seznamu náhledů `←` / `→` vyhledávají a `Shift+←` / `Shift+→` tam také transponují, stejně jako v seznamu odebíraných epizod.
+- Když hraje epizoda ze seznamu náhledu, `←` / `→` přetáčejí a `Shift+←` / `Shift+→` transponují i tam, stejně jako v seznamu odebíraných epizod.
 - Během náhledu epizody se ve stejné kontextové nabídce místo **Náhled** zobrazí **Zastavit náhled** — zvolte jej, nebo znovu stiskněte `Enter` na dané epizodě, čímž náhled zastavíte.
 - Náhled vás k ničemu nepřihlašuje; slouží čistě k poslechu před rozhodnutím. Samotný seznam náhledu je dočasný — nahradí se, jakmile vyberete jiný výsledek hledání, a neukládá se nikam trvale tak jako vaše skutečné odběry.
 
@@ -1010,7 +1007,7 @@ Tlačítka **Přidat soubor…**, **Přidat složku…**, **Odebrat**, **Exporto
 
 Zadejte libovolnou část názvu souboru do pole **Hledat na disku** a stiskněte `Enter`. freeAudio prochází všechny místně připojené disky — pevné disky, USB disky, paměťové karty — a hledá zvukové soubory (`.mp3`, `.wav`, `.ogg`, `.flac`, `.m4a`, `.m4b`, `.aac`, `.wma`, `.opus` a několik dalších), jejichž název souboru obsahuje hledaný text. Hledání probíhá na pozadí, takže NVDA zůstává responzivní. Síťové disky se ve výchozím nastavení přeskakují, protože prohledávání síťového sdílení může změnit jednosekundové hledání na takové, které trvá minuty, nebo se zasekne, pokud sdílení není dostupné. Chcete-li je zahrnout, zapněte v nastavení volbu **Zahrnout síťové disky při hledání v jukeboxu**.
 
-Vyhledávání na velkém disku může chvíli trvat. Přibližně každých 10 sekund NVDA oznámí, že vyhledávání stále probíhá a kolik souborů bylo dosud zkontrolováno. Každý výsledek zobrazuje název souboru následovaný složkou, ve které se nachází, například `song.mp3 – D:\Music\Album`.
+Vyhledávání na velkém disku může chvíli trvat. Přibližně každých 10 sekund NVDA oznámí, že vyhledávání stále probíhá, a kolik souborů bylo dosud zkontrolováno. Každý výsledek zobrazuje název souboru a za ním složku, ve které se nachází, například `song.mp3 – D:\Music\Album`.
 
 - **Mezerník** na výsledku hledání jej zobrazí jako náhled — spustí přehrávání přes normální přehrávač. Opětovným stisknutím **Mezerníku** na stejném souboru náhled zastavíte.
 - **Enter** na výsledku hledání jej přidá do vašeho jukeboxu.
@@ -1056,6 +1053,7 @@ Každá skladba přehraná z jukeboxu dostane plné zacházení místního médi
 - **Přechod na čas:** `Ctrl+Win+G` se zeptá na čas (hodiny:minuty:sekundy, minuty:sekundy nebo sekundy) a skočí přímo na něj v aktuální skladbě — viz [Přechod na zadaný čas](#přechod-na-zadaný-čas).
 - **Rychlost přehrávání:** `Ctrl+Win+Shift+J` / `Ctrl+Win+Shift+K` upravují rychlost v krocích po 0,1× od 0,5× do 2,0×, se zachováním výšky tónu.
 - **Transpozice:** `Shift+Win+J` / `Shift+Win+K` mění výšku tónu bez změny rychlosti — viz [Transpozice (posun výšky tónu)](#transpozice-posun-výšky-tónu).
+
 
 > **Poznámka:** Vyrovnávací paměť časového posunu (používaná pro přetáčení živého rádia) se pro skladby jukeboxu záměrně **nespouští** — jsou to již lokální soubory s možností posouvání, takže zachytávání na pozadí nemá žádný účel a pouze by spotřebovávalo místo na disku. Přetáčení vpřed i vzad stále funguje, protože působí přímo na přehrávaný soubor.
 
@@ -1341,4 +1339,4 @@ freeAudio automaticky kontroluje nové verze prostřednictvím služby GitHub.
 
 ## Licence
 
-GPL v2
+GPL v2
