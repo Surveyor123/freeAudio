@@ -4950,14 +4950,17 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 				self._play_next_episode()
 				return
 			# Search-result preview list: while one of its episodes is
-			# the item being played, Left/Right seek and Shift+Left/Right
-			# transpose, same as on the subscribed-episode list below.
+			# the item being played, Left/Right seek, Shift+Left/Right
+			# transpose and PageUp/PageDown change the playback speed.
 			if (focused == self._podcast_preview_list
-					and key in (wx.WXK_LEFT, wx.WXK_RIGHT)
+					and key in (wx.WXK_LEFT, wx.WXK_RIGHT, wx.WXK_PAGEUP, wx.WXK_PAGEDOWN)
 					and not event.ControlDown() and not event.AltDown()
 					and any(self._is_previewing(ep) for ep in getattr(self, "_podcast_preview_episodes", None) or [])):
-				_dir = -1 if key == wx.WXK_LEFT else 1
-				if event.ShiftDown():
+				_dir = -1 if key in (wx.WXK_LEFT, wx.WXK_PAGEDOWN) else 1
+				if key in (wx.WXK_PAGEUP, wx.WXK_PAGEDOWN):
+					if not event.ShiftDown() and self._playback_rate_like_global(_dir):
+						return
+				elif event.ShiftDown():
 					if self._transpose_like_global(_dir):
 						return
 				elif self._seek_like_global_timeshift(_dir):
@@ -5018,6 +5021,22 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 			if key == wx.WXK_F4:
 				self._play_next_getem_book()
 				return
+			# Search-result list: while one of its books is the item being
+			# previewed, Left/Right seek, Shift+Left/Right transpose and
+			# PageUp/PageDown change the playback speed.
+			if (focused == self._getem_results
+					and key in (wx.WXK_LEFT, wx.WXK_RIGHT, wx.WXK_PAGEUP, wx.WXK_PAGEDOWN)
+					and not event.ControlDown() and not event.AltDown()
+					and any(self._is_previewing_getem_book(b) for b in getattr(self, "_getem_search_results", None) or [])):
+				_dir = -1 if key in (wx.WXK_LEFT, wx.WXK_PAGEDOWN) else 1
+				if key in (wx.WXK_PAGEUP, wx.WXK_PAGEDOWN):
+					if not event.ShiftDown() and self._playback_rate_like_global(_dir):
+						return
+				elif event.ShiftDown():
+					if self._transpose_like_global(_dir):
+						return
+				elif self._seek_like_global_timeshift(_dir):
+					return
 			if focused in self._tab_listboxes(self._getem_library_ctrl, "_getem_bookmarks"):
 				if key == wx.WXK_LEFT and event.ControlDown():
 					self._play_prev_getem_book()
@@ -5066,6 +5085,24 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 			if key == wx.WXK_F4:
 				self._play_next_jukebox_track()
 				return
+			# Device-search result list: while one of its files is the item
+			# being previewed, Left/Right seek, Shift+Left/Right transpose and
+			# PageUp/PageDown change the playback speed. The list can be very
+			# long, so the player is asked once and its URL looked up in the results.
+			if (focused == self._jukebox_search_results
+					and key in (wx.WXK_LEFT, wx.WXK_RIGHT, wx.WXK_PAGEUP, wx.WXK_PAGEDOWN)
+					and not event.ControlDown() and not event.AltDown()
+					and self._player.has_media()
+					and (self._player.get_current_station() or {}).get("url") in self._jukebox_results):
+				_dir = -1 if key in (wx.WXK_LEFT, wx.WXK_PAGEDOWN) else 1
+				if key in (wx.WXK_PAGEUP, wx.WXK_PAGEDOWN):
+					if not event.ShiftDown() and self._playback_rate_like_global(_dir):
+						return
+				elif event.ShiftDown():
+					if self._transpose_like_global(_dir):
+						return
+				elif self._seek_like_global_timeshift(_dir):
+					return
 			if focused in self._tab_listboxes(self._jukebox_tracks_list, self._jukebox_list, "_jukebox_bookmarks"):
 				if key == wx.WXK_LEFT and event.ControlDown():
 					self._play_prev_jukebox_track()
