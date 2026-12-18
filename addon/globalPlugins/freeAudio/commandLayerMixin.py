@@ -15,9 +15,9 @@ something goes wrong - leaving the layer is just flipping a flag.
 * Bound keys run their command. Most keep the layer open (Z, X, C, V...).
 * Commands that open a new window (dialog, folder, picker) close the layer
   first, so the new window receives keystrokes normally. Esc also closes it.
-* Modifier-only key presses and the system volume and media keys (volume
-  up/down, mute, play/pause, stop, next, previous) pass straight through
-  and leave the layer open.
+* Modifier-only key presses, the system volume and media keys (volume
+  up/down, mute, play/pause, stop, next, previous) and NVDA+F12 (time and
+  date) pass straight through and leave the layer open.
 * Every other key closes the layer and then does its normal job, as if
   the layer had never been on (a letter types, Alt+Tab switches, an
   NVDA command runs).
@@ -196,6 +196,23 @@ def _build_commands():
 _LAYER_COMMANDS = _build_commands()
 _table_cache = None
 
+# Keys that pass through to NVDA without closing the layer.
+_PASSTHROUGH_GESTURES = ("kb:nvda+f12",)
+_passthrough_cache = None
+
+
+def _passthrough_identifiers():
+	global _passthrough_cache
+	if _passthrough_cache is None:
+		idents = set()
+		for gesture in _PASSTHROUGH_GESTURES:
+			try:
+				idents.add(inputCore.normalizeGestureIdentifier(gesture))
+			except Exception:
+				log.warning("freeAudio: bad pass-through gesture %r", gesture, exc_info=True)
+		_passthrough_cache = frozenset(idents)
+	return _passthrough_cache
+
 
 def _command_table():
 	"""Normalised gesture identifier -> (handler, closes_layer)."""
@@ -355,6 +372,10 @@ class CommandLayerMixin:
 			if entry is not None:
 				self._cl_pending_ident = identifier
 				return self._cl_make_script(*entry)
+
+		# NVDA+F12 (time, pressed twice: date) works without leaving the layer.
+		if _passthrough_identifiers().intersection(identifiers):
+			return base
 
 		# Any other key closes the layer, then does what it normally does.
 		self._cl_exit()

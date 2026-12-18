@@ -161,6 +161,29 @@ class TrackInfoMixin:
 		musicRecognizer.recognize_async(stream_url, ffmpeg_path, "", _on_result, local_file=local_snippet,
 			start_offset=start_offset)
 
+	def _current_name_with_jukebox_entry(self):
+		"""Name of what is playing, for spoken announcements. Podcast and
+		audio book names already carry the feed/book ("Feed \u2014 Episode");
+		a jukebox track played from a folder entry gets the same treatment:
+		"Entry \u2014 Track". The entry is looked up from the station dict's
+		jukebox_folder_path, so this also works when the track was reached
+		by auto-advance. Anything else is returned unchanged."""
+		name = self._player.get_current_name()
+		station = self._player.get_current_station() or {}
+		folder = station.get("jukebox_folder_path")
+		if station.get("media_kind") != "jukebox" or not folder:
+			return name
+		try:
+			from . import jukebox
+			for entry in jukebox.JukeboxManager().get_entries():
+				if entry.path == folder:
+					if entry.title and entry.title != name:
+						return "%s \u2014 %s" % (entry.title, name)
+					break
+		except Exception:
+			log.warning("freeAudio: could not look up the jukebox entry title", exc_info=True)
+		return name
+
 	@script(
 		# Translators: Name of an NVDA command (Ctrl+Win+I); its behaviour escalates with repeated presses as the description itself explains.
 		description=_("Announce currently playing station. Press twice for full details, three times to copy track info, four times to force music recognition."),
@@ -184,7 +207,7 @@ class TrackInfoMixin:
 				# Translators: Spoken by What's Playing when nothing is playing and no scheduled recording is active either.
 				_speak_on_demand(_("freeAudio is not active"))
 			return
-		name = self._player.get_current_name()
+		name = self._current_name_with_jukebox_entry()
 		repeat = getLastScriptRepeatCount()
 
 		if repeat == 0:
@@ -486,7 +509,7 @@ class TrackInfoMixin:
 				ui.message(_("freeAudio is not active"))
 			return
 
-		name = self._player.get_current_name()
+		name = self._current_name_with_jukebox_entry()
 
 		# --- Multi-press counter (time-based) ---
 		now   = _time.monotonic()
@@ -722,7 +745,7 @@ class TrackInfoMixin:
 			# Translators: Same "not active" message as elsewhere, spoken here by this hotkey-triggered station announcement.
 			ui.message(_("freeAudio is not active"))
 			return
-		name = self._player.get_current_name()
+		name = self._current_name_with_jukebox_entry()
 		if self._player.is_playing():
 			def _read_and_announce():
 				from . import radioPlayer as _rp
