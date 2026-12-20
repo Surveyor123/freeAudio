@@ -161,6 +161,82 @@ class TrackInfoMixin:
 		musicRecognizer.recognize_async(stream_url, ffmpeg_path, "", _on_result, local_file=local_snippet,
 			start_offset=start_offset)
 
+	def _position_suffix(self):
+		"""". 5 / 20" (a favourite: ". Rock, 5 / 20") for the end of a
+		What's Playing announcement, or "" when the position is not known.
+		Never raises - an announcement must not fail over this."""
+		try:
+			text = self._list_position_text()
+		except Exception:
+			log.debug("freeAudio: could not work out the list position", exc_info=True)
+			return ""
+		return ". " + text if text else ""
+
+	def _list_position_text(self):
+		"""Position of the playing item in the list that F3/F4 moves through:
+		the station list (for a favourite, its category), the podcast's
+		episodes, the audio book library, the jukebox folder's tracks.
+		Matches the _nav_* lookups in playbackCoreMixin."""
+		station = self._player.get_current_station() or {}
+		kind = station.get("media_kind")
+		if kind == "podcast":
+			mgr = self._nav_podcast_manager()
+			feed = self._nav_current_podcast_feed(mgr, station)
+			episodes = list(feed.episodes) if feed else []
+			keys = {k for k in (station.get("url"), station.get("podcast_resume_key")) if k}
+			idx = next((i for i, ep in enumerate(episodes) if ep.url in keys), -1)
+			total = len(episodes)
+			# A feed with numbered episodes: the episode's own number in
+			# the feed, the same number the command layer asks for when
+			# one is typed - not its place in the list. The total is the
+			# highest number. Unnumbered feeds use the list position.
+			if 0 <= idx < total:
+				try:
+					numbers = [int(ep.number) for ep in episodes if ep.number is not None]
+					number = int(episodes[idx].number) if episodes[idx].number is not None else None
+				except (TypeError, ValueError):
+					numbers, number = [], None
+				if number is not None and numbers:
+					return "%d / %d" % (number, max(numbers))
+		elif kind == "audiobook":
+			books = self._nav_audiobook_books()
+			url = station.get("getem_detail_url")
+			idx = next((i for i, t in enumerate(books) if t[2].detail_url == url), -1)
+			total = len(books)
+		elif kind == "jukebox":
+			folder = station.get("jukebox_folder_path")
+			if not folder:
+				return ""
+			from . import jukebox
+			entry = next((e for e in jukebox.JukeboxManager().get_entries() if e.path == folder), None)
+			idx = station.get("jukebox_track_index")
+			if entry is None or not isinstance(idx, int):
+				return ""
+			total = len(entry.tracks())
+		else:
+			from .favoriteCategories import ALL, station_key
+			key = station_key(station)
+			if not key:
+				return ""
+			cats = self._manager.favorite_categories
+			# The selected category first; a favourite that is not in it is
+			# counted in the list of all favourites. The category name is
+			# only spoken when the user has created categories.
+			for cid in dict.fromkeys((cats.selected, ALL)):
+				keys = [station_key(s) for s in cats.stations(cid)]
+				if key in keys:
+					text = "%d / %d" % (keys.index(key) + 1, len(keys))
+					if len(cats.categories()) > 1:
+						name = _("All") if cid == ALL else cats.name(cid)
+						text = "%s, %s" % (name, text)
+					return text
+			stations = list(self._stations or [])
+			idx = next((i for i, st in enumerate(stations) if station_key(st) == key), -1)
+			total = len(stations)
+		if idx < 0 or idx >= total:
+			return ""
+		return "%d / %d" % (idx + 1, total)
+
 	def _current_name_with_jukebox_entry(self):
 		"""Name of what is playing, for spoken announcements. Podcast and
 		audio book names already carry the feed/book ("Feed \u2014 Episode");
@@ -249,6 +325,7 @@ class TrackInfoMixin:
 								"elapsed": _format_duration(pos),
 								"remaining": _format_duration(max(0.0, length - pos)),
 							}
+					msg += self._position_suffix()
 					# Announce instant recording if active
 					if self._recorder.is_recording():
 						rec_name = self._recorder.get_station_name()
@@ -288,6 +365,7 @@ class TrackInfoMixin:
 							# Translators: Same elapsed-only wording as _announce_seek_position()'s no-length case, appended here when paused with an unknown total length.
 							msg += ". " + _("%(elapsed)s elapsed") % {"elapsed": _format_duration(pos)}
 
+				msg += self._position_suffix()
 				# Announce instant recording even while paused
 				if self._recorder.is_recording():
 					rec_name = self._recorder.get_station_name()
@@ -561,6 +639,7 @@ class TrackInfoMixin:
 								"elapsed": _format_duration(pos),
 								"remaining": _format_duration(max(0.0, length - pos)),
 							}
+					msg += self._position_suffix()
 					if self._recorder.is_recording():
 						# Translators: Same active-recording announcement as script_whatsPlaying.
 						msg += ". " + _("Recording: %s") % self._recorder.get_station_name()
@@ -591,6 +670,7 @@ class TrackInfoMixin:
 							# Translators: Same elapsed-only wording as script_whatsPlaying's paused case.
 							msg += ". " + _("%(elapsed)s elapsed") % {"elapsed": _format_duration(pos)}
 
+				msg += self._position_suffix()
 				if self._recorder.is_recording():
 					# Translators: Same active-recording announcement as script_whatsPlaying's paused case.
 					msg += ". " + _("Recording: %s") % self._recorder.get_station_name()
@@ -774,11 +854,12 @@ class TrackInfoMixin:
 							"elapsed": _format_duration(pos),
 							"remaining": _format_duration(max(0.0, length - pos)),
 						}
+				msg += self._position_suffix()
 				wx.CallAfter(ui.message, msg)
 			threading.Thread(target=_read_and_announce, daemon=True).start()
 		else:
 			# Translators: Same Paused announcement as elsewhere, spoken here by this hotkey-triggered variant.
-			_notify(_("Paused: %s") % name)
+			_notify((_("Paused: %s") % name) + self._position_suffix())
 
 	def _build_station_details(self):
 		"""Return information about whatever is currently playing as a list
