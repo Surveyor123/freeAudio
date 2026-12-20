@@ -601,9 +601,8 @@ msgstr "[Sprachnotiz]"
 
 #. Translators: Placeholder item shown in the bookmarks list when the selected item has no bookmarks, so a screen reader has something to read.
 #: addon\globalPlugins\freeAudio\bookmarkUI.py:194
-#, fuzzy
 msgid "No bookmarks yet."
-msgstr "Lesezeichentext"
+msgstr "Noch keine Lesezeichen vorhanden."
 
 #. Translators: Spoken after unmarking a bookmark; %s is its name.
 #. Translators: Spoken after unmarking a favourite station in the multi-select removal flow; %s is the station name.
@@ -813,23 +812,22 @@ msgstr "&Ausschnitt zwischen markierten Lesezeichen speichern"
 #. Translators: Name of an NVDA command; turns the freeAudio command layer on or off. In the layer, single keys such as Z, X, C, V and B control playback.
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:286
 msgid "Toggle the freeAudio command layer"
-msgstr ""
+msgstr "freeAudio-Befehlsebene ein- oder ausschalten"
 
 #. Translators: Spoken when the freeAudio command layer is turned on.
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:300
 msgid "Command layer on"
-msgstr ""
+msgstr "Befehlsebene ein"
 
 #. Translators: Spoken when the freeAudio command layer is turned off.
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:311
 msgid "Command layer off"
-msgstr ""
+msgstr "Befehlsebene aus"
 
 #. Translators: Spoken when a command layer key needs the freeAudio window's controls but they could not be prepared.
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:519
-#, fuzzy
 msgid "Could not prepare the freeAudio window."
-msgstr "Die Sprachnotiz ließ sich nicht speichern"
+msgstr "Das freeAudio-Fenster ließ sich nicht vorbereiten."
 
 #. Translators: Spoken if the bundled help document can't be located on disk.
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:542
@@ -872,15 +870,13 @@ msgstr "Wiedergabe läuft"
 
 #. Translators: Spoken when the Play key of the command layer is pressed while something is already playing.
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:650
-#, fuzzy
 msgid "Already playing"
-msgstr "Wird bereits heruntergeladen: %s"
+msgstr "Die Wiedergabe läuft bereits"
 
 #. Translators: Spoken when the command layer starts fading playback out before stopping.
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:692
-#, fuzzy
 msgid "Fading out"
-msgstr "Wird geladen: %s"
+msgstr "Wird ausgeblendet"
 
 #. These reuse the Station Browser's tab labels, so they are
 #. already translated.
@@ -926,19 +922,18 @@ msgid "Jukebox"
 msgstr "Jukebox"
 
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:883
-#, fuzzy, python-format
+#, python-format
 msgid "%(name)s, %(count)d item"
 msgid_plural "%(name)s, %(count)d items"
-msgstr[0] "%(name)s (Ordner, %(count)d Titel)"
-msgstr[1] "%(name)s (Ordner, %(count)d Titel)"
+msgstr[0] "%(name)s, %(count)d Eintrag"
+msgstr[1] "%(name)s, %(count)d Einträge"
 
 #. Translators: Spoken when Home / End switches to a kind of item whose list is empty.
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:934
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:952
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:962
-#, fuzzy
 msgid "Nothing to play in this list"
-msgstr "Dieser Eintrag enthält kein abspielbares Audio."
+msgstr "In dieser Liste gibt es nichts abzuspielen"
 
 #. Translators: Spoken when trying to play a podcast, jukebox or library entry that has nothing playable.
 #. Translators: Spoken when trying to play a jukebox library entry that has no usable audio files.
@@ -958,7 +953,7 @@ msgstr "Dieser Eintrag enthält kein abspielbares Audio."
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:1024
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:1183
 msgid "Nothing to jump to"
-msgstr ""
+msgstr "Kein Sprungziel vorhanden"
 
 #. Translators: Spoken when Shift+F3 is pressed on the first podcast feed.
 #. Translators: Spoken when cycling to the previous podcast feed while already on the first one.
@@ -978,9 +973,9 @@ msgstr "Bereits beim letzten Feed"
 
 #. Translators: Spoken when a typed episode number does not exist in the playing podcast; %d is the number.
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:1083
-#, fuzzy, python-format
+#, python-format
 msgid "No episode %d"
-msgstr "Keine Folgen gefunden"
+msgstr "Keine Folge %d"
 
 #. Translators: Spoken when refreshing a single feed; %s is the feed title.
 #. Translators: Spoken when manually refreshing a single feed (as opposed to all feeds); %s is the feed title.
@@ -1002,30 +997,27 @@ msgstr "Aktualisierung fehlgeschlagen: %s"
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:1179
 #, python-format
 msgid "No item %d"
-msgstr ""
+msgstr "Kein Eintrag %d"
 
 #. Translators: Spoken when the 10-item jump forward is pressed on the last item.
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:1191
-#, fuzzy
 msgid "Already at the last item"
 msgstr "Bereits beim letzten Eintrag"
 
 #. Translators: Spoken when the 10-item jump back is pressed on the first item.
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:1194
-#, fuzzy
 msgid "Already at the first item"
 msgstr "Bereits beim ersten Eintrag"
 
 #. Translators: Spoken when the command layer unmutes the freeAudio output.
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:1212
-#, fuzzy
 msgid "Unmuted"
-msgstr "Ohne Titel"
+msgstr "Ton wieder eingeschaltet"
 
 #. Translators: Spoken when the command layer mutes the freeAudio output.
 #: addon\globalPlugins\freeAudio\commandLayerMixin.py:1218
 msgid "Muted"
-msgstr ""
+msgstr "Stummgeschaltet"
 
 #. Translators: Spoken when the command layer turns freeAudio notifications off.
 #. Notifications are now muted — speak this final confirmation before silencing.
@@ -2257,9 +2249,9 @@ msgstr "Typ: %s"
 
 #. Translators: Field:value line for the language of an audio book; %s is the language name.
 #: addon\globalPlugins\freeAudio\radioDialog.py:597
-#, fuzzy, python-format
+#, python-format
 msgid "Language: %s"
-msgstr "Sprache"
+msgstr "Sprache: %s"
 
 #. Translators: Field:value line for the total length of an audio book, as h:mm:ss.
 #. Translators: Field:value line for the episode's duration.
@@ -2566,7 +2558,7 @@ msgstr "Nach Bewertung"
 #. Translators: Sort-order choice for the All Stations list: stations whose name equals or starts with the search text come first, then the rest alphabetically.
 #: addon\globalPlugins\freeAudio\radioDialog.py:1316
 msgid "Best match"
-msgstr ""
+msgstr "Beste Übereinstimmung"
 
 #. Country combo
 #. Translators: Label for the country filter combo box.
@@ -2895,9 +2887,8 @@ msgstr "%s — %s — %s, %d Min., %s"
 
 #. Translators: Placeholder item shown in the scheduled-recordings list when there are none, so a screen reader has something to read.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2222
-#, fuzzy
 msgid "No scheduled recordings yet."
-msgstr "Anstehende geplante Aufnahmen:"
+msgstr "Noch keine geplanten Aufnahmen vorhanden."
 
 #. Translators: Spoken when the recording-schedule station filter matches nothing.
 #. Translators: Spoken when the timer station filter matches nothing.
@@ -3010,30 +3001,26 @@ msgstr "Senderliste wird aktualisiert..."
 #. The previous list (if any) is untouched, so there is nothing to re-run.
 #. Translators: Spoken when a manual catalog refresh could not download the station list.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2597
-#, fuzzy
 msgid ""
 "Could not update the station list. Please check your internet connection."
 msgstr ""
-"Der Katalog von GETEM ist nicht erreichbar. Bitte die Internetverbindung "
+"Die Senderliste ließ sich nicht aktualisieren. Bitte die Internetverbindung "
 "prüfen."
 
 #. Translators: Status-line text shown after a manual catalog refresh failed.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2599
-#, fuzzy
 msgid "Station list update failed."
-msgstr "Senderliste aktualisiert."
+msgstr "Aktualisierung der Senderliste fehlgeschlagen."
 
 #. Translators: Spoken when a manual catalog refresh only managed to download part of the station list.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2607
-#, fuzzy
 msgid "Station list partially updated"
-msgstr "Senderliste aktualisiert"
+msgstr "Senderliste teilweise aktualisiert"
 
 #. Translators: Status-line text shown after a manual catalog refresh only downloaded part of the station list.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2609
-#, fuzzy
 msgid "Station list partially updated."
-msgstr "Senderliste aktualisiert."
+msgstr "Senderliste teilweise aktualisiert."
 
 #. Translators: Spoken when a manual catalog refresh finishes successfully.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2612
@@ -3047,21 +3034,20 @@ msgstr "Senderliste aktualisiert."
 
 #. Translators: Placeholder item shown in the All Stations list when no station matches, so a screen reader has something to read.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2731
-#, fuzzy
 msgid "No stations found."
-msgstr "Keine Sender gefunden"
+msgstr "Keine Sender gefunden."
 
 #. Translators: Status-line text on the All Stations tab when both a search term and a country filter are active (singular); %(query)s is the typed search text, %(country)s the selected country, %(count)d the number of matching stations.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2740
-#, fuzzy, python-format
+#, python-format
 msgid "\"%(query)s\" in %(country)s: %(count)d station found"
 msgid_plural "\"%(query)s\" in %(country)s: %(count)d stations found"
-msgstr[0] "„%(query)s“ in %(country)s: %(count)d"
-msgstr[1] "„%(query)s“ in %(country)s: %(count)d"
+msgstr[0] "„%(query)s“ in %(country)s: %(count)d Sender gefunden"
+msgstr[1] "„%(query)s“ in %(country)s: %(count)d Sender gefunden"
 
 #. Translators: Status-line text when only a country filter is active (no search text); %(count)d is the number of stations, %(country)s the selected country.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2743
-#, fuzzy, python-format
+#, python-format
 msgid "%(count)d station in %(country)s"
 msgid_plural "%(count)d stations in %(country)s"
 msgstr[0] "%(count)d Sender in %(country)s"
@@ -3069,15 +3055,15 @@ msgstr[1] "%(count)d Sender in %(country)s"
 
 #. Translators: Status-line text when only a search term is active (no country filter); %(query)s is the typed search text, %(count)d the number of matches.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2746
-#, fuzzy, python-format
+#, python-format
 msgid "\"%(query)s\": %(count)d station found"
 msgid_plural "\"%(query)s\": %(count)d stations found"
-msgstr[0] "„%(query)s“: %(count)d"
-msgstr[1] "„%(query)s“: %(count)d"
+msgstr[0] "„%(query)s“: %(count)d Sender gefunden"
+msgstr[1] "„%(query)s“: %(count)d Sender gefunden"
 
 #. Translators: Status-line text when neither a search term nor a country filter is active; %(count)d is the total number of stations shown.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2749
-#, fuzzy, python-format
+#, python-format
 msgid "%(count)d station"
 msgid_plural "%(count)d stations"
 msgstr[0] "%(count)d Sender"
@@ -3109,9 +3095,8 @@ msgstr ""
 #. Names the source on purpose: TuneIn/iHeartRadio results may still arrive afterwards.
 #. Translators: Spoken and shown when the Radio Browser server could not be reached for a station search, as opposed to finding no matches.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2907
-#, fuzzy
 msgid "Could not reach the Radio Browser server."
-msgstr "Die Datei ließ sich nicht lesen: %(error)s"
+msgstr "Der Radio-Browser-Server ist nicht erreichbar."
 
 #: addon\globalPlugins\freeAudio\radioDialog.py:3411
 msgid "Volume only"
@@ -3900,9 +3885,8 @@ msgstr "Sleeptimer %(time)s"
 
 #. Translators: Placeholder item shown in the pending-timers list when there are no timers, so a screen reader has something to read.
 #: addon\globalPlugins\freeAudio\radioDialog.py:5989
-#, fuzzy
 msgid "No timers yet."
-msgstr "Noch keine Lieblingstitel vorhanden."
+msgstr "Noch keine Timer vorhanden."
 
 #. Translators: Spoken when adding a timer but the timer subsystem failed to initialise.
 #: addon\globalPlugins\freeAudio\radioDialog.py:6030
@@ -4168,14 +4152,13 @@ msgstr "Folge &herunterladen"
 #: addon\globalPlugins\freeAudio\radioDialog.py:6758
 msgid "{title} ({count} episode)"
 msgid_plural "{title} ({count} episodes)"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{title} ({count} Folge)"
+msgstr[1] "{title} ({count} Folgen)"
 
 #. Translators: Placeholder item shown in the podcast subscriptions list when there are none, so a screen reader has something to read.
 #: addon\globalPlugins\freeAudio\radioDialog.py:6762
-#, fuzzy
 msgid "No subscriptions yet."
-msgstr "Podcast-Abos"
+msgstr "Noch keine Abos vorhanden."
 
 #. Translators: Spoken when refreshing every subscribed podcast feed at once (as opposed to a single feed).
 #: addon\globalPlugins\freeAudio\radioDialog.py:6801
@@ -4232,9 +4215,8 @@ msgstr[1] "%d Folgen"
 
 #. Translators: Placeholder item shown in the episode list when the selected podcast has no (matching) episodes, so a screen reader has something to read.
 #: addon\globalPlugins\freeAudio\radioDialog.py:6950
-#, fuzzy
 msgid "No episodes yet."
-msgstr "Keine Folgen gefunden."
+msgstr "Noch keine Folgen vorhanden."
 
 #. Translators: Spoken when the episode filter matches nothing.
 #: addon\globalPlugins\freeAudio\radioDialog.py:6971
@@ -4319,10 +4301,10 @@ msgstr "Keine Podcasts gefunden."
 
 #. Translators: Spoken after a podcast keyword search finds results; %d is the count.
 #: addon\globalPlugins\freeAudio\radioDialog.py:7483
-#, fuzzy, python-format
+#, python-format
 msgid "%d podcast found."
 msgid_plural "%d podcasts found."
-msgstr[0] "%d Podcasts gefunden."
+msgstr[0] "%d Podcast gefunden."
 msgstr[1] "%d Podcasts gefunden."
 
 #. Translators: Placeholder row shown in the episode-preview list when the selected search result has no usable feed link.
@@ -4466,10 +4448,10 @@ msgstr "Keine Hörbücher gefunden."
 
 #. Translators: Spoken after an audio-book search finds results; %d is the count.
 #: addon\globalPlugins\freeAudio\radioDialog.py:8361
-#, fuzzy, python-format
+#, python-format
 msgid "%d audio book found."
 msgid_plural "%d audio books found."
-msgstr[0] "%d Hörbücher gefunden."
+msgstr[0] "%d Hörbuch gefunden."
 msgstr[1] "%d Hörbücher gefunden."
 
 #. Translators: Spoken when trying to add a search result that is already saved.
@@ -4509,15 +4491,14 @@ msgstr "Adresse &kopieren"
 
 #. Translators: Placeholder item shown in the audio book library when it is empty, so a screen reader has something to read.
 #: addon\globalPlugins\freeAudio\radioDialog.py:8562
-#, fuzzy
 msgid "The library is empty."
-msgstr "Die Bibliothek ist leer"
+msgstr "Die Bibliothek ist leer."
 
 #. Translators: Body of the confirmation dialog shown when Delete is pressed on an audio book in the library; %s is the book title.
 #: addon\globalPlugins\freeAudio\radioDialog.py:8600
-#, fuzzy, python-format
+#, python-format
 msgid "Do you want to remove \"%s\" from the library?"
-msgstr "Soll „%s“ aus der Jukebox entfernt werden?"
+msgstr "Soll „%s“ aus der Bibliothek entfernt werden?"
 
 #. Translators: Title of the confirmation dialog for removing one audio book from the library (same as the bulk-remove dialog).
 #. Translators: Title of the bulk-remove confirmation dialog for audio books.
@@ -4701,8 +4682,8 @@ msgstr "Datenträger werden nach „%s“ durchsucht..."
 #, python-format
 msgid "Still searching, %d file checked"
 msgid_plural "Still searching, %d files checked"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Die Suche läuft noch, %d Datei geprüft"
+msgstr[1] "Die Suche läuft noch, %d Dateien geprüft"
 
 #. Translators: Placeholder row shown in the results list when a device search finds nothing.
 #. Translators: Spoken alongside the placeholder row above.
@@ -4713,9 +4694,9 @@ msgstr "Keine passenden Audiodateien gefunden."
 
 #. Translators: One jukebox device-search result: file name, then the folder it is in; %(name)s is the file name, %(folder)s the containing folder.
 #: addon\globalPlugins\freeAudio\radioDialog.py:9484
-#, fuzzy, python-format
+#, python-format
 msgid "%(name)s – %(folder)s"
-msgstr "%(name)s (Ordner, %(count)d Titel)"
+msgstr "%(name)s – %(folder)s"
 
 #. Translators: Plural forms spoken after a successful device search; %d is how many audio files were found.
 #: addon\globalPlugins\freeAudio\radioDialog.py:9488
@@ -4743,12 +4724,12 @@ msgstr "Zur &Jukebox hinzufügen"
 #. Translators: Placeholder item shown in the jukebox library list when it is empty, so a screen reader has something to read.
 #: addon\globalPlugins\freeAudio\radioDialog.py:9587
 msgid "The jukebox is empty."
-msgstr ""
+msgstr "Die Jukebox ist leer."
 
 #. Translators: Placeholder item shown in the jukebox tracks list when no entry is selected or it contains no tracks, so a screen reader has something to read.
 #: addon\globalPlugins\freeAudio\radioDialog.py:9649
 msgid "No tracks."
-msgstr ""
+msgstr "Keine Titel."
 
 #. Translators: Body of the bulk-remove confirmation dialog for jukebox entries; %d is how many entries are marked.
 #: addon\globalPlugins\freeAudio\radioDialog.py:9886
@@ -5231,7 +5212,6 @@ msgstr ""
 
 #. Translators: Checkbox label for the time-shift/rewind feature setting.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:89
-#, fuzzy
 msgid ""
 "Enable t&ime-shift buffer (rewind live radio, no effect on podcasts and "
 "audio books)"
@@ -5276,7 +5256,6 @@ msgstr ""
 
 #. Translators: Checkbox label; when ticked, the time-shift buffer is saved to the recordings folder whenever the station is changed or playback is stopped, instead of being deleted.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:130
-#, fuzzy
 msgid ""
 "Save the time-shift buffer to the recordings folder &when switching stations "
 "or stopping"
@@ -5323,7 +5302,6 @@ msgstr "Audioeffekte (nur BASS-Backend):"
 
 #. Translators: Label for the audio-effects checklist control.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:205
-#, fuzzy
 msgid "&Audio effects:"
 msgstr "Audio&effekte:"
 
@@ -5342,7 +5320,6 @@ msgstr "Stimmen&verstärkung (dB):"
 
 #. Translators: Label for the station-switch transition (crossfade) choice control.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:240
-#, fuzzy
 msgid "Station swit&ch transition (BASS backend only):"
 msgstr "Übergang beim Sender&wechsel (nur BASS-Backend):"
 
@@ -5353,13 +5330,11 @@ msgstr "Letzten Sender beim NVDA-Start &fortsetzen"
 
 #. Translators: Checkbox label for the track-change announcement setting (same feature as the toggleAnnounceTrackChanges command).
 #: addon\globalPlugins\freeAudio\settingsPanel.py:268
-#, fuzzy
 msgid "Auto-announce track chan&ges (ICY metadata)"
 msgstr "Titelwechsel &automatisch ansagen (ICY-Metadaten)"
 
 #. Translators: Label for the choice between NVDA's own synth and a separate SAPI5 voice for track-change announcements.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:276
-#, fuzzy
 msgid "Track c&hange voice:"
 msgstr "&Stimme für die Titelansage:"
 
@@ -5375,7 +5350,6 @@ msgstr "SAPI5"
 #. SAPI5 voice selector — populated on a background thread to avoid blocking UI.
 #. Translators: Label for the specific SAPI5 voice picker, enabled only when SAPI5 is chosen above.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:293
-#, fuzzy
 msgid "&SAPI5 voice:"
 msgstr "SAPI&5-Stimme:"
 
@@ -5388,19 +5362,16 @@ msgstr "Standard (System)"
 
 #. Translators: Checkbox label for the mute-notifications setting (same feature as the toggleMuteNotifications command).
 #: addon\globalPlugins\freeAudio\settingsPanel.py:342
-#, fuzzy
 msgid "Mute &notifications (station changes, playback, recording)"
 msgstr "Meldun&gen stummschalten (Senderwechsel, Wiedergabe, Aufnahme)"
 
 #. Translators: Checkbox label for whether freeAudio notifications also show on a connected braille display.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:352
-#, fuzzy
 msgid "Show freeAudio messages on the braille dis&play"
 msgstr "freeAudio-Meldungen auf der Braille&zeile anzeigen"
 
 #. Translators: Checkbox label for the save-liked-songs setting (same feature as the toggleSaveLikedSongs command).
 #: addon\globalPlugins\freeAudio\settingsPanel.py:360
-#, fuzzy
 msgid "Save &liked songs to a text file"
 msgstr "&Lieblingstitel in einer Textdatei speichern"
 
@@ -5502,7 +5473,6 @@ msgstr "(leer = Standard: Dokumente\\freeAudio Recordings)"
 
 #. Translators: Button label; opens a folder-picker to choose the recordings folder.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:467
-#, fuzzy
 msgid "Browse &folder..."
 msgstr "Ordner &durchsuchen..."
 
@@ -5513,13 +5483,11 @@ msgstr "&Module:"
 
 #. Translators: Checkbox label for whether the jukebox disk search also scans network drives (off by default - see the comment above about search time).
 #: addon\globalPlugins\freeAudio\settingsPanel.py:515
-#, fuzzy
 msgid "Include network drives when searching the &jukebox"
 msgstr "Bei der Jukebox-Suche auch &Netzlaufwerke einbeziehen"
 
 #. Translators: Label for the audio-book-sources checklist (which catalogs to search/show).
 #: addon\globalPlugins\freeAudio\settingsPanel.py:544
-#, fuzzy
 msgid "Au&dio book sources:"
 msgstr "Hörbuch-&Quellen:"
 
@@ -5577,7 +5545,6 @@ msgstr "MP3-Bitrate der Aufnahme:"
 
 #. Translators: Checkbox label for skipping the pre-playback internet reachability check.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:624
-#, fuzzy
 msgid ""
 "Disable internet connectivit&y check before playing (recommended if DNS is "
 "blocked)"
@@ -5587,7 +5554,6 @@ msgstr ""
 
 #. Translators: Checkbox label for the automatic update-check setting.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:635
-#, fuzzy
 msgid "Automatically check for updates &on startup"
 msgstr "Beim Start automatisch nach &Updates suchen"
 
@@ -5595,13 +5561,11 @@ msgstr "Beim Start automatisch nach &Updates suchen"
 #. Translators: Restores the button's normal label once the manual update check finishes.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:643
 #: addon\globalPlugins\freeAudio\settingsPanel.py:804
-#, fuzzy
 msgid "Chec&k for Updates Now"
 msgstr "&Jetzt nach Updates suchen"
 
 #. Translators: Button label; opens a dialog to reset freeAudio's settings and delete the data it has saved.
 #: addon\globalPlugins\freeAudio\settingsPanel.py:648
-#, fuzzy
 msgid "Clean &up: reset settings and delete saved data..."
 msgstr ""
 "Auf&räumen: Einstellungen zurücksetzen und gespeicherte Daten löschen..."
@@ -6179,9 +6143,8 @@ msgstr "%s ließ sich nicht wiedergeben"
 
 #. Translators: Menu item that opens the freeAudio station browser dialog
 #: addon\globalPlugins\freeAudio\__init__.py:1075
-#, fuzzy
 msgid "Station &Browser..."
-msgstr "Sender-&Browser...\tCtrl+Win+R"
+msgstr "Sender&browser..."
 
 #. Translators: Menu item that opens freeAudio settings in NVDA preferences
 #: addon\globalPlugins\freeAudio\__init__.py:1084
@@ -6557,279 +6520,87 @@ msgid ""
 "- Deleting audio books requires confirmation. Removed jukebox entries are no "
 "longer offered for resuming playback.\n"
 msgstr ""
+"\n"
+"## Änderungen seit 25.7\n"
+"\n"
+"### Befehlsebene\n"
+"\n"
+"Neu ist ein optionaler Tastaturmodus, mit dem sich freeAudio von überall in Windows steuern lässt, ohne den Senderbrowser zu öffnen. Weisen Sie in den Tastenzuordnungen von NVDA dem Befehl **freeAudio-Befehlsebene ein- oder ausschalten** einen Tastenbefehl zu; standardmäßig ist keiner vergeben.\n"
+"\n"
+"Solange die Ebene aktiv ist, steuern die aufgeführten Tastenbefehle freeAudio. Befehle, die ein Fenster oder einen Dialog öffnen, schalten die Ebene zuvor aus. Nicht belegte Tasten werden an Windows oder NVDA durchgereicht, und die Medientasten des Systems funktionieren weiterhin wie gewohnt. Die Eingabehilfe umgeht die Ebene. Alle Nummernblock-Tastenbefehle der Befehlsebene funktionieren bei ein- wie bei ausgeschaltetem Num Lock gleich.\n"
+"\n"
+"#### Wiedergabe und Navigation\n"
+"\n"
+"| Tastenbefehl | Aktion |\n"
+"|---|---|\n"
+"| `Z`, `Nummernblock 4`, `F3`, `Strg+←` | Vorheriger Eintrag |\n"
+"| `B`, `Nummernblock 6`, `F4`, `Strg+→` | Nächster Eintrag |\n"
+"| `Umschalt+F3`, `S`, `Nummernblock 7` | Vorherige Gruppe |\n"
+"| `Umschalt+F4`, `D`, `Nummernblock 9` | Nächste Gruppe |\n"
+"| `Nummernblock 1` / `Nummernblock 3` | 10 Einträge zurück / vor springen |\n"
+"| `Pos1` / `Nummernblock Minus` | Zur vorherigen Quelle wechseln |\n"
+"| `Ende` / `Nummernblock Plus` | Zur nächsten Quelle wechseln |\n"
+"| `←` / `→`, `J` / `K` | Zurück- / Vorspulen |\n"
+"| `Alt+←` / `Alt+→`, `Alt+J` / `Alt+K` | Fein springen |\n"
+"| `Umschalt+←` / `Umschalt+→`, `Strg+J` / `Strg+K` | Tonhöhe absenken / anheben |\n"
+"| `Bild auf` / `Bild ab`, `Umschalt+J` / `Umschalt+K` | Schneller / langsamer abspielen |\n"
+"| `↑` / `↓`, `Nummernblock 8` / `Nummernblock 2`, `F5` / `F6` | Lauter / leiser |\n"
+"\n"
+"Die Gruppennavigation richtet sich nach der laufenden Wiedergabe: Bei Podcasts wird der Feed gewechselt und die erste Folge des neuen Feeds gestartet, nötigenfalls nach einer Aktualisierung; bei Hörbüchern wird zwischen den Teilen gewechselt; bei der Jukebox zwischen den Einträgen. Beim Radio werden die Sender gewechselt.\n"
+"\n"
+"#### Wiedergabesteuerung und Informationen\n"
+"\n"
+"| Tastenbefehl | Aktion |\n"
+"|---|---|\n"
+"| `X` | Abspielen oder fortsetzen; sagt an, wenn die Wiedergabe bereits läuft |\n"
+"| `C`, `Leertaste`, `Nummernblock 0`, `P` | Pause / Fortsetzen |\n"
+"| `V`, `F8` | Stopp |\n"
+"| `Umschalt+V` | Ausblenden und stoppen |\n"
+"| `F2` | Ansagen, was gerade läuft |\n"
+"| `I`, `Nummernblock 5` | Ansagen, was gerade läuft; wiederholtes Drücken liefert Details, kopiert die Titelinfos oder startet die Musikerkennung |\n"
+"\n"
+"#### Senderbrowser und freeAudio-Befehle\n"
+"\n"
+"| Tastenbefehl | Aktion |\n"
+"|---|---|\n"
+"| `F1` | Hilfe öffnen |\n"
+"| `F`, `F9` | Favoriten öffnen |\n"
+"| `R` | Senderbrowser öffnen |\n"
+"| `O` / `L` / `U` | Podcasts / Hörbücher / Jukebox öffnen |\n"
+"| `W` | Aufnahmeordner öffnen |\n"
+"| `E` | Aufnahme starten oder beenden; wiederholtes Drücken wählt die Aufnahme des aktuellen Titels oder aller Titel |\n"
+"| `T` | Timeshift-Pufferung umschalten |\n"
+"| `G` | Im laufenden Podcast, Hörbuch oder Jukebox-Titel zu einer Zeit springen |\n"
+"| `F7` | Pause / Fortsetzen |\n"
+"| `F11` | Ausgabegerät wählen |\n"
+"| `F12` | Lesezeichen setzen |\n"
+"| `Strg+E` | Equalizer ein- oder ausschalten |\n"
+"| `Strg+P` | Equalizer-Voreinstellung wählen |\n"
+"| `Strg+Bild auf` / `Strg+Bild ab` | Vorherige / nächste Favoritenkategorie |\n"
+"\n"
+"#### Weitere Befehle und Nummerneingabe\n"
+"\n"
+"| Tastenbefehl | Aktion |\n"
+"|---|---|\n"
+"| `M` | freeAudio stummschalten / Ton wieder einschalten |\n"
+"| `N` | freeAudio-Meldungen umschalten |\n"
+"| `A` | Den laufenden Sender zu den Favoriten hinzufügen oder die laufende Podcast-Folge bzw. das laufende Hörbuch herunterladen |\n"
+"| `Q` | Musikerkennung erzwingen |\n"
+"| `Strg+M` / `Umschalt+M` | Audio-Spiegelung / Obligato-Modus umschalten |\n"
+"| `1`–`0` in der oberen Zifferreihe | Eine Eintragsnummer eingeben; nach einer kurzen Pause wird der Eintrag abgespielt |\n"
+"| `Umschalt+1`–`Umschalt+0` | Eine Gruppennummer eingeben: Podcast-Feed, Jukebox-Eintrag oder Hörbuchteil |\n"
+"| `Strg+1`–`Strg+0` | Audioeffekte umschalten |\n"
+"| `Escape` | Befehlsebene ausschalten |\n"
+"\n"
+"### Equalizer-Voreinstellungen und Navigation im Browser\n"
+"\n"
+"Die Verwaltung der Voreinstellungen für den vorhandenen Elfband-Equalizer wurde erweitert. Voreinstellungen lassen sich bearbeiten und speichern, eigene Voreinstellungen anlegen sowie löschen oder auf ihre Standardwerte zurücksetzen. `Strg+E` und `Strg+P` funktionieren auf jeder Registerkarte des Senderbrowsers; `Strg+S` speichert die ausgewählte Voreinstellung, `Strg+Umschalt+S` speichert eine Voreinstellung unter neuem Namen. Die Navigation per Tab umfasst alle neun Seiten, einschließlich der bestehenden Registerkarte „Equalizer“.\n"
+"\n"
+"### Weitere Verbesserungen\n"
+"\n"
+"- **Beste Übereinstimmung** zur Sortierung der Sender hinzugefügt und die Auswahl der Suchergebnisse präzisiert.\n"
+"- Podcast-Folgen, die aus den Suchergebnissen als Vorschau abgespielt werden, lassen sich jetzt während der Wiedergabe spulen und transponieren.\n"
+"- Jukebox-Suchen sagen auf großen Datenträgern den Fortschritt an und nennen zu jedem Ergebnis den Ordnerpfad.\n"
+"- Kontextmenüs lassen Aktionen weg, die für das ausgewählte Element nicht zutreffen.\n"
+"- Das Löschen von Hörbüchern erfordert eine Bestätigung. Entfernte Jukebox-Einträge werden nicht mehr zum Fortsetzen der Wiedergabe angeboten.\n"
 
-#~ msgid ""
-#~ "\n"
-#~ "# Release Notes for 2026.25.7\n"
-#~ "\n"
-#~ "### New Features\n"
-#~ "\n"
-#~ "- **Favourite categories**: Organise stations into custom categories "
-#~ "without duplicating station records. A station can belong to several "
-#~ "categories, and deleting a category does not delete its stations. "
-#~ "Categories keep their own order and cursor positions, support copying "
-#~ "multiple marked stations, and can be managed from the category list "
-#~ "context menu (New, Rename, Delete, Move up, Move down). The comma key "
-#~ "reorganises the category list.\n"
-#~ "- **Per-station audio profiles**: Save volume, effects and EQ "
-#~ "independently for each station, with six save combinations. Unsaved "
-#~ "groups use global defaults. The EQ page's Save stores global defaults; "
-#~ "Save Audio Profile stores the station profile.\n"
-#~ "- **Eleven-band equalizer**: Bands are 32, 64, 125, 250, 500, 1000, 2000, "
-#~ "4000, 8000, 12000 and 16000 Hz. Adds a 32 Hz band and replaces 62 Hz with "
-#~ "64 Hz. Existing nine/ten-band settings are retained through compatibility "
-#~ "mapping.\n"
-#~ "- **Floating-point audio headroom**: Playback and DSP paths stay in "
-#~ "floating point so boosted audio is not clipped before final volume is "
-#~ "applied. No automatic limiter, compressor, normalisation or fixed "
-#~ "attenuation is added; large boosts can still clip the final output.\n"
-#~ "\n"
-#~ "* New: \"Go to time\" command (Ctrl+Win+G). While a podcast, audio book "
-#~ "or jukebox file is playing, it asks for a time (H:MM:SS, M:SS or seconds) "
-#~ "and jumps straight to it.\n"
-#~ "  - The dialog starts with the current position and shows the file's "
-#~ "length.\n"
-#~ "  - Invalid times, or times past the end of the file, are explained and "
-#~ "can be corrected without retyping.\n"
-#~ "  - The new position is announced as elapsed and remaining time.\n"
-#~ "\n"
-#~ "* New: \"Save the time-shift buffer to the recordings folder when "
-#~ "switching stations or stopping\" option in the freeAudio settings (off by "
-#~ "default). When enabled, the buffer of the station you are leaving is kept "
-#~ "as a normal recording instead of being deleted.\n"
-#~ "  - Saved files use the same folder, file naming and output format "
-#~ "settings as instant recordings.\n"
-#~ "  - Requires the time-shift buffer to be enabled. Buffers shorter than 10 "
-#~ "seconds are not saved.\n"
-#~ "  - Automatic stops (such as a lost connection) and closing NVDA do not "
-#~ "save the buffer.\n"
-#~ "\n"
-#~ "### Improvements\n"
-#~ "\n"
-#~ "- Copy/Paste station commands can be found in the favourites list context "
-#~ "menu (including Paste into an empty category); Ctrl+C/Ctrl+V and multi-"
-#~ "station copying are available as well.\n"
-#~ "- Shorter period-key marking announcement, reusing existing \"Marked\"/"
-#~ "\"Unmarked\" strings and suppressing redundant selection speech.\n"
-#~ "- Favourites/category data protected after a master-file load error; UTF-"
-#~ "8 BOM favourites files accepted.\n"
-#~ msgstr ""
-#~ "\n"
-#~ "# Versionshinweise für 2026.25.7\n"
-#~ "\n"
-#~ "### Neue Funktionen\n"
-#~ "\n"
-#~ "- **Favoritenkategorien**: Ordnen Sie Sender in eigenen Kategorien, ohne "
-#~ "Senderdatensätze zu duplizieren. Ein Sender kann mehreren Kategorien "
-#~ "angehören, und das Löschen einer Kategorie löscht ihre Sender nicht. "
-#~ "Kategorien behalten ihre eigene Reihenfolge und Cursorpositionen, "
-#~ "unterstützen das Kopieren mehrerer markierter Sender und lassen sich über "
-#~ "das Kontextmenü der Kategorieliste verwalten (Neu, Umbenennen, Löschen, "
-#~ "Nach oben, Nach unten). Die Komma-Taste ordnet die Kategorieliste neu "
-#~ "an.\n"
-#~ "- **Audioprofile pro Sender**: Speichern Sie Lautstärke, Effekte und "
-#~ "Equalizer für jeden Sender unabhängig, mit sechs Speicherkombinationen. "
-#~ "Nicht gespeicherte Gruppen verwenden die globalen Standardwerte. "
-#~ "Speichern auf der Equalizer-Seite sichert die globalen Standardwerte; "
-#~ "Audioprofil speichern sichert das Senderprofil.\n"
-#~ "- **Equalizer mit elf Bändern**: Die Bänder sind 32, 64, 125, 250, 500, "
-#~ "1000, 2000, 4000, 8000, 12000 und 16000 Hz. Es kommt ein 32-Hz-Band "
-#~ "hinzu, und 62 Hz wird durch 64 Hz ersetzt. Bestehende Neun-/Zehn-Band-"
-#~ "Einstellungen bleiben durch eine Kompatibilitätszuordnung erhalten.\n"
-#~ "- **Fließkomma-Headroom für Audio**: Wiedergabe- und DSP-Pfade bleiben im "
-#~ "Fließkommaformat, damit angehobenes Audio nicht übersteuert wird, bevor "
-#~ "die endgültige Lautstärke angewendet wird. Es wird kein automatischer "
-#~ "Limiter, Kompressor, keine Normalisierung und keine feste Dämpfung "
-#~ "hinzugefügt; starke Anhebungen können die endgültige Ausgabe dennoch "
-#~ "übersteuern.\n"
-#~ "\n"
-#~ "* Neu: Befehl „Zu Zeitpunkt springen“ (Strg+Win+G). Während eine "
-#~ "Podcast-, Hörbuch- oder Jukebox-Datei wiedergegeben wird, fragt er nach "
-#~ "einem Zeitpunkt (H:MM:SS, M:SS oder Sekunden) und springt direkt "
-#~ "dorthin.\n"
-#~ "  - Der Dialog beginnt mit der aktuellen Position und zeigt die Länge der "
-#~ "Datei an.\n"
-#~ "  - Ungültige Zeitangaben oder Zeitpunkte nach dem Ende der Datei werden "
-#~ "erklärt und können korrigiert werden, ohne neu zu tippen.\n"
-#~ "  - Die neue Position wird als vergangene und verbleibende Zeit "
-#~ "angesagt.\n"
-#~ "\n"
-#~ "* Neu: Option „Timeshift-Puffer beim Senderwechsel oder Stoppen im "
-#~ "Aufnahmeordner speichern“ in den freeAudio-Einstellungen (standardmäßig "
-#~ "aus). Wenn aktiviert, wird der Puffer des verlassenen Senders als normale "
-#~ "Aufnahme behalten, statt gelöscht zu werden.\n"
-#~ "  - Gespeicherte Dateien verwenden denselben Ordner sowie dieselben "
-#~ "Einstellungen für Dateinamen und Ausgabeformat wie Sofortaufnahmen.\n"
-#~ "  - Setzt voraus, dass der Timeshift-Puffer aktiviert ist. Puffer von "
-#~ "weniger als 10 Sekunden werden nicht gespeichert.\n"
-#~ "  - Automatische Stopps (etwa bei Verbindungsverlust) und das Beenden von "
-#~ "NVDA speichern den Puffer nicht.\n"
-#~ "\n"
-#~ "### Verbesserungen\n"
-#~ "\n"
-#~ "- Die Befehle zum Kopieren und Einfügen von Sendern finden sich im "
-#~ "Kontextmenü der Favoritenliste (einschließlich Einfügen in eine leere "
-#~ "Kategorie); Strg+C/Strg+V und das Kopieren mehrerer Sender sind ebenfalls "
-#~ "möglich.\n"
-#~ "- Kürzere Ansage beim Markieren mit der Punkt-Taste; die vorhandenen "
-#~ "Zeichenfolgen „Markiert“/„Markierung aufgehoben“ werden wiederverwendet "
-#~ "und überflüssige Auswahlansagen unterdrückt.\n"
-#~ "- Favoriten-/Kategoriedaten sind nach einem Ladefehler der Hauptdatei "
-#~ "geschützt; Favoritendateien mit UTF-8-BOM werden akzeptiert.\n"
-
-#~ msgid "Save"
-#~ msgstr "Speichern"
-
-#~ msgid "Equalizer reset"
-#~ msgstr "Equalizer zurückgesetzt"
-
-#~ msgid "Could not save Equalizer settings"
-#~ msgstr "Equalizer-Einstellungen konnten nicht gespeichert werden"
-
-#~ msgid "Equalizer settings saved"
-#~ msgstr "Equalizer-Einstellungen gespeichert"
-
-#~ msgid ""
-#~ "\n"
-#~ "## Changelog for 2026.25.6\n"
-#~ "\n"
-#~ "* Music recognition now samples the audio you are actually hearing: the "
-#~ "rewound point when you have gone back in a live station, and the current "
-#~ "position in podcasts, audio books and jukebox tracks.\n"
-#~ "* Fixed time-shift failing on some HTTPS stations (for example Radio "
-#~ "Navahang): if switching to the buffer fails, the live stream now resumes "
-#~ "instead of leaving silence, and redirect or error pages are no longer "
-#~ "captured into the buffer.\n"
-#~ "* Station details now include a \"Now playing\" row with the track being "
-#~ "broadcast. It is also filled in for stations that are not playing.\n"
-#~ "* The Station Details button was removed. Press Alt+Enter on a station in "
-#~ "All Stations or Favourites to open its details (the context menu item "
-#~ "remains).\n"
-#~ "* Shift+Enter on a station in All Stations or Favourites announces the "
-#~ "track it is broadcasting, without starting playback.\n"
-#~ "* Shift+Enter on the audio book library and on the jukebox entries and "
-#~ "tracks lists announces where playback would resume, with elapsed and "
-#~ "remaining time.\n"
-#~ "* Internet Archive audio book search now also finds audio items tagged "
-#~ "with audiobook or podcast-style subjects, or in the Podcasts collection "
-#~ "(LibriVox and Project Gutenberg are still excluded).\n"
-#~ "* Audio book search results now offer \"Download Book\" and \"Copy the URL"
-#~ "\" in their context menu.\n"
-#~ msgstr ""
-#~ "\n"
-#~ "## Änderungen in Version 2026.25.6\n"
-#~ "\n"
-#~ "* Die Musikerkennung nimmt jetzt die Probe von dem Audio, das Sie "
-#~ "tatsächlich hören: von der Stelle, zu der Sie bei einem Live-Sender "
-#~ "zurückgegangen sind, und von der aktuellen Position bei Podcasts, "
-#~ "Hörbüchern und Jukebox-Titeln.\n"
-#~ "* Behoben: Der Zeitversatz schlug bei einigen HTTPS-Sendern fehl (z. B. "
-#~ "Radio Navahang). Schlägt der Wechsel zum Puffer fehl, wird jetzt der Live-"
-#~ "Stream fortgesetzt, statt Stille zu hinterlassen, und Weiterleitungs- "
-#~ "oder Fehlerseiten werden nicht mehr in den Puffer geschrieben.\n"
-#~ "* Die Senderdetails enthalten jetzt eine Zeile „Es läuft gerade“ mit dem "
-#~ "gesendeten Titel. Sie wird auch für Sender gefüllt, die nicht spielen.\n"
-#~ "* Die Schaltfläche „Senderdetails“ wurde entfernt. Drücken Sie Alt+Enter "
-#~ "auf einem Sender in „Alle Sender“ oder „Favoriten“, um die Details zu "
-#~ "öffnen (der Kontextmenüeintrag bleibt).\n"
-#~ "* Shift+Enter auf einem Sender in „Alle Sender“ oder „Favoriten“ sagt den "
-#~ "gesendeten Titel an, ohne die Wiedergabe zu starten.\n"
-#~ "* Shift+Enter in der Hörbuchbibliothek und in den Jukebox-Listen für "
-#~ "Einträge und Titel sagt an, wo die Wiedergabe fortgesetzt würde, samt "
-#~ "verstrichener und verbleibender Zeit.\n"
-#~ "* Die Hörbuchsuche im Internet Archive findet jetzt auch Audio-Einträge "
-#~ "mit Hörbuch- oder Podcast-Schlagwörtern oder aus der Podcast-Sammlung "
-#~ "(LibriVox und Project Gutenberg bleiben ausgeschlossen).\n"
-#~ "* Das Kontextmenü der Hörbuch-Suchergebnisse bietet jetzt „Buch "
-#~ "herunterladen“ und „Adresse kopieren“.\n"
-
-#~ msgid "%(frequency)g Hz, %(gain)+d dB"
-#~ msgstr "%(frequency)g Hz, %(gain)+d dB"
-
-#~ msgid ""
-#~ "Press comma to pick a station, navigate to the target position, then "
-#~ "press comma again to drop."
-#~ msgstr ""
-#~ "Komma drücken, um einen Sender aufzugreifen, dann zur Zielposition "
-#~ "navigieren und erneut Komma drücken, um ihn dort abzulegen."
-
-#~ msgid ""
-#~ "\n"
-#~ "## Changelog for 2026.25.5\n"
-#~ "\n"
-#~ "### New: Internet Archive as an audio book source\n"
-#~ "\n"
-#~ "- A fourth audio book source, **Internet Archive**, covers audio books "
-#~ "uploaded to archive.org (items tagged \"audiobook\") that LibriVox and "
-#~ "Project Gutenberg do not already offer. This brings in audio books in "
-#~ "other languages, including Turkish ones. No account is needed.\n"
-#~ "- It works like the other sources: search, preview, add to your library, "
-#~ "play with automatic resume, download, direct keyboard shortcuts and F3/F4 "
-#~ "navigation. Pasting an archive.org details page resolves that single "
-#~ "book.\n"
-#~ "- It has its own library file and is enabled by default. It can be "
-#~ "switched off in Settings > Audio book sources. The Clean up dialog's "
-#~ "audio book libraries item now includes it.\n"
-#~ "\n"
-#~ "### Improved: audio book search\n"
-#~ "\n"
-#~ "- LibriVox, Project Gutenberg and Internet Archive searches try your "
-#~ "exact words first and, only if nothing is found, fall back to more "
-#~ "tolerant matching. \"Moonstone, The\" is also tried as \"The Moonstone\", "
-#~ "\"Doyle, Arthur Conan\" as \"Arthur Conan Doyle\", honorifics and "
-#~ "punctuation are ignored, and finally each word is matched separately "
-#~ "across title and author.\n"
-#~ "\n"
-#~ "### Fixed\n"
-#~ "\n"
-#~ "- Playback no longer breaks after changing stations or tracks very "
-#~ "quickly. Previously this could end in a \"could not play ... Unknown "
-#~ "reason\" error that kept happening until NVDA was restarted.\n"
-#~ "- Pressing next or previous several times in quick succession, or "
-#~ "repeating the command by voice or macro, now moves one step per press. "
-#~ "Previously some steps were lost, and only the newest request now starts "
-#~ "playing.\n"
-#~ "- Saved Project Gutenberg books are now found when syncing the playing "
-#~ "book and when downloading the current book.\n"
-#~ msgstr ""
-#~ "\n"
-#~ "## Änderungsprotokoll für 2026.25.5\n"
-#~ "\n"
-#~ "### Neu: Internet Archive als Hörbuchquelle\n"
-#~ "\n"
-#~ "- Eine vierte Hörbuchquelle, **Internet Archive**, deckt Hörbücher ab, "
-#~ "die auf archive.org hochgeladen wurden (Einträge mit dem Tag „audiobook“) "
-#~ "und die LibriVox und Project Gutenberg nicht bereits anbieten. Damit "
-#~ "kommen Hörbücher in anderen Sprachen hinzu, auch türkische. Es ist kein "
-#~ "Konto nötig.\n"
-#~ "- Sie funktioniert wie die anderen Quellen: Suchen, Vorhören, zur "
-#~ "Bibliothek hinzufügen, Wiedergabe mit automatischer Fortsetzung, "
-#~ "Herunterladen, direkte Tastenkombinationen und Navigation mit F3/F4. Wird "
-#~ "eine Detailseite von archive.org eingefügt, wird genau dieses Buch "
-#~ "aufgelöst.\n"
-#~ "- Sie hat eine eigene Bibliotheksdatei und ist standardmäßig aktiviert. "
-#~ "In den Einstellungen unter „Hörbuchquellen“ lässt sie sich ausschalten. "
-#~ "Der Eintrag für Hörbuchbibliotheken im Dialog „Aufräumen“ umfasst sie "
-#~ "jetzt ebenfalls.\n"
-#~ "\n"
-#~ "### Verbessert: Hörbuchsuche\n"
-#~ "\n"
-#~ "- Die Suchen bei LibriVox, Project Gutenberg und Internet Archive "
-#~ "versuchen zuerst Ihre genauen Worte und greifen nur dann, wenn nichts "
-#~ "gefunden wird, auf toleranteres Abgleichen zurück. „Moonstone, The“ wird "
-#~ "auch als „The Moonstone“ probiert, „Doyle, Arthur Conan“ als „Arthur "
-#~ "Conan Doyle“, Anreden und Satzzeichen werden ignoriert, und schließlich "
-#~ "wird jedes Wort einzeln in Titel und Autor abgeglichen.\n"
-#~ "\n"
-#~ "### Behoben\n"
-#~ "\n"
-#~ "- Die Wiedergabe bricht nicht mehr ab, wenn Sender oder Titel sehr "
-#~ "schnell gewechselt werden. Zuvor konnte dies in der Fehlermeldung „konnte "
-#~ "nicht abgespielt werden ... Unbekannter Grund“ enden, die bis zum "
-#~ "Neustart von NVDA immer wieder auftrat.\n"
-#~ "- Mehrmaliges schnelles Drücken von „Weiter“ oder „Zurück“ oder das "
-#~ "Wiederholen des Befehls per Sprache oder Makro bewegt nun einen Schritt "
-#~ "pro Tastendruck. Zuvor gingen manche Schritte verloren; nun startet nur "
-#~ "noch die neueste Anforderung die Wiedergabe.\n"
-#~ "- Gespeicherte Project-Gutenberg-Bücher werden jetzt beim Synchronisieren "
-#~ "des laufenden Buchs und beim Herunterladen des aktuellen Buchs gefunden.\n"

@@ -17,6 +17,7 @@ freeAudio ist ein vollwertiges Add-on für Internetradio, Podcasts, Hörbücher 
 - **Audio-Spiegelung** — Denselben Stream gleichzeitig auf zwei Ausgabegeräte legen, etwa auf Lautsprecher und Kopfhörer zugleich — siehe [Audio-Spiegelung](#audio-spiegelung).
 - **Obligato-Modus (Hintergrundmusik)** — Einen ausgewählten Lieblingssender leise im Hintergrund laufen lassen, mit eigenem Ausgabegerät und eigener Lautstärke, unabhängig davon, was als Hauptmedium läuft (oder eben nicht läuft) — siehe [Obligato-Modus](#obligato-modus).
 - **Timer** — Einen Lieblingssender zu einer bestimmten Zeit starten oder die Wiedergabe zu einer bestimmten Zeit beenden lassen — siehe [Timer](#timer).
+- **Befehlsebene** — Ein optionaler Tastaturmodus, in dem einzelne Tasten ohne Zusatztasten freeAudio von überall in Windows steuern, mit einer Transportsteuerung im Winamp-Stil (`Z` `X` `C` `V` `B`) und allen Fenster-Tastenbefehlen, ohne dass das Fenster geöffnet werden muss — siehe [Befehlsebene](#befehlsebene).
 - **Durchgängiger Tastatur- und Braillezugriff** — Jede Funktion ist vollständig über die Tastatur erreichbar, mit globalen Tastenbefehlen, die überall in Windows greifen (darunter `Strg+Windows+F3` / `Strg+Windows+F4`, um ohne Öffnen des Fensters zwischen Sendern, Folgen, Büchern und Titeln zu springen), mit eigenen Tastenbefehlen für einzelne Lieblingssender, Jukebox-Einträge und Hörbücher und wahlweise mit Brailleausgabe für sämtliche gesprochenen Meldungen von freeAudio.
 
 ## Das Verzeichnis von Radio Browser
@@ -63,7 +64,7 @@ Einige dieser Tastenbefehle überschneiden sich mit solchen, die Windows selbst 
 | `Strg+Windows+O` | Registerkarte „Podcasts“ öffnen | Öffnet den Senderbrowser (falls geschlossen) oder holt ihn in den Vordergrund und wechselt direkt zur Registerkarte **Podcasts**. |
 | `Strg+Windows+L` | Registerkarte „Hörbücher“ öffnen | Öffnet den Senderbrowser (falls geschlossen) oder holt ihn in den Vordergrund und wechselt direkt zur Registerkarte **Hörbücher**. |
 | `Strg+Windows+U` | Registerkarte „Jukebox“ öffnen | Öffnet den Senderbrowser (falls geschlossen) oder holt ihn in den Vordergrund und wechselt direkt zur Registerkarte **Jukebox**, mit dem Fokus im Suchfeld für Datenträger. |
-| `Strg+Windows+P` | Pause / Fortsetzen | Hält den laufenden Sender an; setzt eine Pause wieder fort. Läuft nichts, wird je nach Einstellung der zuletzt gehörte Sender gestartet oder die Favoritenliste geöffnet. Zweimal kurz hintereinander gedrückt, springt es direkt zu einer frei wählbaren Registerkarte. Dreimal gedrückt, kann es je nach Einstellung eine weitere Aktion auslösen. |
+| `Strg+Windows+P` | Pause / Fortsetzen | Hält den laufenden Sender an; setzt eine Pause wieder fort. Läuft nichts, wird je nach Einstellung der zuletzt gehörte Sender gestartet oder die Favoritenliste geöffnet. Zweimal kurz hintereinander gedrückt, springt es direkt zu einer frei wählbaren Registerkarte. Dreimal gedrückt, kann es je nach Einstellung eine weitere Aktion auslösen. Eine Jukebox-Datei oder ein Jukebox-Ordner, die bzw. den Sie aus der Jukebox entfernt haben, wird zum Fortsetzen nicht mehr angeboten. |
 | `Strg+Windows+S` | Stopp | Beendet den laufenden Sender vollständig und setzt den Player zurück. Ist in den Einstellungen das Speichern des Puffers eingeschaltet (siehe [Puffer beim Senderwechsel oder Stopp speichern](#puffer-beim-senderwechsel-oder-stopp-speichern)), wird der Puffer des Senders vorher im Aufnahmeordner gesichert. |
 | `Strg+Windows+→` | Nächster Favorit | Wechselt zum nächsten Sender der Favoritenliste. Am Ende der Liste geht es wieder von vorn los. |
 | `Strg+Windows+←` | Vorheriger Favorit | Wechselt zum vorherigen Sender der Favoritenliste. Am Anfang springt es ans Ende. |
@@ -91,6 +92,7 @@ Einige dieser Tastenbefehle überschneiden sich mit solchen, die Windows selbst 
 | `Strg+Windows+G` | Zu einer Zeit springen | Öffnet bei einer Podcast-Folge, einem Hörbuchteil oder einem Jukebox-Titel ein kleines Dialogfeld, in dem Sie die Zielzeit eingeben: Stunden:Minuten:Sekunden (`1:02:03`), Minuten:Sekunden (`23:45`) oder nur Sekunden (`90`). Das Feld enthält zunächst die aktuelle Position, bereits markiert, sodass Sie sie einfach überschreiben können, und die Länge der Datei wird angezeigt, sofern bekannt. Die Schaltfläche **Zum Anfang springen** springt direkt an den Dateianfang. Mit `Eingabetaste` springen Sie; NVDA sagt die neue verstrichene und verbleibende Zeit an. Eine Zeit, die nicht verstanden wird oder am bzw. hinter dem Dateiende liegt, wird im Dialog erklärt und lässt sich korrigieren, ohne neu zu tippen. Beim Live-Radio nicht verfügbar. Siehe [Zu einer Zeit springen](#zu-einer-zeit-springen). |
 | `Strg+Windows+T` | Timeshift-Puffer umschalten | Aktiviert oder deaktiviert den Timeshift-Puffer im laufenden Betrieb, entsprechend dem Kontrollfeld in den Einstellungen. Beim Deaktivieren kehrt eine zeitversetzte Wiedergabe sofort zum Live-Signal zurück und die Hintergrundaufzeichnung endet. Ohne Wirkung auf Podcasts, Hörbücher und Jukebox-Titel. |
 | *(nicht belegt)* | Ausgabegerät wählen | Öffnet bei Bedarf eine Liste der verfügbaren Haupt-Ausgabegeräte. Die Liste erscheint nur, wenn BASS mehr als ein physisches Ausgabegerät erkennt. Ein Tastenbefehl lässt sich unter NVDA-Menü → Optionen → Tastenzuordnungen → freeAudio zuweisen. |
+| *(nicht belegt)* | Befehlsebene umschalten | Schaltet die [Befehlsebene](#befehlsebene) ein oder aus. In der Ebene steuern einzelne Tasten wie `Z`, `X`, `C`, `V` und `B` die Wiedergabe. Ein Tastenbefehl lässt sich unter NVDA-Menü → Optionen → Tastenzuordnungen → freeAudio zuweisen. |
 | *(nicht belegt)* | Meldungen stummschalten | Schaltet die Einstellung „Meldungen stummschalten“ im laufenden Betrieb um. Ein Tastenbefehl lässt sich unter NVDA-Menü → Optionen → Tastenzuordnungen → freeAudio zuweisen. |
 | *(nicht belegt)* | Lieblingssender direkt starten | Jeder Sender der Favoritenliste erscheint als eigener Eintrag unter NVDA-Menü → Optionen → Tastenzuordnungen → **freeAudio-Sender**. Wird einem Sender dort ein Tastenbefehl zugewiesen, startet er von überall sofort, ohne dass der Browser geöffnet werden muss. |
 | *(nicht belegt)* | Jukebox-Eintrag direkt starten | Jede Datei und jeder Ordner der Jukebox-Liste erscheint als eigener Eintrag unter NVDA-Menü → Optionen → Tastenzuordnungen → **freeAudio-Jukebox**. Siehe [Eigene Tastenbefehle für Jukebox-Einträge](#eigene-tastenbefehle-für-jukebox-einträge). |
@@ -120,11 +122,112 @@ Das ist gut zu wissen:
 
 Wie jeder freeAudio-Befehl lassen sich auch diese unter NVDA-Menü → Optionen → Tastenzuordnungen → freeAudio neu belegen.
 
+## Befehlsebene
+
+Die Befehlsebene ist ein Tastaturmodus, in dem einfache Tasten ohne das Präfix `Strg+Windows` freeAudio von überall in Windows steuern. Sie ist fürs entspannte Zuhören gedacht: einmal einschalten und dann mit einzelnen Tasten bedienen, bis man fertig ist.
+
+Die Ebene hat keinen Standardtastenbefehl. Weisen Sie dem Befehl **freeAudio-Befehlsebene ein- oder ausschalten** unter NVDA-Menü → Optionen → Tastenzuordnungen → freeAudio einen Tastenbefehl zu. NVDA gibt beim Start der Ebene einen aufsteigenden und beim Ende einen absteigenden Ton aus. Die Meldungen „Befehlsebene ein“ und „Befehlsebene aus“ folgen der Einstellung **Meldungen stummschalten**.
+
+### Verhalten der Ebene
+
+- **Die Ebene bleibt eingeschaltet**, solange Sie Wiedergabebefehle wie `Z`, `X`, `C`, `V`, die Pfeiltasten oder die Lautstärketasten verwenden; Sie können sie beliebig oft drücken.
+- **Die Ebene schaltet sich selbst aus**, wenn ein Befehl ein neues Fenster, eine Auswahl oder einen Ordner öffnet, damit das neue Fenster die Tastatur ganz normal erhält. Das betrifft `R`, `F`, `L`, `O`, `U`, `W`, `G`, `F1`, `F9`, `F11`, `Strg+P`, `Strg+M` und `Umschalt+M`. Auch `Escape` schaltet sie aus.
+- **Jede Taste, die die Ebene nicht verwendet,** schaltet die Ebene aus und tut dann das, was sie sonst tut: Ein Buchstabe wird getippt, `Alt+Tab` wechselt das Fenster, ein NVDA-Befehl wird ausgeführt und so weiter. Die Ebene verschluckt nie eine Taste.
+- **Zwei Dinge lassen die Ebene eingeschaltet:** Zusatztasten, die für sich allein gedrückt werden (damit `Umschalt+V` und ähnliche Kombinationen funktionieren), sowie die Lautstärke- und Medientasten des Systems (Lauter, Leiser, Stumm, Wiedergabe/Pause, Stopp, Nächster und Vorheriger), die wie gewohnt arbeiten.
+- **Der Tastenbefehl, den Sie der Ebene zugewiesen haben,** funktioniert immer, auch wenn es eine einfache Taste ist; so können Sie die Ebene damit wieder ausschalten.
+- Solange die Eingabehilfe von NVDA eingeschaltet ist, wird die Ebene umgangen, sodass Sie Tasten wie gewohnt erkunden können.
+- Alle `Nummernblock`-Tastenbefehle der Befehlsebene funktionieren gleich, ob Num Lock ein- oder ausgeschaltet ist. Die Tasten des Nummernblocks behalten ihre eigenen Befehle, auch wenn sie bei ausgeschaltetem Num Lock Navigationstasten wie `Pos1`, `Ende`, `Einfg` oder `Bild auf` senden.
+
+### Transporttasten (im Winamp-Stil)
+
+| Taste | Funktion |
+|---|---|
+| `Z` oder `Nummernblock 4` | Vorheriger Eintrag (wie `Strg+Windows+F3`) |
+| `X` | Abspielen: setzt eine Pause fort oder startet den zuletzt gehörten Sender; läuft bereits etwas, wird „Die Wiedergabe läuft bereits“ angesagt |
+| `C`, `Leertaste` oder `Nummernblock 0` | Pause / Fortsetzen (wie `Strg+Windows+P`) |
+| `V` | Stopp |
+| `Umschalt+V` | Ausblenden und stoppen: Die Lautstärke sinkt in etwa zwei Sekunden auf null, die Wiedergabe stoppt, und die Lautstärke wird wiederhergestellt |
+| `B` oder `Nummernblock 6` | Nächster Eintrag (wie `Strg+Windows+F4`) |
+| `Nummernblock 1` / `Nummernblock 3` | 10 Einträge zurück / vor springen, innerhalb der laufenden Liste: Sender, Podcast-Folgen, Hörbücher oder Jukebox-Titel. Der Sprung endet beim ersten oder letzten Eintrag und sagt das an. |
+| `←` / `→` | Zurück- / Vorspringen (wie `Strg+Windows+J` / `Strg+Windows+K`) |
+| `Alt+←` / `Alt+→` | Fein springen, 1 Sekunde |
+| `Strg+←` / `Strg+→` | Vorheriger / nächster Eintrag (wie `F3` / `F4`) |
+| `Umschalt+←` / `Umschalt+→` | Tonhöhe absenken / anheben (wie `Umschalt+Windows+J` / `Umschalt+Windows+K`) |
+| `Bild auf` / `Bild ab` | Schneller / langsamer abspielen (wie `Strg+Windows+Umschalt+K` / `Strg+Windows+Umschalt+J`) |
+| `↑` / `↓` oder `Nummernblock 8` / `Nummernblock 2` | Lauter / leiser |
+
+### Einen Eintrag per Nummer abspielen
+
+Geben Sie eine Nummer mit den Zifferntasten `1` bis `0` ein (die Reihe über den Buchstaben, nicht der Nummernblock). NVDA sagt jede Ziffer beim Tippen an; nach einer kurzen Pause wird der Eintrag mit dieser Nummer abgespielt, von 1 an gezählt. In welcher Liste gezählt wird, hängt von der laufenden Wiedergabe ab, genau wie bei `Nummernblock 1` / `Nummernblock 3`: **Radio** — die Senderliste, aus der gestartet wurde; **Podcast** — die Folge mit dieser Nummer, wie sie im Feed nummeriert ist (bei einem Feed ohne nummerierte Folgen die Position in der Liste); **Hörbuch** — die Bücher der Bibliothek; **Jukebox** — die Titel des Ordners. Läuft zum Beispiel ein Podcast, spielt die Eingabe von `1` `2` die Folge 12 ab. Eine nicht vorhandene Nummer wird angesagt („Kein Eintrag 12“, bei einem Podcast „Keine Folge 12“), und es ändert sich nichts. Halten Sie beim Eingeben der Nummer `Umschalt` gedrückt, um stattdessen einen Eintrag der Gruppenebene zu wählen: Läuft ein **Podcast**, ist es die Nummer eines abonnierten Podcasts, dessen erste aufgeführte Folge abgespielt wird; bei der **Jukebox** die Nummer eines Eintrags der Hauptliste der Jukebox (ein Ordner setzt dort fort, wo er zuletzt verlassen wurde); bei einem **Hörbuch** die Nummer eines Teils des laufenden Buchs. Das Radio kennt keine Gruppen, daher ändert `Umschalt` dort nichts. Es lassen sich bis zu fünf Ziffern eingeben, und wird die Ebene vor Ablauf der Pause ausgeschaltet, verfällt die Nummer.
+
+### Die Art des Eintrags wechseln mit Pos1 und Ende oder Nummernblock Minus und Plus
+
+`Ende` / `Nummernblock Plus` und `Pos1` / `Nummernblock Minus` schalten vorwärts und rückwärts durch die Arten von Einträgen, die freeAudio abspielt: **Alle Sender**, **Favoriten**, **Podcasts**, **Hörbücher** und **Jukebox**, am Ende jeweils wieder von vorn. Jeder Schritt wird mit der Zahl der Einträge der Liste angesagt, zum Beispiel „Podcasts, 8 Einträge“ („Podcasts, 1 Eintrag“ bei nur einem). Das Überspringen einer Art spielt nichts ab: Etwa eine Sekunde nach dem letzten Druck startet die Art, bei der Sie angehalten haben. So wechseln Sie vom Radio zu einem Podcast oder Hörbuch, ohne den Senderbrowser zu öffnen, und alle anderen Tasten der Ebene (`Z`, `B`, `S`, `D`, die Zifferntasten, `Nummernblock 1` / `Nummernblock 3`) arbeiten dann mit der neuen Art.
+
+- **Was startet:** der Eintrag dieser Art, den Sie in dieser NVDA-Sitzung zuletzt abgespielt haben. Gibt es keinen, der erste Eintrag ihrer Liste: der erste Sender der Senderliste des Senderbrowsers (zuvor im Fenster suchen, falls sie leer ist), der erste Favorit der aktuellen Kategorie, die erste aufgeführte Folge des ersten abonnierten Podcasts, das erste Hörbuch der Bibliothek oder der erste Jukebox-Eintrag. Podcast-Folgen, Hörbücher und Jukebox-Ordner setzen dort fort, wo Sie aufgehört haben, wie überall sonst. Ein abonnierter Podcast hat seine Folgen erst, nachdem er in dieser Sitzung abgerufen wurde (das Fenster erledigt das beim Öffnen der Registerkarte „Podcasts“); hat er noch keine, aktualisiert freeAudio ihn zuerst im Hintergrund („Feed wird aktualisiert: …“) und spielt dann ab. Dasselbe gilt für mit `Umschalt` eingegebene Nummern bei Podcasts.
+- **Das Schalten beginnt beim laufenden Eintrag:** Läuft ein Favorit, führt `Ende` zu den Podcasts. Läuft nichts, führt `Ende` zu „Alle Sender“ und `Pos1` zur Jukebox.
+- Wird die Ebene ausgeschaltet, bevor die Sekunde verstrichen ist, wird der Wechsel abgebrochen.
+
+### Tasten aus dem Senderbrowser-Fenster
+
+Dies sind die Entsprechungen der Senderbrowser-Tastenbefehle in der Befehlsebene. Ohne aktive Liste wirken sie auf das, was gerade läuft; bei Podcasts wechseln `Umschalt+F3` / `Umschalt+F4` und `Nummernblock 7` / `Nummernblock 9` den Feed und starten die erste Folge, wobei ein noch nicht geladener Feed bei Bedarf zuerst aktualisiert wird. Wurde das Fenster in dieser Sitzung noch nie geöffnet, bereitet freeAudio es im Hintergrund vor, ohne es anzuzeigen.
+
+| Taste | Funktion |
+|---|---|
+| `F1` | Die Hilfe öffnen |
+| `F2` | Ansagen, was gerade läuft |
+| `F3` / `F4` | Vorheriger / nächster Eintrag |
+| `Umschalt+F3` / `Umschalt+F4` | Vorheriger / nächster Feed, Teil oder Eintrag. Bei Podcasts wird die erste Folge des neuen Feeds gestartet; ist seine Folgenliste noch nicht geladen, wird er zuvor aktualisiert. |
+| `F5` / `F6` | Leiser / lauter |
+| `F7` | Pause / Fortsetzen |
+| `F8` | Stopp |
+| `F9` | Die Registerkarte „Favoriten“ öffnen (das Umbenennen eines Favoriten erfolgt im Fenster) |
+| `F11` | Das Ausgabegerät wählen |
+| `F12` | Ein Lesezeichen setzen |
+| `Strg+E` | Den Equalizer ein- oder ausschalten |
+| `Strg+P` | Eine Equalizer-Voreinstellung wählen |
+| `Strg+1` bis `Strg+0` | Die zehn Audioeffekte umschalten, wie unter [Tastenbefehle für Effekte](#tastenbefehle-für-effekte) |
+
+### Tasten zu den Strg+Windows-Tastenbefehlen
+
+| Taste | Wie | Funktion |
+|---|---|---|
+| `R` | `Strg+Windows+R` | Den Senderbrowser öffnen |
+| `F` | `Strg+Windows+F` | Die Registerkarte „Favoriten“ öffnen |
+| `O` | `Strg+Windows+O` | Die Registerkarte „Podcasts“ öffnen |
+| `L` | `Strg+Windows+L` | Die Registerkarte „Hörbücher“ öffnen |
+| `U` | `Strg+Windows+U` | Die Registerkarte „Jukebox“ öffnen |
+| `W` | `Strg+Windows+W` | Den Aufnahmeordner öffnen |
+| `E` | `Strg+Windows+E` | Aufnahme |
+| `T` | `Strg+Windows+T` | Den Timeshift-Puffer umschalten |
+| `I` oder `Nummernblock 5` | `Strg+Windows+I` | Senderinfo; wiederholtes Drücken liefert dieselben Details sowie die Aktionen Kopieren und Erkennen |
+| `P` | `Strg+Windows+P` | Pause / Fortsetzen |
+| `G` | `Strg+Windows+G` | Zu einer Zeit springen |
+| `J` / `K` | `Strg+Windows+J` / `K` | Zurück- / Vorspulen |
+| `Alt+J` / `Alt+K` | `Strg+Windows+Alt+J` / `K` | Fein zurück- / vorspringen (1 Sekunde) |
+| `Umschalt+J` / `Umschalt+K` | `Strg+Windows+Umschalt+J` / `K` | Langsamer / schneller abspielen |
+| `Strg+J` / `Strg+K` | `Umschalt+Windows+J` / `K` | Tonhöhe absenken / anheben |
+| `S` / `D` oder `Nummernblock 7` / `Nummernblock 9` | `Strg+Windows+Umschalt+F3` / `F4` | Vorheriger / nächster Feed, Teil oder Eintrag, wie `Umschalt+F3` / `Umschalt+F4` im Fenster |
+| `Strg+Bild auf` / `Strg+Bild ab` | `Strg+Windows+Bild auf` / `Bild ab` | Vorherige / nächste Favoritenkategorie |
+
+Wird `F2`, `I` / `Nummernblock 5` oder `P` zweimal hintereinander gedrückt, geschieht dasselbe wie beim Doppeldruck des normalen Tastenbefehls, und die Ebene schaltet sich beim zweiten Druck selbst aus. Ein dritter Druck innerhalb kurzer Zeit zählt noch zum selben Mehrfachdruck (zum Beispiel `Strg+Windows+P`, dreimal gedrückt).
+
+### Weitere Tasten
+
+| Taste | Funktion |
+|---|---|
+| `M` | Stummschalten / Ton wieder einschalten. Die gespeicherte Lautstärkeeinstellung bleibt unverändert. |
+| `N` | Die Meldungen von freeAudio stummschalten / wieder einschalten (siehe [Meldungen stummschalten](#meldungen-stummschalten)) |
+| `A` | Zu den Favoriten hinzufügen oder die laufende Podcast-Folge bzw. das laufende Hörbuch herunterladen (wie `Strg+Windows+V`) |
+| `Q` | Die Musikerkennung über Shazam sofort starten, auch wenn der Sender Titelinfos mitsendet (wie viermaliges Drücken von `Strg+Windows+I`); siehe [Musikerkennung](#musikerkennung) |
+| `Strg+M` | Audio-Spiegelung (wie `Strg+Windows+M`) |
+| `Umschalt+M` | Obligato-Modus (wie `Strg+Windows+Umschalt+M`) |
+
 ## Senderbrowser
 
 freeAudio ergänzt das Menü „Werkzeuge“ von NVDA außerdem um ein Untermenü **freeAudio**. Von dort lassen sich der Senderbrowser und die freeAudio-Einstellungen direkt öffnen.
 
-Das mit `Strg+Windows+R` geöffnete Fenster enthält acht Registerkarten: Alle Sender, Favoriten, Aufnahme, Timer, Lieblingstitel, Podcasts, Hörbücher und Jukebox. Zwischen ihnen wird mit `Strg+Tabulator` oder mit `Alt+1` bis `Alt+8` gewechselt. Die Registerkarten „Podcasts“, „Hörbücher“ und „Jukebox“ lassen sich über die Einstellung **Module** abschalten (siehe [Einstellungen](#einstellungen)); abgeschaltete Registerkarten werden nicht angezeigt.
+Das mit `Strg+Windows+R` geöffnete Fenster enthält neun Registerkarten: Alle Sender, Favoriten, Aufnahme, Timer, Lieblingstitel, Podcasts, Hörbücher, Jukebox und Equalizer. Zwischen ihnen wird mit `Strg+Tabulator` oder mit `Alt+1` bis `Alt+9` gewechselt; die Tastenbefehle funktionieren auf jeder Registerkarte, auch auf dem Equalizer. Die Registerkarten „Podcasts“, „Hörbücher“ und „Jukebox“ lassen sich über die Einstellung **Module** abschalten (siehe [Einstellungen](#einstellungen)); abgeschaltete Registerkarten werden nicht angezeigt, und die darauffolgenden rücken um eine Nummer nach vorn.
 
 Beim Öffnen der Registerkarte „Alle Sender“ werden automatisch die 1.000 am besten bewerteten Sender von Radio Browser geladen. Die Wahl eines Landes in der Auswahlliste zeigt die Sender dieses Landes. Eine Eingabe im Suchfeld durchsucht unmittelbar die gesamte Radio-Browser-Datenbank, und zwar Name, Land und Genre gleichzeitig.
 
@@ -140,13 +243,13 @@ Ebenfalls am unteren Fensterrand liegt die Schaltfläche **Wiedergabe/Pause**. L
 
 Die Schaltfläche **Senderliste aktualisieren** gleicht den lokalen Senderkatalog sofort mit der Radio-Browser-API ab, statt auf die regelmäßige Aktualisierung im Hintergrund zu warten. Während der Abgleich läuft, ist die Schaltfläche deaktiviert und NVDA meldet, dass eine Aktualisierung im Gange ist; ein erneuter Druck vor deren Ende führt zu einem entsprechenden Hinweis. Ist der Abgleich fertig, meldet NVDA die aktualisierte Senderliste, und die gerade angezeigten Suchergebnisse oder Länderlisten werden automatisch auf den neuen Stand gebracht.
 
-Drücken Sie `Alt+Enter` auf einem Sender in der Liste (oder wählen Sie im Kontextmenü **Sender-Details**), um Angaben wie Land, Sprache, Genre, Format, Bitrate, Website und Stream-Adresse in einem eigenen Dialog. Jedes Feld steht in einem eigenen, schreibgeschützten Textfeld; mit der Tabulatortaste geht es von Feld zu Feld, und die Schaltfläche **Alles in die Zwischenablage kopieren** übernimmt sämtliche Angaben auf einmal. Das funktioniert sowohl auf der Registerkarte „Alle Sender“ als auch bei den Favoriten. Der Dialog enthält außerdem das Feld **Jetzt läuft** mit dem Titel, den der Sender gerade ausstrahlt; läuft der Sender nicht, prüft freeAudio seinen Stream kurz im Hintergrund und füllt das Feld aus, sobald es eine Antwort hat.
+Drücken Sie `Alt+Eingabetaste` auf einem Sender in der Liste (oder wählen Sie im Kontextmenü **Sender-Details**), um Angaben wie Land, Sprache, Genre, Format, Bitrate, Website und Stream-Adresse in einem eigenen Dialog anzuzeigen. Jedes Feld steht in einem eigenen, schreibgeschützten Textfeld; mit der Tabulatortaste geht es von Feld zu Feld, und die Schaltfläche **Alles in die Zwischenablage kopieren** übernimmt sämtliche Angaben auf einmal. Das funktioniert sowohl auf der Registerkarte „Alle Sender“ als auch bei den Favoriten. Der Dialog enthält außerdem das Feld **Jetzt läuft** mit dem Titel, den der Sender gerade ausstrahlt; läuft der Sender nicht, prüft freeAudio seinen Stream kurz im Hintergrund und füllt das Feld aus, sobald es eine Antwort hat.
 
 ### Kontextmenü für Sender
 
 Ein Rechtsklick auf einen Sender in der Liste „Alle Sender“ oder „Favoriten“ — oder die Kontextmenütaste bzw. `Umschalt+F10` bei ausgewähltem Sender — öffnet ein Kontextmenü mit den wichtigsten Aktionen:
 
-- **Sender-Details** — dasselbe wie `Alt+Enter` in der Senderliste, wie oben beschrieben.
+- **Sender-Details** — dasselbe wie `Alt+Eingabetaste` in der Senderliste, wie oben beschrieben.
 - **Zu den Favoriten** *(Registerkarte „Alle Sender“)* / **Sender löschen** *(Registerkarte „Favoriten“)*.
 - **Sender umbenennen** *(Registerkarte „Favoriten“)* — dasselbe wie `F9`.
 - **Audioprofil für diesen Sender speichern** / **Audioprofil löschen** *(Registerkarte „Favoriten“)* — siehe [Audioprofil für einen Sender](#audioprofil-für-einen-sender).
@@ -190,9 +293,9 @@ Die folgenden Tasten wirken nur bei aktivem Senderbrowser-Fenster.
 | `Alt+←` | Fein zurückspringen (1 Sekunde) | Auf jeder Registerkarte des Senderbrowsers, solange etwas geladen ist: springt genau 1 Sekunde zurück, wie der globale Befehl `Strg+Windows+Alt+J`. |
 | `Strg+→` | Nächste Folge / nächstes Buch / nächster Titel | Auf der Registerkarte „Podcasts“: wechselt zur nächsten Folge und spielt sie ab. Auf der Registerkarte „Hörbücher“ (Fokus auf der Bibliotheksliste): wechselt zum nächsten Buch. Auf der Registerkarte „Jukebox“ (Fokus auf der Eintrags- oder der Titelliste): wechselt zum nächsten Titel im ausgewählten Jukebox-Eintrag und spielt ihn ab. |
 | `Strg+←` | Vorherige Folge / vorheriges Buch / vorheriger Titel | Auf der Registerkarte „Podcasts“: wechselt zur vorherigen Folge und spielt sie ab. Auf der Registerkarte „Hörbücher“: wechselt zum vorherigen Buch. Auf der Registerkarte „Jukebox“: wechselt zum vorherigen Titel im ausgewählten Jukebox-Eintrag und spielt ihn ab. |
-| `Eingabetaste` | Abspielen / Hinzufügen | In einer Sender- oder Folgenliste: startet den ausgewählten Eintrag sofort. In den Suchergebnissen der Registerkarte „Jukebox“: nimmt die ausgewählte Datei in die Jukebox auf. In der Eintrags- oder Titelliste der Registerkarte „Jukebox“: spielt den fokussierten Eintrag direkt ab. In den Listen Alle Sender und Favoriten gibt `Shift+Enter` den Titel an, den der markierte Sender gerade ausstrahlt, ohne die Wiedergabe zu starten. |
+| `Eingabetaste` | Abspielen / Hinzufügen | In einer Sender- oder Folgenliste: startet den ausgewählten Eintrag sofort. In den Suchergebnissen der Registerkarte „Jukebox“: nimmt die ausgewählte Datei in die Jukebox auf. In der Eintrags- oder Titelliste der Registerkarte „Jukebox“: spielt den fokussierten Eintrag direkt ab. In den Listen Alle Sender und Favoriten gibt `Umschalt+Eingabetaste` den Titel an, den der markierte Sender gerade ausstrahlt, ohne die Wiedergabe zu starten. |
 | `Leertaste` | Abspielen / Pause / Vorschau | Hält an, wenn etwas läuft; andernfalls startet es den ausgewählten Eintrag. In den Suchergebnissen der Registerkarte „Jukebox“: schaltet die Vorschau der ausgewählten Datei ein oder aus. In der Eintrags- oder Titelliste der Registerkarte „Jukebox“: hält an, wenn etwas läuft, andernfalls spielt es den fokussierten Eintrag ab. |
-| `Strg+Tabulator` | Nächste Registerkarte | Wechselt zur nächsten Registerkarte (Alle Sender → Favoriten → Aufnahme → Timer → Lieblingstitel → Podcasts → Hörbücher → Jukebox). |
+| `Strg+Tabulator` | Nächste Registerkarte | Wechselt zur nächsten Registerkarte (Alle Sender → Favoriten → Aufnahme → Timer → Lieblingstitel → Podcasts → Hörbücher → Jukebox → Equalizer). |
 | `Strg+Umschalt+Tabulator` | Vorherige Registerkarte | Wechselt zur vorherigen Registerkarte. |
 | `Escape` | Ausblenden | Blendet das Fenster aus; das Add-on spielt im Hintergrund weiter. |
 
@@ -220,6 +323,15 @@ Die folgenden Tasten wirken nur bei aktivem Senderbrowser-Fenster.
 
 Jeder dieser Tastenbefehle entspricht dem An- oder Abwählen des zugehörigen Eintrags in der Liste **Effekte**: NVDA sagt an, ob der Effekt aktiviert oder deaktiviert wurde, die Änderung wird automatisch gespeichert, und der EQ-Verstärkungsregler für dieses Band erscheint bzw. verschwindet entsprechend.
 
+#### Tastenbefehle für den Equalizer
+
+| Tastenbefehl | Funktion | Beschreibung |
+|---|---|---|
+| `Strg+E` | Equalizer umschalten | Auf jeder Registerkarte: schaltet den Elfband-Equalizer ein oder aus, ohne die aktuelle Registerkarte zu verlassen. NVDA sagt an, ob er ein- oder ausgeschaltet wurde. |
+| `Strg+P` | Voreinstellung wählen | Auf jeder Registerkarte: öffnet einen Dialog mit den Equalizer-Voreinstellungen. Die Wahl einer Voreinstellung wendet sie an, schaltet den Equalizer ein, falls er aus war, und sagt ihren Namen an. Siehe [Elfband-Equalizer](#elfband-equalizer). |
+| `Strg+S` | Voreinstellung speichern | Auf der Registerkarte „Equalizer“: speichert die Regler in der ausgewählten Voreinstellung (bei ausgewähltem **Benutzerdefiniert** wie „Voreinstellung speichern unter“). |
+| `Strg+Umschalt+S` | Voreinstellung speichern unter | Auf der Registerkarte „Equalizer“: fragt nach einem Namen und speichert die Regler als neue Voreinstellung. |
+
 #### Tastenbefehle mit Alt
 
 | Tastenbefehl | Funktion | Beschreibung |
@@ -234,6 +346,7 @@ Jeder dieser Tastenbefehle entspricht dem An- oder Abwählen des zugehörigen Ei
 | `Alt+6` | Podcasts | Wechselt zur Registerkarte „Podcasts“. |
 | `Alt+7` | Hörbücher | Wechselt zur Registerkarte „Hörbücher“. |
 | `Alt+8` | Jukebox | Wechselt zur Registerkarte „Jukebox“, mit dem Fokus im Suchfeld für Datenträger. |
+| `Alt+9` | Equalizer | Wechselt zur Registerkarte „Equalizer“. |
 | `Alt+K` | Schließen | Schließt das Fenster; das Add-on spielt im Hintergrund weiter. |
 
 ## Favoriten
@@ -429,11 +542,23 @@ Kann die Hauptdatei der Favoriten nicht geladen werden, bleiben die Kategoriever
 
 ## Elfband-Equalizer
 
-Die Registerkarte **Equalizer** ist die letzte Registerkarte im Senderbrowser. Mit **Equalizer Ein/Aus** wird er ein- oder ausgeschaltet. Beim Ausschalten bleiben Ihre Bandeinstellungen erhalten.
+Die Registerkarte **Equalizer** ist die letzte Registerkarte im Senderbrowser (`Alt+9`, wenn alle Module aktiviert sind). Mit **Equalizer Ein/Aus** wird er ein- oder ausgeschaltet. Beim Ausschalten bleiben Ihre Bandeinstellungen erhalten. `Strg+E` tut auf jeder Registerkarte dasselbe.
 
-Die elf Schieberegler steuern **32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 12000 und 16000 Hz** von **−20 bis +20 dB** in 1-dB-Schritten. Mit Tab und Umschalt+Tab erreichen Sie einen Regler, mit den Pfeiltasten stellen Sie ihn ein. NVDA sagt die Frequenz an, wenn ein Band den Fokus erhält, auch bei der Navigation mit Tab. Pfeiltasten-Änderungen sagen über den nativen barrierefreien Schieberegler nur den vorzeichenbehafteten Wert in dB an, ohne eine zweite eingereihte Meldung. Änderungen wirken sich während der Wiedergabe sofort aus.
+Die elf Schieberegler steuern **32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 12000 und 16000 Hz** von **−20 bis +20 dB** in 1-dB-Schritten. Mit Tab und Umschalt+Tab erreichen Sie einen Regler und stellen ihn dann wie die Sprachregler von NVDA ein: `↑` und `Bild auf` erhöhen den Wert, `↓` und `Bild ab` verringern ihn, `Bild auf` und `Bild ab` ändern ihn jeweils um 3 dB, und `Pos1` und `Ende` springen zum höchsten bzw. niedrigsten Wert. NVDA sagt die Frequenz an, wenn ein Band den Fokus erhält, auch bei der Navigation mit Tab. Pfeiltasten-Änderungen sagen über den nativen barrierefreien Schieberegler nur den vorzeichenbehafteten Wert in dB an, ohne eine zweite eingereihte Meldung. Änderungen wirken sich während der Wiedergabe sofort aus.
 
-**Zurücksetzen** setzt alle elf Bänder auf 0 dB. **Speichern** schreibt die Einstellungen in die Konfiguration von NVDA und meldet Erfolg oder einen Speicherfehler. Die Einstellungen werden beim Start von NVDA wiederhergestellt. Der Equalizer liefert globale Vorgaben für alle Sender und anderen Medien; ein Element mit gespeichertem Grafik-EQ-Profil überschreibt diese Vorgaben. Das Bearbeiten oder Umschalten der Kurve eines geladenen Senders behält dessen andere Bänder bei. **Speichern** sichert die aktuell angezeigte Kurve ausdrücklich als globale Vorgabe. Vorhandene Verstärkungseinstellungen behalten ihre Bandpositionen, einschließlich 16000 Hz. Die alte 62-Hz-Verstärkung steuert nun 64 Hz. Das neue 32-Hz-Band beginnt bei 0 dB; ältere Neunband-Einstellungen erhalten zusätzlich ein flaches 12000-Hz-Band.
+Die Liste **Voreinstellung** steht zwischen dem Kontrollkästchen und den Reglern. Die Wahl einer Voreinstellung setzt alle elf Regler auf ihre Kurve und schaltet den Equalizer ein, falls er aus war. Die eingebauten Voreinstellungen sind Linear, Klassik, Club, Dance, Bassanhebung, Höhenanhebung, Kopfhörer, Live, Party, Pop, Reggae, Rock, Ska, Sanft, Techno und Gesprochenes Wort (weniger Dröhnen und klarere Stimmen, praktisch für Podcasts und Hörbücher), gefolgt von Voreinstellungen, die Sie selbst hinzufügen. Sie sind Ausgangspunkte: Die eingebauten Kurven sind moderat, und kein Band liegt über +9 dB. **Benutzerdefiniert** bedeutet, dass die Regler zu keiner Voreinstellung gehören; ihre erneute Wahl bringt Ihre zuletzt von Hand erstellte Kurve zurück. Wird ein Regler bewegt, während eine Voreinstellung ausgewählt ist, bleibt sie ausgewählt und wird mit „(geändert)“ gekennzeichnet, bis Sie sie speichern oder eine andere wählen. Mit **Linear** setzen Sie alle elf Bänder auf 0 dB zurück.
+
+Voreinstellungen lassen sich bearbeiten, löschen und hinzufügen:
+
+- **`Strg+S`** speichert die Regler in der ausgewählten Voreinstellung, auch in eingebauten. Bei ausgewähltem **Benutzerdefiniert** funktioniert es wie „Voreinstellung speichern unter“.
+- **`Strg+Umschalt+S`** fragt nach einem Namen und speichert die Regler als neue Voreinstellung. Ist der Name schon vergeben, werden Sie vor dem Ersetzen gefragt.
+- Das Kontextmenü der Voreinstellungsliste (Kontextmenütaste, `Umschalt+F10` oder Rechtsklick) bietet **Voreinstellung speichern**, **Voreinstellung speichern unter**, **Voreinstellung löschen** und **Standard-Voreinstellungen wiederherstellen**. Löschen entfernt die ausgewählte Voreinstellung nach Bestätigung, auch eingebaute. Das Wiederherstellen der Standard-Voreinstellungen bringt gelöschte eingebaute Voreinstellungen zurück und verwirft Ihre Änderungen daran; selbst angelegte Voreinstellungen bleiben erhalten.
+- Ihre Änderungen werden in `freeAudio_eq_presets.json` im Konfigurationsordner von NVDA gespeichert. Eingebaute Voreinstellungen, die Sie nie geändert haben, können daher weiterhin durch Add-on-Updates verbessert werden.
+- Eine Voreinstellung füllt nur die Regler. Um eine Kurve für einen bestimmten Sender zu behalten, speichern Sie sie im Audioprofil des Senders (siehe [Audioprofil für einen Sender](#audioprofil-für-einen-sender)).
+
+`Strg+E` (Equalizer ein/aus) und `Strg+P` (Voreinstellung in einem Dialog wählen) funktionieren auf jeder Registerkarte des Senderbrowsers, sodass Sie Voreinstellungen wechseln können, ohne die Registerkarte zu verlassen.
+
+Die Reglerwerte werden beim Ändern angewendet und in die Konfiguration von NVDA geschrieben; beim Start von NVDA werden sie wiederhergestellt. Der Equalizer liefert globale Vorgaben für alle Sender und anderen Medien; ein Element mit gespeichertem Grafik-EQ-Profil überschreibt diese Vorgaben. Das Bearbeiten oder Umschalten der Kurve eines geladenen Senders behält dessen andere Bänder bei. Vorhandene Verstärkungseinstellungen behalten ihre Bandpositionen, einschließlich 16000 Hz. Die alte 62-Hz-Verstärkung steuert nun 64 Hz. Das neue 32-Hz-Band beginnt bei 0 dB; ältere Neunband-Einstellungen erhalten zusätzlich ein flaches 12000-Hz-Band.
 
 Stehen alle Bänder auf 0 dB, bleibt die ursprüngliche Lautstärke erhalten. Jeder Regler stellt seinen Peaking-Filter ein, ohne die Gesamtlautstärke automatisch zu ändern. Wiedergabeströme und DSP-Callbacks arbeiten mit 32-Bit-Float und behalten EQ-Werte über Vollaussteuerung bis zur abschließenden Kanallautstärke-Mischung bei. Eine geringere Wiedergabelautstärke verhindert daher vermeidbares internes PCM16-Übersteuern; ausreichend große Anhebungen können die endgültige Ausgabe dennoch übersteuern. Es gibt keinen festen Vorverstärker, keine automatische Normalisierung und keinen neuen Limiter. „Seltsam“ behält seine ursprüngliche Übertragung im PCM16-Bereich durch eine ausdrückliche Umwandlung in Float-Puffer bei.
 
@@ -647,6 +772,7 @@ Dafür gibt es zwei Wege:
 Vor dem Abonnieren lassen sich die Folgen eines Podcasts direkt aus den Suchergebnissen anhören. Sobald ein Podcast in der Liste **Suchergebnisse** ausgewählt wird, holt freeAudio dessen Feed und zeigt die Folgen — mit Titel und Veröffentlichungsdatum — in der Liste **Folgen im ausgewählten Ergebnis** darunter.
 
 - Eine Folge in dieser Vorschauliste auswählen und die `Eingabetaste` drücken oder im Kontextmenü (Kontextmenütaste / `Umschalt+F10` oder Rechtsklick) **Vorschau** wählen, um sie über den normalen Player abzuspielen. Sämtliche üblichen Bedienelemente (Pause, Lautstärke, Timeshift usw.) wirken dabei genauso wie bei jedem anderen Sender oder jeder anderen Folge.
+- Läuft eine Folge aus der Vorschauliste, spulen `←` / `→` auch dort und `Umschalt+←` / `Umschalt+→` transponieren, genau wie in der Liste der abonnierten Folgen.
 - Läuft eine Vorschau, zeigt dasselbe Kontextmenü an Stelle von **Vorschau** den Eintrag **Vorschau stoppen** — dieser oder ein erneutes Drücken der `Eingabetaste` auf der Folge beendet sie.
 - Die Vorschau abonniert nichts; sie dient allein dem Hineinhören vor der Entscheidung. Die Vorschauliste selbst ist flüchtig — sie wird ersetzt, sobald ein anderer Suchtreffer gewählt wird, und bleibt nirgends erhalten, anders als die echten Abos.
 
@@ -738,7 +864,7 @@ Um direkt zu einer bekannten Position zu springen, statt mit den Spultasten schr
 - Geben Sie die Zeit als Stunden:Minuten:Sekunden, Minuten:Sekunden oder nur Sekunden ein — zum Beispiel `1:02:03`, `23:45` oder `90`. Die erste Zahl darf größer als 59 sein; `90:00` bedeutet also neunzig Minuten, praktisch bei langen Hörbüchern.
 - Ist die Länge der Datei bekannt, wird sie im Dialog angezeigt. Wird Ihre Eingabe nicht verstanden oder liegt sie am oder hinter dem Dateiende, erklärt der Dialog den Grund und bleibt mit Ihrem Text im Feld offen, damit Sie ihn korrigieren können.
 - Mit `Eingabetaste` springen Sie, mit `Escape` verlassen Sie den Dialog, ohne die Position zu ändern. NVDA sagt dann die verstrichene und verbleibende Zeit an, wie nach jedem anderen Spulen.
-- Die Schaltfläche **Zum Anfang springen** springt direkt an den Anfang der aktuellen Datei, ohne dass Sie eine Zeit eingeben müssen.
+- Die Schaltfläche **Zum Anfang springen** (`Alt+A`) springt direkt an den Anfang der aktuellen Datei, ohne dass Sie eine Zeit eingeben müssen.
 - Die Wiedergabe läuft bei geöffnetem Dialog weiter. Der Sprung führt genau zu der eingegebenen Zeit, egal wie weit die Wiedergabe inzwischen gekommen ist.
 - Anders als die Spultasten wechselt `Strg+Windows+G` nie zum vorherigen oder nächsten Hörbuchteil bzw. Jukebox-Titel — es bleibt immer in der aktuellen Datei. Die neue Position wird wie bei jedem Spulen für das Fortsetzen gemerkt.
 - Beim Live-Radio oder wenn nichts läuft, sagt NVDA, dass „Zu einer Zeit springen“ nur für Podcasts, Hörbücher und Jukebox-Dateien verfügbar ist.
@@ -898,6 +1024,8 @@ Die Schaltflächen **Datei hinzufügen…**, **Ordner hinzufügen…**, **Entfer
 ### Dateien auf Datenträgern suchen
 
 Einen beliebigen Teil eines Dateinamens ins Feld **Auf Datenträgern suchen** eintragen und die `Eingabetaste` drücken. freeAudio durchläuft alle lokal angeschlossenen Laufwerke — Festplatten, USB-Sticks und Speicherkarten — auf der Suche nach Audiodateien (`.mp3`, `.wav`, `.ogg`, `.flac`, `.m4a`, `.m4b`, `.aac`, `.wma`, `.opus` und einigen weiteren), deren Dateiname den Suchtext enthält. Die Suche läuft im Hintergrund, NVDA bleibt also reaktionsfähig. Netzlaufwerke werden standardmäßig übersprungen, weil die Suche auf einer Netzwerkfreigabe aus einer Sekunde mehrere Minuten machen oder ganz hängen kann, wenn die Freigabe nicht erreichbar ist. Um sie einzubeziehen, in den Einstellungen **Bei der Jukebox-Suche auch Netzlaufwerke einbeziehen** aktivieren.
+
+Die Suche auf einem großen Datenträger kann eine Weile dauern. Etwa alle 10 Sekunden sagt NVDA an, dass die Suche noch läuft und wie viele Dateien bisher geprüft wurden. Jedes Ergebnis zeigt den Dateinamen, gefolgt vom Ordner, in dem die Datei liegt, zum Beispiel `song.mp3 – D:\Music\Album`.
 
 - Die **Leertaste** auf einem Suchtreffer spielt ihn zur Vorschau über den normalen Player ab. Erneut die **Leertaste** auf derselben Datei beendet die Vorschau.
 - Die **Eingabetaste** auf einem Suchtreffer nimmt ihn in die Jukebox auf.

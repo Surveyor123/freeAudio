@@ -6,7 +6,7 @@ freeAudio es un complemento completo para el lector de pantalla NVDA que incluye
 
 - **Radio por Internet** — Explore y busque entre más de 50.000 emisoras desde el directorio de [Radio Browser](https://www.radio-browser.info/), con resultados complementados por TuneIn e iHeartRadio. Guarda favoritos, reordénalos y salta directamente a cualquiera de ellos con un atajo de teclado global desde cualquier lugar en Windows — consulta las secciones [El Directorio de Radio Browser](#radio-browser-directory) y [Favoritos](#favourites).
 - **Podcasts** — Suscríbete a cualquier fuente RSS/Atom o busca en el directorio de podcasts de Apple y escucha un adelanto de los episodios antes de suscribirte. La posición de reproducción se guarda automáticamente y se reanuda donde la dejaste — consulta la sección [Podcasts](#podcasts).
-- **Audiolibros** — Busca y reproduce en streaming o descarga libros desde las cuatro fuentes: [GETEM](https://getem.boun.edu.tr/), la biblioteca digital de la Universidad de Boğaziçi para personas con discapacidad visual; [LibriVox](https://librivox.org/), el proyecto de audiolibros de dominio público leídos por voluntarios; la Colección Abierta de Audiolibros del Project Gutenberg; y audiolibros en el [Internet Archive](https://archive.org/), incluyendo muchos en otros idiomas. Solo GETEM necesita una cuenta. Las obras divididas en varias partes se reanudan automáticamente donde las dejaste — consulta la sección [Audiolibros (GETEM, LibriVox, Project Gutenberg y Internet Archive)](#audio-books-getem-librivox-and-internet-archive).
+- **Audiolibros** — Busca y reproduce en streaming o descarga libros desde las cuatro fuentes: [GETEM](https://getem.boun.edu.tr/), la biblioteca digital de la Universidad de Boğaziçi para personas con discapacidad visual; [LibriVox](https://librivox.org/), el proyecto de audiolibros de dominio público leídos por voluntarios; la Colección Abierta de Audiolibros del Project Gutenberg; y audiolibros en el [Internet Archive](https://archive.org/), incluyendo muchos en otros idiomas. Solo GETEM necesita una cuenta. Las obras divididas en varias partes se reanudan automáticamente donde las dejaste — consulta la sección [Audiolibros (GETEM, LibriVox, Project Gutenberg y Internet Archive)](#audio-books-getem-librivox-project-gutenberg-and-internet-archive).
 - **Jukebox Local** — Busca archivos de audio almacenados en cualquier unidad conectada por nombre de archivo, o cree una biblioteca personal de archivos y carpetas, y reprodúzcalos con las mismas herramientas de reanudación, búsqueda, velocidad y tono que utilizan los podcasts y audiolibros — consulta la sección [Jukebox Local](#local-jukebox).
 - **Marcadores** — Coloca un marcador en la posición actual de cualquier parte de un audiolibro, episodio de un podcast o pista del jukebox, luego, puedes volver a él más tarde. Un marcador puede contener una nota de texto o una nota de voz grabada que se reproduce cuando la reproducción llega a él, y se pueden usar dos marcadores para repetir la sección entre ellos o guardarlo como un fragmento de audio — consulta  la sección [Marcadores](#bookmarks).
 - **Grabación** — Graba al instante lo que se está reproduciendo, graba una sola canción desde el principio hasta el final, graba todas las canciones de una emisora ​​en su propio archivo hasta que lo detengas, o programa grabaciones únicas y recurrentes — todo ello sin interrumpir la reproducción — consulta la sección [Grabación](#recording).
@@ -17,7 +17,7 @@ freeAudio es un complemento completo para el lector de pantalla NVDA que incluye
 - **Espejo de audio** — Envia la misma transmision a dos dispositivos de salida de audio a la vez, tales como altavoces y auriculares — consulta la sección [Espejo de Audio](#audio-mirror).
 - **Modo Obligato (música de fondo)** — Reproduce discretamente tu emisora favorita en segundo plano, con su propio dispositivo de salida y volumen, independientemente de lo que se esté reproduciendo (o no) independientemente del medio principal — consulta la sección [Modo Obligato](#obligato-mode).
 - **Temporizadores** — Programa tu emisora favorita para que empiece a reproducirse, o programa que la reproducción se detenga, a una hora específica — consulta la sección [Temporizador](#timer).
-- **Capa de comandos** — Un modo de teclado opcional en el que teclas individuales sin modificar controlan freeAudio desde cualquier lugar de Windows, con un transporte al estilo Winamp (`Z` `X` `C` `V` `B`) y todos los accesos directos de ventana disponibles sin abrir la ventana — ver [C[apa de comandos](#command-layer).
+- **Capa de comandos** — Un modo de teclado opcional en el que teclas individuales, sin modificadores, controlan freeAudio desde cualquier lugar de Windows, con controles de reproducción al estilo Winamp (`Z` `X` `C` `V` `B`) y todos los atajos de ventana disponibles sin necesidad de abrir la ventana — consulta la sección [Capa de Comandos](#command-layer).
 - **Acceso al teclado extendido y braille** — Todas las funciones son accesibles completamente desde el teclado, con accesos directos globales que funcionan desde cualquier lugar de Windows (incluyendo `Ctrl+Win+F3` / `Ctrl+Win+F4` para saltar entre emisoras, episodios, libros y pistas sin abrir la ventana), teclas de acceso directo para emisoras favoritas individuales, entradas del jukebox y audiolibros, y salida de braille opcional para todas las notificaciones habladas de freeAudio.
 
 ## El Directorio de Radio Browser
@@ -64,7 +64,7 @@ Algunos de estos atajos coinciden con los que usa Windows. Si prefieres conserva
 | `Ctrl+Win+O` | Abrir la pestaña Podcasts | Abre el navegador de emisoras (si está cerrado) o lo trae al primer plano y cambia directamente a la pestaña **Podcasts**. |
 | `Ctrl+Win+L` | Abrir la pestaña Audiolibros | Abre el navegador de emisoras (si está cerrado) o lo trae al primer plano y cambia directamente a la pestaña **Audiolibros**. |
 | `Ctrl+Win+U` | Abrir la pestaña Jukebox | Abre el navegador de emisoras (si está cerrado) o lo trae al primer plano y cambia directamente a la pestaña **Jukebox**, enfocado en el cuadro de búsqueda de dispositivos. |
-| `Ctrl+Win+P` | Pausa/Reanuda | Pausa la emisora ​​actual si está en reproducción; reanuda si está en pausa. Si no se está reproduciendo nada, inicia la última emisora ​​o abre la lista de favoritos, según la configuración. Al pulsar dos veces seguidas, se accede directamente a la pestaña que se desee. Al pulsar tres veces, se puede activar una acción diferente, según la configuración. Un archivo o carpeta de la biblioteca de música que hayas eliminado ya no se ofrece para reanudar la reproducción. |
+| `Ctrl+Win+P` | Pausar / reanudar | Pausa la emisora actual si se está reproduciendo; se reanuda cuando está en pausa. Si no se reproduce nada, inicia la última emisora o abre la lista de favoritos según su configuración. Al pulsar dos veces en sucesión rápida, irás directamente a la pestaña que elijas. Pulsar tres veces puede activar una acción separada dependiendo de su configuración. Un archivo o carpeta del jukebox que hayas eliminado del jukebox ya no se ofrecerá para la reanudación. |
 | `Ctrl+Win+S` | Detener | Detiene completamente la emisora actual y reinicia el reproductor. Si la opción [guardar el búfer de desplazamiento temporal](#saving-the-buffer-when-you-switch-station-or-stop) está activada en Ajustes, el búfer de la emisora se guarda primero en la carpeta de grabaciones. |
 | `Ctrl+Win+→` | Siguiente favorito | Salta  a la siguiente emisora en la lista de favoritos. Vuelve al principio y al final de la lista. |
 | `Ctrl+Win+←` | Favorito anterior | Salta a la emisora anterior en la lista de favoritos. Salta al final cuando está al principio. |
@@ -89,10 +89,10 @@ Algunos de estos atajos coinciden con los que usa Windows. Si prefieres conserva
 | `Ctrl+Win+K` | Avance rápido del desplazamiento temporal / podcast, audiolibro & jukebox buscar hacia adelante | Para la radio en directo: avanza 15 segundos mientras se está en modo de desplazamiento temporal. Una vez alcanzado el borde del directo, la reproducción vuelve automáticamente al directo y este comando no tiene efecto hasta que se retroceda de nuevo. Para un podcast, un audiolibro o una pista del jukebox, esta tecla avanza en el archivo usando la misma escala de pulsación prolongada que `Ctrl+Win+J` (mantener pulsado = 5 segundos por repetición; 1 pulsación = 12 segundos; 2 pulsaciones = 1 minuto; 3 o más pulsaciones = 5 minutos). Funciona independientemente de la configuración de desplazamiento temporal. |
 | `Ctrl+Win+Alt+J` | Retroceso paso a paso (1 segundo) | Retrocede exactamente 1 segundo para pequeñas correcciones. En un podcast, audiolibro o pista del jukebox realiza una búsqueda hacia atrás de 1 segundo en el archivo; en la radio en directo se desplaza 1 segundo hacia atrás en el búfer de desplazamiento temporal (el búfer de desplazamiento temporal debe estar habilitado y la primera pulsación entra en el modo de desplazamiento temporal como `Ctrl+Win+J`). Consulta la sección [Búsqueda Precisa (1 Segundo)](#fine-seeking-1-second). |
 | `Ctrl+Win+Alt+K` | Avance paso a paso (1 segundo) | Avanza exactamente 1 segundo. En un podcast, audiolibro o pista de jukebox realiza una búsqueda hacia adelante de 1 segundo en el archivo; en la radio en directo avanza 1 segundo mientra está en desplazamiento temporal. Consulta la sección [Búsqueda Precisa (1 Segundo)](#fine-seeking-1-second). |
-| `Ctrl+Windows+G` | Ir al tiempo | En un episodio de pódcast, una parte de un audiolibro o una pista del jukebox, abre un pequeño cuadro de diálogo donde se escribe el tiempo al que saltar: horas:minutos:segundos (`1:02:03`), minutos:segundos (`23:45`) o solo segundos (`90`). El campo comienza con la posición actual ya seleccionada, por lo que al escribir se reemplaza, y se muestra la duración del archivo cuando se conoce. Un botón **Ir al inicio** salta directamente al principio del archivo. Pulse `Intro` para saltar; NVDA anuncia el nuevo tiempo transcurrido y el tiempo restante. Si un tiempo no se puede interpretar, o está en el final del archivo o más allá, se explica en el cuadro de diálogo y se puede corregir sin volver a escribirlo. No disponible para la radio en directo. Consulta la sección [Ir al tiempo](#go-to-time). |
-| `Ctrl+Win+T` | Alternar búfer de desplazamiento temporal | Habilita o deshabilita el búfer de desplazamiento temporal al instante, reflejando la casilla de Ajustes. Al deshabilitarlo, vuelve inmediatamente al directo si estaba en modo de desplazamiento temporal y detiene la captura en segundo plano. No afecta a la reproducción de podcasts, audiolibros ni jukebox.  |
-[| *(sin asignar)* | Activa o desactiva la capa de comandos | Activa o desactiva la capa de comandos ](#command-layer). En esta capa, teclas individuales como `Z`, `X`, `C`, `V` y `B` controlan la reproducción. Asigna una combinación de teclas a través del menú NVDA → Preferencias → Gestos de entrada → freeAudio. |
+| `Ctrl+Windows+G` | Ir al tiempo | En un episodio de podcast, una parte de un audiolibro o una pista del jukebox, abre un pequeño cuadro de diálogo donde se escribe el tiempo al que saltar: horas:minutos:segundos (`1:02:03`), minutos:segundos (`23:45`) o solo segundos (`90`). El campo comienza con la posición actual ya seleccionada, por lo que al escribir se reemplaza, y se muestra la duración del archivo cuando se conoce. Un botón **Ir al inicio** salta directamente al principio del archivo. Pulse `Intro` para saltar; NVDA anuncia el nuevo tiempo transcurrido y el tiempo restante. Si un tiempo no se puede interpretar, o está en el final del archivo o más allá, se explica en el cuadro de diálogo y se puede corregir sin volver a escribirlo. No disponible para la radio en directo. Consulta la sección [Ir al tiempo](#go-to-time). |
+| `Ctrl+Win+T` | Alternar búfer de despl	azamiento temporal | Habilita o deshabilita el búfer de desplazamiento temporal al instante, reflejando la casilla de Ajustes. Al deshabilitarlo, vuelve inmediatamente al directo si estaba en modo de desplazamiento temporal y detiene la captura en segundo plano. No afecta a la reproducción de podcasts, audiolibros ni jukebox.  |
 | *(no asignado)* | Seleccionar dispositivo de salida | Abre una lista bajo demanda de los principales dispositivos de salida disponibles. La lista se muestra solo cuando el BASS detecta más de un dispositivo de salida físico. Asignar una combinación de teclas a través del Menú NVDA → Preferencias → Gestos de Entrada → freeAudio. |
+| *(no asignado)* | Alternar la capa de comandos | Activa o desactiva la [capa de comandos](#command-layer). En esta capa, teclas individuales como `Z`, `X`, `C`, `V` y `B` controlan la reproducción. Asignar una combinación de teclas a través del Menú NVDA → Preferencias → Gestos de Entrada → freeAudio. |
 | *((no asignado)* | Alternar notificaciones silenciosas | Alternar la configuración de Silenciar notificaciones sobre la marcha. Asignar una combinación de teclas a través del Menú NVDA → Preferencias → Gestos de Entrada → freeAudio. |
 | *(no asignado)* | Reproducir emisora favorita directamente | Cada emisora de la lista de favoritos aparece como una entrada individual en el Menú NVDA → Preferencias → Gestos de Entrada → **Emisoras freeAudio**. Asigna un atajo de teclado a cualquier emisora para iniciarla al instante desde cualquier lugar, sin abrir el navegador. |
 | *(no asignado)* | Reproducir entrada del jukebox directamente | Cada archivo o carpeta en su lista del Jukebox aparece como una entrada individual en el Menú NVDA → Preferencias → Gestos de Entrada → **Jukebox freeAudio**. Consulta la sección [Atajos de Teclado Directos para Entradas del Jukebox](#direct-keyboard-shortcuts-for-jukebox-entries). |
@@ -122,125 +122,118 @@ A tener en cuenta:
 
 Como ocurre con cada comando de freeAudio, estos se pueden reasignar desde el Menú NVDA → Preferencias → Gestos de entrada → freeAudio.
 
-## Capa de comandos
+## Capa de Comandos
 
-La capa de comandos es un modo de teclado en el que teclas normales, sin el prefijo `Ctrl+Win`, controlan freeAudio desde cualquier lugar de Windows. Está pensada para escuchar música cómodamente: actívala una vez y luego usa teclas individuales hasta que termines.
+La capa de comandos es un modo de teclado en el que teclas simples, sin el prefijo `Ctrl+Win`, controlan freeAudio desde cualquier lugar de Windows. Está pensada para sentarse a escuchar: actívala una vez y usa teclas individuales hasta que termines.
 
-La capa no tiene una combinación de teclas predeterminada. Asigna una para **activar/desactivar la capa de comandos de freeAudio** en el menú de NVDA → Preferencias → Gestos de entrada → freeAudio. NVDA reproduce un pitido ascendente cuando se inicia la capa y un pitido descendente cuando finaliza. Los avisos de "Activación/desactivación de la capa de comandos" siguen la configuración de **Silenciar notificaciones**.
+La capa no tiene ninguna combinación de teclas predeterminada. Asigna una a **Activar o desactivar la capa de comandos de freeAudio** en Menú NVDA → Preferencias → Gestos de Entrada → freeAudio. NVDA reproduce un pitido ascendente cuando se inicia la capa y uno descendente cuando finaliza. Los anuncios de "Capa de comandos activada/desactivada" siguen la configuración de  **Silenciar notificaciones**.
 
-### Comportamiento de la capa
+### Cómo se Comporta la Capa
 
-- **La capa permanece activa** mientras usa comandos de reproducción como `Z`, `X`, `C`, `V`, las teclas de flecha o las teclas de volumen, para que pueda pulsarlas tantas veces como desee.
+- **La capa permanece activada** mientras utilizas comandos de reproducción como `Z`, `X`, `C`, `V`, las teclas de flecha o las teclas de volumen, por lo que puedes pulsarlas tantas veces como quieras.
+- **La capa se desactiva automáticamente** cuando un comando abre una nueva ventana, un selector o una carpeta, para que la nueva ventana reciba el teclado con normalidad. Estas teclas son `R`, `F`, `L`, `O`, `U`, `W`, `G`, `F1`, `F9`, `F11`, `Ctrl+P`, `Ctrl+M` y `Shift+M`. `Esc` también la desactiva.
+- **Cualquier tecla que la capa no utilice** desactiva la capa y luego realiza su función habitual: una letra escribe, `Alt+Tab` cambia de ventana, se ejecuta un comando NVDA, etc. La capa nunca bloquea una tecla.
+- **Dos cosas mantienen la capa activada:** las teclas modificadoras pulsadas por sí solas (para que funcionen combinaciones como `Shift+V` y similares), y las teclas multimedia y de volumen del sistema (subir volumen, bajar volumen, silenciar, reproducir/pausar, detener, siguiente y anterior), que funcionan como de costumbre.
+- **La tecla que asignaste a la capa** siempre funciona, incluso si es una tecla simple, para que puedas usarla para desactivar la capa.
+- Mientras la Ayuda de entrada de NVDA esté activada, la capa se omite para que puedas explorar las teclas con normalidad.
+- Todos los atajos del `Teclado numérico` de la capa de comandos funcionan igual tanto si el Bloq Num está activado como desactivado. Las teclas del teclado numérico conservan sus propios comandos incluso cuando tener el Bloq Num desactivado hace que envíen teclas de navegación como `Inicio`, `Fin`, `Insert` o `RePág`.
 
-- **La capa se desactiva** cuando un comando abre una nueva ventana, selector o carpeta, para que la nueva ventana reciba el teclado normalmente. Estos son `R`, `F`, `L`, `O`, `U`, `W`, `G`, `F1`, `F9`, `F11`, `Ctrl+P`, `Ctrl+M` y `Shift+M`. `Esc` también lo desactiva.
-
-- **Cualquier tecla que la capa no utilice** desactiva la capa y luego realiza su función habitual: se escribe una letra, `Alt+Tab` cambia de ventana, se ejecuta un comando NVDA, etc. La capa nunca ignora una tecla.
-- **Dos cosas mantienen la capa activada:** las teclas modificadoras pulsadas por sí solas (por lo que funcionan `Shift+V` y combinaciones similares), y las teclas de volumen y multimedia del sistema (subir volumen, bajar volumen, silenciar, reproducir/pausar, detener, siguiente y anterior), que funcionan como siempre.
-
-- **La tecla que asignaste a la capa** siempre funciona, incluso si es una tecla normal, por lo que puedes usarla para desactivar la capa.
-
-- Mientras la Ayuda de entrada de NVDA está activada, la capa se omite para que puedas explorar las teclas normalmente.
-
-- Todos los atajos de la capa de comandos `Numpad` funcionan igual tanto si Bloq Num está activado como desactivado. Las teclas del teclado numérico conservan sus propios comandos incluso cuando Bloq Num desactivado hace que envíen teclas de navegación como `Home`, `End`, `Insert` o `Page Up`.
-
-### Teclas de transporte (estilo Winamp)
+### Teclas de Transporte (Estilo Winamp)
 
 | Tecla | Función |
 |---|---|
 | `Z` o `Numpad4` | Elemento anterior (igual que `Ctrl+Win+F3`) |
-| `X` | Reproducir: reanuda si está en pausa o inicia la última emisora; en caso contrario, muestra "Ya se está reproduciendo" |
-| `C`, `Space` o `Numpad0` | Pausar/reanudar (igual que `Ctrl+Win+P`) |
+| `X` | Reproducir: reanuda si está en pausa o inicia la última emisora; dice "Ya se está reproduciendo" en caso contrario |
+| `C`, `Espacio` o `Numpad0` | Pausar / reanudar (igual que `Ctrl+Win+P`) |
 | `V` | Detener |
-| `Shift+V` | Fundido a negro y parada: el volumen baja hasta el silencio en aproximadamente dos segundos, la reproducción se detiene y el volumen se restablece |
-| `B` o `Numpad6` | Siguiente elemento (igual que `Ctrl+Win+F4`) |
-| `Numpad1` / `Numpad3` | Salta 10 elementos hacia atrás/adelante dentro de la lista que se está reproduciendo: estaciones, episodios de podcast, audiolibros o pistas de la máquina de discos. El salto se detiene en el primer o último elemento y lo indica. |
+| `Shift+V` | Fundido encadenado y detener: el volumen se silencia en aproximadamente dos segundos, la reproducción se detiene y el volumen se restablece |
+| `B` o `Numpad6` | Elemento siguiente (igual que `Ctrl+Win+F4`) |
+| `Numpad1` / `Numpad3` | Saltar 10 elementos hacia atrás / adelante, dentro de la lista que se está reproduciendo: emisoras, episodios de podcast, audiolibros o pistas del jukebox. El salto se detiene en el primer o último elemento y lo anuncia. |
 | `←` / `→` | Buscar hacia atrás/adelante (igual que `Ctrl+Win+J` / `Ctrl+Win+K`) |
 | `Alt+←` / `Alt+→` | Búsqueda precisa, 1 segundo |
-| `Ctrl+←` / `Ctrl+→` | Elemento anterior/siguiente (igual que `F3` / `F4`) |
-| `Shift+←` / `Shift+→` | Transponer hacia abajo/arriba (igual que `Shift+Win+J` / `K`) |
-| `Page Up` / `Page Down` | Aumentar/disminuir velocidad de reproducción (igual que `Ctrl+Win+Shift+K` / `J`) |
-| `↑` / `↓` o `Numpad8` / `Numpad2` | Subir/bajar volumen |
+| `Ctrl+←` / `Ctrl+→` | Elemento anterior / siguiente (igual que `F3` / `F4`) |
+| `Shift+←` / `Shift+→` | Transponer hacia abajo / arriba (igual que `Shift+Win+J` / `K`) |
+| `RePág` / `AvPág` | Aumentar / disminuir la velocidad de reproducción (igual que `Ctrl+Win+Shift+K` / `J`) |
+| `↑` / `↓` o `Numpad8` / `Numpad2` | Aumentar / disminuir el volumen |
 
-### Reproduciendo un elemento por número
+### Reproducir un Elemento por Número
 
-Escriba un número con las teclas numéricas `1` a `0` (la fila superior a las letras, no el teclado numérico). NVDA dirá cada dígito a medida que lo escriba; tras una breve pausa, se reproducirá el elemento con ese número, contando desde 1. La lista en la que se reproduce depende de lo que se esté reproduciendo, al igual que `Numpad1` / `Numpad3`: **radio** — la lista de emisoras desde la que se inició; **podcast** — el episodio con ese número, tal como aparece en el feed (para un feed cuyos episodios no están numerados, la posición en la lista); **audiolibro** — los libros de su biblioteca; **jukebox** — las pistas de la carpeta. Por ejemplo, al reproducir un podcast, al escribir `1` o `2` se reproduce el episodio 12. Si aparece un número inexistente ("No hay elemento 12" o "No hay episodio 12" para un podcast), no se produce ningún cambio. Mantenga pulsado `Shift` mientras escribe el número para seleccionar un elemento de grupo: con un **podcast** en reproducción, se reproduce el número de un podcast suscrito, cuyo primer episodio aparece en la lista; con la **jukebox**, se reproduce el número de una entrada en la lista principal de la jukebox (una carpeta se reanuda donde la dejó); con un **audiolibro**, se reproduce el número de una parte del libro que se está reproduciendo. La radio no tiene grupos, por lo que `Shift` no tiene efecto. Se pueden escribir hasta cinco dígitos, y si se desactiva la capa antes de que termine la pausa, se cancela el número.
+Escribe un número con las teclas numéricas del `1` al `0` (la fila superior a las letras, no el teclado numérico). NVDA verbaliza cada dígito a medida que lo escribes; tras una breve pausa, se reproduce el elemento con ese número, contando desde 1. La lista en la que se cuenta depende de lo que se esté reproduciendo, al igual que con `Numpad1` / `Numpad3`: **radio** — la lista de emisoras desde la que se inició; **podcast** — el episodio con ese número, tal como está numerado en el feed (en un feed cuyos episodios no estén numerados, la posición en la lista); **audiolibro** — los libros de tu biblioteca); **jukebox** — las pistas de la carpeta. Por ejemplo, mientras se reproduce un podcast, escribir `1` `2` reproduce el episodio 12. Si el número no existe, se anuncia ("No hay elemento 12", o "No hay episodio 12" para un podcast) y no cambia nada. Mantén `Shift` mientras escribes el número para elegir en su lugar un elemento de nivel de grupo: con un **podcast** reproduciéndose, el número de un podcast suscrito, cuyo primer episodio de la lista se reproducirá; con el  **jukebox**, el número de una entrada en la lista principal del  jukebox (una carpeta se reanuda donde la dejaste por última vez); con un **audiolibro**, el número de una parte del libro que se está reproduciendo. La radio no tiene grupos, por lo que `Shift` no supone ninguna diferencia en ella. Se pueden escribir hasta cinco dígitos, y desactivar la capa antes de que termine la pausa cancela el número.
 
-### Cambiar el tipo de elemento con Inicio y Fin o las teclas Menos y Más del teclado numérico
+### Cambiar el Tipo de Elemento Con Inicio y Fin o Menos y Más del Teclado Numérico
 
-Los códigos `End` / `Numpad+` y `Home` / `Numpad-` permiten avanzar y retroceder entre los tipos de elementos que reproduce freeAudio: **Todas las emisoras**, **Favoritos**, **Podcasts**, **Audiolibros** y **Jukebox**, con repetición al final. Cada paso se anuncia con el número de elementos de la lista; por ejemplo, «Podcasts, 8 elementos» (o «Podcasts, 1 elemento» para uno solo). Si se pasa de un tipo, no se reproduce nada: aproximadamente un segundo después de la última pulsación, se inicia el tipo en el que se detuvo la reproducción. Esto te permite cambiar de la radio a un podcast o audiolibro sin abrir el Navegador de estaciones, y todas las demás claves de capa (`Z`, `B`, `S`, `D`, los números, `Numpad1` / `Numpad3`) funcionarán con el nuevo tipo.
+`Fin` / `Numpad+` e `Inicio` / `Numpad-` avanzan y retroceden por los tipos de elementos que reproduce freeAudio: **Todas las emisoras**, **Favoritos**, **Podcasts**, **Audiolibros** y **Jukebox**, dando la vuelta al llegar a los extremos. Cada paso se anuncia con el número de elementos de esa lista, por ejemplo "Podcasts, 8 elementos" ("Podcasts, 1 elemento" si solo hay uno). Pasar de un tipo a otro no reproduce nada al instante: aproximadamente un segundo después de la última pulsación, comienza a reproducirse el tipo en el que te hayas detenido. Esto te permite cambiar de la radio a un podcast o audiolibro sin abrir el Navegador de emisoras, y todas las demás teclas de la capa (`Z`, `B`, `S`, `D`, los números, `Numpad1` / `Numpad3`) pasan a actuar sobre el nuevo tipo.
 
-- **Qué comienza:** el último elemento de ese tipo que reproduciste en esta sesión de NVDA. Si no hay ninguno, el primer elemento de su lista: la primera estación de la lista del Navegador de estaciones (busca primero en la ventana si está vacía), el primer favorito de la categoría actual, el primer episodio del primer podcast suscrito, el primer audiolibro de tu biblioteca o la primera entrada de la biblioteca de música. Los episodios de podcasts, audiolibros y carpetas de la biblioteca de música se reanudan donde los dejaste, como en cualquier otro lugar. Un podcast suscrito solo tiene sus episodios después de que se hayan descargado en esta sesión (la ventana lo hace al abrir la pestaña Podcasts). Si aún no tiene episodios, freeAudio los actualiza primero en segundo plano ("Actualizando feed: …") y luego los reproduce. Lo mismo se aplica a los números que se introducen con `Shift` para podcasts.
+- **Qué empieza:** el último elemento de ese tipo que reprodujiste en esta sesión de NVDA. Si no hay ninguno, el primer elemento de su lista: la primera emisora de la lista de emisoras del Navegador de emisoras (realiza primero una búsqueda en la ventana si está vacía), el primer favorito de la categoría actual, el primer episodio listado del primer podcast suscrito, el primer audiolibro de tu biblioteca o la primera entrada del jukebox. Los episodios de podcast, los audiolibros y las carpetas del jukebox se reanudan donde los dejaste, igual que en cualquier otro lugar. Un podcast suscrito solo dispone de sus episodios tras haberse descargado en esta sesión (la ventana lo hace al abrir la pestaña Podcasts), por lo que si aún no tiene ninguno, freeAudio lo actualiza primero en segundo plano ("Actualizando feed: …"), y luego lo reproduce. Lo mismo se aplica a los números escritos con `Shift` para los podcasts.
+- **El recorrido comienza desde el elemento en reproducción:** si se está reproduciendo un favorito, `Fin` va a Podcasts. Si no se está reproduciendo nada, `Fin` va a Todas las emisoras e `Inicio` al Jukebox.
+- Desactivar la capa antes de que transcurra el segundo cancela el cambio.
 
-- **El avance comienza desde el elemento que se está reproduciendo:** Si se está reproduciendo un favorito, `End` va a Podcasts. Si no se está reproduciendo nada, `End` va a Todas las emisoras y `Home` a Jukebox.
+### Teclas Desde la Ventana del Navegador de Emisoras
 
-- Desactivar la capa antes de que pase el segundo ciclo cancela el cambio.
-
-### Teclas de la ventana del Navegador de emisoras
-
-Estas son las teclas equivalentes en la capa de comandos a los atajos del Navegador de emisoras. Sin una lista activa, actúan sobre lo que se está reproduciendo; Para los podcasts, `Shift+F3` / `Shift+F4` y `Numpad7` / `Numpad9` cambian de fuente y reproducen el primer episodio, actualizando la fuente descargada si es necesario. Si la ventana no se ha abierto en esta sesión, freeAudio la prepara en segundo plano sin mostrarla.
+Estos son los equivalentes en la capa de comandos de los atajos del  Navegador de emisoras. Sin una lista activa, actúan sobre lo que se está reproduciendo; para los podcasts, `Shift+F3` / `Shift+F4` y `Numpad7` / `Numpad9` cambian de feeds e inician el primer episodio, actualizando un feed no cargado si es necesario. Si la ventana no se ha abierto nunca en esta sesión, freeAudio la prepara en segundo plano sin mostrarla.
 
 | Tecla | Función |
 |---|---|
 | `F1` | Abrir la ayuda |
-| `F2` | Anunciar lo que se está reproduciendo |
-| `F3` / `F4` | Elemento anterior/siguiente |
-| `Shift+F3` / `Shift+F4` | Feed, parte o entrada anterior/siguiente. Para podcasts, inicia el primer episodio del nuevo feed y lo actualiza si su lista de episodios no se ha cargado. |
-| `F5` / `F6` | Bajar/subir volumen |
-| `F7` | Pausar/reanudar |
+| `F2` | Anunciar qué se está reproduciendo |
+| `F3` / `F4` | Elemento anterior / siguiente |
+| `Shift+F3` / `Shift+F4` | Feed, parte o entrada anterior / siguiente. Para los podcasts, inicia el primer episodio del nuevo feed y lo actualiza primero si su lista de episodios no se ha cargado. |
+| `F5` / `F6` | Disminuir / aumentar el volumen |
+| `F7` | Pausar / reanudar |
 | `F8` | Detener |
 | `F9` | Abrir la pestaña Favoritos (el cambio de nombre de un favorito se realiza en la ventana) |
-| `F11` | Seleccionar el dispositivo de salida |
-| `F12` | Agregar un marcador |
+| `F11` | Elegir el dispositivo de salida |
+| `F12` | Añadir un marcador |
 | `Ctrl+E` | Activar o desactivar el ecualizador |
-| `Ctrl+P` | Seleccionar un preajuste del ecualizador |
-| `Ctrl+1` a `Ctrl+0` | Activar o desactivar los diez efectos de audio, como en [A[tajos de efectos ](#effect-shortcuts) |
+| `Ctrl+P` | Elegir un preajuste del ecualizador |
+| `Ctrl+1` a `Ctrl+0` | Activar o desactivar los diez efectos de audio, como en [Atajos del Efecto](#effect-shortcuts) |
 
-### Teclas de los atajos Ctrl+Win
+### Teclas Desde los Atajos de Teclado Ctrl+Win
 
 | Tecla | Igual que | Función |
 |---|---|---|
-| `R` | `Ctrl+Win+R` | Abrir el navegador de emisoras |
+| `R` | `Ctrl+Win+R` | Abrir el Navegador de emisoras |
 | `F` | `Ctrl+Win+F` | Abrir la pestaña Favoritos |
 | `O` | `Ctrl+Win+O` | Abrir la pestaña Podcasts |
 | `L` | `Ctrl+Win+L` | Abrir la pestaña Audiolibros |
 | `U` | `Ctrl+Win+U` | Abrir la pestaña Jukebox |
 | `W` | `Ctrl+Win+W` | Abrir la carpeta de grabaciones |
 | `E` | `Ctrl+Win+E` | Grabación |
-| `T` | `Ctrl+Win+T` | Activar/desactivar el búfer de desplazamiento temporal |
-| `I` o `Numpad5` | `Ctrl+Win+I` | Información de la emisora; Las pulsaciones repetidas ofrecen los mismos detalles, copia y acciones de reconocimiento |
-| `P` | `Ctrl+Win+P` | Pausa / reanudar |
-| `G` | `Ctrl+Win+G` | Ir a un punto de tiempo |
-| `J` / `K` | `Ctrl+Win+J` / `K` | Rebobinar / avanzar rápidamente |
-| `Alt+J` / `Alt+K` | `Ctrl+Win+Alt+J` / `K` | Rebobinado fino / avance (1 segundo) |
-| `Shift+J` / `Shift+K` | `Ctrl+Win+Shift+J` / `K` | Velocidad de reproducción descendente / ascendente |
-| `Ctrl+J` / `Ctrl+K` | `Shift+Win+J` / `K` | Transponer hacia abajo / hacia arriba |
-| `S` / `D` o `Numpad7` / `Numpad9` | `Ctrl+Win+Shift+F3` / `F4` | Entrada, parte o feed anterior/siguiente, como `Shift+F3` / `Shift+F4` en la ventana |
-| `Ctrl+Page Up` / `Ctrl+Page Down` | `Ctrl+Win+Page Up` / `Page Down` | Categoría favorita anterior/siguiente |
+| `T` | `Ctrl+Win+T` | Activar o desactivar el búfer de desplazamiento temporal |
+| `I` o `Numpad5` | `Ctrl+Win+I` | Información de la emisora; las pulsaciones repetidas ofrecen los mismos detalles y las acciones de copia y reconocimiento |
+| `P` | `Ctrl+Win+P` | Pausar / reanudar |
+| `G` | `Ctrl+Win+G` | Ir al tiempo |
+| `J` / `K` | `Ctrl+Win+J` / `K` | Retroceder / avanzar rápido |
+| `Alt+J` / `Alt+K` | `Ctrl+Win+Alt+J` / `K` | Retroceso / avance preciso (1 segundo) |
+| `Shift+J` / `Shift+K` | `Ctrl+Win+Shift+J` / `K` | Disminuir / aumentar la velocidad de reproducción |
+| `Ctrl+J` / `Ctrl+K` | `Shift+Win+J` / `K` | Transponer hacia abajo / arriba |
+| `S` / `D` o `Numpad7` / `Numpad9` | `Ctrl+Win+Shift+F3` / `F4` | Feed, parte o entrada anterior / siguiente, como `Shift+F3` / `Shift+F4` en la ventana |
+| `Ctrl+RePág` / `Ctrl+AvPág` | `Ctrl+Win+RePág` / `AvPág` | Categoría de favoritos anterior / siguiente |
 
-Al pulsar `F2`, `I` / `Numpad5` o `P` dos veces seguidas, se produce el mismo efecto que con la doble pulsación del atajo normal, y la capa se desactiva con la segunda pulsación. Una tercera pulsación en un instante se considera parte de la misma pulsación múltiple (por ejemplo, `Ctrl+Win+P` pulsada tres veces).
+Al pulsar dos veces `F2`, `I` / `Numpad5` o `P` en sucesión rápida hace lo mismo que la doble pulsación con el atajo normal, y la capa se desactiva automáticamente en la segunda pulsación. Una tercera pulsación al cabo de un instante sigue contando como parte de la misma pulsación múltiple (por ejemplo `Ctrl+Win+P` pulsado tres veces).
 
-### Teclas adicionales
+### Teclas Adicionales
 
 | Tecla | Función |
 |---|---|
-| `M` | Silenciar/activar sonido. El ajuste de volumen guardado no se modifica. |
-| `N` | Silenciar/activar sonido. Notificaciones de freeAudio (ver [Silenciar notificaciones]](#mute-notifications)) |
-| `A` | Añadir a favoritos o descargar el episodio del podcast o audiolibro que se está reproduciendo (igual que `Ctrl+Win+V`) |
-| `Q` | Iniciar el reconocimiento de música de Shazam inmediatamente, incluso si la emisora ​​envía información de la pista (igual que pulsar `Ctrl+Win+I` cuatro veces); ver [R[econocimiento de música ](#music-recognition) |
-| `Ctrl+M` | Duplicación de audio (igual que `Ctrl+Win+M`) |
-| `Shift+M` | Modo Obligato (igual que `Ctrl+Win+Shift+M`) |
+| `M` | Silenciar / activar sonido. No se modifica el ajuste de volumen guardado. |
+| `N` | Silenciar / activar las notificaciones de freeAudio (consulta la sección [Silenciar Notificaciones](#mute-notifications)) |
+| `A` | Añadir a favoritos, o descargar el episodio de podcast o audiolibro que se está reproduciendo (igual que `Ctrl+Win+V`) |
+| `Q` | Iniciar el reconocimiento de música de Shazam de inmediato, aunque la emisora envíe información de la pista (igual que pulsar `Ctrl+Win+I` cuatro veces); consulta la sección [Reconocimiento de Música](#music-recognition) |
+| `Ctrl+M` | Espejo de audio (igual que `Ctrl+Win+M`) |
+| `Shift+M` | Modo Obligato (igual que  `Ctrl+Win+Shift+M`) |
 
 ## Navegador de Emisoras
 
 freeAudio también añade un subMenú **freeAudio** en el Menú Herramientas de NVDA. Desde allí puede abrir directamente el Navegador de Emisoras y los Ajustes de freeAudio.
 
-La ventana abierta con `Ctrl+Win+R` contiene ocho pestañas: Todas las emisoras, Favoritos, Grabación, Temporizador, Canciones favoritas, Podcasts,  Audiolibros y Jukebox. Puedes navegar entre las pestañas con `Ctrl+Tab` o usando `Alt+1` hasta `Alt+8`. Las pestañas Podcasts, Audiolibros y Jukebox se pueden desactivar con el ajuste **Módulos** (consulta la sección [Opciones](#settings)); las pestañas que están desactivadas no se muestran.
+La ventana abierta con `Ctrl+Win+R` contiene nueve pestañas: Todas las emisoras, Favoritos, Grabación, Temporizador, Canciones favoritas, Podcasts, Audiolibros, Jukebox y Ecualizador. Puedes navegar entre las pestañas con `Ctrl+Tab` o usando `Alt+1` hasta `Alt+9`; los atajos funcionan en todas las pestañas, incluido el Ecualizador. Las pestañas Podcasts, Audiolibros y Jukebox se pueden desactivar con el ajuste **Módulos** (consulta la sección [Opciones](#settings)); las pestañas que están desactivadas no se muestran, y las pestañas que aparecen después de ellas suben un número.
 
 Cuando se abre la pestaña Todas las emisoras, las 1000 emisoras más votadas se cargan automáticamente desde Radio Browser. Al seleccionar un país de la lista desplegable, se actualiza la lista para mostrar emisoras de ese país. Al escribir en el cuadro de búsqueda se realiza instantáneamente una búsqueda completa en toda la base de datos de Radio Browser simultáneamente por nombre, país y género.
 
 Al buscar, los resultados de Radio Browser se complementan con emisoras de TuneIn e iHeartRadio (cuando estén disponibles). Estas fuentes externas se buscan en segundo plano y sus resultados se combinan en la lista automáticamente, lo que le brinda acceso a aún más emisoras sin ninguna acción adicional.
 
-La lista **Ordenar** junto a los filtros ofrece tres opciones de ordenación: alfabética, por valoración (votos) y **Mejor coincidencia**. La función "Mejor coincidencia" coloca primero las emisoras cuyo nombre coincide con el texto de búsqueda, luego las que empiezan con él, después las que contienen una palabra que empieza con él, y el resto en orden alfabético. freeAudio recuerda el orden que elijas para la próxima vez que abras la ventana. Tras una búsqueda, la primera emisora ​​ya está seleccionada, así que puedes pulsar `Tab` en el campo de búsqueda y luego `Enter` para reproducirla. La barra de estado indica cuántas emisoras se han encontrado.
+La lista **Ordenar** junto a los filtros ofrece tres órdenes: alfabético, por calificación (votos) y **Mejor coincidencia**. Mejor coincidencia muestra primero las emisoras cuyo nombre es igual al texto buscado, luego los nombres que empiezan por él, después los nombres con una palabra que empieza por él y el resto alfabéticamente. freeAudio recuerda el orden que elijas para la próxima vez que abras la ventana. Tras una búsqueda, la primera emisora ya está seleccionada, por lo que puedes pulsar `Tab` desde el campo de búsqueda y luego `Intro` para reproducirla. La línea de estado anuncia cuántas emisoras se han encontrado.
 
 La lista desplegable **Dispositivo de salida** en la parte inferior de la ventana del navegador — fuera de las pestañas — enumera todos los dispositivos de salida de audio reconocidos por BASS. Al seleccionar un dispositivo, se redirige inmediatamente la salida de audio a él y se guarda la elección de forma permanente; el mismo dispositivo se utiliza automáticamente en la siguiente sesión. Si el dispositivo seleccionado no está conectado, el complemento vuelve automáticamente al valor predeterminado del sistema. Pulse `F11` para abrir un selector de dispositivos bajo demanda más simple desde cualquier lugar del Navegador de emisoras. El selector no se muestra automáticamente y se abre solo cuando el BASS detecta más de un dispositivo de salida físico. Cuando solo hay uno disponible, no es necesario realizar ninguna selección y freeAudio utiliza la salida predeterminada del sistema.
 
@@ -264,9 +257,7 @@ Haga clic derecho en una emisora en la lista Todas las emisoras o Favoritos, o s
 - **Guardar perfil de audio para esta emisora** / **Borrar perfil de audio** *(pestaña Favoritos)* — consulta la sección [Perfil de Audio de la Emisora](#station-audio-profile).
 - **Probar URL** — comprueba si se puede acceder actualmente al flujo de la emisora seleccionada sin iniciar la reproducción y anuncia el resultado (accesible o el motivo del error, como un error HTTP o tiempo de espera de red).
 
-Sólo los elementos relevantes para la pestaña y selección actual se muestran como disponibles.
-
-Solo se muestran los elementos que se aplican a la pestaña y selección actuales; las entradas que no se aplican (por ejemplo, "Eliminar emisora" en una emisora ​​que no es favorita) no aparecen en el menú.
+Solo se muestran los elementos que se aplican a la pestaña y a la selección actuales; las entradas que no corresponden (por ejemplo, Eliminar emisora en una emisora que no es favorita) se omiten del menú.
 
 ### Atajos en el cuadro de diálogo
 
@@ -306,7 +297,7 @@ Las siguientes teclas solo funcionan cuando la ventana del Navegador de Emisoras
 | `Ctrl+←` | Episodio anterior / libro / pista | En la pestaña Podcasts: salta al episodio anterior y lo reproduce. En la pestaña Audiolibros: salta al libro anterior. En la pestaña Jukebox: salta a la pista anterior del elemento seleccionado en el jukebox y lo reproduce. |
 | `Intro` | Reproducir / Añadir | En la lista de emisoras o episodios: reproduce inmediatamente el elemento seleccionado. En los resultados de búsqueda de la pestaña Jukebox: añade el archivo seleccionado al jukebox. En la lista de entradas o pistas de la pestaña Jukebox: reproduce directamente el elemento enfocado. En las listas Todas las emisoras y Favoritos, `Shift+Enter` anuncia la canción que la emisora seleccionada está emitiendo, sin iniciar la reproducción. |
 | `Espacio` | Reproducir/Pausar/Vista previa | Se pausa si algo se está reproduciendo; de lo contrario, comienza a reproducir el elemento seleccionado. En los resultados de búsqueda de la pestaña Jukebox: activa o desactiva la vista previa (reproducir/detener) del archivo seleccionado. En la lista de entradas o pistas de la pestaña Jukebox: pausa la reproducción si está en curso; de lo contrario, reproduce el elemento enfocado. |
-| `Ctrl+Tab` | Siguiente pestaña | Cambia a la siguiente pestaña (Todas las emisoras → Favoritos → Grabación → Temporizador → Canciones favoritas → Podcasts → Audiolibros → Jukebox → Ecualizador). |
+| `Ctrl+Tab` | Pestaña siguiente | Pasa a la siguiente pestaña (Todas las emisoras → Favoritos → Grabación → Temporizador → Canciones favoritas → Podcasts → Audiolibros → Jukebox → Ecualizador). |
 | `Ctrl+Shift+Tab` | Pestaña anterior | Pasa a la pestaña anterior. |
 | `Escape` | Ocultar | Oculta la ventana; el complemento continúa reproduciéndose en segundo plano. |
 
@@ -334,14 +325,14 @@ Las siguientes teclas solo funcionan cuando la ventana del Navegador de Emisoras
 
 Cada atajo refleja marcado o desmarcado en la entrada correspondiente en la lista **Efectos**: NVDA anuncia si el efecto fue habilitado o deshabilitado, el cambio se guarda automáticamente y el control de ganancia del EQ para esa banda (si corresponde) aparece o desaparece en consecuencia.
 
-#### Atajos del ecualizador
+#### Atajos del Ecualizador
 
 | Atajo | Función | Descripción |
 |---|---|---|
 | `Ctrl+E` | Activar/desactivar ecualizador | En todas las pestañas: activa o desactiva el ecualizador de once bandas sin salir de la pestaña actual. NVDA anuncia si se ha activado o desactivado. |
-| `Ctrl+P` | Elegir preajuste | En todas las pestañas: abre un cuadro de diálogo con los preajustes del ecualizador. Al elegir uno, se aplica, activa el ecualizador si estaba desactivado y anuncia su nombre. Ver [E[cualizador de once bandas](#eleven-band-equalizer). 
-| `Ctrl+S` | Guardar preajuste | En la pestaña Ecualizador: guarda los controles deslizantes en el preajuste seleccionado (Guardar preajuste como cuando se selecciona **Personalizado**). |
-| `Ctrl+Shift+S` | Guardar preajuste como | En la pestaña Ecualizador: solicita un nombre y guarda los controles deslizantes como un nuevo preajuste. |
+| `Ctrl+P` | Elegir preajuste | En todas las pestañas: abre un cuadro de diálogo con los preajustes del ecualizador. Al elegir uno se aplica, activa el ecualizador si estaba desactivado y anuncia su nombre. Consulta la sección [Ecualizador de Once Bandas](#eleven-band-equalizer). |
+| `Ctrl+S` | Guardar preajuste | En la pestaña Ecualizador: guarda los deslizadores en el preajuste seleccionado (abre Guardar preajuste como cuando **Personalizado** está seleccionado). |
+| `Ctrl+Shift+S` | Guardar preajuste como | En la pestaña Ecualizador: pide un nombre y guarda los deslizadores como un nuevo preajuste. |
 
 #### Atajos de la Tecla Alt
 
@@ -436,7 +427,7 @@ En las lista de Favoritos, de Canciones favoritas, de la biblioteca de Audiolibr
 
 - Pulsa el **`.`** (punto) sobre un elemento resaltado para marcarlo o desmarcarlo. Las emisoras favoritas utilizan el mensaje traducido existente "Marcado: …" o "Sin marcar: …" una vez, sin un recuento de selección adicional ni una segunda lectura sintética de la fila. La fila del elemento marcado se etiqueta como "(marcado)" para que su estado permanezca visible mientras sigues desplazándote por la lista.
 - Pulsa **`Shift+Inicio`** para marcar o desmarcar cada elemento desde el elemento actual hasta el primero de la lista, o **`Shift+Fin`** para hacer lo mismo hasta el último elemento. Que el rango esté marcado o no lo está depende del estado del elemento actual, por lo que todo el rango siempre se mueve de la misma manera en una sola acción. A continuación, el foco se desplaza al extremo opuesto del rango y NVDA anuncia cuántos elementos han cambiado.
-- Pulse **`Delete`** para eliminar todos los elementos marcados a la vez. Si no hay nada marcado, `Delete` seguirá eliminando solo el elemento seleccionado, como antes; en la biblioteca de audiolibros, freeAudio solicita confirmación primero.
+- Pulsa **`Suprimir`** para eliminar todos los elementos marcados a la vez. Si no hay nada marcado, `Suprimir` seguirá eliminando solo el elemento seleccionado, como antes; en la biblioteca de audiolibros, freeAudio solicita confirmación previamente.
 - El menú contextual accesible haciendo clic derecho (Tecla Aplicaciones / `Shift+F10`) de cada lista incluye un comando **Eliminar seleccionado**, habilitado solo cuando al menos un elemento está marcado, que hace lo mismo.
 - Antes de eliminar cualquier elemento, un único cuadro de diálogo de confirmación resume cuántos elementos se van a eliminar.
 
@@ -531,33 +522,29 @@ Ambos botones de perfil requieren tener seleccionada una emisora favorita.
 
 Si no se puede cargar el archivo principal de favoritos, se conservan las referencias de las categorías y el archivo queda protegido contra escritura durante esa sesión. Revise el registro de NVDA, restaure o repare el archivo y reinicie NVDA antes de volver a guardar favoritos. Se aceptan archivos de favoritos en UTF-8 con BOM.
 
-## Ecualizador de once bandas
+## Ecualizador de Once Bandas
 
-La pestaña **Ecualizador** es la última del Navegador de estaciones (`Alt+9` cuando todos los módulos están activados). Use **Ecualizador activado/desactivado** para activarlo o desactivarlo. Al desactivarlo, se conservan los ajustes de banda. `Ctrl+E` realiza la misma acción desde cualquier pestaña.
+La pestaña **Ecualizador ** es la última pestaña en el Navegador de emisoras. (`Alt+9` cuando todos los módulos están activados). Usa **Ecualizador activado/desactivado** para activarlo o desactivarlo. Desactivarlo conserva la configuración de tus bandas. `Ctrl+E` hace lo mismo desde cualquier pestaña.
 
-Los once deslizadores controlan **32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 12000 y 16000 Hz**, desde **−20 a +20 dB** en pasos de 1 dB. Usa Tab y Shift+Tab para acceder a un control deslizante y ajústalo como los controles deslizantes de voz de NVDA: `↑` y `Page Up` aumentan el valor, `↓` y `Page Down` lo disminuyen, `Page Up` y `Page Down` lo mueven 3 dB a la vez, y `Home` y `End` saltan al valor máximo y mínimo, respectivamente. NVDA anuncia la frecuencia cuando se selecciona una banda, incluso al navegar con Tab. Los ajustes con flechas anuncian solo el valor con signo en dB a través del control deslizante nativo, sin un segundo mensaje en cola. Los cambios se aplican durante la reproducción.
+Los once controles deslizantes controlan **32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 12000 y 16000 Hz**, desde **−20 hasta +20 dB** en pasos de 1 dB. Usa Tab y Shift+Tab para llegar a un control deslizante y luego ajústalo como los propios deslizadores de voz de NVDA: `↑` y `RePág` suben el valor, `↓` y `AvPág` lo bajan, `RePág` y `AvPág` mueven 3 dB a la vez, e `Inicio` y `Fin` saltan a los valores máximo y mínimo. NVDA anuncia la frecuencia cuando una banda recibe el foco, incluida la navegación con Tab. Los ajustes con las flechas anuncian únicamente el valor con signo en dB a través del deslizador accesible nativo, sin un segundo mensaje en cola. Los cambios surten efecto durante la reproducción.
 
-La lista **Preset** se encuentra entre la casilla de verificación y los controles deslizantes. Al seleccionar un preset, se ajustan los once controles deslizantes a su curva y, si el ecualizador está desactivado, se activa. Los preajustes integrados son Plano, Clásico, Club, Dance, Refuerzo de graves, Refuerzo de agudos, Auriculares, En directo, Fiesta, Pop, Reggae, Rock, Ska, Suave, Techno y Voz (menos ruido y voces más claras, ideal para podcasts y audiolibros), además de los preajustes que añadas. Son puntos de partida: las curvas integradas son moderadas y ninguna banda supera los +9 dB. **Personalizado** significa que los deslizadores no pertenecen a ningún preajuste; al seleccionarlo de nuevo, se recupera la última curva que hayas creado manualmente. Al mover un deslizador con un preajuste seleccionado, este permanece seleccionado y se marca como "(modificado)" hasta que lo guardes o elijas otro. Selecciona **Plano** para restablecer las once bandas a 0 dB.
+La lista **Preajuste** se encuentra entre la casilla de verificación y los deslizadores. Al elegir un preajuste se ajustan los once deslizadores a su curva y, si el ecualizador está desactivado, se activa. Los preajustes integrados son Plano, Clásica, Club, Dance, Bass Boost, Treble Boost, Auriculares, En vivo, Fiesta, Pop, Reggae, Rock, Ska, Suave, Techno y Voz (menos retumbo y voces más claras, práctico para pódcasts y audiolibros), seguidos de cualquier preajuste que añadas tú mismo. Son puntos de partida: las curvas integradas son moderadas y ninguna banda supera los +9 dB. **Personalizado** significa que los deslizadores no pertenecen a ningún preajuste; volver a elegirlo recupera tu última curva creada manualmente. Mover un deslizador mientras hay un preajuste seleccionado mantiene ese preajuste seleccionado y lo marca como "(modificado)" hasta que lo guardes o elijas otro. Elige **Plano** para devolver las once bandas a 0 dB.
 
 Los preajustes se pueden editar, eliminar y añadir:
 
-- **`Ctrl+S`** guarda los deslizadores en el preajuste seleccionado, incluidos los integrados. Con **Personalizado** seleccionado, funciona como Guardar preajuste como.
+- **`Ctrl+S`** guarda los deslizadores en el preajuste seleccionado, incluidos los integrados. Con **Personalizado** seleccionado funciona como Guardar preajuste como.
+- **`Ctrl+Shift+S`** pide un nombre y guarda los deslizadores como un nuevo preajuste. Si el nombre ya está en uso, se te preguntará antes de reemplazarlo.
+- El menú contextual de la lista de preajustes (tecla Aplicaciones, `Shift+F10` o clic derecho) ofrece **Guardar preajuste**, **Guardar preajuste como**, **Eliminar preajuste** y **Restaurar preajustes predeterminados**. Eliminar borra el preajuste seleccionado tras confirmar, también los integrados. Restaurar preajustes predeterminados recupera los preajustes integrados eliminados y descarta tus cambios en ellos; los preajustes creados por ti se conservan.
+- Tus cambios se guardan en `freeAudio_eq_presets.json` dentro de la carpeta de configuración de NVDA. Por ello, los preajustes integrados que nunca hayas modificado podrán seguir mejorándose con las actualizaciones del complemento.
+- Un preajuste solo rellena los deslizadores. Para conservar una curva para una emisora concreta, guárdala en el perfil de audio de la emisora (consulta la sección [Perfil de Audio de la Emisora](#station-audio-profile)).
 
-- **`Ctrl+Shift+S`** solicita un nombre y guarda los controles deslizantes como un nuevo preajuste. Si el nombre ya está en uso, se le preguntará antes de reemplazarlo.
+`Ctrl+E` (activar/desactivar ecualizador) y `Ctrl+P` (elegir un preajuste en un cuadro de diálogo) funcionan en todas las pestañas del Navegador de emisoras, por lo que puedes cambiar de preajuste sin cambiar de pestaña.
 
-- El menú contextual de la lista de preajustes (tecla Aplicaciones, `Shift+F10` o clic derecho) ofrece **Guardar preajuste**, **Guardar preajuste como**, **Eliminar preajuste** y **Restaurar preajustes predeterminados**. Eliminar borra el preajuste seleccionado después de confirmar, incluidos los preajustes integrados. Restaurar preajustes predeterminados recupera los preajustes integrados eliminados y descarta los cambios realizados; los preajustes que haya creado se conservan.
+Los valores de los deslizadores se aplican y se escriben en la configuración de NVDA a medida que los cambias, y se restauran al iniciar NVDA. El ecualizador proporciona valores predeterminados globales para las emisoras y otros medios; un elemento con un perfil de ecualizador gráfico guardado anula esos valores predeterminados. Editar o activar/desactivar una curva de emisora cargada conserva sus demás bandas. Los ajustes de ganancia existentes mantienen sus posiciones de banda, incluida la de 16000 Hz. La antigua ganancia de 62 Hz controla ahora 64 Hz. La nueva banda de 32 Hz comienza en 0 dB; los antiguos ajustes de nueve bandas también reciben una banda plana en 12000 Hz.
 
-- Sus cambios se almacenan en `freeAudio_eq_presets.json` en la carpeta de configuración de NVDA. Por lo tanto, los preajustes integrados que nunca haya modificado aún pueden mejorarse mediante actualizaciones de complementos.
+Con todas las bandas a 0 dB, el ecualizador conserva el volumen original. Cada deslizador ajusta su filtro de pico sin cambiar automáticamente el volumen general. Los flujos de reproducción y las llamadas de retorno DSP utilizan coma flotante de 32 bits, conservando los valores de ecualización por encima de la escala completa hasta la mezcla final del volumen del canal. Por lo tanto, reducir el volumen de reproducción evita el recorte interno PCM16 evitable; no obstante, realces suficientemente grandes aún pueden sobrecargar la salida final. No hay preamplificador fijo, normalización automática ni limitador nuevo. El efecto Raro (Weird) conserva su transferencia original en el dominio PCM16 mediante una conversión explícita de búfer de coma flotante.
 
-- Un preajuste solo rellena los controles deslizantes. Para guardar una curva de ecualización para una emisora, guárdela en el perfil de audio de la emisora ​​(consulte [P[erfil de audio de la emisora ​​](#station-audio-profile)).
-
-Los botones `Ctrl+E` (ecualizador activado/desactivado) y `Ctrl+P` (seleccionar un preajuste en un cuadro de diálogo) funcionan en todas las pestañas del Navegador de emisoras, lo que le permite cambiar los preajustes sin cambiar de pestaña.
-
-Los valores de los deslizadores se aplican y se guardan en la configuración de NVDA a medida que los modifica, y se restauran al iniciar NVDA. El ecualizador proporciona valores predeterminados globales para todas las emisoras y otros medios; un elemento con un perfil de ecualizador gráfico guardado anula dichos valores predeterminados. Al editar o alternar una curva de ecualización de emisora ​​cargada, se conservan sus otras bandas. Los ajustes de ganancia existentes mantienen sus posiciones de banda, incluida la de 16000 Hz. La antigua ganancia de 62 Hz ahora controla la de 64 Hz. La nueva ganancia de 32 Hz comienza en 0 dB; los ajustes de nueve bandas anteriores también reciben una banda plana de 12000 Hz.
-
-Con todas las bandas a 0 dB, el ecualizador conserva el volumen original. Cada deslizador ajusta su filtro de pico sin modificar automáticamente el volumen general. Las secuencias de reproducción y las llamadas DSP utilizan coma flotante de 32 bits, manteniendo los valores de ecualización por encima de la escala completa hasta la mezcla final del volumen del canal. Por lo tanto, un volumen de reproducción más bajo evita la saturación interna evitable de PCM16; sin embargo, aumentos suficientemente grandes aún pueden sobrecargar la salida final. No hay preamplificador fijo, normalización automática ni nuevo limitador. Weird conserva su transferencia original en el dominio PCM16 mediante una conversión explícita a búfer de coma flotante.
-
-Para activar o desactivar el ecualizador con el navegador cerrado, asigne un gesto a **Activar/Desactivar ecualizador** en el menú NVDA → Preferencias → Gestos de entrada → **freeAudio**. Este comando no tiene un gesto predeterminado. Los efectos de graves, agudos y refuerzo vocal existentes siguen estando disponibles junto con el ecualizador de once bandas.
+Para activar/desactivar el ecualizador mientras el navegador está cerrado, asigna un gesto a **Activar/desactivar Ecualizador** en Menú NVDA → Preferencias → Gestos de Entrada → **freeAudio**. Esta orden no tiene un gesto predeterminado. Los efectos existentes Bass, Treble y Vocal Boost siguen disponibles junto con el ecualizador de once bandas.
 
 ## Efecto Raro
 
@@ -700,7 +687,7 @@ De forma predeterminada, el búfer se elimina cuando abandonas una emisora. Si p
 
 Cuando está activada:
 
-- Cada vez que cambias a otra emisora o detienes la reproducción con `Ctrl+Win+S`, freeAudio guarda el búfer de la emisora que abandonas en lugar de eliminarlo. Cambiar de una emisora en directo a un episodio de pódcast, un audiolibro o una pista del jukebox también cuenta como un cambio. Una vez que el archivo está listo, NVDA anuncia "Búfer de desplazamiento temporal guardado:" seguido de su nombre.
+- Cada vez que cambias a otra emisora o detienes la reproducción con `Ctrl+Win+S`, freeAudio guarda el búfer de la emisora que abandonas en lugar de eliminarlo. Cambiar de una emisora en directo a un episodio de podcast, un audiolibro o una pista del jukebox también cuenta como un cambio. Una vez que el archivo está listo, NVDA anuncia "Búfer de desplazamiento temporal guardado:" seguido de su nombre.
 - El archivo se guarda en tu carpeta de grabaciones (`Documentos\freeAudio Recordings\` de forma predeterminada, o la carpeta establecida en Opciones) y se nombra como una grabación instantánea: el nombre de la emisora y la fecha y hora en que se guardó. Si ya existe un archivo con ese nombre, se añade un número, por ejemplo `(2)`.
 - La opción **Formato de salida de grabación** se aplica exactamente igual que en las grabaciones instantáneas: transmisión original, audio extraído o MP3. La conversión se realiza en segundo plano, por lo que el cambio de emisora nunca se retrasa.
 - Solo se guarda el audio que aún permanece en el búfer — como máximo la duración establecida en **Duración del búfer de desplazamiento temporal**, ya que el audio más antiguo ya se ha descartado.
@@ -767,7 +754,7 @@ Puedes añadir un feed de podcast de dos maneras:
 Antes de comprometerte con una suscripción, puedes escuchar los episodios de un podcast directamente desde los resultados de la búsqueda. Siempre que seleccione un podcast en la lista **Resultados de la búsqueda**, freeAudio recupera ese feed y muestra sus episodios (título y fecha de publicación) en la lista **Episodios en resultado seleccionado** que se encuentra debajo.
 
 - Seleccione un episodio en esa lista de vista previa y pulse `Intro`, o abra su menú contextual (tecla Aplicaciones / `Shift+F10`, o haga clic derecho) y elija **Vista previa**, para comenzar a reproducirlo a través del reproductor normal. Todos los controles de reproducción habituales (pausar, volumen, desplazamiento temporal, etc.) funcionan exactamente como lo harían en cualquier otra emisora o episodio.
-- Mientras se reproduce uno de los episodios de la lista de vista previa, `←` / `→` buscan y `Shift+←` / `Shift+→` transponen también allí, igual que en la lista de episodios suscritos.
+- Mientras se reproduce uno de los episodios de la lista de vista previa, `←` / `→` permiten avanzar o retroceder y `Shift+←` / `Shift+→` permiten transponer también allí, igual que en la lista de episodios suscritos.
 - Mientras se obtiene la vista previa de un episodio, el mismo menú contextual muestra **Detener vista previa** en lugar de **Vista previa** — selecciónelo o pulse `Intro` nuevamente en ese episodio para detenerlo.
 - La vista previa no te suscribe a nada; es puramente para escuchar antes de decidir. La lista de vista previa en sí es temporal — se reemplaza tan pronto como selecciona un resultado de búsqueda diferente y no persiste en ningún lugar como lo hacen sus suscripciones reales.
 
@@ -854,7 +841,7 @@ En una emisora de radio en directo, se mueven 1 segundo en el búfer de desplaza
 
 ### Ir al Tiempo
 
-Para saltar directamente a una posición conocida en lugar de avanzar o retroceder por pasos con las teclas de búsqueda, pulsa **`Ctrl+Win+G`** mientras esté cargado un episodio de pódcast, una parte del audiolibro o una pista del jukebox. Se abrirá un pequeño cuadro de diálogo **Ir al tiempo** con la posición actual rellenada y seleccionada, para que puedas escribir directamente encima.
+Para saltar directamente a una posición conocida en lugar de avanzar o retroceder por pasos con las teclas de búsqueda, pulsa **`Ctrl+Win+G`** mientras esté cargado un episodio de podcast, una parte del audiolibro o una pista del jukebox. Se abrirá un pequeño cuadro de diálogo **Ir al tiempo** con la posición actual rellenada y seleccionada, para que puedas escribir directamente encima.
 
 - Escribe el tiempo como `H:MM:SS`, `M:SS` o simplemente en segundos — por ejemplo `1:02:03`, `23:45` o `90`. El primer número puede ser mayor que 59, por lo que `90:00` significa noventa minutos, lo cual resulta muy útil para audiolibros largos.
 - Cuando se conoce la duración del archivo, esta se muestra en el cuadro de diálogo. Si lo que has escrito no se puede interpretar, o coincide con el final del archivo o lo sobrepasa, el cuadro de diálogo explica el motivo y permanece abierto con tu texto aún en el campo para que puedas corregirlo.
@@ -1020,7 +1007,7 @@ Los botones **Añadir un archivo…**, **Añadir una carpeta…**, **Eliminar**,
 
 Escribe cualquier parte del nombre de un archivo en el campo **Buscar en dispositivos** y pulsa `Intro`. freeAudio busca en todas las unidades conectadas localmente — discos duros, unidades USB, tarjetas de memoria, unidades de red mapeadas — buscando archivos de audio (`.mp3`, `.wav`, `.ogg`, `.flac`, `.m4a`, `.m4b`, `.aac`, `.wma`, `.opus`, y varios más) cuyo nombre contenga el texto de búsqueda. La búsqueda se ejecuta en segundo plano, por lo que NVDA sigue funcionando sin problemas. Las unidades de red se omiten de forma predeterminada, ya que buscar en un recurso compartido de red puede convertir una búsqueda de un segundo en una que dure minutos o se bloquee si no se puede acceder al recurso compartido. Para incluirlas, active **Incluir unidades de red al buscar en el jukebox** en las opciones.
 
-Una búsqueda en un disco grande puede tardar un tiempo. Aproximadamente cada 10 segundos, NVDA anuncia que la búsqueda sigue en curso y cuántos archivos se han comprobado hasta el momento. Cada resultado muestra el nombre del archivo seguido de la carpeta en la que se encuentra, por ejemplo, `song.mp3 – D:\Music\Album`.
+Una búsqueda en un disco grande puede tardar un rato. Aproximadamente cada 10 segundos, NVDA anuncia que la búsqueda sigue en curso y cuántos archivos se han comprobado hasta el momento. Cada resultado muestra el nombre del archivo seguido de la carpeta en la que se encuentra, por ejemplo `song.mp3 – D:\Music\Album`.
 
 - **Espacio** en un resultado de búsqueda para previsualizarlo — e iniciar la reproducción con el reproductor normal. Vuelve a pulsar **Espacio** en el mismo archivo para detener la previsualización.
 - **Intro** en un resultado de búsqueda para añadirlo a tu jukebox.
@@ -1066,6 +1053,7 @@ Cada pista reproducida desde el Jukebox recibe el tratamiento completo de los me
 - **Ir al tiempo:** `Ctrl+Win+G` solicita un tiempo (`H:MM:SS`, `M:SS` o segundos) y salta directamente a él dentro de la pista actual — consulta la sección [Ir al Tiempo](#go-to-time).
 - **Velocidad de reproducción:** `Ctrl+Win+Shift+J` / `Ctrl+Win+Shift+K` ajusta la velocidad en pasos de 0.1x desde 0.5x hasta 2.0x, conservando el tono.
 - **Transposición:** `Shift+Win+J` / `Shift+Win+K` cambia el tono sin modificar la velocidad — consulta la sección [Transposición (Cambio de Tono)](#transpose-pitch-shift).
+
 
 > **Nota:** El búfer de desplazamiento temporal (utilizado para rebobinar la radio en directo) **no** se inicia para las pistas del Jukebox — estas ya son archivos locales con capacidad de búsqueda, por lo que una captura en segundo plano no tiene sentido y solo consumiría espacio en disco. El rebobinado y el avance rápido siguen funcionando porque actúan directamente sobre el archivo que se está reproduciendo.
 
@@ -1172,10 +1160,10 @@ Marque dos o más marcadores del **mismo elemento** con el `.`, y, luego elige *
 
 Marque dos o más marcadores del **mismo elemento** con el `.`, y, luego elige **Guardar fragmento entre marcadores marcados** desde el menú contextual del marcador. Corta exactamente la sección que el modo de repetición se repetiría — desde el más antiguo hasta el más reciente marcador marcado — y lo guarda como un archivo de audio. No existe un atajo de teclado para ello; solo está disponible en el menú contextual. El elemento no necesita estar reproduciéndose.
 
-- **Dónde se guarda:** en su carpeta de grabaciones (la establecida en las opciones de freeAudio, o `Documentos\freeAudio Recordings` de forma predeterminada), dentro de una nueva subcarpeta con el nombre del medio: el título del episodio para un pódcast, el título del libro para un audiolibro, o el nombre del archivo para una pista del jukebox. Los caracteres que Windows no permite en los nombres se reemplazan, y la carpeta se crea si no existe.
+- **Dónde se guarda:** en su carpeta de grabaciones (la establecida en las opciones de freeAudio, o `Documentos\freeAudio Recordings` de forma predeterminada), dentro de una nueva subcarpeta con el nombre del medio: el título del episodio para un podcast, el título del libro para un audiolibro, o el nombre del archivo para una pista del jukebox. Los caracteres que Windows no permite en los nombres se reemplazan, y la carpeta se crea si no existe.
 - **Nombre del archivo:** los nombres del primer y último marcador marcado seguidos de las dos posiciones, por ejemplo `Marcador 1 - Marcador 2 (1.23-4.56).mp3`. Las posiciones usan puntos en lugar de dos puntos porque Windows no permite el uso de dos puntos en los nombres de archivo. Para un libro con varias partes, el título de la parte se coloca al principio. Nunca se sobrescribe un archivo existente; en su lugar, se añade un número como `(2)`.
 - **Formato:** el fragmento conserva el formato original del elemento (un MP3 sigue siendo un MP3, un M4A sigue siendo un M4A) y se corta sin recodificar, por lo que no hay pérdida de calidad. Debido a esto, los puntos de corte recaen en la trama de audio más cercana, lo que puede estar a una fracción de segundo de las posiciones exactas de los marcadores.
-- **De dónde proviene el audio:** una pista del jukebox se corta desde su archivo. Un episodio de pódcast o una parte de un audiolibro que ya haya descargado se corta desde el archivo descargado; de lo contrario, se lee desde su dirección web. Las partes de GETEM requieren su sesión iniciada, por lo que primero se descargan en un archivo temporal que luego se vuelve a eliminar. Si falla la lectura desde la dirección web, freeAudio recurre a descargar primero el elemento completo.
+- **De dónde proviene el audio:** una pista del jukebox se corta desde su archivo. Un episodio de podcast o una parte de un audiolibro que ya haya descargado se corta desde el archivo descargado; de lo contrario, se lee desde su dirección web. Las partes de GETEM requieren su sesión iniciada, por lo que primero se descargan en un archivo temporal que luego se vuelve a eliminar. Si falla la lectura desde la dirección web, freeAudio recurre a descargar primero el elemento completo.
 - **Anuncios:** NVDA dice "Guardando fragmento…" cuando comienza y "Fragmento guardado: *nombre del archivo*" cuando termina. El guardado se ejecuta en segundo plano, por lo que puede seguir escuchando o trabajando; los elementos largos leídos desde la web pueden tardar un poco. Si la misma sección ya se está guardando, el comando se lo indica en lugar de iniciar una segunda copia.
 - **Requisitos:** para guardar fragmentos se utiliza ffmpeg, que viene incluido con freeAudio. Si no se puede encontrar, NVDA lo indica; la configuración de la **ruta de ffmpeg.exe** puede indicar a freeAudio una copia diferente. Si los marcadores marcados tienen menos de medio segundo de separación, no se guarda nada.
 
@@ -1263,11 +1251,11 @@ Las siguientes opciones se pueden configurar desde el Menú NVDA → Preferencia
 | Carpeta de grabaciones | Establece la carpeta donde se guardan los archivos grabados. Si se deja en blanco, la ubicación predeterminada `Documentos\freeAudio Recordings\` se utiliza. Un botón Explorar carpeta le permite seleccionar la carpeta de forma interactiva. Los cambios entran en vigor inmediatamente después de guardarlos. |
 | Módulos | Una lista de verificación de las partes opcionales de freeAudio: **Podcasts**, **Audiolibros** y **Jukebox**. Las tres están habilitadas por defecto. Al desmarcar una, se elimina su pestaña del Navegador de emisoras y sus comandos del diálogo de Gestos de Entrada de NVDA, sin borrar nada de lo que hayas guardado allí (suscripciones, biblioteca, lista del Jukebox); al marcarla de nuevo, todo vuelve a aparecer. Los cambios se aplican la próxima vez que se abra el Navegador de emisoras. |
 | Incluir unidades de red al buscar en el jukebox | Cuando está habilitada, **Buscar en dispositivos** del Jukebox también escanea las unidades de red. Está deshabilitada de forma predeterminada, ya que la búsqueda en un recurso compartido de red puede tardar minutos o bloquearse si no se puede acceder al recurso compartido. |
-| Fuentes audiolibro | Una lista de verificación para seleccionar qué fuentes de audiolibros (**GETEM**, **LibriVox**, **Project Gutenberg**, **Internet Archive**) se buscan y se muestran en la pestaña Audiolibros. Las cuatro están habilitadas por defecto. Al desmarcar una fuente, sus libros se ocultan de los resultados de búsqueda combinados y de la lista de la biblioteca sin eliminar nada de lo que ya hayas añadido desde ella — consulta la sección [Audiolibros (GETEM, LibriVox, Project Gutenberg y Internet Archive)](#audio-books-getem-librivox-and-internet-archive). |
+| Fuentes de audiolibros | Una lista de verificación para seleccionar qué fuentes de audiolibros (**GETEM**, **LibriVox**, **Project Gutenberg**, **Internet Archive**) se buscan y se muestran en la pestaña Audiolibros. Las cuatro están habilitadas por defecto. Al desmarcar una fuente, sus libros se ocultan de los resultados de búsqueda combinados y de la lista de la biblioteca sin eliminar nada de lo que ya hayas añadido desde ella — consulta la sección [Audiolibros (GETEM, LibriVox, Project Gutenberg y Internet Archive)](#audio-books-getem-librivox-and-internet-archive). |
 | Nombre de usuario de GETEM / Contraseña de GETEM | Sus credenciales de membresía de audiolibros [GETEM](https://getem.boun.edu.tr/), necesarias para escuchar o descargar el audio de un libro — consulta la sección [Iniciar sesión](#signing-in). Almacenadas cifradas en disco a través de la API de protección de datos de Windows, vinculadas a su cuenta de usuario de Windows; nunca se almacenan como texto sin formato. Si deja ambos campos vacíos y guarda, se eliminarán las credenciales almacenadas. LibriVox y el Project Gutenberg no requieren cuenta y no tienen un campo equivalente. |
 | Formato de salida de grabación | Conserva el flujo original, extrae el audio sin cambiar su codec o convierte grabaciones completas a MP3. El valor predeterminado es el formato de flujo original. |
 | Velocidad de bits de grabación de MP3 | Establece la velocidad de bits utilizada cuando el formato de salida de grabación es MP3. El valor predeterminado es 128 kbps. |
-| Desactivar la verificación de conectividad a Internet antes de reproducir | Recomendado para usuarios que experimentan un retraso antes de que una emisora comience a reproducirse. También es útil cuando el DNS está bloqueado. |
+| Desactivar la comprobación de conectividad a Internet antes de reproducir | Recomendado para usuarios que experimentan un retraso antes de que una emisora comience a reproducirse. También es útil cuando el DNS está bloqueado. |
 | Limpieza: restablecer las opciones y eliminar los datos guardados... | Este botón abre un cuadro de diálogo que le permite restablecer las opciones de freeAudio y eliminar los datos que ha guardado — consulta la sección [Limpieza: Restablecer las Opciones y Eliminar los Datos Guardados](#clean-up-reset-settings-and-delete-saved-data). |
 
 ### Limpieza: Restablecer las Opciones y Eliminar los Datos Guardados
