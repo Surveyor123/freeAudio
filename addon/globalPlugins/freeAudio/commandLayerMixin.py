@@ -15,6 +15,9 @@ something goes wrong - leaving the layer is just flipping a flag.
 * Bound keys run their command. Most keep the layer open (Z, X, C, V...).
 * Commands that open a new window (dialog, folder, picker) close the layer
   first, so the new window receives keystrokes normally. Esc also closes it.
+* Alt+1..5 select the kind of item (stations, favourites, podcasts, audio
+  books, jukebox) directly; Home / End step through the same list.
+* Numpad / and * seek back and forward in small steps.
 * Modifier-only key presses, the system volume and media keys (volume
   up/down, mute, play/pause, stop, next, previous) and NVDA+F12 (time and
   date) pass straight through and leave the layer open.
@@ -142,6 +145,8 @@ def _build_commands():
 		("kb:rightArrow", "script_timeshiftForward", False),
 		("kb:alt+leftArrow", "script_timeshiftRewindFine", False),
 		("kb:alt+rightArrow", "script_timeshiftForwardFine", False),
+		("kb:numpadDivide", "script_timeshiftRewindFine", False),
+		("kb:numpadMultiply", "script_timeshiftForwardFine", False),
 		("kb:control+leftArrow", "script_navPrevItem", False),
 		("kb:control+rightArrow", "script_navNextItem", False),
 		("kb:shift+leftArrow", "script_transposeDown", False),
@@ -171,6 +176,13 @@ def _build_commands():
 		("kb:end", "_cl_source:1", False),
 		("kb:numpadMinus", "_cl_source:-1", False),
 		("kb:numpadPlus", "_cl_source:1", False),
+		# Alt+1..5 go straight to the kinds of item Home / End step through,
+		# in the same order as _SOURCES.
+		("kb:alt+1", "_cl_source_to:0", False),
+		("kb:alt+2", "_cl_source_to:1", False),
+		("kb:alt+3", "_cl_source_to:2", False),
+		("kb:alt+4", "_cl_source_to:3", False),
+		("kb:alt+5", "_cl_source_to:4", False),
 
 		# --- Leaving the layer ---
 		("kb:escape", "_cl_escape", False),
@@ -268,8 +280,10 @@ _NUMPAD_DIGIT_VKS = {0x60 + digit: digit for digit in range(10)}
 
 # NVDA adds NumLock as a gesture modifier for these keys when NumLock is on.
 _NUMPAD_OPERATOR_VKS = {
+	0x6A: "Multiply",
 	0x6B: "Plus",   # Add
 	0x6D: "Minus",  # Subtract
+	0x6F: "Divide",
 }
 
 _FADE_STEPS = 12
@@ -896,6 +910,14 @@ class CommandLayerMixin:
 				index = (_SOURCES.index(current) + step) % len(_SOURCES)
 		else:
 			index = (self._cl_source_pending + step) % len(_SOURCES)
+		self._cl_select_source(index)
+
+	def _cl_source_to(self, gesture, arg):
+		"""Alt+1..5: select one of the kinds of item directly. Like Home /
+		End, it is started after a moment, so a wrong key can be corrected."""
+		self._cl_select_source(int(arg))
+
+	def _cl_select_source(self, index):
 		self._cl_source_pending = index
 		source = _SOURCES[index]
 		count = self._cl_source_count(source)
