@@ -15,6 +15,11 @@ something goes wrong - leaving the layer is just flipping a flag.
 * Bound keys run their command. Most keep the layer open (Z, X, C, V...).
 * Commands that open a new window (dialog, folder, picker) close the layer
   first, so the new window receives keystrokes normally. Esc also closes it.
+* NumLock turns on number entry: the numpad digits (Ins is 0) type an item
+  number, as the digit row does. Tapping Shift alone while a number is being
+  typed, on the numpad or the digit row, switches between item numbers and
+  group numbers (and says which). It ends when the number is played, on Esc, on NumLock again, or after a few idle seconds; the numpad keys then
+  work as before. The NumLock key does not reach Windows in the layer.
 * Enter opens the station browser on the tab of the active list (the one
   Home / End / Alt+1..5 last selected, else the playing kind of item) and
   puts the keyboard on the playing item of that list, if there is one.
@@ -191,15 +196,18 @@ def _build_commands():
 		("kb:enter", "_cl_open_browser", False),
 		("kb:numpadEnter", "_cl_open_browser", False),
 
+		# NumLock: the numpad digits type an item number for a moment.
+		("kb:numLock", "_cl_numlock", False),
+
 		# --- Leaving the layer ---
 		("kb:escape", "_cl_escape", False),
 	]
 	# 1..9, 0: type an item number; after a short pause that item is played.
-	# With Shift held the number picks a group-level item instead (a podcast,
-	# a jukebox entry, a part of the audio book).
+	# Tapping Shift while a number is being typed makes it a group-level
+	# number instead (a podcast, a jukebox entry, a part of the audio book);
+	# see _cl_shift_tap.
 	for digit in "1234567890":
 		cmds.append(("kb:" + digit, "_cl_digit:" + digit, False))
-		cmds.append(("kb:shift+" + digit, "_cl_digit:" + digit + ":group", False))
 	# Ctrl+1..Ctrl+9, Ctrl+0: toggle the audio effects, exactly like the
 	# window does (the window skips its inserted "Weird" item for 8..0).
 	for digit in "1234567890":
@@ -293,6 +301,37 @@ _NUMPAD_OPERATOR_VKS = {
 	0x6F: "Divide",
 }
 
+# How long number entry started with NumLock waits for the first digit.
+_NUMPAD_ENTRY_IDLE_MS = 4000
+_numpad_entry_cache = None
+_NUMLOCK_IDENT = "kb:numlock"
+
+# Virtual-key codes of Shift (either side). During number entry, tapping
+# Shift alone switches between item numbers and group numbers.
+_SHIFT_VKS = frozenset((0x10, 0xA0, 0xA1))
+# While Shift is held it repeats; the key's release is polled this often.
+_SHIFT_POLL_MS = 40
+_SHIFT_POLL_MAX = 250
+# The announcement waits this long, so that nothing NVDA does for the key
+# press itself can cut it off.
+_SHIFT_SPEECH_DELAY_MS = 120
+
+
+def _numpad_entry_digits():
+	"""Normalised numpad identifier -> argument of _cl_digit, for number
+	entry. Group numbers are chosen by tapping Shift (_cl_shift_tap)."""
+	global _numpad_entry_cache
+	if _numpad_entry_cache is None:
+		table = {}
+		for digit in range(10):
+			try:
+				table[inputCore.normalizeGestureIdentifier("kb:numpad%d" % digit)] = str(digit)
+			except Exception:
+				log.warning("freeAudio: bad numpad digit %d", digit, exc_info=True)
+		_numpad_entry_cache = table
+	return _numpad_entry_cache
+
+
 _FADE_STEPS = 12
 _FADE_INTERVAL_MS = 150
 
@@ -311,6 +350,8 @@ class CommandLayerMixin:
 	_cl_number_buffer = ""
 	_cl_number_group = False
 	_cl_number_timer = None
+	_cl_numpad_entry = False
+	_cl_shift_down = False
 	_cl_preset_windows = ()
 	_cl_tail_ident = None
 	_cl_tail_until = 0.0
@@ -367,6 +408,8 @@ class CommandLayerMixin:
 			return parent(gesture)
 		# Pressing only Ctrl/Shift/etc. must neither run nor close anything.
 		if getattr(gesture, "isModifier", False):
+			if getattr(gesture, "vkCode", None) in _SHIFT_VKS:
+				self._cl_shift_tap()
 			return parent(gesture)
 		if not isinstance(gesture, keyboardHandler.KeyboardInputGesture):
 			return parent(gesture)
@@ -388,6 +431,17 @@ class CommandLayerMixin:
 		# Checked first: with NumLock off the numpad 4 key also looks like the
 		# Left arrow key, which has a different meaning.
 		identifiers = self._cl_numpad_identifiers(gesture, identifiers) + tuple(identifiers)
+		if _NUMLOCK_IDENT in identifiers:
+			# The layer swallows NumLock, so NVDA's own "num lock on/off"
+			# would only repeat a state that did not change.
+			gesture.reportExtra = lambda: None
+		if self._cl_numpad_entry:
+			digits = _numpad_entry_digits()
+			for identifier in identifiers:
+				arg = digits.get(identifier)
+				if arg is not None:
+					self._cl_pending_ident = identifier
+					return self._cl_make_script("_cl_digit:" + arg, False)
 		for identifier in identifiers:
 			entry = table.get(identifier)
 			if entry is not None:
@@ -740,19 +794,85 @@ class CommandLayerMixin:
 
 	def _cl_digit(self, gesture, arg):
 		"""1..0: collect an item number, played after a short pause."""
-		digit, _sep, mode = arg.partition(":")
+		digit = arg
 		if len(self._cl_number_buffer) >= _NUMBER_MAX_DIGITS:
 			tones.beep(150, 50)
 			return
 		self._cl_number_buffer += digit
-		# Shift on any digit makes the whole number a group-level number.
-		self._cl_number_group = self._cl_number_group or mode == "group"
 		ui.message(digit)
 		if self._cl_number_timer is not None:
 			self._cl_number_timer.Stop()
 		self._cl_number_timer = wx.CallLater(_NUMBER_ENTRY_DELAY_MS, self._cl_flush_number)
 
+	def _cl_numlock(self, gesture=None):
+		"""NumLock: turn number entry with the numpad digits on or off."""
+		if self._cl_numpad_entry:
+			self._cl_cancel_number()
+			# Translators: Spoken when the command layer's numpad number entry (started with NumLock) is turned off.
+			ui.message(_("Number entry off"))
+			return
+		self._cl_numpad_entry = True
+		if self._cl_number_timer is not None:
+			self._cl_number_timer.Stop()
+		# Without a digit the entry ends by itself, so the numpad keys never
+		# stay stuck as digits.
+		self._cl_number_timer = wx.CallLater(_NUMPAD_ENTRY_IDLE_MS, self._cl_flush_number)
+		# Translators: Spoken when the command layer's numpad number entry is turned on with NumLock; the numpad digits then type an item number.
+		ui.message(_("Number entry"))
+
+	def _cl_shift_tap(self):
+		"""Shift pressed alone while a number is being typed (digit row or
+		numpad number entry): switch between item numbers and group numbers
+		(a podcast, jukebox entry or audio book part) for that number, and
+		say which one is on. With no number being typed Shift does nothing
+		here, so Shift+F3, Shift+V and the like are not affected.
+
+		Called from getScript() for the Shift key itself, which still goes
+		on to Windows as usual. Holding Shift repeats the key: until it is
+		seen released (polled, see _cl_poll_shift_release) further events
+		are the same press, so a hold counts once and two quick taps count
+		twice.
+		"""
+		if self._cl_shift_down:
+			return
+		# Also a press that does nothing is followed until Shift is released:
+		# its repeats must not count as a tap once a digit has been typed.
+		self._cl_shift_down = True
+		wx.CallLater(_SHIFT_POLL_MS, self._cl_poll_shift_release, 0)
+		if not (self._cl_numpad_entry or self._cl_number_buffer):
+			return
+		self._cl_number_group = not self._cl_number_group
+		if self._cl_number_timer is not None:
+			self._cl_number_timer.Stop()
+			delay = _NUMBER_ENTRY_DELAY_MS if self._cl_number_buffer else _NUMPAD_ENTRY_IDLE_MS
+			self._cl_number_timer = wx.CallLater(delay, self._cl_flush_number)
+		group = self._cl_number_group
+		# A tone first (speech can be cut off by the key press), then the words.
+		tones.beep(1100 if group else 600, 40)
+		wx.CallLater(_SHIFT_SPEECH_DELAY_MS, self._cl_say_number_kind, group)
+
+	@staticmethod
+	def _cl_say_number_kind(group):
+		if group:
+			# Translators: Spoken in the command layer's number entry when Shift is tapped and the number being typed will pick a group-level item (a podcast, a jukebox entry, a part of the audio book).
+			_notify(_("Group number"))
+		else:
+			# Translators: Spoken in the command layer's number entry when Shift is tapped again and the number being typed will pick an item of the current list.
+			_notify(_("Item number"))
+
+	def _cl_poll_shift_release(self, count):
+		try:
+			import winUser
+			down = bool(winUser.user32.GetAsyncKeyState(0x10) & 0x8000)
+		except Exception:
+			down = False
+		if down and count < _SHIFT_POLL_MAX:
+			wx.CallLater(_SHIFT_POLL_MS, self._cl_poll_shift_release, count + 1)
+		else:
+			self._cl_shift_down = False
+
 	def _cl_cancel_number(self):
+		self._cl_numpad_entry = False
 		if self._cl_number_timer is not None:
 			try:
 				self._cl_number_timer.Stop()
@@ -763,7 +883,12 @@ class CommandLayerMixin:
 		self._cl_number_group = False
 
 	def _cl_flush_number(self):
-		number = int(self._cl_number_buffer or 0)
+		if not self._cl_number_buffer:
+			# Number entry timed out without a digit.
+			self._cl_cancel_number()
+			return
+		self._cl_numpad_entry = False
+		number = int(self._cl_number_buffer)
 		group = self._cl_number_group
 		self._cl_number_timer = None
 		self._cl_number_buffer = ""
