@@ -15,6 +15,9 @@ something goes wrong - leaving the layer is just flipping a flag.
 * Bound keys run their command. Most keep the layer open (Z, X, C, V...).
 * Commands that open a new window (dialog, folder, picker) close the layer
   first, so the new window receives keystrokes normally. Esc also closes it.
+* Enter opens the station browser on the tab of the active list (the one
+  Home / End / Alt+1..5 last selected, else the playing kind of item) and
+  puts the keyboard on the playing item of that list, if there is one.
 * Alt+1..5 select the kind of item (stations, favourites, podcasts, audio
   books, jukebox) directly; Home / End step through the same list.
 * Numpad / and * seek back and forward in small steps.
@@ -183,6 +186,10 @@ def _build_commands():
 		("kb:alt+3", "_cl_source_to:2", False),
 		("kb:alt+4", "_cl_source_to:3", False),
 		("kb:alt+5", "_cl_source_to:4", False),
+
+		# --- Opening the station browser on the active list ---
+		("kb:enter", "_cl_open_browser", False),
+		("kb:numpadEnter", "_cl_open_browser", False),
 
 		# --- Leaving the layer ---
 		("kb:escape", "_cl_escape", False),
@@ -859,9 +866,27 @@ class CommandLayerMixin:
 			return "audiobooks"
 		if kind == "jukebox":
 			return "jukebox"
-		if self._cl_station_index(station, self._manager.get_favorites()) >= 0:
+		if self._cl_playing_list_is_favorites(station):
 			return "favorites"
 		return "stations"
+
+	def _cl_playing_list_is_favorites(self, station):
+		"""True when the playing station was started from a favourites list,
+		false when from All Stations. A favourite played from All Stations
+		still belongs to the All Stations list: F3/F4 and typed numbers move
+		in it. Decided by the list the player is stepping through
+		(self._stations), compared with all favourites and each category's
+		list. With no such list (e.g. the last station resumed at startup)
+		a favourite counts as one."""
+		from .favoriteCategories import station_key
+		stations = list(self._stations or [])
+		if not stations:
+			return self._cl_station_index(station, self._manager.get_favorites()) >= 0
+		keys = [station_key(s) for s in stations]
+		cats = self._manager.favorite_categories
+		candidates = [self._manager.get_favorites()]
+		candidates += [cats.stations(cid) for cid, _name in cats.categories()]
+		return any(keys == [station_key(s) for s in lst] for lst in candidates)
 
 	def _cl_remember_playing(self):
 		"""Remember what is playing, to come back to it with Home / End."""
@@ -966,6 +991,17 @@ class CommandLayerMixin:
 			else:
 				dialog = self._cl_dialog()
 				stations = list(dialog._stations or []) if dialog else []
+			# The playing station is already in this list (a favourite
+			# started from All Stations, or the other way round): keep it
+			# playing and only make this the list F3/F4 and typed numbers
+			# move in. Restarting it would interrupt the sound.
+			playing = self._player.get_current_station() or {}
+			if self._player.has_media() and not playing.get("media_kind"):
+				here = self._cl_station_index(playing, stations)
+				if here >= 0:
+					self._stations = stations
+					self._current_index = here
+					return
 			index = self._cl_station_index(remembered, stations) if remembered else -1
 			if index < 0:
 				if stations:
@@ -1237,6 +1273,114 @@ class CommandLayerMixin:
 				ui.message(_("Already at the first item"))
 			return None
 		return new
+
+	# ------------------------------------------------------------------
+	# Enter: open the station browser on the active list
+	# ------------------------------------------------------------------
+
+	def _cl_open_browser(self, gesture=None):
+		"""Enter: open the browser window on the tab of the active list.
+
+		The active list is the kind of item Home / End / Alt+1..5 have just
+		selected (its start is cancelled), else the kind that is playing,
+		else All Stations. The layer is closed first, so the window gets
+		its keys. When the playing item belongs to that list, the keyboard
+		ends up on it.
+		"""
+		pending = self._cl_source_pending
+		source = _SOURCES[pending] if pending is not None else (self._cl_playing_source() or "stations")
+		self._cl_exit()
+		focus = {
+			"stations": "search",
+			"favorites": "favorites",
+			"podcasts": "podcasts",
+			"audiobooks": "audiobooks",
+			"jukebox": "jukebox",
+		}[source]
+		playing = self._cl_playing_source() == source
+
+		def _open():
+			self._open_dialog(focus=focus)
+			if playing:
+				request = getattr(self, "_dialog_focus_request", None)
+				# After the tab and focus _open_dialog() sets up, and its
+				# refresh work, which would otherwise take the focus back.
+				wx.CallLater(120, self._cl_focus_playing, source, request)
+
+		wx.CallAfter(_open)
+
+	def _cl_focus_playing(self, source, request):
+		"""Select the playing item in the browser's list for *source* and
+		focus it. Best effort: if the item cannot be found, whatever the
+		window focused when it opened is left alone."""
+		dialog = getattr(self, "_dialog", None)
+		try:
+			if (not dialog or not dialog.IsShown()
+					or getattr(self, "_dialog_focus_request", None) is not request):
+				return
+			station = self._player.get_current_station() or {}
+			target = self._cl_select_playing(dialog, source, station)
+			if target is not None:
+				target.SetFocus()
+		except Exception:
+			log.debug("freeAudio: could not focus the playing item", exc_info=True)
+
+	def _cl_select_playing(self, dialog, source, station):
+		"""Select the playing item in the list for *source*; returns the
+		list control to focus, or None when the item is not in it."""
+		from .favoriteCategories import station_key
+		if source in ("stations", "favorites"):
+			key = station_key(station)
+			if not key:
+				return None
+			if source == "favorites":
+				items, ctrl = getattr(dialog, "_fav_filtered", None) or [], dialog._fav_list
+			else:
+				items, ctrl = getattr(dialog, "_stations", None) or [], dialog._all_list
+			index = next((i for i, s in enumerate(items) if station_key(s) == key), -1)
+			if index < 0:
+				return None
+			ctrl.SetSelection(index)
+			return ctrl
+		if source == "podcasts":
+			feeds = dialog._podcast_manager.get_feeds()
+			feed_url = station.get("podcast_feed_url")
+			index = next((i for i, f in enumerate(feeds) if f.url == feed_url), -1)
+			if index < 0:
+				return None
+			dialog._podcast_list.SetSelection(index)
+			dialog._on_podcast_selected(None)
+			keys = {k for k in (station.get("url"), station.get("podcast_resume_key")) if k}
+			episodes = getattr(dialog, "_episode_filtered", None) or []
+			position = next((i for i, ep in enumerate(episodes) if ep.url in keys), -1)
+			if position < 0:
+				return dialog._podcast_list
+			dialog._episode_list.SetSelection(position)
+			return dialog._episode_list
+		if source == "audiobooks":
+			books = dialog._merged_library_books()
+			detail_url = station.get("getem_detail_url")
+			index = next((i for i, b in enumerate(books) if b.detail_url == detail_url), -1) if detail_url else -1
+			if index < 0:
+				return None
+			dialog._getem_library_ctrl.SetSelection(index)
+			dialog._on_getem_library_selected(None)
+			return dialog._getem_library_ctrl
+		# jukebox
+		entries = dialog._jukebox_manager.get_entries()
+		folder = station.get("jukebox_folder_path")
+		url = station.get("url") or ""
+		index = next((i for i, e in enumerate(entries) if e.path == (folder or url)), -1)
+		if index < 0:
+			return None
+		dialog._jukebox_list.SetSelection(index)
+		dialog._on_jukebox_entry_selected(None)
+		track = station.get("jukebox_track_index")
+		tracks = getattr(dialog, "_jukebox_selected_tracks", None) or []
+		if folder and isinstance(track, int) and 0 <= track < len(tracks):
+			dialog._jukebox_tracks_list.SetSelection(track)
+			return dialog._jukebox_tracks_list
+		return dialog._jukebox_list
 
 	# ------------------------------------------------------------------
 	# Extras
