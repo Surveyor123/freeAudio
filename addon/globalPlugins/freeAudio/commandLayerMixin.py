@@ -16,9 +16,10 @@ something goes wrong - leaving the layer is just flipping a flag.
 * Commands that open a new window (dialog, folder, picker) close the layer
   first, so the new window receives keystrokes normally. Esc also closes it.
 * NumLock turns on number entry: the numpad digits (Ins is 0) type an item
-  number, as the digit row does. Tapping Shift alone while a number is being
-  typed, on the numpad or the digit row, switches between item numbers and
-  group numbers (and says which). It ends when the number is played, on Esc, on NumLock again, or after a few idle seconds; the numpad keys then
+  number, as the digit row does. Shift+digit on the digit row types a group
+  number; tapping Shift alone while a number is being typed, on the numpad
+  or the digit row, switches between item numbers and group numbers (and
+  says which). It ends when the number is played, on Esc, on NumLock again, or after a few idle seconds; the numpad keys then
   work as before. The NumLock key does not reach Windows in the layer.
 * Enter opens the station browser on the tab of the active list (the one
   Home / End / Alt+1..5 last selected, else the playing kind of item) and
@@ -203,11 +204,12 @@ def _build_commands():
 		("kb:escape", "_cl_escape", False),
 	]
 	# 1..9, 0: type an item number; after a short pause that item is played.
-	# Tapping Shift while a number is being typed makes it a group-level
-	# number instead (a podcast, a jukebox entry, a part of the audio book);
-	# see _cl_shift_tap.
+	# With Shift held the number picks a group-level item instead (a podcast,
+	# a jukebox entry, a part of the audio book). Tapping Shift alone while
+	# a number is being typed does the same (see _cl_shift_tap).
 	for digit in "1234567890":
 		cmds.append(("kb:" + digit, "_cl_digit:" + digit, False))
+		cmds.append(("kb:shift+" + digit, "_cl_digit:" + digit + ":group", False))
 	# Ctrl+1..Ctrl+9, Ctrl+0: toggle the audio effects, exactly like the
 	# window does (the window skips its inserted "Weird" item for 8..0).
 	for digit in "1234567890":
@@ -352,6 +354,7 @@ class CommandLayerMixin:
 	_cl_number_timer = None
 	_cl_numpad_entry = False
 	_cl_shift_down = False
+	_cl_shift_used = False
 	_cl_preset_windows = ()
 	_cl_tail_ident = None
 	_cl_tail_until = 0.0
@@ -413,6 +416,8 @@ class CommandLayerMixin:
 			return parent(gesture)
 		if not isinstance(gesture, keyboardHandler.KeyboardInputGesture):
 			return parent(gesture)
+		# A key pressed while Shift is held makes it a modifier, not a tap.
+		self._cl_shift_used = True
 
 		# The gesture the user assigned to the layer toggle always works,
 		# even if it is a plain key that would otherwise be swallowed.
@@ -794,11 +799,13 @@ class CommandLayerMixin:
 
 	def _cl_digit(self, gesture, arg):
 		"""1..0: collect an item number, played after a short pause."""
-		digit = arg
+		digit, _sep, mode = arg.partition(":")
 		if len(self._cl_number_buffer) >= _NUMBER_MAX_DIGITS:
 			tones.beep(150, 50)
 			return
 		self._cl_number_buffer += digit
+		# Shift held on any digit makes the whole number a group-level number.
+		self._cl_number_group = self._cl_number_group or mode == "group"
 		ui.message(digit)
 		if self._cl_number_timer is not None:
 			self._cl_number_timer.Stop()
@@ -821,26 +828,24 @@ class CommandLayerMixin:
 		ui.message(_("Number entry"))
 
 	def _cl_shift_tap(self):
-		"""Shift pressed alone while a number is being typed (digit row or
-		numpad number entry): switch between item numbers and group numbers
-		(a podcast, jukebox entry or audio book part) for that number, and
-		say which one is on. With no number being typed Shift does nothing
-		here, so Shift+F3, Shift+V and the like are not affected.
+		"""Shift pressed. Pressed and released on its own while a number is
+		being typed (digit row or numpad number entry), it switches between
+		item numbers and group numbers (a podcast, jukebox entry or audio
+		book part) for that number and says which one is on; see
+		_cl_poll_shift_release. Used with another key (Shift+digit,
+		Shift+F3...) it is just a modifier and changes nothing here.
 
 		Called from getScript() for the Shift key itself, which still goes
-		on to Windows as usual. Holding Shift repeats the key: until it is
-		seen released (polled, see _cl_poll_shift_release) further events
-		are the same press, so a hold counts once and two quick taps count
-		twice.
+		on to Windows as usual. Holding Shift repeats the key; the repeats
+		are ignored until the release has been seen.
 		"""
 		if self._cl_shift_down:
 			return
-		# Also a press that does nothing is followed until Shift is released:
-		# its repeats must not count as a tap once a digit has been typed.
 		self._cl_shift_down = True
+		self._cl_shift_used = False
 		wx.CallLater(_SHIFT_POLL_MS, self._cl_poll_shift_release, 0)
-		if not (self._cl_numpad_entry or self._cl_number_buffer):
-			return
+
+	def _cl_toggle_number_kind(self):
 		self._cl_number_group = not self._cl_number_group
 		if self._cl_number_timer is not None:
 			self._cl_number_timer.Stop()
@@ -868,8 +873,11 @@ class CommandLayerMixin:
 			down = False
 		if down and count < _SHIFT_POLL_MAX:
 			wx.CallLater(_SHIFT_POLL_MS, self._cl_poll_shift_release, count + 1)
-		else:
-			self._cl_shift_down = False
+			return
+		self._cl_shift_down = False
+		if (not down and not self._cl_shift_used and self._cl_active
+				and (self._cl_numpad_entry or self._cl_number_buffer)):
+			self._cl_toggle_number_kind()
 
 	def _cl_cancel_number(self):
 		self._cl_numpad_entry = False
