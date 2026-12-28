@@ -1036,6 +1036,31 @@ class PlaybackCoreMixin:
 		self._nav_dispatch(gesture, 1, True)
 
 
+	def _restore_jukebox_folder_fields(self, station):
+		"""Tag a resumed jukebox track with its folder and track number.
+
+		Only the track's own path is saved for resuming, so the rebuilt
+		station knew nothing of the folder it belongs to. Without that,
+		previous/next track found nothing to move to ("Already at first
+		track") and the folder did not carry on with the next track. The
+		folder is looked up again in the jukebox library."""
+		url = station.get("url") or ""
+		if not url or station.get("jukebox_folder_path"):
+			return
+		try:
+			norm = os.path.normcase(os.path.normpath(url))
+			manager = jukebox.JukeboxManager()
+			for entry in manager.get_entries():
+				if not manager.get_folder_entry(entry.path):
+					continue
+				for index, track in enumerate(entry.tracks()):
+					if os.path.normcase(os.path.normpath(track.path)) == norm:
+						station["jukebox_folder_path"] = entry.path
+						station["jukebox_track_index"] = index
+						return
+		except Exception:
+			log.debug("freeAudio: could not find the folder of the resumed track", exc_info=True)
+
 	def _resume_last_station(self):
 		url  = config.conf["freeAudio"].get("last_station_url", "").strip()
 		name = config.conf["freeAudio"].get("last_station_name", "").strip()
@@ -1158,6 +1183,8 @@ class PlaybackCoreMixin:
 		# so it doesn't need this.
 		if tags in ("podcast", "jukebox"):
 			station["media_kind"] = tags
+		if tags == "jukebox":
+			self._restore_jukebox_folder_fields(station)
 
 		# GETEM audio books need their proxy URL rebuilt fresh every
 		# session - see _rebuild_getem_resume_url(). Bail out rather than

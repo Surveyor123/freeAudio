@@ -144,7 +144,7 @@ def _build_commands():
 		("kb:c", "script_pauseResume", False),
 		("kb:space", "script_pauseResume", False),
 		("kb:numpad0", "script_pauseResume", False),
-		("kb:v", "script_stop", False),
+		("kb:v", "_cl_stop_item", False),
 		("kb:shift+v", "_cl_fade_stop", False),
 		("kb:b", "script_navNextItem", False),
 		("kb:numpad6", "script_navNextItem", False),
@@ -744,9 +744,25 @@ class CommandLayerMixin:
 	# ------------------------------------------------------------------
 
 	def _cl_play(self, gesture=None):
-		"""X: play. Resumes if paused, or starts the last station."""
+		"""X: play the item from its beginning.
+
+		A podcast episode, audio book part or jukebox track starts over
+		whether it is playing, paused or stopped. Radio has no beginning:
+		it resumes if paused, is left alone if playing, and starts again if
+		stopped. Pause / resume stays on C and Space.
+		"""
 		player = self._player
-		if player.is_playing():
+		station = self._cl_station()
+		if station.get("media_kind") in ("podcast", "audiobook", "jukebox"):
+			self._cl_stopped = None
+			if player.has_media():
+				# Stop first: that saves the position, which is dropped next.
+				self._cancel_pending_play()
+				self._pending_station = None
+				player.stop(save_buffer=True)
+			self._cl_forget_positions(station)
+			self._play_station(station)
+		elif player.is_playing():
 			# Translators: Spoken when the Play key of the command layer is pressed while something is already playing.
 			_notify(_("Already playing"))
 		elif player.has_media():
@@ -754,7 +770,95 @@ class CommandLayerMixin:
 			# Translators: Spoken when the command layer resumes playback.
 			_notify(_("Playing"))
 		else:
-			self._resume_last_station()
+			stopped = self._cl_stopped_station()
+			self._cl_stopped = None
+			if stopped:
+				self._play_station(stopped)
+			else:
+				self._resume_last_station()
+
+	_cl_stopped = None
+
+	def _cl_stopped_station(self):
+		"""The item stopped with V / Shift+V, while nothing else has been
+		played since, else None."""
+		stopped = self._cl_stopped
+		if stopped and stopped[0] == self._play_token and not self._player.has_media():
+			return stopped[1]
+		return None
+
+	def _cl_station(self):
+		"""The playing item, or the one stopped with V; {} if neither."""
+		if self._player.has_media():
+			return self._player.get_current_station() or {}
+		return self._cl_stopped_station() or {}
+
+	def _nav_dispatch(self, gesture, direction, group):
+		"""F3/F4 and friends also work on an item stopped with V: they
+		move from it to the previous / next one and start that."""
+		station = self._cl_stopped_station()
+		if station is None:
+			return super()._nav_dispatch(gesture, direction, group)
+		kind = station.get("media_kind")
+		try:
+			if kind == "podcast":
+				if group:
+					self._nav_podcast_feed(station, direction)
+				else:
+					self._nav_podcast_episode(station, direction)
+			elif kind == "audiobook":
+				if group:
+					self._nav_audiobook_part(station, direction)
+				else:
+					self._nav_audiobook_book(station, direction)
+			elif kind == "jukebox":
+				if group:
+					self._nav_jukebox_entry(station, direction)
+				else:
+					self._nav_jukebox_track(station, direction)
+			else:
+				self._nav_station(station, direction)
+		except Exception:
+			log.error("freeAudio: navigation from a stopped item failed", exc_info=True)
+
+	def _cl_forget_positions(self, station):
+		"""Drop the saved resume position of a podcast / audio book / jukebox item."""
+		if not station:
+			return
+		keys = [k for k in (
+			station.get("url"), station.get("url_resolved"),
+			station.get("podcast_resume_key"),
+		) if k]
+		if not keys:
+			return
+		try:
+			self._player.clear_podcast_positions(list(dict.fromkeys(keys)))
+		except Exception:
+			pass
+
+	def _cl_stop_item(self, gesture=None):
+		"""V: stop what is playing, without stopping the freeAudio service.
+
+		Unlike the global Stop command this keeps recordings running, asks
+		no question, says nothing and keeps the station list, so X can start the same
+		item again - from the beginning for podcasts, audio books and
+		jukebox tracks.
+		"""
+		player = self._player
+		station = None
+		try:
+			station = player.get_current_station()
+		except Exception:
+			pass
+		self._cancel_pending_internet_check()
+		self._cancel_pending_play()
+		self._pending_station = None
+		self._play_token += 1
+		player.stop(save_buffer=True)
+		if station:
+			# Forget the position only after the stop, which saves it.
+			self._cl_forget_positions(station)
+			self._cl_stopped = (self._play_token, station)
 
 	def _cl_fade_stop(self, gesture=None):
 		"""Shift+V: fade the volume out, stop, then restore the volume."""
@@ -762,7 +866,7 @@ class CommandLayerMixin:
 			return
 		player = self._player
 		if not player.is_playing():
-			self.script_stop(gesture)
+			self._cl_stop_item(gesture)
 			return
 		start_volume = player.get_volume()
 		self._cl_fading = True
@@ -780,7 +884,7 @@ class CommandLayerMixin:
 			if i >= _FADE_STEPS:
 				self._cl_fading = False
 				try:
-					self.script_stop(None)
+					self._cl_stop_item(None)
 				finally:
 					# Give the stop a moment so the restored volume is not
 					# heard as a blip of the stopped stream.
@@ -917,7 +1021,7 @@ class CommandLayerMixin:
 		Nth jukebox entry, or the Nth part of the playing audio book.
 		Radio has no groups, so it behaves as without Shift.
 		"""
-		station = self._player.get_current_station() or {}
+		station = self._cl_station()
 		kind = station.get("media_kind")
 		try:
 			if group and number is not None and kind in ("podcast", "jukebox", "audiobook"):
@@ -952,7 +1056,7 @@ class CommandLayerMixin:
 		Other media keep the shared global navigation behaviour.
 		"""
 		delta = int(arg)
-		station = self._player.get_current_station() or {}
+		station = self._cl_station()
 		if station.get("media_kind") == "podcast":
 			self._cl_move_podcast_feed(station, delta)
 		elif delta < 0:
@@ -989,9 +1093,9 @@ class CommandLayerMixin:
 
 	def _cl_playing_source(self):
 		"""Which of _SOURCES the playing item belongs to, or None."""
-		if not self._player.has_media():
+		station = self._cl_station()
+		if not station:
 			return None
-		station = self._player.get_current_station() or {}
 		kind = station.get("media_kind")
 		if kind == "podcast":
 			return "podcasts"
@@ -1026,7 +1130,7 @@ class CommandLayerMixin:
 		source = self._cl_playing_source()
 		if source is None:
 			return
-		station = self._player.get_current_station() or {}
+		station = self._cl_station()
 		memory = self.__dict__.setdefault("_cl_memory", {})
 		if source in ("stations", "favorites"):
 			memory[source] = dict(station)
@@ -1451,7 +1555,7 @@ class CommandLayerMixin:
 			if (not dialog or not dialog.IsShown()
 					or getattr(self, "_dialog_focus_request", None) is not request):
 				return
-			station = self._player.get_current_station() or {}
+			station = self._cl_station()
 			target = self._cl_select_playing(dialog, source, station)
 			if target is not None:
 				target.SetFocus()
