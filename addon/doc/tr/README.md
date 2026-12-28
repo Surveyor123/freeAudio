@@ -131,38 +131,48 @@ Katmanın varsayılan bir tuş kombinasyonu yoktur. NVDA Menüsü → Tercihler 
 ### Katmanın Davranışı
 
 - **Katman açık kalır:** `Z`, `X`, `C`, `V`, ok tuşları veya ses tuşları gibi oynatma komutlarını kullandığınız sürece açık kalır; bunlara istediğiniz kadar basabilirsiniz.
-- **Katman kendini kapatır:** bir komut yeni bir pencere, seçici veya klasör açtığında, yeni pencere klavyeyi normal şekilde alsın diye kapanır. Bunlar `R`, `F`, `L`, `O`, `U`, `W`, `G`, `F1`, `F9`, `F11`, `Ctrl+P`, `Ctrl+M` ve `Shift+M` tuşlarıdır. `Esc` de katmanı kapatır.
+- **Katman kendini kapatır:** bir komut yeni bir pencere, seçici veya klasör açtığında, yeni pencere klavyeyi normal şekilde alsın diye kapanır. Bunlar `R`, `F`, `L`, `O`, `U`, `W`, `G`, `Enter`, `F1`, `F9`, `F11`, `Ctrl+P`, `Ctrl+M` ve `Shift+M` tuşlarıdır. `Esc` de katmanı kapatır.
 - **Katmanın kullanmadığı her tuş** katmanı kapatır ve ardından normal işlevini yapar: bir harf yazılır, `Alt+Tab` pencere değiştirir, bir NVDA komutu çalışır vb. Katman hiçbir tuşu yutmaz.
-- **İki şey katmanı açık bırakır:** tek başına basılan değiştirici tuşlar (böylece `Shift+V` gibi kombinasyonlar çalışır) ve her zamanki gibi çalışan sistem ses ve medya tuşları (sesi artır, sesi azalt, sessiz, oynat/duraklat, durdur, sonraki ve önceki).
+- **Üç şey katmanı açık bırakır:** tek başına basılan değiştirici tuşlar (böylece `Shift+V` gibi kombinasyonlar çalışır), her zamanki gibi çalışan sistem ses ve medya tuşları (sesi artır, sesi azalt, sessiz, oynat/duraklat, durdur, sonraki ve önceki) ve `NVDA+F12`; böylece katmandan çıkmadan saati ve tarihi duyabilirsiniz (tarih için iki kez basın).
 - **Katmana atadığınız tuş** düz bir tuş olsa bile her zaman çalışır; böylece katmanı kapatmak için de onu kullanabilirsiniz.
 - NVDA'nın Girdi Yardımı açıkken katman devre dışı kalır, böylece tuşları normal şekilde keşfedebilirsiniz.
-- Komut katmanındaki tüm `Numpad` kısayolları NumLock açık da olsa kapalı da olsa aynı çalışır. NumLock kapalıyken sayı tuş takımı `Home`, `End`, `Insert` veya `Page Up` gibi gezinme tuşları gönderse bile bu tuşlar kendi komutlarını korur.
+- Komut katmanındaki tüm `Numpad` kısayolları NumLock açık da olsa kapalı da olsa aynı çalışır. NumLock kapalıyken sayı tuş takımı `Home`, `End`, `Insert` veya `Page Up` gibi gezinme tuşları gönderse bile bu tuşlar kendi komutlarını korur. Tek istisna, [Numara ile Öğe Oynatma](#numara-ile-öğe-oynatma) bölümünde anlatılan, `NumLock` ile başlatılan sayı girişidir.
 
 ### Oynatma Tuşları (Winamp Tarzı)
 
 | Tuş | İşlev |
 |---|---|
 | `Z` veya `Numpad4` | Önceki öğe (`Ctrl+Win+F3` ile aynı) |
-| `X` | Oynat: duraklatılmışsa devam eder, yoksa son istasyonu başlatır; zaten çalıyorsa “Zaten çalıyor” der |
+| `X` | Baştan oynat: podcast bölümü, sesli kitap bölümü veya müzik kutusu parçası çalıyor, duraklatılmış ya da durdurulmuş olsun baştan başlar. Başlangıcı olmayan radyoda ise duraklatılmışsa devam eder, durdurulmuşsa son istasyonu başlatır, aksi halde “Zaten çalıyor” der. |
 | `C`, `Boşluk` veya `Numpad0` | Duraklat / devam et (`Ctrl+Win+P` ile aynı) |
-| `V` | Durdur |
-| `Shift+V` | Sesi kısarak durdur: ses yaklaşık iki saniyede sessizliğe iner, oynatma durur ve ses eski düzeyine döner |
+| `V` | Yalnızca çalan öğeyi durdur: kayıtlar sürer, soru sorulmaz, hiçbir şey duyurulmaz ve çaldığınız liste korunur. Bkz. [V ile Durdurduktan Sonra](#v-ile-durdurduktan-sonra). |
+| `Shift+V` | `V` gibi, sesi kısarak durdur: ses yaklaşık iki saniyede sessizliğe iner, oynatma durur ve ses eski düzeyine döner |
 | `B` veya `Numpad6` | Sonraki öğe (`Ctrl+Win+F4` ile aynı) |
 | `Numpad1` / `Numpad3` | Çalmakta olan listede (istasyonlar, podcast bölümleri, sesli kitaplar veya müzik kutusu parçaları) 10 öğe geri / ileri atlar. Atlama ilk ya da son öğede durur ve bunu söyler. |
 | `←` / `→` | Geri / ileri sar (`Ctrl+Win+J` / `Ctrl+Win+K` ile aynı) |
-| `Alt+←` / `Alt+→` | İnce sarma, 1 saniye |
+| `Alt+←` / `Alt+→` veya `Numpad/` / `Numpad*` | Geri / ileri ince sarma, 1 saniye |
 | `Ctrl+←` / `Ctrl+→` | Önceki / sonraki öğe (`F3` / `F4` ile aynı) |
 | `Shift+←` / `Shift+→` | Perdeyi azalt / artır (`Shift+Win+J` / `K` ile aynı) |
 | `Page Up` / `Page Down` | Oynatma hızını artır / azalt (`Ctrl+Win+Shift+K` / `J` ile aynı) |
 | `↑` / `↓` veya `Numpad8` / `Numpad2` | Sesi artır / azalt |
 
+### V ile Durdurduktan Sonra
+
+`V` ve `Shift+V` yalnızca çalanı durdurur. freeAudio'yu tamamen durduran, etkin kayıtlar için ne yapılacağını soran ve çaldığınız listeyi unutan `F8` (ve `Ctrl+Win+S`) tuşundan farklı olarak diğer her şeyi olduğu gibi bırakırlar. Durdurulan öğe geçerli öğe olarak kalır; bu yüzden sonraki `X` basışı onu baştan çalar ve `Z`, `B`, `S`, `D`, `Numpad4` / `Numpad6`, `Numpad7` / `Numpad9`, `F3` / `F4`, `Shift+F3` / `Shift+F4`, yazılan numaralar, `Home` / `End` ve `Alt+1` - `Alt+5` ondan itibaren çalışır: önceki veya sonraki bölüm, kitap, kitap bölümü, parça, akış ya da istasyon başlatılır. Bu durum başka bir şey çalınana kadar sürer.
+
+Durdurulmuş bir öğede sarma yapılamaz. Duraklatma ve sürdürme, öğenin kaldığı yerden devam eden `C`, `Boşluk` ve `Numpad0` tuşlarındadır.
+
 ### Numara ile Öğe Oynatma
 
-Rakam tuşlarıyla (`1` ile `0`; harflerin üstündeki sıra, sayı tuş takımı değil) bir numara yazın. NVDA yazdığınız her rakamı söyler; kısa bir beklemeden sonra bu numaralı öğe çalınır, sayım 1'den başlar. Numaranın hangi listede sayıldığı, `Numpad1` / `Numpad3` gibi, çalmakta olana bağlıdır: **radyo** — başlatıldığı istasyon listesi; **podcast** — akışta numaralandırıldığı şekliyle bu numaralı bölüm (bölümleri numaralandırılmamış bir akışta listedeki sıra); **sesli kitap** — kitaplığınızdaki kitaplar; **müzik kutusu** — klasörün parçaları. Örneğin bir podcast çalarken `1` `2` yazmak 12. bölümü çalar. Olmayan bir numara duyurulur (“12 numaralı öğe yok” ya da podcast için “12 numaralı bölüm yok”) ve hiçbir şey değişmez. Bunun yerine grup düzeyinde bir öğe seçmek için numarayı yazarken `Shift` tuşunu basılı tutun: bir **podcast** çalarken abone olunan podcast'in numarası (ilk listelenen bölümü çalınır); **müzik kutusunda** ana müzik kutusu listesindeki bir girişin numarası (klasör en son kaldığınız yerden devam eder); bir **sesli kitapta** çalmakta olan kitabın bir bölümünün numarası. Radyoda grup olmadığından `Shift` orada fark yaratmaz. En fazla beş rakam yazılabilir; bekleme bitmeden katmanı kapatmak numarayı iptal eder.
+Rakam tuşlarıyla (`1` ile `0`; harflerin üstündeki sıra, sayı tuş takımı değil) bir numara yazın. NVDA yazdığınız her rakamı söyler; kısa bir beklemeden sonra bu numaralı öğe çalınır, sayım 1'den başlar. Numaranın hangi listede sayıldığı, `Numpad1` / `Numpad3` gibi, çalmakta olana bağlıdır: **radyo** — başlatıldığı istasyon listesi; **podcast** — akışta numaralandırıldığı şekliyle bu numaralı bölüm (bölümleri numaralandırılmamış bir akışta listedeki sıra); **sesli kitap** — kitaplığınızdaki kitaplar; **müzik kutusu** — klasörün parçaları. Örneğin bir podcast çalarken `1` `2` yazmak 12. bölümü çalar. Olmayan bir numara duyurulur (“12 numaralı öğe yok” ya da podcast için “12 numaralı bölüm yok”) ve hiçbir şey değişmez. Bunun yerine grup düzeyinde bir öğe seçmek için sayı satırındaki bir rakamı yazarken `Shift` tuşunu basılı tutun veya aşağıda anlatıldığı gibi `Shift` tuşuna dokunun: bir **podcast** çalarken abone olunan podcast'in numarası (ilk listelenen bölümü çalınır); **müzik kutusunda** ana müzik kutusu listesindeki bir girişin numarası (klasör en son kaldığınız yerden devam eder); bir **sesli kitapta** çalmakta olan kitabın bir bölümünün numarası. Radyoda grup olmadığından `Shift` orada fark yaratmaz. En fazla beş rakam yazılabilir; bekleme bitmeden katmanı kapatmak numarayı iptal eder.
+
+**Sayı tuş takımıyla yazma:** `NumLock` tuşuna basın, NVDA “Sayı girişi” der. Ardından `Numpad0` - `Numpad9` rakamları (NumLock kapalıyken `Insert` 0 sayılır), numara çalınana kadar sayı satırı gibi numara yazar. `NumLock` tuşuna yeniden basmak, `Esc` veya katmanı kapatmak girişi çalmadan bitirir; yaklaşık dört saniye rakam yazılmazsa da kendiliğinden biter, böylece sayı tuşları rakam modunda takılı kalmaz. `NumLock` tuşu katmandayken Windows'a ulaşmaz; bu yüzden gerçek NumLock durumu değişmez ve NVDA'nın “NumLock açık / kapalı” duyurusu burada bastırılır.
+
+**Shift'e dokunarak grup numarası:** sayı tuş takımında veya sayı satırında numara yazılırken `Shift` tuşunu tek başına basıp bırakmak, öğe numarası ile grup numarası arasında geçiş yapar; kısa bir bip (grup için tiz, öğe için pes) ve “Grup numarası” ya da “Öğe numarası” duyulur. `Shift+4` gibi başka bir tuşla birlikte kullanılan `Shift` yalnızca değiştiricidir ve hiçbir şeyi değiştirmez.
 
 ### Home ve End ya da Numpad Eksi ve Artı ile Öğe Türünü Değiştirme
 
-`End` / `Numpad+` ve `Home` / `Numpad-` freeAudio'nun çaldığı öğe türleri arasında ileri ve geri gider: **Tüm İstasyonlar**, **Favoriler**, **Podcastler**, **Sesli Kitaplar** ve **Müzik Kutusu**; uçlarda başa veya sona sarar. Her adım, o listedeki öğe sayısıyla duyurulur; örneğin “Podcastler, 8 öğe” (tek öğe için “Podcastler, 1 öğe”). Bir türün üzerinden geçmek hiçbir şey çalmaz: son basıştan yaklaşık bir saniye sonra, üzerinde durduğunuz tür başlar. Böylece İstasyon Tarayıcısı'nı açmadan radyodan bir podcast'e veya sesli kitaba geçebilirsiniz; diğer tüm katman tuşları (`Z`, `B`, `S`, `D`, numaralar, `Numpad1` / `Numpad3`) da yeni türde çalışır.
+`End` / `Numpad+` ve `Home` / `Numpad-` freeAudio'nun çaldığı öğe türleri arasında ileri ve geri gider: **Tüm İstasyonlar**, **Favoriler**, **Podcastler**, **Sesli Kitaplar** ve **Müzik Kutusu**; uçlarda başa veya sona sarar. Her adım, o listedeki öğe sayısıyla duyurulur; örneğin “Podcastler, 8 öğe” (tek öğe için “Podcastler, 1 öğe”). Bir türün üzerinden geçmek hiçbir şey çalmaz: son basıştan yaklaşık bir saniye sonra, üzerinde durduğunuz tür başlar. `Alt+1` - `Alt+5` aynı sırayla bu türlerden birine doğrudan gider: `Alt+1` Tüm İstasyonlar, `Alt+2` Favoriler, `Alt+3` Podcastler, `Alt+4` Sesli Kitaplar ve `Alt+5` Müzik Kutusu. Zaten çalmakta olan türün tuşuna basmak yalnızca öğe sayısını duyurur. Böylece İstasyon Tarayıcısı'nı açmadan radyodan bir podcast'e veya sesli kitaba geçebilirsiniz; diğer tüm katman tuşları (`Z`, `B`, `S`, `D`, numaralar, `Numpad1` / `Numpad3`) da yeni türde çalışır.
 
 - **Ne başlar:** bu NVDA oturumunda o türden en son çaldığınız öğe. Yoksa listesinin ilk öğesi: İstasyon Tarayıcısı'nın istasyon listesindeki ilk istasyon (liste boşsa önce pencerede arama yapın), geçerli kategorideki ilk favori, abone olunan ilk podcast'in listelenen ilk bölümü, kitaplığınızdaki ilk sesli kitap veya ilk müzik kutusu girişi. Podcast bölümleri, sesli kitaplar ve müzik kutusu klasörleri her yerde olduğu gibi kaldığınız yerden devam eder. Abone olunan bir podcast'in bölümleri ancak bu oturumda getirildikten sonra bulunur (pencere bunu Podcastler sekmesi açılırken yapar); bu yüzden henüz bölümü yoksa freeAudio önce onu arka planda yeniler (“Akış yenileniyor: …”) ve ardından çalar. Aynı durum podcast'ler için `Shift` ile yazılan numaralar için de geçerlidir.
 - **Adımlama çalmakta olan öğeden başlar:** bir favori çalıyorsa `End` Podcastler'e gider. Hiçbir şey çalmıyorsa `End` Tüm İstasyonlar'a, `Home` Müzik Kutusu'na gider.
@@ -180,7 +190,8 @@ Bunlar, İstasyon Tarayıcısı kısayollarının komut katmanındaki karşılı
 | `Shift+F3` / `Shift+F4` | Önceki / sonraki akış, bölüm veya giriş. Podcast'lerde yeni akışın ilk bölümünü başlatır; bölüm listesi yüklenmemişse önce yeniler. |
 | `F5` / `F6` | Sesi azalt / artır |
 | `F7` | Duraklat / devam et |
-| `F8` | Durdur |
+| `F8` | freeAudio'yu `Ctrl+Win+S` gibi tamamen durdur (yalnızca çalan öğeyi durdurmak için `V` kullanın) |
+| `Enter` veya `Numpad Enter` | İstasyon Tarayıcısı'nı etkin listenin sekmesinde aç: `Home` / `End` veya `Alt+1` - `Alt+5` ile seçilen tür, yoksa çalmakta olan tür, o da yoksa Tüm İstasyonlar. Çalan öğe o listedeyse klavye odağı onun üzerine gelir. |
 | `F9` | Favoriler sekmesini açar (bir favorinin yeniden adlandırılması pencerede yapılır) |
 | `F11` | Çıkış aygıtını seçer |
 | `F12` | Yer imi ekler |
@@ -809,7 +820,7 @@ Arama tuşlarıyla adım adım ilerlemek yerine bilinen bir konuma doğrudan atl
 - Zamanı saat:dakika:saniye, dakika:saniye veya yalnızca saniye olarak yazın — örneğin `1:02:03`, `23:45` veya `90`. İlk sayı 59'dan büyük olabilir; bu nedenle `90:00` doksan dakika demektir, uzun sesli kitaplar için kullanışlıdır.
 - Dosyanın uzunluğu biliniyorsa pencerede gösterilir. Yazdığınız zaman anlaşılamıyorsa ya da dosyanın sonuna eşit veya sonrasındaysa pencere nedenini açıklar ve yazdığınız metin alanda kalmış olarak açık kalır; düzeltebilirsiniz.
 - Atlamak için `Enter`, yerinizden kıpırdamadan çıkmak için `Escape` tuşuna basın. NVDA ardından, diğer sarma işlemlerinden sonra olduğu gibi, geçen ve kalan süreyi bildirir.
-- **Başa git** düğmesi, bir zaman yazmadan doğrudan geçerli dosyanın başına atlar.
+- **Başa git** düğmesi (`Alt+B`), bir zaman yazmadan doğrudan geçerli dosyanın başına atlar.
 - Pencere açıkken oynatma sürer. Atlama, bu arada oynatma ne kadar ilerlemiş olursa olsun tam olarak yazdığınız zamana gider.
 - Arama tuşlarından farklı olarak `Ctrl+Win+G` hiçbir zaman önceki ya da sonraki sesli kitap bölümüne veya müzik kutusu parçasına geçmez — her zaman geçerli dosyanın içinde kalır. Yeni konum, her sarma işleminde olduğu gibi, devam etmek için hatırlanır.
 - Canlı radyoda veya hiçbir şey çalmıyorken NVDA, Zamana git'in yalnızca podcast, sesli kitap ve müzik kutusu dosyaları için kullanılabildiğini söyler.

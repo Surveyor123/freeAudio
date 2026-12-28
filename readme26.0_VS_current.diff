@@ -1,0 +1,72 @@
+diff --git a/readme26.0.md b/readme.md
+index b67f2f7..4eb8550 100644
+--- a/readme26.0.md
++++ b/readme.md
+@@ -131,38 +131,48 @@ The layer has no default key combination. Assign one to **Toggle the freeAudio c
+ ### How the Layer Behaves
+ 
+ - **The layer stays on** while you use playback commands such as `Z`, `X`, `C`, `V`, the arrow keys or the volume keys, so you can press them as often as you like.
+-- **The layer turns itself off** when a command opens a new window, picker or folder, so the new window gets the keyboard normally. These are `R`, `F`, `L`, `O`, `U`, `W`, `G`, `F1`, `F9`, `F11`, `Ctrl+P`, `Ctrl+M` and `Shift+M`. `Esc` turns it off too.
++- **The layer turns itself off** when a command opens a new window, picker or folder, so the new window gets the keyboard normally. These are `R`, `F`, `L`, `O`, `U`, `W`, `G`, `Enter`, `F1`, `F9`, `F11`, `Ctrl+P`, `Ctrl+M` and `Shift+M`. `Esc` turns it off too.
+ - **Any key the layer does not use** turns the layer off and then does what it normally does: a letter types, `Alt+Tab` switches windows, an NVDA command runs, and so on. The layer never swallows a key.
+-- **Two things leave the layer on:** modifier keys pressed on their own (so `Shift+V` and similar combinations work), and the system volume and media keys (volume up, volume down, mute, play/pause, stop, next and previous), which work as usual.
++- **Three things leave the layer on:** modifier keys pressed on their own (so `Shift+V` and similar combinations work), the system volume and media keys (volume up, volume down, mute, play/pause, stop, next and previous), which work as usual, and `NVDA+F12`, so you can hear the time and date (press it twice for the date) without leaving the layer.
+ - **The key you assigned to the layer** always works, even if it is a plain key, so you can use it to turn the layer off.
+ - While NVDA's Input Help is on, the layer is bypassed so you can explore keys normally.
+-- All command-layer `Numpad` shortcuts work the same whether NumLock is on or off. The keypad keys keep their own commands even when NumLock off makes them send navigation keys such as `Home`, `End`, `Insert` or `Page Up`.
++- All command-layer `Numpad` shortcuts work the same whether NumLock is on or off. The keypad keys keep their own commands even when NumLock off makes them send navigation keys such as `Home`, `End`, `Insert` or `Page Up`. The one exception is the number entry started with `NumLock`, described in [Playing an Item by Number](#playing-an-item-by-number).
+ 
+ ### Transport Keys (Winamp Style)
+ 
+ | Key | Function |
+ |---|---|
+ | `Z` or `Numpad4` | Previous item (same as `Ctrl+Win+F3`) |
+-| `X` | Play: resumes if paused, or starts the last station; says "Already playing" otherwise |
++| `X` | Play from the beginning: a podcast episode, audio book part or jukebox track starts over, whether it is playing, paused or stopped. For radio, which has no beginning, it resumes if paused, starts the last station if stopped, and says "Already playing" otherwise. |
+ | `C`, `Space` or `Numpad0` | Pause / resume (same as `Ctrl+Win+P`) |
+-| `V` | Stop |
+-| `Shift+V` | Fade out and stop: the volume falls to silence over about two seconds, playback stops, and the volume is restored |
++| `V` | Stop the playing item, and nothing else: recordings keep running, no question is asked, nothing is announced and the list you were playing from is kept. See [After Stopping With V](#after-stopping-with-v). |
++| `Shift+V` | Fade out and stop, like `V`: the volume falls to silence over about two seconds, playback stops, and the volume is restored |
+ | `B` or `Numpad6` | Next item (same as `Ctrl+Win+F4`) |
+ | `Numpad1` / `Numpad3` | Jump 10 items back / forward, within the list that is playing: stations, podcast episodes, audio books or jukebox tracks. The jump stops at the first or last item and says so. |
+ | `←` / `→` | Seek back / forward (same as `Ctrl+Win+J` / `Ctrl+Win+K`) |
+-| `Alt+←` / `Alt+→` | Fine seek, 1 second |
++| `Alt+←` / `Alt+→` or `Numpad/` / `Numpad*` | Fine seek back / forward, 1 second |
+ | `Ctrl+←` / `Ctrl+→` | Previous / next item (same as `F3` / `F4`) |
+ | `Shift+←` / `Shift+→` | Transpose down / up (same as `Shift+Win+J` / `K`) |
+ | `Page Up` / `Page Down` | Playback speed up / down (same as `Ctrl+Win+Shift+K` / `J`) |
+ | `↑` / `↓` or `Numpad8` / `Numpad2` | Volume up / down |
+ 
++### After Stopping With V
++
++`V` and `Shift+V` stop only what is playing. Unlike `F8` (and `Ctrl+Win+S`), which stop freeAudio completely, ask what to do about active recordings and forget the list you were playing from, they leave everything else as it is. The stopped item stays the current one, so the next press of `X` plays it again from its beginning, and `Z`, `B`, `S`, `D`, `Numpad4` / `Numpad6`, `Numpad7` / `Numpad9`, `F3` / `F4`, `Shift+F3` / `Shift+F4`, typed numbers, `Home` / `End` and `Alt+1` to `Alt+5` all work from it: the previous or next episode, book, part, track, feed or station is started. This lasts until something else is played.
++
++Seeking is not available on a stopped item. Pause and resume stay on `C`, `Space` and `Numpad0`, which continue from where the item was.
++
+ ### Playing an Item by Number
+ 
+-Type a number with the digit keys `1` to `0` (the row above the letters, not the numpad). NVDA says each digit as you type it; after a short pause the item with that number is played, counting from 1. Which list it counts in depends on what is playing, the same as `Numpad1` / `Numpad3`: **radio** — the station list it was started from; **podcast** — the episode with that number, as numbered in the feed (for a feed whose episodes are not numbered, the position in the list); **audio book** — the books in your library; **jukebox** — the tracks of the folder. For example, with a podcast playing, typing `1` `2` plays episode 12. A number that does not exist is announced ("No item 12", or "No episode 12" for a podcast) and nothing changes. Hold `Shift` while typing the number to pick a group-level item instead: with a **podcast** playing, the number of a subscribed podcast, whose first listed episode is played; with the **jukebox**, the number of an entry in the main jukebox list (a folder resumes where you last left it); with an **audio book**, the number of a part of the book that is playing. Radio has no groups, so `Shift` makes no difference there. Up to five digits can be typed, and turning the layer off before the pause ends cancels the number.
++Type a number with the digit keys `1` to `0` (the row above the letters, not the numpad). NVDA says each digit as you type it; after a short pause the item with that number is played, counting from 1. Which list it counts in depends on what is playing, the same as `Numpad1` / `Numpad3`: **radio** — the station list it was started from; **podcast** — the episode with that number, as numbered in the feed (for a feed whose episodes are not numbered, the position in the list); **audio book** — the books in your library; **jukebox** — the tracks of the folder. For example, with a podcast playing, typing `1` `2` plays episode 12. A number that does not exist is announced ("No item 12", or "No episode 12" for a podcast) and nothing changes. Hold `Shift` while typing a digit of the digit row, or tap `Shift` as described below, to pick a group-level item instead: with a **podcast** playing, the number of a subscribed podcast, whose first listed episode is played; with the **jukebox**, the number of an entry in the main jukebox list (a folder resumes where you last left it); with an **audio book**, the number of a part of the book that is playing. Radio has no groups, so `Shift` makes no difference there. Up to five digits can be typed, and turning the layer off before the pause ends cancels the number.
++
++**Typing with the keypad:** press `NumLock` and NVDA says "Number entry". The keypad digits, `Numpad0` to `Numpad9` (`Insert` counts as 0 when NumLock is off), then type a number like the digit row, until the number is played. `NumLock` again, `Esc` or turning the layer off ends it without playing, and it also ends by itself after about four seconds without a digit, so the keypad keys never stay stuck as digits. The `NumLock` key does not reach Windows in the layer, so the real NumLock state does not change, and NVDA's own "NumLock on / off" announcement is suppressed there.
++
++**Group numbers with a tap on Shift:** while a number is being typed, on the keypad or the digit row, pressing and releasing `Shift` on its own switches between an item number and a group number, with a short beep (high for group, low for item) and the words "Group number" or "Item number". `Shift` used together with another key, such as `Shift+4`, is only a modifier and changes nothing.
+ 
+ ### Switching the Kind of Item With Home and End or Numpad Minus and Plus
+ 
+-`End` / `Numpad+` and `Home` / `Numpad-` step forward and back through the kinds of item freeAudio plays: **All Stations**, **Favourites**, **Podcasts**, **Audio Books** and **Jukebox**, wrapping around at the ends. Each step is announced with the number of items in that list, for example "Podcasts, 8 items" ("Podcasts, 1 item" for a single one). Stepping past a kind plays nothing: about a second after the last press, the kind you stopped on starts. That lets you change from radio to a podcast or audio book without opening the Station Browser, and all the other layer keys (`Z`, `B`, `S`, `D`, the numbers, `Numpad1` / `Numpad3`) then work on the new kind.
++`End` / `Numpad+` and `Home` / `Numpad-` step forward and back through the kinds of item freeAudio plays: **All Stations**, **Favourites**, **Podcasts**, **Audio Books** and **Jukebox**, wrapping around at the ends. Each step is announced with the number of items in that list, for example "Podcasts, 8 items" ("Podcasts, 1 item" for a single one). Stepping past a kind plays nothing: about a second after the last press, the kind you stopped on starts. `Alt+1` to `Alt+5` go straight to one of these kinds, in the same order: `Alt+1` All Stations, `Alt+2` Favourites, `Alt+3` Podcasts, `Alt+4` Audio Books and `Alt+5` Jukebox. Pressing the key of the kind that is already playing only announces its number of items. That lets you change from radio to a podcast or audio book without opening the Station Browser, and all the other layer keys (`Z`, `B`, `S`, `D`, the numbers, `Numpad1` / `Numpad3`) then work on the new kind.
+ 
+ - **What starts:** the item of that kind you played last in this NVDA session. If there is none, the first item of its list: the first station of the Station Browser's station list (search in the window first if it is empty), the first favourite of the current category, the first listed episode of the first subscribed podcast, the first audio book in your library, or the first jukebox entry. Podcast episodes, audio books and jukebox folders resume where you left off, as they do anywhere else. A subscribed podcast only has its episodes after it has been fetched in this session (the window does that when the Podcasts tab is opened), so if it has none yet, freeAudio refreshes it first, in the background ("Refreshing feed: …"), and then plays. The same applies to numbers typed with `Shift` for podcasts.
+ - **Stepping starts from the playing item:** if a favourite is playing, `End` goes to Podcasts. With nothing playing, `End` goes to All stations and `Home` to Jukebox.
+@@ -180,7 +190,8 @@ These are the command-layer equivalents of the Station Browser shortcuts. Withou
+ | `Shift+F3` / `Shift+F4` | Previous / next feed, part or entry. For podcasts, starts the first episode of the new feed and refreshes it first if its episode list has not been loaded. |
+ | `F5` / `F6` | Volume down / up |
+ | `F7` | Pause / resume |
+-| `F8` | Stop |
++| `F8` | Stop freeAudio completely, like `Ctrl+Win+S` (use `V` to stop only the playing item) |
++| `Enter` or `Numpad Enter` | Open the Station Browser on the tab of the active list: the kind chosen with `Home` / `End` or `Alt+1` to `Alt+5`, else the kind that is playing, else All Stations. When the playing item is in that list, the keyboard ends up on it. |
+ | `F9` | Open the Favourites tab (renaming a favourite is done in the window) |
+ | `F11` | Choose the output device |
+ | `F12` | Add a bookmark |

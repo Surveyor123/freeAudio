@@ -5,14 +5,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: freeAudio 2026.25.7\n"
 "Report-Msgid-Bugs-To: 'nvda-translations@groups.io'\n"
-"POT-Creation-Date: 2026-12-15 10:32+0300\n"
+"POT-Creation-Date: 2026-12-28 12:53+0300\n"
 "PO-Revision-Date: 2026-12-18 23:23+0100\n"
 "Last-Translator: Rémy Ruiz <remyruiz@gmail.com>\n"
 "Language-Team: Rémy Ruiz <remyruiz@gmail.com>\n"
-"Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Language: es\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.10\n"
 "X-Poedit-Basepath: ../../../..\n"
@@ -55,15 +55,15 @@ msgstr "Desconocido"
 #: addon\globalPlugins\freeAudio\getem.py:756
 #: addon\globalPlugins\freeAudio\gutenberg_audiobooks.py:233
 #: addon\globalPlugins\freeAudio\librivox.py:199
-#: addon\globalPlugins\freeAudio\radioDialog.py:8223
-#: addon\globalPlugins\freeAudio\radioDialog.py:9430
+#: addon\globalPlugins\freeAudio\radioDialog.py:8260
+#: addon\globalPlugins\freeAudio\radioDialog.py:9467
 msgid "Please enter a search term."
 msgstr "Por favor ingrese un término de búsqueda."
 
 #. Translators: Fixed source label for general Internet Archive audio books, shown in the station-details dialog and the Audio Books tab.
 #. Translators: Source-name label for a general audio book from the Internet Archive (outside LibriVox and Project Gutenberg).
 #: addon\globalPlugins\freeAudio\archive_audiobooks.py:292
-#: addon\globalPlugins\freeAudio\radioDialog.py:7961
+#: addon\globalPlugins\freeAudio\radioDialog.py:7998
 #: addon\globalPlugins\freeAudio\settingsPanel.py:540
 msgid "Internet Archive"
 msgstr "Internet Archive"
@@ -156,7 +156,7 @@ msgstr "Seleccione el dispositivo de salida principal de freeAudio"
 #: addon\globalPlugins\freeAudio\audioFxMixin.py:294
 #: addon\globalPlugins\freeAudio\audioFxMixin.py:319
 #: addon\globalPlugins\freeAudio\bookmarkMixin.py:40
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:288
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:370
 #: addon\globalPlugins\freeAudio\legacyMigration.py:185
 #: addon\globalPlugins\freeAudio\miscTogglesMixin.py:35
 #: addon\globalPlugins\freeAudio\miscTogglesMixin.py:54
@@ -171,10 +171,10 @@ msgstr "Seleccione el dispositivo de salida principal de freeAudio"
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1014
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1023
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1032
-#: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1513
-#: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1532
-#: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1597
-#: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1601
+#: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1540
+#: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1559
+#: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1624
+#: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1628
 #: addon\globalPlugins\freeAudio\recordingMixin.py:239
 #: addon\globalPlugins\freeAudio\recordingMixin.py:355
 #: addon\globalPlugins\freeAudio\resetDialog.py:346
@@ -187,10 +187,10 @@ msgstr "Seleccione el dispositivo de salida principal de freeAudio"
 #: addon\globalPlugins\freeAudio\timeshiftMixin.py:477
 #: addon\globalPlugins\freeAudio\timeshiftMixin.py:598
 #: addon\globalPlugins\freeAudio\timeshiftMixin.py:618
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:167
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:371
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:390
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:439
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:266
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:472
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:491
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:540
 #: addon\globalPlugins\freeAudio\__init__.py:1176
 #: addon\globalPlugins\freeAudio\__init__.py:1187
 #: addon\globalPlugins\freeAudio\__init__.py:1199
@@ -622,10 +622,10 @@ msgstr "Aún no hay marcadores."
 #. Translators: Spoken after unmarking an audio book in the multi-select removal flow; %s is the book title.
 #. Translators: Spoken after unmarking a jukebox entry in the multi-select removal flow; %s is the entry title.
 #: addon\globalPlugins\freeAudio\bookmarkUI.py:277
-#: addon\globalPlugins\freeAudio\radioDialog.py:5573
-#: addon\globalPlugins\freeAudio\radioDialog.py:6400
-#: addon\globalPlugins\freeAudio\radioDialog.py:8646
-#: addon\globalPlugins\freeAudio\radioDialog.py:9864
+#: addon\globalPlugins\freeAudio\radioDialog.py:5610
+#: addon\globalPlugins\freeAudio\radioDialog.py:6437
+#: addon\globalPlugins\freeAudio\radioDialog.py:8683
+#: addon\globalPlugins\freeAudio\radioDialog.py:9901
 #, python-format
 msgid "Unmarked: %s"
 msgstr "Sin marcar: %s"
@@ -636,10 +636,10 @@ msgstr "Sin marcar: %s"
 #. Translators: Spoken after marking an audio book in the multi-select removal flow; %s is the book title.
 #. Translators: Spoken after marking a jukebox entry in the multi-select removal flow; %s is the entry title.
 #: addon\globalPlugins\freeAudio\bookmarkUI.py:281
-#: addon\globalPlugins\freeAudio\radioDialog.py:5577
-#: addon\globalPlugins\freeAudio\radioDialog.py:6404
-#: addon\globalPlugins\freeAudio\radioDialog.py:8650
-#: addon\globalPlugins\freeAudio\radioDialog.py:9868
+#: addon\globalPlugins\freeAudio\radioDialog.py:5614
+#: addon\globalPlugins\freeAudio\radioDialog.py:6441
+#: addon\globalPlugins\freeAudio\radioDialog.py:8687
+#: addon\globalPlugins\freeAudio\radioDialog.py:9905
 #, python-format
 msgid "Marked: %s"
 msgstr "Marcado: %s"
@@ -661,7 +661,7 @@ msgstr "Renombrar marcador"
 #. Translators: Spoken after successfully renaming a jukebox entry; %s is the new name.
 #: addon\globalPlugins\freeAudio\bookmarkUI.py:337
 #: addon\globalPlugins\freeAudio\radioDialog.py:3697
-#: addon\globalPlugins\freeAudio\radioDialog.py:5668
+#: addon\globalPlugins\freeAudio\radioDialog.py:5705
 #, python-format
 msgid "Renamed to: %s"
 msgstr "Renombrado en: %s"
@@ -782,7 +782,7 @@ msgstr "&Reproducir desde el marcador"
 #. Translators: Bookmark context-menu item; renames the selected bookmark.
 #. Translators: Context-menu item; renames the selected jukebox entry (a custom display name, not the underlying file/folder name).
 #: addon\globalPlugins\freeAudio\bookmarkUI.py:521
-#: addon\globalPlugins\freeAudio\radioDialog.py:10238
+#: addon\globalPlugins\freeAudio\radioDialog.py:10275
 msgid "Re&name..."
 msgstr "Re&nombrar..."
 
@@ -822,27 +822,27 @@ msgid "Save &Excerpt Between Marked Bookmarks"
 msgstr "Guardar fragm&ento entre marcadores marcados"
 
 #. Translators: Name of an NVDA command; turns the freeAudio command layer on or off. In the layer, single keys such as Z, X, C, V and B control playback.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:286
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:368
 msgid "Toggle the freeAudio command layer"
 msgstr "Activar o desactivar la capa de comandos de freeAudio"
 
 #. Translators: Spoken when the freeAudio command layer is turned on.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:300
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:382
 msgid "Command layer on"
 msgstr "Capa de comandos activada"
 
 #. Translators: Spoken when the freeAudio command layer is turned off.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:311
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:393
 msgid "Command layer off"
 msgstr "Capa de comandos desactivada"
 
 #. Translators: Spoken when a command layer key needs the freeAudio window's controls but they could not be prepared.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:519
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:620
 msgid "Could not prepare the freeAudio window."
 msgstr "No se pudo preparar la ventana de freeAudio."
 
 #. Translators: Spoken if the bundled help document can't be located on disk.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:542
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:643
 #: addon\globalPlugins\freeAudio\radioDialog.py:4354
 msgid "Help file not found."
 msgstr "Archivo de ayuda no encontrado."
@@ -857,38 +857,58 @@ msgstr "Archivo de ayuda no encontrado."
 #. Translators: Same "Paused" wording as elsewhere; spoken here when Space pauses playback from the audio-book library list.
 #. Translators: Same "Paused" wording as elsewhere; spoken here when Space pauses playback from the jukebox library list.
 #. Translators: Same "Paused" wording as elsewhere; spoken here when Space pauses playback from the jukebox tracks list.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:552
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:653
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:193
 #: addon\globalPlugins\freeAudio\radioDialog.py:3709
 #: addon\globalPlugins\freeAudio\radioDialog.py:4661
-#: addon\globalPlugins\freeAudio\radioDialog.py:5278
-#: addon\globalPlugins\freeAudio\radioDialog.py:5338
-#: addon\globalPlugins\freeAudio\radioDialog.py:7160
-#: addon\globalPlugins\freeAudio\radioDialog.py:8625
-#: addon\globalPlugins\freeAudio\radioDialog.py:9839
-#: addon\globalPlugins\freeAudio\radioDialog.py:9945
+#: addon\globalPlugins\freeAudio\radioDialog.py:5315
+#: addon\globalPlugins\freeAudio\radioDialog.py:5375
+#: addon\globalPlugins\freeAudio\radioDialog.py:7197
+#: addon\globalPlugins\freeAudio\radioDialog.py:8662
+#: addon\globalPlugins\freeAudio\radioDialog.py:9876
+#: addon\globalPlugins\freeAudio\radioDialog.py:9982
 msgid "Paused"
 msgstr "En pausa"
 
 #. Translators: Spoken when the command layer resumes playback.
 #. Translators: Spoken when the pause/resume command resumes playback.
 #. Translators: Spoken when F7 resumes playback from inside the dialog.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:556
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:654
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:657
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:771
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:197
 #: addon\globalPlugins\freeAudio\radioDialog.py:4666
 msgid "Playing"
 msgstr "Reproduciendo"
 
 #. Translators: Spoken when the Play key of the command layer is pressed while something is already playing.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:650
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:767
 msgid "Already playing"
 msgstr "Ya se está reproduciendo"
 
 #. Translators: Spoken when the command layer starts fading playback out before stopping.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:692
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:897
 msgid "Fading out"
 msgstr "Fundido encadenado"
+
+#. Translators: Spoken when the command layer's numpad number entry (started with NumLock) is turned off.
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:923
+msgid "Number entry off"
+msgstr "Introducción numérica desactivada"
+
+#. Translators: Spoken when the command layer's numpad number entry is turned on with NumLock; the numpad digits then type an item number.
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:932
+msgid "Number entry"
+msgstr "Introducción numérica"
+
+#. Translators: Spoken in the command layer's number entry when Shift is tapped and the number being typed will pick a group-level item (a podcast, a jukebox entry, a part of the audio book).
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:967
+msgid "Group number"
+msgstr "Número de grupo"
+
+#. Translators: Spoken in the command layer's number entry when Shift is tapped again and the number being typed will pick an item of the current list.
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:970
+msgid "Item number"
+msgstr "Número de elemento"
 
 #. These reuse the Station Browser's tab labels, so they are
 #. already translated.
@@ -898,14 +918,14 @@ msgstr "Fundido encadenado"
 #. positional over however many tabs actually exist - see
 #. _tab_order there.
 #. Translators: Tab label for the main catalog browser (all stations from Radio Browser/TuneIn/iHeart, searchable).
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:798
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1077
 #: addon\globalPlugins\freeAudio\radioDialog.py:803
 msgid "All Stations"
 msgstr "Todas las emisoras"
 
 #. Translators: Tab label for the user's saved favourite stations.
 #. Translators: Accessible name for the favourites list.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:799
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1078
 #: addon\globalPlugins\freeAudio\radioDialog.py:805
 #: addon\globalPlugins\freeAudio\radioDialog.py:1250
 msgid "Favourites"
@@ -913,27 +933,27 @@ msgstr "Favoritos"
 
 #. Translators: Tab label for podcast subscriptions and episodes.
 #. Translators: Names in the modules checklist below (which optional tabs are shown in the station browser dialog).
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:800
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1079
 #: addon\globalPlugins\freeAudio\radioDialog.py:819
 #: addon\globalPlugins\freeAudio\settingsPanel.py:491
 msgid "Podcasts"
 msgstr "Podcasts"
 
 #. Translators: Tab label for the audio-book library (GETEM/LibriVox/Project Gutenberg).
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:801
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1080
 #: addon\globalPlugins\freeAudio\radioDialog.py:823
 #: addon\globalPlugins\freeAudio\settingsPanel.py:491
 msgid "Audio Books"
 msgstr "Audiolibros"
 
 #. Translators: Tab label for the local jukebox (user-added audio files/folders).
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:802
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1081
 #: addon\globalPlugins\freeAudio\radioDialog.py:827
 #: addon\globalPlugins\freeAudio\settingsPanel.py:491
 msgid "Jukebox"
 msgstr "Jukebox"
 
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:883
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1188
 #, python-format
 msgid "%(name)s, %(count)d item"
 msgid_plural "%(name)s, %(count)d items"
@@ -941,19 +961,19 @@ msgstr[0] "%(name)s, %(count)d elemento"
 msgstr[1] "%(name)s, %(count)d elementos"
 
 #. Translators: Spoken when Home / End switches to a kind of item whose list is empty.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:934
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:952
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:962
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1250
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1268
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1278
 msgid "Nothing to play in this list"
 msgstr "No hay nada para reproducir en esta lista"
 
 #. Translators: Spoken when trying to play a podcast, jukebox or library entry that has nothing playable.
 #. Translators: Spoken when trying to play a jukebox library entry that has no usable audio files.
 #. Translators: Spoken when a jukebox entry's Input Gestures shortcut is triggered but the entry has no usable audio files.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:972
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1122
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1288
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1438
 #: addon\globalPlugins\freeAudio\radioDialog.py:3876
-#: addon\globalPlugins\freeAudio\radioDialog.py:9801
+#: addon\globalPlugins\freeAudio\radioDialog.py:9838
 #: addon\globalPlugins\freeAudio\__init__.py:906
 msgid "No playable audio in this item."
 msgstr "No se encontró ningún audio reproducible en este elemento."
@@ -961,87 +981,87 @@ msgstr "No se encontró ningún audio reproducible en este elemento."
 #. Translators: Spoken when the command layer's 10-item jump has no list to move in.
 #. Translators: Spoken when the command layer's group navigation has no podcast feeds to move in.
 #. Translators: Spoken when the command layer's 10-item jump has no list to move in.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1010
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1024
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1183
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1326
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1340
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1499
 msgid "Nothing to jump to"
 msgstr "Nada a lo que saltar"
 
 #. Translators: Spoken when Shift+F3 is pressed on the first podcast feed.
 #. Translators: Spoken when cycling to the previous podcast feed while already on the first one.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1038
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1354
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:846
-#: addon\globalPlugins\freeAudio\radioDialog.py:7679
+#: addon\globalPlugins\freeAudio\radioDialog.py:7716
 msgid "Already at first feed"
 msgstr "Ya en el primer feed"
 
 #. Translators: Spoken when Shift+F4 is pressed on the last podcast feed.
 #. Translators: Spoken when cycling to the next podcast feed while already on the last one.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1042
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1358
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:848
-#: addon\globalPlugins\freeAudio\radioDialog.py:7704
+#: addon\globalPlugins\freeAudio\radioDialog.py:7741
 msgid "Already at last feed"
 msgstr "Ya en el último feed"
 
 #. Translators: Spoken when a typed episode number does not exist in the playing podcast; %d is the number.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1083
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1399
 #, python-format
 msgid "No episode %d"
 msgstr "No hay episodio %d"
 
 #. Translators: Spoken when refreshing a single feed; %s is the feed title.
 #. Translators: Spoken when manually refreshing a single feed (as opposed to all feeds); %s is the feed title.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1106
-#: addon\globalPlugins\freeAudio\radioDialog.py:7003
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1422
+#: addon\globalPlugins\freeAudio\radioDialog.py:7040
 #, python-format
 msgid "Refreshing feed: %s"
 msgstr "Actualizando feed: %s"
 
 #. Translators: Spoken when refreshing a podcast feed fails; %s is the underlying error.
 #. Translators: Spoken when manually refreshing a podcast feed fails; %s is the underlying error.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1118
-#: addon\globalPlugins\freeAudio\radioDialog.py:7014
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1434
+#: addon\globalPlugins\freeAudio\radioDialog.py:7051
 #, python-format
 msgid "Refresh failed: %s"
 msgstr "Error al actualizar: %s"
 
 #. Translators: Spoken when an item number typed in the command layer is not in the list; %d is the number.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1179
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1495
 #, python-format
 msgid "No item %d"
 msgstr "No hay elemento %d"
 
 #. Translators: Spoken when the 10-item jump forward is pressed on the last item.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1191
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1507
 msgid "Already at the last item"
 msgstr "Ya en el último elemento"
 
 #. Translators: Spoken when the 10-item jump back is pressed on the first item.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1194
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1510
 msgid "Already at the first item"
 msgstr "Ya en el primer elemento"
 
 #. Translators: Spoken when the command layer unmutes the freeAudio output.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1212
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1636
 msgid "Unmuted"
 msgstr "Sonido activado"
 
 #. Translators: Spoken when the command layer mutes the freeAudio output.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1218
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1642
 msgid "Muted"
 msgstr "Silenciado"
 
 #. Translators: Spoken when the command layer turns freeAudio notifications off.
 #. Notifications are now muted — speak this final confirmation before silencing.
 #. Translators: Spoken once, right before notifications go silent, to confirm the toggle happened (further notifications are suppressed after this).
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1236
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1660
 #: addon\globalPlugins\freeAudio\miscTogglesMixin.py:44
 msgid "Notifications muted"
 msgstr "Notificaciones silenciadas"
 
 #. Translators: Spoken when the command layer turns freeAudio notifications on.
 #. Translators: Spoken when notifications are turned back on.
-#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1239
+#: addon\globalPlugins\freeAudio\commandLayerMixin.py:1663
 #: addon\globalPlugins\freeAudio\miscTogglesMixin.py:47
 msgid "Notifications unmuted"
 msgstr "Notificaciones reactivadas"
@@ -1104,8 +1124,8 @@ msgstr "Todo no se puede mover."
 #. Mid tone: item picked
 #. Translators: Spoken when the 'move jukebox entry' keyboard command (comma) is pressed the first time on an entry, picking it up for reordering; %s is the entry title. Press comma again elsewhere in the list to drop it there.
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:116
-#: addon\globalPlugins\freeAudio\radioDialog.py:5128
-#: addon\globalPlugins\freeAudio\radioDialog.py:5194
+#: addon\globalPlugins\freeAudio\radioDialog.py:5165
+#: addon\globalPlugins\freeAudio\radioDialog.py:5231
 #, python-format
 msgid ""
 "%s selected. Navigate to the target position and press comma again to drop."
@@ -1119,8 +1139,8 @@ msgstr ""
 #. Translators: Spoken if the move-in-progress is cancelled before a drop position is chosen.
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:123
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:338
-#: addon\globalPlugins\freeAudio\radioDialog.py:5135
-#: addon\globalPlugins\freeAudio\radioDialog.py:5201
+#: addon\globalPlugins\freeAudio\radioDialog.py:5172
+#: addon\globalPlugins\freeAudio\radioDialog.py:5238
 msgid "Move cancelled"
 msgstr "Desplazamiento cancelado"
 
@@ -1129,8 +1149,8 @@ msgstr "Desplazamiento cancelado"
 #. High tone: successfully moved
 #. Translators: Spoken after successfully reordering a jukebox entry; %s is the entry title.
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:130
-#: addon\globalPlugins\freeAudio\radioDialog.py:5178
-#: addon\globalPlugins\freeAudio\radioDialog.py:5214
+#: addon\globalPlugins\freeAudio\radioDialog.py:5215
+#: addon\globalPlugins\freeAudio\radioDialog.py:5251
 #, python-format
 msgid "Moved: %s"
 msgstr "Desplazado: %s"
@@ -1161,11 +1181,12 @@ msgstr[1] "%(category)s, %(count)d emisoras"
 #. Translators: Same 'All' entry as the country combo's first item on the All Stations tab, excluded here while merging newly-seen country names into this combo's choices.
 #. Translators: Rebuilds this combo's choice list with 'All' first, followed by the merged/sorted country names.
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:150
-#: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1585
+#: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1612
 #: addon\globalPlugins\freeAudio\radioDialog.py:1335
 #: addon\globalPlugins\freeAudio\radioDialog.py:2627
 #: addon\globalPlugins\freeAudio\radioDialog.py:2661
 #: addon\globalPlugins\freeAudio\radioDialog.py:2664
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:230
 msgid "All"
 msgstr "Todo"
 
@@ -1181,7 +1202,7 @@ msgid "Delete Station"
 msgstr "Eliminar emisora"
 
 #: addon\globalPlugins\freeAudio\favoriteCategoryUI.py:180
-#: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1573
+#: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1600
 #, python-format
 msgid "Could not save category: %s"
 msgstr "No se pudo guardar la categoría: %s"
@@ -1271,7 +1292,7 @@ msgstr ""
 #. three names.
 #. Translators: Names in the audio-book-sources checklist below; see the comment above for why these reuse RadioDialog's existing source-label strings rather than new translations.
 #: addon\globalPlugins\freeAudio\getem.py:568
-#: addon\globalPlugins\freeAudio\radioDialog.py:7963
+#: addon\globalPlugins\freeAudio\radioDialog.py:8000
 #: addon\globalPlugins\freeAudio\settingsPanel.py:540
 msgid "GETEM"
 msgstr "GETEM"
@@ -1649,7 +1670,7 @@ msgstr ""
 #. Translators: Fixed source label for LibriVox audiobooks, shown in the station-details dialog and the Audio Books tab (same role as getem.py's/gutenberg_audiobooks.py's 'audiobook_source').
 #. Translators: Source-name label for a book from the LibriVox catalog, shown alongside the audio-book details.
 #: addon\globalPlugins\freeAudio\librivox.py:347
-#: addon\globalPlugins\freeAudio\radioDialog.py:7955
+#: addon\globalPlugins\freeAudio\radioDialog.py:7992
 #: addon\globalPlugins\freeAudio\settingsPanel.py:540
 msgid "LibriVox"
 msgstr "LibriVox"
@@ -1732,9 +1753,9 @@ msgid ""
 "and place ffmpeg.exe in the freeAudio addon folder, or set the path in "
 "settings."
 msgstr ""
-"ffmpeg.exe no encontrado. Descargar ffmpeg desde https://ffmpeg.org/"
-"download.html y coloque ffmpeg.exe en la carpeta del complemento freeAudio, "
-"o establezca la ruta en las opciones."
+"ffmpeg.exe no encontrado. Descargar ffmpeg desde https://ffmpeg.org/download."
+"html y coloque ffmpeg.exe en la carpeta del complemento freeAudio, o "
+"establezca la ruta en las opciones."
 
 #. Translators: Title of the Obligato mode setup dialog.
 #: addon\globalPlugins\freeAudio\obligatoMixin.py:55
@@ -1807,14 +1828,14 @@ msgstr ""
 #. Translators: Spoken when the chosen background station has no resolvable stream URL to play.
 #. Translators: Spoken when trying to play a station that has no resolvable stream URL at all.
 #: addon\globalPlugins\freeAudio\obligatoMixin.py:284
-#: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1295
+#: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1322
 msgid "No stream URL available for this station"
 msgstr "No hay stream URL disponible para esta emisora"
 
 #. Translators: Spoken when starting Obligato mode fails because there is no internet connection to reach the chosen station.
 #. Translators: Spoken when trying to play a station but the internet-connectivity pre-check fails.
 #: addon\globalPlugins\freeAudio\obligatoMixin.py:299
-#: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1282
+#: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1309
 msgid "No internet connection. Please check your connection and try again."
 msgstr ""
 "Sin conexión a Internet. Por favor revisa tu conexión y vuelve a intentarlo."
@@ -1856,7 +1877,7 @@ msgstr "Detener la reproducción de freeAudio"
 #. Translators: Line in the stop-confirmation dialog listing an in-progress, immediately-started recording that will be cut off; %s is the station name.
 #. Translators: Line listing an in-progress instant recording in the F8 stop-confirmation dialog; %s is the station name.
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:229
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:661
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:764
 #, python-format
 msgid "Instant recording: %s"
 msgstr "Grabación instantánea: %s"
@@ -1868,17 +1889,17 @@ msgstr "Grabación instantánea: %s"
 #. Translators: Same active-scheduled-recording announcement as script_whatsPlaying's paused case.
 #. Translators: Line listing an active scheduled recording in the F8 stop-confirmation dialog; %s is the station name.
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:232
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:239
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:278
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:546
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:576
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:664
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:339
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:379
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:648
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:679
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:767
 #, python-format
 msgid "Scheduled recording: %s"
 msgstr "Grabación programada: %s"
 
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:236
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:668
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:771
 #, python-format
 msgid ""
 "The following recordings are active and will be stopped:\n"
@@ -1894,7 +1915,7 @@ msgstr ""
 #. Translators: Title of the confirmation dialog shown when stopping playback would cut off active recordings.
 #. Translators: Title of the F8 stop-confirmation dialog.
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:244
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:676
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:779
 msgid "Active Recordings"
 msgstr "Grabaciones activas"
 
@@ -1907,9 +1928,9 @@ msgstr "Grabaciones activas"
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:261
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:274
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:285
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:691
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:703
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:714
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:794
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:806
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:817
 msgid "freeAudio stopped"
 msgstr "freeAudio detenido"
 
@@ -1934,13 +1955,13 @@ msgstr ""
 
 #. Translators: Spoken when trying to play the previous episode while already on the first one in the list.
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:823
-#: addon\globalPlugins\freeAudio\radioDialog.py:7650
+#: addon\globalPlugins\freeAudio\radioDialog.py:7687
 msgid "Already at first episode"
 msgstr "Ya en el primer episodio"
 
 #. Translators: Spoken when trying to play the next episode while already on the last one.
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:825
-#: addon\globalPlugins\freeAudio\radioDialog.py:7667
+#: addon\globalPlugins\freeAudio\radioDialog.py:7704
 msgid "Already at last episode"
 msgstr "Ya en el último episodio"
 
@@ -1948,60 +1969,60 @@ msgstr "Ya en el último episodio"
 #. Translators: Spoken when F3 (previous book) is pressed with no books in the audio-book library.
 #. Translators: Spoken when F4 (next book) is pressed with no books in the audio-book library.
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:907
-#: addon\globalPlugins\freeAudio\radioDialog.py:8847
-#: addon\globalPlugins\freeAudio\radioDialog.py:8869
+#: addon\globalPlugins\freeAudio\radioDialog.py:8884
+#: addon\globalPlugins\freeAudio\radioDialog.py:8906
 msgid "Library is empty"
 msgstr "La biblioteca está vacía"
 
 #. Translators: Spoken when previous book is pressed while already on the first book.
 #. Translators: Spoken when F3 (previous book) is pressed while already on the first book.
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:919
-#: addon\globalPlugins\freeAudio\radioDialog.py:8852
+#: addon\globalPlugins\freeAudio\radioDialog.py:8889
 msgid "Already at first book"
 msgstr "Ya en el primer libro"
 
 #. Translators: Spoken when next book is pressed while already on the last book.
 #. Translators: Spoken when F4 (next book) is pressed while already on the last book.
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:921
-#: addon\globalPlugins\freeAudio\radioDialog.py:8874
+#: addon\globalPlugins\freeAudio\radioDialog.py:8911
 msgid "Already at last book"
 msgstr "Ya en el último libro"
 
 #. Translators: Spoken when previous part is pressed while already on the first part of a book.
 #. Translators: Spoken when Shift+F3 (previous part) is pressed while already on the first part of a book.
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:939
-#: addon\globalPlugins\freeAudio\radioDialog.py:8905
+#: addon\globalPlugins\freeAudio\radioDialog.py:8942
 msgid "Already at first part"
 msgstr "Ya en la primera parte"
 
 #. Translators: Spoken when next part is pressed and there is no next part (last part, or a single-part work).
 #. Translators: Spoken when Shift+F4 (next part) is pressed and there is no next part at all (single-part work).
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:941
-#: addon\globalPlugins\freeAudio\radioDialog.py:8929
+#: addon\globalPlugins\freeAudio\radioDialog.py:8966
 msgid "Already at last part"
 msgstr "Ya en la última parte"
 
 #. Translators: Spoken when trying to play the previous jukebox track while already on the first one.
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:956
-#: addon\globalPlugins\freeAudio\radioDialog.py:7777
+#: addon\globalPlugins\freeAudio\radioDialog.py:7814
 msgid "Already at first track"
 msgstr "Ya en la primera pista"
 
 #. Translators: Spoken when trying to play the next jukebox track while already on the last one.
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:958
-#: addon\globalPlugins\freeAudio\radioDialog.py:7795
+#: addon\globalPlugins\freeAudio\radioDialog.py:7832
 msgid "Already at last track"
 msgstr "Ya en la última pista"
 
 #. Translators: Spoken when cycling to the previous jukebox library entry while already on the first one.
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:993
-#: addon\globalPlugins\freeAudio\radioDialog.py:7806
+#: addon\globalPlugins\freeAudio\radioDialog.py:7843
 msgid "Already at first item"
 msgstr "Ya en el primer elemento"
 
 #. Translators: Spoken when cycling to the next jukebox library entry while already on the last one.
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:995
-#: addon\globalPlugins\freeAudio\radioDialog.py:7831
+#: addon\globalPlugins\freeAudio\radioDialog.py:7868
 msgid "Already at last item"
 msgstr "Ya en el último elemento"
 
@@ -2029,8 +2050,8 @@ msgid ""
 "Previous podcast feed, audio book part or jukebox entry (Shift+F3 in the "
 "freeAudio window)"
 msgstr ""
-"Feed anterior de podcast, parte del audiolibro o entrada del jukebox "
-"(Shift+F3 en la ventana de freeAudio)"
+"Feed anterior de podcast, parte del audiolibro o entrada del jukebox (Shift"
+"+F3 en la ventana de freeAudio)"
 
 #. Translators: Name of an NVDA command; same as Shift+F4 in the freeAudio window, but works while the window is closed.
 #: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1031
@@ -2038,10 +2059,10 @@ msgid ""
 "Next podcast feed, audio book part or jukebox entry (Shift+F4 in the "
 "freeAudio window)"
 msgstr ""
-"Feed siguiente de podcast, parte del audiolibro o entrada del jukebox "
-"(Shift+F4 en la ventana de freeAudio)"
+"Feed siguiente de podcast, parte del audiolibro o entrada del jukebox (Shift"
+"+F4 en la ventana de freeAudio)"
 
-#: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1179
+#: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1206
 msgid ""
 "Could not resume the last audio book - it may have been removed from your "
 "library."
@@ -2050,46 +2071,46 @@ msgstr ""
 "de tu biblioteca."
 
 #. Translators: Fallback station name used in log/error contexts if the station dict has no name field.
-#: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1288
+#: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1315
 msgid "Unknown station"
 msgstr "Emisora desconocida"
 
 #. Translators: Spoken by the pitch-transpose commands when the current transpose value is back to 0 (no pitch shift applied).
-#: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1506
+#: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1533
 msgid "Normal pitch"
 msgstr "Tono normal"
 
 #. Translators: %.2f = signed semitone value, e.g. "+1.25 semitones"
-#: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1508
+#: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1535
 #, python-format
 msgid "%+.2f semitones"
 msgstr "%+.2f semitonos"
 
 #. Translators: Name of an NVDA command; raises the pitch of podcasts/audio books/jukebox tracks without changing playback speed.
-#: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1512
+#: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1539
 msgid "Raise pitch transpose (podcasts, audio books and jukebox tracks)"
 msgstr ""
 "Subir el tono  de transposición (podcasts, audiolibros y pistas del jukebox)"
 
 #. Translators: Spoken when the pitch-transpose commands are used while playing a live radio station rather than a podcast/audiobook/jukebox track.
 #. Translators: Same as the transposeUp case above: spoken when transpose is used on a live radio station.
-#: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1522
-#: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1541
+#: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1549
+#: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1568
 msgid "Transpose only applies to podcasts, audio books and jukebox tracks"
 msgstr ""
 "La transposición solo se aplica a podcasts, audiolibros y pistas del jukebox"
 
 #. Translators: Spoken when pitch transpose can't be applied because the optional bass_fx library isn't installed.
 #. Translators: Same as the transposeUp case above: spoken when bass_fx isn't installed.
-#: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1525
-#: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1544
+#: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1552
+#: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1571
 msgid "Transpose requires the bass_fx audio component, which isn't available"
 msgstr ""
 "La transposición requiere el componente de audio bass_fx, que no está "
 "disponible"
 
 #. Translators: Name of an NVDA command; lowers the pitch of podcasts/audio books/jukebox tracks without changing playback speed.
-#: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1531
+#: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1558
 msgid "Lower pitch transpose (podcasts, audio books and jukebox tracks)"
 msgstr ""
 "Bajar el tono  de transposición (podcasts, audiolibros y pistas del jukebox)"
@@ -2100,16 +2121,16 @@ msgstr ""
 #. stay marshalled onto the main thread from here since we're not
 #. on it.
 #. Translators: Spoken when actually starting playback of a station/track fails with an exception; %s is the error message.
-#: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1559
+#: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1586
 #, python-format
 msgid "Could not play station: %s"
 msgstr "No se pudo reproducir la emisora: %s"
 
-#: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1597
+#: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1624
 msgid "Previous favourite category"
 msgstr "Categoría favorita anterior"
 
-#: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1601
+#: addon\globalPlugins\freeAudio\playbackCoreMixin.py:1628
 msgid "Next favourite category"
 msgstr "Categoría favorita siguiente"
 
@@ -2306,7 +2327,7 @@ msgstr[1] "%d partes"
 #. Translators: Field:value line for the podcast's/episode's author; see this function's docstring above for why it reuses the feed-details 'By:' string.
 #. Translators: Field:value line for the feed's author, in the feed-details text block.
 #: addon\globalPlugins\freeAudio\radioDialog.py:635
-#: addon\globalPlugins\freeAudio\radioDialog.py:6902
+#: addon\globalPlugins\freeAudio\radioDialog.py:6939
 #, python-format
 msgid "By: %s"
 msgstr "Por: %s"
@@ -2330,7 +2351,7 @@ msgstr "Temporizador"
 #. Translators: Tab label for the list of liked/favourited songs (with lyrics lookup).
 #. Translators: Accessible name for the liked-songs list (same text as its static label above).
 #: addon\globalPlugins\freeAudio\radioDialog.py:814
-#: addon\globalPlugins\freeAudio\radioDialog.py:6191
+#: addon\globalPlugins\freeAudio\radioDialog.py:6228
 msgid "Liked Songs"
 msgstr "Canciones favoritas"
 
@@ -2349,7 +2370,7 @@ msgstr "Dispositivo de salida:"
 #. Translators: Placeholder shown in the output-device dropdown while the device list is still being fetched.
 #. Translators: Spoken while resolving a pasted book-detail URL directly to one book (rather than running a keyword search).
 #: addon\globalPlugins\freeAudio\radioDialog.py:846
-#: addon\globalPlugins\freeAudio\radioDialog.py:8279
+#: addon\globalPlugins\freeAudio\radioDialog.py:8316
 msgid "Loading..."
 msgstr "Cargando..."
 
@@ -2475,7 +2496,7 @@ msgstr ""
 #. Translators: Button label; closes the station browser dialog.
 #. Translators: Button label; closes the lyrics dialog.
 #: addon\globalPlugins\freeAudio\radioDialog.py:962
-#: addon\globalPlugins\freeAudio\radioDialog.py:10298
+#: addon\globalPlugins\freeAudio\radioDialog.py:10335
 msgid "&Close"
 msgstr "&Cerrar"
 
@@ -2509,8 +2530,8 @@ msgstr ""
 #: addon\globalPlugins\freeAudio\radioDialog.py:1240
 #: addon\globalPlugins\freeAudio\radioDialog.py:1415
 #: addon\globalPlugins\freeAudio\radioDialog.py:1653
-#: addon\globalPlugins\freeAudio\radioDialog.py:6181
-#: addon\globalPlugins\freeAudio\radioDialog.py:6662
+#: addon\globalPlugins\freeAudio\radioDialog.py:6218
+#: addon\globalPlugins\freeAudio\radioDialog.py:6699
 msgid "Filter:"
 msgstr "Filtrar:"
 
@@ -2534,11 +2555,11 @@ msgstr "Guardar pe&rfil de audio para esta emisora"
 #. Translators: Jukebox context menu item - removes the saved audio profile from this file
 #: addon\globalPlugins\freeAudio\radioDialog.py:1260
 #: addon\globalPlugins\freeAudio\radioDialog.py:4291
-#: addon\globalPlugins\freeAudio\radioDialog.py:7759
-#: addon\globalPlugins\freeAudio\radioDialog.py:7875
-#: addon\globalPlugins\freeAudio\radioDialog.py:9047
-#: addon\globalPlugins\freeAudio\radioDialog.py:9974
-#: addon\globalPlugins\freeAudio\radioDialog.py:10256
+#: addon\globalPlugins\freeAudio\radioDialog.py:7796
+#: addon\globalPlugins\freeAudio\radioDialog.py:7912
+#: addon\globalPlugins\freeAudio\radioDialog.py:9084
+#: addon\globalPlugins\freeAudio\radioDialog.py:10011
+#: addon\globalPlugins\freeAudio\radioDialog.py:10293
 msgid "Clear Audio Prof&ile"
 msgstr "Borrar perf&il de audio"
 
@@ -2602,8 +2623,8 @@ msgstr "Límite de resultados:"
 #. Translators: Label for the podcast search field.
 #. Translators: Label for the audio-book search field (searches GETEM/LibriVox/Project Gutenberg catalogs together).
 #: addon\globalPlugins\freeAudio\radioDialog.py:1358
-#: addon\globalPlugins\freeAudio\radioDialog.py:6601
-#: addon\globalPlugins\freeAudio\radioDialog.py:8015
+#: addon\globalPlugins\freeAudio\radioDialog.py:6638
+#: addon\globalPlugins\freeAudio\radioDialog.py:8052
 msgid "Search:"
 msgstr "Buscar:"
 
@@ -2653,9 +2674,9 @@ msgstr "Filtrar las emisoras"
 #: addon\globalPlugins\freeAudio\radioDialog.py:1431
 #: addon\globalPlugins\freeAudio\radioDialog.py:1586
 #: addon\globalPlugins\freeAudio\radioDialog.py:1591
-#: addon\globalPlugins\freeAudio\radioDialog.py:5907
-#: addon\globalPlugins\freeAudio\radioDialog.py:10432
-#: addon\globalPlugins\freeAudio\radioDialog.py:10435
+#: addon\globalPlugins\freeAudio\radioDialog.py:5944
+#: addon\globalPlugins\freeAudio\radioDialog.py:10469
+#: addon\globalPlugins\freeAudio\radioDialog.py:10472
 msgid "Start time (HH:MM):"
 msgstr "Hora de inicio (HH:MM):"
 
@@ -2664,8 +2685,8 @@ msgstr "Hora de inicio (HH:MM):"
 #. Translators: Label for the recording-duration field (also used as its accessible name below); value is in minutes.
 #. Translators: Accessible name for the duration field (same text as its static label above).
 #: addon\globalPlugins\freeAudio\radioDialog.py:1439
-#: addon\globalPlugins\freeAudio\radioDialog.py:10440
-#: addon\globalPlugins\freeAudio\radioDialog.py:10443
+#: addon\globalPlugins\freeAudio\radioDialog.py:10477
+#: addon\globalPlugins\freeAudio\radioDialog.py:10480
 msgid "Duration (minutes):"
 msgstr "Duración (minutos):"
 
@@ -2675,7 +2696,7 @@ msgstr "Duración (minutos):"
 #. Translators: Label above the recurrence radio buttons (once vs. weekly) - same wording as the Recording tab's scheduling section.
 #: addon\globalPlugins\freeAudio\radioDialog.py:1449
 #: addon\globalPlugins\freeAudio\radioDialog.py:1600
-#: addon\globalPlugins\freeAudio\radioDialog.py:10448
+#: addon\globalPlugins\freeAudio\radioDialog.py:10485
 msgid "Recurrence:"
 msgstr "Recurrencia:"
 
@@ -2684,7 +2705,7 @@ msgstr "Recurrencia:"
 #. Translators: Radio button: this is a single one-time recording.
 #: addon\globalPlugins\freeAudio\radioDialog.py:1455
 #: addon\globalPlugins\freeAudio\radioDialog.py:1606
-#: addon\globalPlugins\freeAudio\radioDialog.py:10450
+#: addon\globalPlugins\freeAudio\radioDialog.py:10487
 msgid "Only &once"
 msgstr "Solo &una vez"
 
@@ -2697,7 +2718,7 @@ msgstr "Solo &una vez"
 #. Translators: Radio button: this recording repeats every week on the checked days.
 #: addon\globalPlugins\freeAudio\radioDialog.py:1464
 #: addon\globalPlugins\freeAudio\radioDialog.py:1615
-#: addon\globalPlugins\freeAudio\radioDialog.py:10456
+#: addon\globalPlugins\freeAudio\radioDialog.py:10493
 msgid "Repeat &weekly"
 msgstr "Repetir &semanalmente"
 
@@ -2711,8 +2732,8 @@ msgstr "Repetir &semanalmente"
 #: addon\globalPlugins\freeAudio\radioDialog.py:1499
 #: addon\globalPlugins\freeAudio\radioDialog.py:1625
 #: addon\globalPlugins\freeAudio\radioDialog.py:1637
-#: addon\globalPlugins\freeAudio\radioDialog.py:10471
-#: addon\globalPlugins\freeAudio\radioDialog.py:10475
+#: addon\globalPlugins\freeAudio\radioDialog.py:10508
+#: addon\globalPlugins\freeAudio\radioDialog.py:10512
 msgid "Active days:"
 msgstr "Días activos:"
 
@@ -2724,9 +2745,9 @@ msgstr "Días activos:"
 #: addon\globalPlugins\freeAudio\radioDialog.py:1481
 #: addon\globalPlugins\freeAudio\radioDialog.py:1630
 #: addon\globalPlugins\freeAudio\radioDialog.py:2183
-#: addon\globalPlugins\freeAudio\radioDialog.py:5958
-#: addon\globalPlugins\freeAudio\radioDialog.py:6125
-#: addon\globalPlugins\freeAudio\radioDialog.py:10467
+#: addon\globalPlugins\freeAudio\radioDialog.py:5995
+#: addon\globalPlugins\freeAudio\radioDialog.py:6162
+#: addon\globalPlugins\freeAudio\radioDialog.py:10504
 msgid "Monday"
 msgstr "Lunes"
 
@@ -2734,9 +2755,9 @@ msgstr "Lunes"
 #: addon\globalPlugins\freeAudio\radioDialog.py:1483
 #: addon\globalPlugins\freeAudio\radioDialog.py:1630
 #: addon\globalPlugins\freeAudio\radioDialog.py:2183
-#: addon\globalPlugins\freeAudio\radioDialog.py:5958
-#: addon\globalPlugins\freeAudio\radioDialog.py:6125
-#: addon\globalPlugins\freeAudio\radioDialog.py:10467
+#: addon\globalPlugins\freeAudio\radioDialog.py:5995
+#: addon\globalPlugins\freeAudio\radioDialog.py:6162
+#: addon\globalPlugins\freeAudio\radioDialog.py:10504
 msgid "Tuesday"
 msgstr "Martes"
 
@@ -2744,9 +2765,9 @@ msgstr "Martes"
 #: addon\globalPlugins\freeAudio\radioDialog.py:1485
 #: addon\globalPlugins\freeAudio\radioDialog.py:1630
 #: addon\globalPlugins\freeAudio\radioDialog.py:2183
-#: addon\globalPlugins\freeAudio\radioDialog.py:5958
-#: addon\globalPlugins\freeAudio\radioDialog.py:6125
-#: addon\globalPlugins\freeAudio\radioDialog.py:10467
+#: addon\globalPlugins\freeAudio\radioDialog.py:5995
+#: addon\globalPlugins\freeAudio\radioDialog.py:6162
+#: addon\globalPlugins\freeAudio\radioDialog.py:10504
 msgid "Wednesday"
 msgstr "Miércoles"
 
@@ -2754,9 +2775,9 @@ msgstr "Miércoles"
 #: addon\globalPlugins\freeAudio\radioDialog.py:1487
 #: addon\globalPlugins\freeAudio\radioDialog.py:1630
 #: addon\globalPlugins\freeAudio\radioDialog.py:2183
-#: addon\globalPlugins\freeAudio\radioDialog.py:5958
-#: addon\globalPlugins\freeAudio\radioDialog.py:6125
-#: addon\globalPlugins\freeAudio\radioDialog.py:10467
+#: addon\globalPlugins\freeAudio\radioDialog.py:5995
+#: addon\globalPlugins\freeAudio\radioDialog.py:6162
+#: addon\globalPlugins\freeAudio\radioDialog.py:10504
 msgid "Thursday"
 msgstr "Jueves"
 
@@ -2764,9 +2785,9 @@ msgstr "Jueves"
 #: addon\globalPlugins\freeAudio\radioDialog.py:1489
 #: addon\globalPlugins\freeAudio\radioDialog.py:1631
 #: addon\globalPlugins\freeAudio\radioDialog.py:2184
-#: addon\globalPlugins\freeAudio\radioDialog.py:5959
-#: addon\globalPlugins\freeAudio\radioDialog.py:6126
-#: addon\globalPlugins\freeAudio\radioDialog.py:10468
+#: addon\globalPlugins\freeAudio\radioDialog.py:5996
+#: addon\globalPlugins\freeAudio\radioDialog.py:6163
+#: addon\globalPlugins\freeAudio\radioDialog.py:10505
 msgid "Friday"
 msgstr "Viernes"
 
@@ -2774,9 +2795,9 @@ msgstr "Viernes"
 #: addon\globalPlugins\freeAudio\radioDialog.py:1491
 #: addon\globalPlugins\freeAudio\radioDialog.py:1631
 #: addon\globalPlugins\freeAudio\radioDialog.py:2184
-#: addon\globalPlugins\freeAudio\radioDialog.py:5959
-#: addon\globalPlugins\freeAudio\radioDialog.py:6126
-#: addon\globalPlugins\freeAudio\radioDialog.py:10468
+#: addon\globalPlugins\freeAudio\radioDialog.py:5996
+#: addon\globalPlugins\freeAudio\radioDialog.py:6163
+#: addon\globalPlugins\freeAudio\radioDialog.py:10505
 msgid "Saturday"
 msgstr "Sábado"
 
@@ -2784,9 +2805,9 @@ msgstr "Sábado"
 #: addon\globalPlugins\freeAudio\radioDialog.py:1493
 #: addon\globalPlugins\freeAudio\radioDialog.py:1631
 #: addon\globalPlugins\freeAudio\radioDialog.py:2184
-#: addon\globalPlugins\freeAudio\radioDialog.py:5959
-#: addon\globalPlugins\freeAudio\radioDialog.py:6126
-#: addon\globalPlugins\freeAudio\radioDialog.py:10468
+#: addon\globalPlugins\freeAudio\radioDialog.py:5996
+#: addon\globalPlugins\freeAudio\radioDialog.py:6163
+#: addon\globalPlugins\freeAudio\radioDialog.py:10505
 msgid "Sunday"
 msgstr "Domingo"
 
@@ -2794,20 +2815,20 @@ msgstr "Domingo"
 #. --- Playback mode ---
 #. Translators: Label above the two playback-mode radio buttons for this scheduled recording.
 #: addon\globalPlugins\freeAudio\radioDialog.py:1507
-#: addon\globalPlugins\freeAudio\radioDialog.py:10484
+#: addon\globalPlugins\freeAudio\radioDialog.py:10521
 msgid "Playback during recording:"
 msgstr "Reproducción durante la grabación:"
 
 #. Translators: Radio button: play the station out loud while also recording it.
 #: addon\globalPlugins\freeAudio\radioDialog.py:1512
-#: addon\globalPlugins\freeAudio\radioDialog.py:10486
+#: addon\globalPlugins\freeAudio\radioDialog.py:10523
 msgid "Record while &listening (play and record simultaneously)"
 msgstr "Grabar mientras &escuchas (reproducir y grabar simultáneamente)"
 
 #. Translators: Radio button: record silently, without audio output, to save resources.
 #. Translators: Radio button: record silently, without audio output.
 #: addon\globalPlugins\freeAudio\radioDialog.py:1518
-#: addon\globalPlugins\freeAudio\radioDialog.py:10488
+#: addon\globalPlugins\freeAudio\radioDialog.py:10525
 msgid "Record &only (no audio output)"
 msgstr "&Solo grabación (sin salida de audio)"
 
@@ -2885,8 +2906,8 @@ msgstr "Escuchar y grabar"
 #. Translators: Recurrence description shown when a weekly timer has every day of the week checked (no day restriction) - same wording as the Recording tab's scheduling section.
 #. Translators: Recurrence description appended to the timer-added confirmation - same wording as the Recording tab's scheduling section.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2206
-#: addon\globalPlugins\freeAudio\radioDialog.py:5981
-#: addon\globalPlugins\freeAudio\radioDialog.py:6121
+#: addon\globalPlugins\freeAudio\radioDialog.py:6018
+#: addon\globalPlugins\freeAudio\radioDialog.py:6158
 msgid "Every day"
 msgstr "Cada día"
 
@@ -2894,8 +2915,8 @@ msgstr "Cada día"
 #. Translators: Recurrence description shown when a weekly timer is restricted to specific days; %s is a comma-joined list of day names - same wording as the Recording tab's scheduling section.
 #. Translators: Recurrence description appended to the timer-added confirmation - same wording as the Recording tab's scheduling section.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2209
-#: addon\globalPlugins\freeAudio\radioDialog.py:5984
-#: addon\globalPlugins\freeAudio\radioDialog.py:6129
+#: addon\globalPlugins\freeAudio\radioDialog.py:6021
+#: addon\globalPlugins\freeAudio\radioDialog.py:6166
 #, python-format
 msgid "Every %s"
 msgstr "Cada %s"
@@ -2914,14 +2935,14 @@ msgstr "Aún no hay grabaciones programadas."
 #. Translators: Spoken when the recording-schedule station filter matches nothing.
 #. Translators: Spoken when the timer station filter matches nothing.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2245
-#: addon\globalPlugins\freeAudio\radioDialog.py:6012
+#: addon\globalPlugins\freeAudio\radioDialog.py:6049
 msgid "No stations found"
 msgstr "No se encontraron emisoras"
 
 #. Translators: Plural forms spoken after filtering the recording-schedule station list; %d is how many match.
 #. Translators: Plural forms spoken after filtering the timer station list; %d is how many match.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2248
-#: addon\globalPlugins\freeAudio\radioDialog.py:6015
+#: addon\globalPlugins\freeAudio\radioDialog.py:6052
 #, python-format
 msgid "%d station"
 msgid_plural "%d stations"
@@ -2937,15 +2958,15 @@ msgstr "La grabación no está disponible"
 #. Translators: Spoken when the typed time doesn't parse as a valid HH:MM 24-hour time; same message as the recording-schedule form.
 #. Translators: Same time-format error as the Add Schedule form, shown here when saving an edited schedule with an invalid time.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2288
-#: addon\globalPlugins\freeAudio\radioDialog.py:6043
-#: addon\globalPlugins\freeAudio\radioDialog.py:10547
+#: addon\globalPlugins\freeAudio\radioDialog.py:6080
+#: addon\globalPlugins\freeAudio\radioDialog.py:10584
 msgid "Invalid time format. Use HH:MM"
 msgstr "Formato de hora no válido. Utilice HH:MM"
 
 #. Translators: Spoken when trying to add a schedule with no station chosen in the list.
 #. Translators: Spoken when adding an alarm-type timer with no station chosen.
 #: addon\globalPlugins\freeAudio\radioDialog.py:2311
-#: addon\globalPlugins\freeAudio\radioDialog.py:6094
+#: addon\globalPlugins\freeAudio\radioDialog.py:6131
 msgid "Please select a station"
 msgstr "Por favor seleccione una emisora"
 
@@ -3249,14 +3270,14 @@ msgstr "Exportar favoritos"
 #. Translators: Body of the error dialog shown when writing the export file fails; %(error)s is the underlying error message.
 #. Translators: Body of the error dialog shown when writing the jukebox export file fails; %(error)s is the underlying error message.
 #: addon\globalPlugins\freeAudio\radioDialog.py:3546
-#: addon\globalPlugins\freeAudio\radioDialog.py:5756
+#: addon\globalPlugins\freeAudio\radioDialog.py:5793
 #, python-format
 msgid "Export failed: %(error)s"
 msgstr "Exportación fallida: %(error)s"
 
 #. Translators: Title of the export-error dialog.
 #: addon\globalPlugins\freeAudio\radioDialog.py:3548
-#: addon\globalPlugins\freeAudio\radioDialog.py:5758
+#: addon\globalPlugins\freeAudio\radioDialog.py:5795
 msgid "Export Error"
 msgstr "Error de exportación"
 
@@ -3278,7 +3299,7 @@ msgstr[1] ""
 
 #. Translators: Title of the export-success dialog.
 #: addon\globalPlugins\freeAudio\radioDialog.py:3563
-#: addon\globalPlugins\freeAudio\radioDialog.py:5773
+#: addon\globalPlugins\freeAudio\radioDialog.py:5810
 msgid "Export Complete"
 msgstr "Exportación finalizada"
 
@@ -3288,8 +3309,8 @@ msgid ""
 "Supported files (*.json;*.m3u)|*.json;*.m3u|JSON favourites (*.json)|*.json|"
 "M3U playlist (*.m3u)|*.m3u"
 msgstr ""
-"Archivos soportados (*.json;*.m3u)|*.json;*.m3u|Favoritos JSON (*.json)|"
-"*.json|Lista de reproducción M3U (*.m3u)|*.m3u"
+"Archivos soportados (*.json;*.m3u)|*.json;*.m3u|Favoritos JSON (*.json)|*."
+"json|Lista de reproducción M3U (*.m3u)|*.m3u"
 
 #. Translators: Title of the file-picker dialog for importing favourites.
 #. Translators: Title of the merge-vs-replace confirmation dialog (same title as the file-picker above).
@@ -3314,7 +3335,7 @@ msgstr ""
 #. Translators: Body of the error dialog shown when the favourites file exists but its content is invalid; %(error)s is the underlying error message.
 #. Translators: Body of the error dialog shown when the jukebox import file exists but its content is invalid; %(error)s is the underlying error message.
 #: addon\globalPlugins\freeAudio\radioDialog.py:3611
-#: addon\globalPlugins\freeAudio\radioDialog.py:5827
+#: addon\globalPlugins\freeAudio\radioDialog.py:5864
 #, python-format
 msgid "Import failed: %(error)s"
 msgstr "Importación fallida: %(error)s"
@@ -3324,7 +3345,7 @@ msgstr "Importación fallida: %(error)s"
 #. Translators: Title of the import-error dialog.
 #: addon\globalPlugins\freeAudio\radioDialog.py:3613
 #: addon\globalPlugins\freeAudio\radioDialog.py:3623
-#: addon\globalPlugins\freeAudio\radioDialog.py:5829
+#: addon\globalPlugins\freeAudio\radioDialog.py:5866
 msgid "Import Error"
 msgstr "Error de importación"
 
@@ -3352,7 +3373,7 @@ msgstr[1] "Favoritos reemplazados con %(count)d emisoras a partir del archivo."
 
 #. Translators: Title of the final import-success dialog.
 #: addon\globalPlugins\freeAudio\radioDialog.py:3649
-#: addon\globalPlugins\freeAudio\radioDialog.py:5852
+#: addon\globalPlugins\freeAudio\radioDialog.py:5889
 msgid "Import Complete"
 msgstr "Importación finalizada"
 
@@ -3368,7 +3389,7 @@ msgstr "Renombrar la emisora"
 
 #. Translators: Spoken if the user submits an empty name in the rename dialog.
 #: addon\globalPlugins\freeAudio\radioDialog.py:3683
-#: addon\globalPlugins\freeAudio\radioDialog.py:5660
+#: addon\globalPlugins\freeAudio\radioDialog.py:5697
 msgid "Name cannot be empty"
 msgstr "El nombre no puede estar vacío"
 
@@ -3386,8 +3407,8 @@ msgstr "Añadido a favoritos"
 #. Translators: Same "Now playing" field-name row header as _build_radio_station_details, referenced here to check whether that row already exists in the dialog.
 #: addon\globalPlugins\freeAudio\radioDialog.py:3792
 #: addon\globalPlugins\freeAudio\radioDialog.py:3910
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:803
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1130
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:907
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1234
 msgid "Now playing"
 msgstr "Ahora está sonando"
 
@@ -3400,12 +3421,12 @@ msgstr "Ahora está sonando"
 #. Translators: Same as the Ctrl+Win+I triple-press case, spoken here by the F2 dialog equivalent (3rd press).
 #. Translators: Same as the Ctrl+Win+I fourth-press case, spoken here by the F2 dialog equivalent (4th press).
 #: addon\globalPlugins\freeAudio\radioDialog.py:3799
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:333
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:358
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:424
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:453
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:623
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:643
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:434
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:459
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:525
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:554
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:726
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:746
 msgid "No track info available"
 msgstr "No hay información de la pista disponible"
 
@@ -3418,11 +3439,11 @@ msgstr "No hay información de la pista disponible"
 #. Translators: Same elapsed/remaining wording as elsewhere, appended here for a podcast/audiobook.
 #: addon\globalPlugins\freeAudio\radioDialog.py:3841
 #: addon\globalPlugins\freeAudio\timeshiftMixin.py:161
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:225
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:260
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:537
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:563
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:750
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:324
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:360
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:638
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:665
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:853
 #, python-format
 msgid "%(elapsed)s elapsed, %(remaining)s remaining"
 msgstr "%(elapsed)s transcurrido, %(remaining)s restante"
@@ -3433,8 +3454,8 @@ msgstr "%(elapsed)s transcurrido, %(remaining)s restante"
 #. Translators: Same elapsed-only wording as script_whatsPlaying's paused case.
 #: addon\globalPlugins\freeAudio\radioDialog.py:3845
 #: addon\globalPlugins\freeAudio\timeshiftMixin.py:166
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:266
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:569
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:366
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:671
 #, python-format
 msgid "%(elapsed)s elapsed"
 msgstr "%(elapsed)s transcurrido"
@@ -3445,8 +3466,8 @@ msgstr "%(elapsed)s transcurrido"
 #. Translators: Same "Station" field-name row header as _build_radio_station_details, referenced here to find that row's position so the "Now playing" row can be inserted right after it.
 #: addon\globalPlugins\freeAudio\radioDialog.py:3905
 #: addon\globalPlugins\freeAudio\radioDialog.py:3912
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:798
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1149
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:902
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1253
 msgid "Station"
 msgstr "Emisora"
 
@@ -3456,20 +3477,20 @@ msgstr "Emisora"
 #. Translators: Same field-name row header as above, used when only the raw country string (no resolvable code) is available.
 #: addon\globalPlugins\freeAudio\radioDialog.py:3923
 #: addon\globalPlugins\freeAudio\radioDialog.py:3926
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:812
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:815
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:916
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:919
 msgid "Country"
 msgstr "País"
 
 #. Translators: Field-name row header for the station's language field.
 #: addon\globalPlugins\freeAudio\radioDialog.py:3930
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:820
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:924
 msgid "Language"
 msgstr "Idioma"
 
 #. Translators: Field-name row header for the station's tags/genre field; value is the first few comma-joined tags.
 #: addon\globalPlugins\freeAudio\radioDialog.py:3935
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:828
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:932
 msgid "Genre"
 msgstr "Género"
 
@@ -3477,8 +3498,8 @@ msgstr "Género"
 #. Translators: Field-name row header shown when both codec and bitrate are known together, e.g. 'MP3, 128 kbps' as the value.
 #. Translators: Field-name row header for the track's audio file format/container.
 #: addon\globalPlugins\freeAudio\radioDialog.py:3944
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:838
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:946
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:942
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1050
 msgid "Format"
 msgstr "Formato"
 
@@ -3486,32 +3507,32 @@ msgstr "Formato"
 #. Translators: Field-name row header shown when only the bitrate (no codec) is known.
 #. Translators: Field-name row header for the track's audio bitrate; value has its own %d-based unit string.
 #: addon\globalPlugins\freeAudio\radioDialog.py:3947
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:841
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:951
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:945
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1055
 msgid "Bitrate"
 msgstr "Bitrate"
 
 #. Translators: Field-name row header shown when only the codec (no bitrate) is known.
 #: addon\globalPlugins\freeAudio\radioDialog.py:3950
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:844
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:948
 msgid "Codec"
 msgstr "Codec"
 
 #. Translators: Field-name row header for the station's homepage URL.
 #: addon\globalPlugins\freeAudio\radioDialog.py:3954
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:849
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:953
 msgid "Website"
 msgstr "Sitio web"
 
 #. Translators: Field-name row header for the resolved audio stream URL.
 #: addon\globalPlugins\freeAudio\radioDialog.py:3958
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:854
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:958
 msgid "Stream URL"
 msgstr "Stream URL"
 
 #. Translators: Field-name row header for the station's Radio Browser vote count.
 #: addon\globalPlugins\freeAudio\radioDialog.py:3966
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:863
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:967
 msgid "Votes"
 msgstr "Votos"
 
@@ -3521,15 +3542,15 @@ msgstr "Votos"
 #. Translators: Spoken if none of the station/track/podcast/audiobook detail fields have any data to show.
 #. Translators: Same "no detail available" message as _show_station_details_dialog, spoken here by this older voice-only variant.
 #: addon\globalPlugins\freeAudio\radioDialog.py:3970
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1061
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1193
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1165
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1297
 msgid "No station detail available"
 msgstr "No hay detalles de la emisora disponibles"
 
 #. Translators: Title of the station-details dialog.
 #. Translators: Title of this track-info details dialog.
 #: addon\globalPlugins\freeAudio\radioDialog.py:3976
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1067
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1171
 msgid "Station Details"
 msgstr "Detalles de la emisora"
 
@@ -3537,14 +3558,14 @@ msgstr "Detalles de la emisora"
 #. "Copy all" button — copies all details to clipboard in one action
 #. Translators: Button label; copies every detail row shown in this dialog to the clipboard as text.
 #: addon\globalPlugins\freeAudio\radioDialog.py:4004
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1100
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1204
 msgid "&Copy all to clipboard"
 msgstr "&Copiar todo al portapapeles"
 
 #. Translators: Spoken after the Copy button in the station-details dialog succeeds.
 #. Translators: Spoken after the Copy All button succeeds.
 #: addon\globalPlugins\freeAudio\radioDialog.py:4011
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1107
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1211
 msgid "Station details copied to clipboard"
 msgstr "Detalles de la emisora copiados al portapapeles"
 
@@ -3614,16 +3635,16 @@ msgstr "Deta&lles de la emisora"
 #. Translators: Context-menu item; bulk-removes every audio book marked with '.', asking for confirmation once for the whole batch.
 #. Translators: Context-menu item; bulk-removes every jukebox entry marked with '.', asking for confirmation once for the whole batch.
 #: addon\globalPlugins\freeAudio\radioDialog.py:4268
-#: addon\globalPlugins\freeAudio\radioDialog.py:6482
-#: addon\globalPlugins\freeAudio\radioDialog.py:9058
-#: addon\globalPlugins\freeAudio\radioDialog.py:10233
+#: addon\globalPlugins\freeAudio\radioDialog.py:6519
+#: addon\globalPlugins\freeAudio\radioDialog.py:9095
+#: addon\globalPlugins\freeAudio\radioDialog.py:10270
 msgid "Remove &Selected"
 msgstr "Eliminar &seleccionado"
 
 #. Translators: Context-menu item; assigns a user-typed folder/group name to every '.'-marked favourite (or just the focused one if none are marked), so favourites can be organised into groups manually - not only ones imported with a group-title tag.
 #. Translators: Context-menu item; assigns a user-typed group name to every '.'-marked jukebox entry (or just the focused one if none are marked), mirroring the same feature for favourites.
 #: addon\globalPlugins\freeAudio\radioDialog.py:4277
-#: addon\globalPlugins\freeAudio\radioDialog.py:10242
+#: addon\globalPlugins\freeAudio\radioDialog.py:10279
 msgid "Assign to &Group..."
 msgstr "Asignar al &grupo..."
 
@@ -3631,17 +3652,17 @@ msgstr "Asignar al &grupo..."
 #. Translators: Context-menu item; re-checks whether the station's stream URL is currently reachable.
 #. Translators: Button label; checks whether the typed stream URL is reachable and playable before adding the station.
 #: addon\globalPlugins\freeAudio\radioDialog.py:4298
-#: addon\globalPlugins\freeAudio\radioDialog.py:10339
+#: addon\globalPlugins\freeAudio\radioDialog.py:10376
 msgid "&Test URL"
 msgstr "&Probar URL"
 
-#: addon\globalPlugins\freeAudio\radioDialog.py:5163
+#: addon\globalPlugins\freeAudio\radioDialog.py:5200
 #, python-format
 msgid "Could not save station order: %s"
 msgstr "No se pudo guardar el orden de la emisora: %s"
 
 #. Translators: Spoken after Shift+End/Shift+Home marks a range of favourites for the multi-select removal flow; %d is how many were newly marked.
-#: addon\globalPlugins\freeAudio\radioDialog.py:5472
+#: addon\globalPlugins\freeAudio\radioDialog.py:5509
 #, python-format
 msgid "Marked %d favourite"
 msgid_plural "Marked %d favourites"
@@ -3649,7 +3670,7 @@ msgstr[0] "Marcado %d favorito"
 msgstr[1] "Marcado %d favoritos"
 
 #. Translators: Spoken after Shift+End/Shift+Home unmarks a range of favourites; %d is how many were unmarked.
-#: addon\globalPlugins\freeAudio\radioDialog.py:5475
+#: addon\globalPlugins\freeAudio\radioDialog.py:5512
 #, python-format
 msgid "Unmarked %d favourite"
 msgid_plural "Unmarked %d favourites"
@@ -3663,31 +3684,31 @@ msgstr[1] "Sin marcar %d favoritos"
 #. Translators: Same two placeholder rows as in _on_liked_remove/_get_liked_selection callers, treated as "nothing selected".
 #. Translators: Two placeholder rows shown in the (otherwise empty or filtered-empty) liked-songs list; both are checked here so trying to remove a placeholder row is silently ignored instead of erroring.
 #. Translators: Same two placeholder-row strings as above, excluded when counting how many real songs remain after a removal.
-#: addon\globalPlugins\freeAudio\radioDialog.py:5480
-#: addon\globalPlugins\freeAudio\radioDialog.py:6284
-#: addon\globalPlugins\freeAudio\radioDialog.py:6299
-#: addon\globalPlugins\freeAudio\radioDialog.py:6324
-#: addon\globalPlugins\freeAudio\radioDialog.py:6340
-#: addon\globalPlugins\freeAudio\radioDialog.py:6501
-#: addon\globalPlugins\freeAudio\radioDialog.py:6548
+#: addon\globalPlugins\freeAudio\radioDialog.py:5517
+#: addon\globalPlugins\freeAudio\radioDialog.py:6321
+#: addon\globalPlugins\freeAudio\radioDialog.py:6336
+#: addon\globalPlugins\freeAudio\radioDialog.py:6361
+#: addon\globalPlugins\freeAudio\radioDialog.py:6377
+#: addon\globalPlugins\freeAudio\radioDialog.py:6538
+#: addon\globalPlugins\freeAudio\radioDialog.py:6585
 msgid "No liked songs yet."
 msgstr "Aún no hay canciones favoritas."
 
 #. Translators: Placeholder row shown when the liked-songs filter matches nothing.
 #. Translators: Placeholder item shown in a results list when nothing was found, so a screen reader has something to read.
-#: addon\globalPlugins\freeAudio\radioDialog.py:5480
-#: addon\globalPlugins\freeAudio\radioDialog.py:6278
-#: addon\globalPlugins\freeAudio\radioDialog.py:6299
-#: addon\globalPlugins\freeAudio\radioDialog.py:6340
-#: addon\globalPlugins\freeAudio\radioDialog.py:6501
-#: addon\globalPlugins\freeAudio\radioDialog.py:6548
-#: addon\globalPlugins\freeAudio\radioDialog.py:7477
-#: addon\globalPlugins\freeAudio\radioDialog.py:8356
+#: addon\globalPlugins\freeAudio\radioDialog.py:5517
+#: addon\globalPlugins\freeAudio\radioDialog.py:6315
+#: addon\globalPlugins\freeAudio\radioDialog.py:6336
+#: addon\globalPlugins\freeAudio\radioDialog.py:6377
+#: addon\globalPlugins\freeAudio\radioDialog.py:6538
+#: addon\globalPlugins\freeAudio\radioDialog.py:6585
+#: addon\globalPlugins\freeAudio\radioDialog.py:7514
+#: addon\globalPlugins\freeAudio\radioDialog.py:8393
 msgid "No results found."
 msgstr "No se encontraron resultados."
 
 #. Translators: Spoken after Shift+End/Shift+Home marks a range of liked songs for the multi-select removal flow; %d is how many were newly marked.
-#: addon\globalPlugins\freeAudio\radioDialog.py:5498
+#: addon\globalPlugins\freeAudio\radioDialog.py:5535
 #, python-format
 msgid "Marked %d song"
 msgid_plural "Marked %d songs"
@@ -3695,7 +3716,7 @@ msgstr[0] "Marcado %d canción"
 msgstr[1] "Marcado %d canciones"
 
 #. Translators: Spoken after Shift+End/Shift+Home unmarks a range of liked songs; %d is how many were unmarked.
-#: addon\globalPlugins\freeAudio\radioDialog.py:5501
+#: addon\globalPlugins\freeAudio\radioDialog.py:5538
 #, python-format
 msgid "Unmarked %d song"
 msgid_plural "Unmarked %d songs"
@@ -3703,7 +3724,7 @@ msgstr[0] "Sin marcar %d canción"
 msgstr[1] "Sin marcar %d canciones"
 
 #. Translators: Spoken after Shift+End/Shift+Home marks a range of audio books for the multi-select removal flow; %d is how many were newly marked.
-#: addon\globalPlugins\freeAudio\radioDialog.py:5523
+#: addon\globalPlugins\freeAudio\radioDialog.py:5560
 #, python-format
 msgid "Marked %d book"
 msgid_plural "Marked %d books"
@@ -3711,7 +3732,7 @@ msgstr[0] "Marcado %d libro"
 msgstr[1] "Marcado %d libros"
 
 #. Translators: Spoken after Shift+End/Shift+Home unmarks a range of audio books; %d is how many were unmarked.
-#: addon\globalPlugins\freeAudio\radioDialog.py:5526
+#: addon\globalPlugins\freeAudio\radioDialog.py:5563
 #, python-format
 msgid "Unmarked %d book"
 msgid_plural "Unmarked %d books"
@@ -3719,7 +3740,7 @@ msgstr[0] "Sin marcar %d libro"
 msgstr[1] "Sin marcar %d libros"
 
 #. Translators: Spoken after Shift+End/Shift+Home marks a range of jukebox entries for the multi-select removal flow; %d is how many were newly marked.
-#: addon\globalPlugins\freeAudio\radioDialog.py:5547
+#: addon\globalPlugins\freeAudio\radioDialog.py:5584
 #, python-format
 msgid "Marked %d jukebox entry"
 msgid_plural "Marked %d jukebox entries"
@@ -3727,7 +3748,7 @@ msgstr[0] "Marcado %d entrada del jukebox"
 msgstr[1] "Marcado %d entradas del jukebox"
 
 #. Translators: Spoken after Shift+End/Shift+Home unmarks a range of jukebox entries; %d is how many were unmarked.
-#: addon\globalPlugins\freeAudio\radioDialog.py:5550
+#: addon\globalPlugins\freeAudio\radioDialog.py:5587
 #, python-format
 msgid "Unmarked %d jukebox entry"
 msgid_plural "Unmarked %d jukebox entries"
@@ -3736,21 +3757,21 @@ msgstr[1] "Sin marcar %d entradas del jukebox"
 
 #. Translators: Prompt of the dialog that assigns a folder/group name to the marked favourite(s); leaving the field empty removes them from any group instead.
 #. Translators: Prompt of the dialog that assigns a folder/group name to the marked jukebox entry/entries; leaving the field empty removes them from a group instead.
-#: addon\globalPlugins\freeAudio\radioDialog.py:5602
-#: addon\globalPlugins\freeAudio\radioDialog.py:5687
+#: addon\globalPlugins\freeAudio\radioDialog.py:5639
+#: addon\globalPlugins\freeAudio\radioDialog.py:5724
 msgid "Enter a group name (leave empty to remove from a group):"
 msgstr ""
 "Introduzca el nombre del grupo (déjelo en blanco para eliminarlo del grupo):"
 
 #. Translators: Title of the assign-to-group dialog.
 #. Translators: Title of the jukebox assign-to-group dialog.
-#: addon\globalPlugins\freeAudio\radioDialog.py:5604
-#: addon\globalPlugins\freeAudio\radioDialog.py:5689
+#: addon\globalPlugins\freeAudio\radioDialog.py:5641
+#: addon\globalPlugins\freeAudio\radioDialog.py:5726
 msgid "Assign to Group"
 msgstr "Asignar al grupo"
 
 #. Translators: Spoken after assigning marked favourite(s) to a group; %(count)d is how many stations, %(group)s the group name.
-#: addon\globalPlugins\freeAudio\radioDialog.py:5623
+#: addon\globalPlugins\freeAudio\radioDialog.py:5660
 #, python-format
 msgid "Assigned %(count)d favourite to group \"%(group)s\""
 msgid_plural "Assigned %(count)d favourites to group \"%(group)s\""
@@ -3758,7 +3779,7 @@ msgstr[0] "Asignado %(count)d favorito al grupo \"%(group)s\""
 msgstr[1] "Asignado %(count)d favoritos al grupo \"%(group)s\""
 
 #. Translators: Spoken after clearing the group from marked favourite(s); %(count)d is how many stations.
-#: addon\globalPlugins\freeAudio\radioDialog.py:5630
+#: addon\globalPlugins\freeAudio\radioDialog.py:5667
 #, python-format
 msgid "Removed %(count)d favourite from its group"
 msgid_plural "Removed %(count)d favourites from their groups"
@@ -3766,17 +3787,17 @@ msgstr[0] "Eliminado %(count)d favorito de su grupo"
 msgstr[1] "Eliminado %(count)d favoritos de su grupo"
 
 #. Translators: Prompt of the rename dialog for a jukebox entry.
-#: addon\globalPlugins\freeAudio\radioDialog.py:5647
+#: addon\globalPlugins\freeAudio\radioDialog.py:5684
 msgid "Enter a new name for this entry:"
 msgstr "Ingrese un nuevo nombre para esta entrada:"
 
 #. Translators: Title of the jukebox rename dialog.
-#: addon\globalPlugins\freeAudio\radioDialog.py:5649
+#: addon\globalPlugins\freeAudio\radioDialog.py:5686
 msgid "Rename Entry"
 msgstr "Renombrar la entrada"
 
 #. Translators: Spoken after assigning marked jukebox entry/entries to a group; %(count)d is how many entries, %(group)s the group name.
-#: addon\globalPlugins\freeAudio\radioDialog.py:5707
+#: addon\globalPlugins\freeAudio\radioDialog.py:5744
 #, python-format
 msgid "Assigned %(count)d entry to group \"%(group)s\""
 msgid_plural "Assigned %(count)d entries to group \"%(group)s\""
@@ -3784,7 +3805,7 @@ msgstr[0] "Asignado %(count)d entrada al grupo \"%(group)s\""
 msgstr[1] "Asignado %(count)d entradas al grupo \"%(group)s\""
 
 #. Translators: Spoken after clearing the group from marked jukebox entry/entries; %(count)d is how many entries.
-#: addon\globalPlugins\freeAudio\radioDialog.py:5714
+#: addon\globalPlugins\freeAudio\radioDialog.py:5751
 #, python-format
 msgid "Removed %(count)d entry from its group"
 msgid_plural "Removed %(count)d entries from their groups"
@@ -3792,19 +3813,19 @@ msgstr[0] "Eliminado %(count)d entrada de su grupo"
 msgstr[1] "Eliminado %(count)d entradas de su grupo"
 
 #. Translators: File-type filter list ('wildcard') for the jukebox-export file-save dialog; each '|'-separated pair is a display label then a glob pattern, don't translate the patterns after the pipes, only the descriptive labels before them.
-#: addon\globalPlugins\freeAudio\radioDialog.py:5726
+#: addon\globalPlugins\freeAudio\radioDialog.py:5763
 msgid "JSON jukebox library (*.json)|*.json|M3U playlist (*.m3u)|*.m3u"
 msgstr ""
 "Biblioteca de jukebox JSON (*.json)|*.json|Lista de reproducción M3U (*.m3u)|"
 "*.m3u"
 
 #. Translators: Title of the file-save dialog for exporting the jukebox library.
-#: addon\globalPlugins\freeAudio\radioDialog.py:5732
+#: addon\globalPlugins\freeAudio\radioDialog.py:5769
 msgid "Export Jukebox"
 msgstr "Exportar jukebox"
 
 #. Translators: Plural forms of the success message after exporting the jukebox library; %(count)d is how many entries were exported, %(path)s the file path.
-#: addon\globalPlugins\freeAudio\radioDialog.py:5768
+#: addon\globalPlugins\freeAudio\radioDialog.py:5805
 #, python-format
 msgid ""
 "Exported %(count)d entry to:\n"
@@ -3820,10 +3841,10 @@ msgstr[1] ""
 "%(path)s"
 
 #. Translators: File-type filter list ('wildcard') for the jukebox-import file picker; each '|'-separated pair is a display label then a glob pattern, don't translate the patterns after the pipes, only the descriptive labels before them.
-#: addon\globalPlugins\freeAudio\radioDialog.py:5785
+#: addon\globalPlugins\freeAudio\radioDialog.py:5822
 msgid ""
-"Supported files (*.json;*.m3u)|*.json;*.m3u|JSON jukebox library (*.json)|"
-"*.json|M3U playlist (*.m3u)|*.m3u"
+"Supported files (*.json;*.m3u)|*.json;*.m3u|JSON jukebox library (*.json)|*."
+"json|M3U playlist (*.m3u)|*.m3u"
 msgstr ""
 "Archivos soportados (*.json;*.m3u)|*.json;*.m3u|Biblioteca de jukebox JSON "
 "(*.json)|*.json|Lista de reproducción M3U (*.m3u)|*.m3u"
@@ -3831,13 +3852,13 @@ msgstr ""
 # | msgid "Removed from jukebox: %s"
 #. Translators: Title of the file-picker dialog for importing a jukebox library.
 #. Translators: Title of the merge-vs-replace confirmation dialog (same title as the file-picker above).
-#: addon\globalPlugins\freeAudio\radioDialog.py:5792
-#: addon\globalPlugins\freeAudio\radioDialog.py:5811
+#: addon\globalPlugins\freeAudio\radioDialog.py:5829
+#: addon\globalPlugins\freeAudio\radioDialog.py:5848
 msgid "Import Jukebox"
 msgstr "Importar jukebox"
 
 #. Translators: Body of the merge-vs-replace confirmation dialog shown after choosing a jukebox file to import.
-#: addon\globalPlugins\freeAudio\radioDialog.py:5806
+#: addon\globalPlugins\freeAudio\radioDialog.py:5843
 msgid ""
 "How should the imported entries be added?\n"
 "\n"
@@ -3850,7 +3871,7 @@ msgstr ""
 "No — Reemplazar: borrar la biblioteca actual y cargar desde el archivo."
 
 #. Translators: Plural forms of the success message after merge-importing jukebox entries; %(count)d is how many NEW entries were added.
-#: addon\globalPlugins\freeAudio\radioDialog.py:5839
+#: addon\globalPlugins\freeAudio\radioDialog.py:5876
 #, python-format
 msgid "Import complete: %(count)d new entry added."
 msgid_plural "Import complete: %(count)d new entries added."
@@ -3858,7 +3879,7 @@ msgstr[0] "Importación finalizada: %(count)d nueva entrada añadida."
 msgstr[1] "Importación finalizada: %(count)d nuevas entradas añadidas."
 
 #. Translators: Plural forms of the success message after replacing the jukebox library outright; %(count)d is the total number of entries now in the library.
-#: addon\globalPlugins\freeAudio\radioDialog.py:5847
+#: addon\globalPlugins\freeAudio\radioDialog.py:5884
 #, python-format
 msgid "Jukebox replaced with %(count)d entry from the file."
 msgid_plural "Jukebox replaced with %(count)d entries from the file."
@@ -3866,7 +3887,7 @@ msgstr[0] "Jukebox reemplazado con %(count)d entrada a partir del archivo."
 msgstr[1] "Jukebox reemplazado con %(count)d entradas a partir del archivo."
 
 #. Translators: Body of the bulk-delete confirmation dialog for favourite stations; %d is how many stations are marked.
-#: addon\globalPlugins\freeAudio\radioDialog.py:5871
+#: addon\globalPlugins\freeAudio\radioDialog.py:5908
 #, python-format
 msgid "Do you want to delete the %d marked station?"
 msgid_plural "Do you want to delete the %d marked stations?"
@@ -3874,12 +3895,12 @@ msgstr[0] "¿Quieres eliminar la emisora marcada %d?"
 msgstr[1] "¿Quieres eliminar las emisoras marcadas %d?"
 
 #. Translators: Title of the bulk-delete confirmation dialog for favourite stations.
-#: addon\globalPlugins\freeAudio\radioDialog.py:5876
+#: addon\globalPlugins\freeAudio\radioDialog.py:5913
 msgid "Delete Stations"
 msgstr "Eliminar emisoras"
 
 #. Translators: Spoken after bulk-deleting marked favourite stations; %d is how many were removed.
-#: addon\globalPlugins\freeAudio\radioDialog.py:5887
+#: addon\globalPlugins\freeAudio\radioDialog.py:5924
 #, python-format
 msgid "%d station deleted"
 msgid_plural "%d stations deleted"
@@ -3887,128 +3908,128 @@ msgstr[0] "%d emisora eliminada"
 msgstr[1] "%d emisoras eliminadas"
 
 #. Translators: Timer time-field label for actions that stop playback (stop/sleep); the field is shared with the start/alarm mode.
-#: addon\globalPlugins\freeAudio\radioDialog.py:5909
+#: addon\globalPlugins\freeAudio\radioDialog.py:5946
 msgid "Stop time (HH:MM):"
 msgstr "Hora de parada (HH:MM):"
 
 #. Translators: Internal marker value distinguishing a sleep-timer entry from an alarm entry in the timer list; not itself user-visible (the visible strings are built separately below).
 #. Translators: Fallback display label for a sleep timer in the pending-timers list, used when no station name applies (unlike an alarm timer, which is labelled with the station name instead).
-#: addon\globalPlugins\freeAudio\radioDialog.py:5967
+#: addon\globalPlugins\freeAudio\radioDialog.py:6004
 #: addon\globalPlugins\freeAudio\timerManager.py:56
 msgid "Sleep timer"
 msgstr "Temporizador de apagado"
 
 #. Translators: One line of the pending-timers list for an alarm (start-radio) timer; %(time)s is the HH:MM time, %(station)s the station name.
-#: addon\globalPlugins\freeAudio\radioDialog.py:5970
+#: addon\globalPlugins\freeAudio\radioDialog.py:6007
 #, python-format
 msgid "Alarm %(time)s — %(station)s"
 msgstr "Alarma %(time)s — %(station)s"
 
 #. Translators: One line of the pending-timers list for a sleep (stop-radio) timer; %(time)s is the HH:MM time.
-#: addon\globalPlugins\freeAudio\radioDialog.py:5975
+#: addon\globalPlugins\freeAudio\radioDialog.py:6012
 #, python-format
 msgid "Sleep %(time)s"
 msgstr "Apagado %(time)s"
 
 #. Translators: Placeholder item shown in the pending-timers list when there are no timers, so a screen reader has something to read.
-#: addon\globalPlugins\freeAudio\radioDialog.py:5989
+#: addon\globalPlugins\freeAudio\radioDialog.py:6026
 msgid "No timers yet."
 msgstr "Aún no hay temporizadores."
 
 #. Translators: Spoken when adding a timer but the timer subsystem failed to initialise.
-#: addon\globalPlugins\freeAudio\radioDialog.py:6030
+#: addon\globalPlugins\freeAudio\radioDialog.py:6067
 msgid "Timer manager is not available"
 msgstr "El administrador del temporizador no está disponible"
 
 #. Translators: Spoken when trying to add a timer at a time that already has one (alarm or sleep) scheduled; %(time)s is the HH:MM time, %(label)s a short description of the conflicting timer.
-#: addon\globalPlugins\freeAudio\radioDialog.py:6080
+#: addon\globalPlugins\freeAudio\radioDialog.py:6117
 #, python-format
 msgid "A timer already exists at %(time)s (%(label)s). Remove it first."
 msgstr ""
 "Ya existe un temporizador a las %(time)s (%(label)s). Eliminarlo primero."
 
 #. Translators: Confirmation spoken after adding an alarm (start-radio) timer; %(station)s is the station name, %(time)s the HH:MM time it will fire.
-#: addon\globalPlugins\freeAudio\radioDialog.py:6105
+#: addon\globalPlugins\freeAudio\radioDialog.py:6142
 #, python-format
 msgid "Alarm added: %(station)s at %(time)s"
 msgstr "Alarma añadida: %(station)s a las %(time)s"
 
 #. Translators: Confirmation spoken after adding a sleep (stop-radio) timer; %s is the HH:MM time it will fire.
-#: addon\globalPlugins\freeAudio\radioDialog.py:6112
+#: addon\globalPlugins\freeAudio\radioDialog.py:6149
 #, python-format
 msgid "Sleep timer added: radio will stop at %s"
 msgstr "Se añadió el temporizador de apagado: la radio se detendrá a las %s"
 
 #. Translators: Appended to the confirmation message when the timer's time has rolled over to the next day (e.g. it's 23:00 and the timer is set for 01:00).
-#: addon\globalPlugins\freeAudio\radioDialog.py:6116
+#: addon\globalPlugins\freeAudio\radioDialog.py:6153
 msgid "(tomorrow)"
 msgstr "(mañana)"
 
 #. Translators: Spoken after deleting a pending alarm/sleep timer.
-#: addon\globalPlugins\freeAudio\radioDialog.py:6146
+#: addon\globalPlugins\freeAudio\radioDialog.py:6183
 msgid "Timer removed"
 msgstr "Temporizador eliminado"
 
 #. Translators: Label above the liked-songs list.
-#: addon\globalPlugins\freeAudio\radioDialog.py:6174
+#: addon\globalPlugins\freeAudio\radioDialog.py:6211
 msgid "Liked Songs:"
 msgstr "Canciones favoritas:"
 
 #. Translators: Accessible name for the liked-songs filter field.
-#: addon\globalPlugins\freeAudio\radioDialog.py:6186
+#: addon\globalPlugins\freeAudio\radioDialog.py:6223
 msgid "Filter liked songs"
 msgstr "Filtrar las canciones favoritas"
 
 #. Translators: Button label; opens a web search for the selected song on Spotify.
 #. Translators: Context-menu item; same action as the Play on Spotify button.
-#: addon\globalPlugins\freeAudio\radioDialog.py:6198
-#: addon\globalPlugins\freeAudio\radioDialog.py:6460
+#: addon\globalPlugins\freeAudio\radioDialog.py:6235
+#: addon\globalPlugins\freeAudio\radioDialog.py:6497
 msgid "Play on &Spotify"
 msgstr "Reproducir en &Spotify"
 
 #. Translators: Button label; opens a web search for the selected song on YouTube.
 #. Translators: Context-menu item; same action as the Play on YouTube button.
-#: addon\globalPlugins\freeAudio\radioDialog.py:6202
-#: addon\globalPlugins\freeAudio\radioDialog.py:6465
+#: addon\globalPlugins\freeAudio\radioDialog.py:6239
+#: addon\globalPlugins\freeAudio\radioDialog.py:6502
 msgid "Play on Y&ouTube"
 msgstr "Reproducir en Y&ouTube"
 
 #. Translators: Button label; looks up and shows lyrics for the selected song.
 #. Translators: Context-menu item; same action as the Show Lyrics button.
-#: addon\globalPlugins\freeAudio\radioDialog.py:6206
-#: addon\globalPlugins\freeAudio\radioDialog.py:6470
+#: addon\globalPlugins\freeAudio\radioDialog.py:6243
+#: addon\globalPlugins\freeAudio\radioDialog.py:6507
 msgid "Show &Lyrics"
 msgstr "Mostrar &letra"
 
 #. Translators: Button label; removes the selected song from the liked list.
 #. Translators: Context-menu item; same action as the Remove button.
 #. Translators: Context-menu item; removes the selected entry from the jukebox library.
-#: addon\globalPlugins\freeAudio\radioDialog.py:6210
-#: addon\globalPlugins\freeAudio\radioDialog.py:6477
-#: addon\globalPlugins\freeAudio\radioDialog.py:10229
+#: addon\globalPlugins\freeAudio\radioDialog.py:6247
+#: addon\globalPlugins\freeAudio\radioDialog.py:6514
+#: addon\globalPlugins\freeAudio\radioDialog.py:10266
 msgid "Re&move"
 msgstr "Eli&minar"
 
 #. Translators: Button label; re-fetches/refreshes the liked-songs list from disk.
 #. Translators: Context-menu item; same action as the Refresh button.
-#: addon\globalPlugins\freeAudio\radioDialog.py:6214
-#: addon\globalPlugins\freeAudio\radioDialog.py:6489
+#: addon\globalPlugins\freeAudio\radioDialog.py:6251
+#: addon\globalPlugins\freeAudio\radioDialog.py:6526
 msgid "R&efresh"
 msgstr "R&efrescar"
 
 #. Translators: Placeholder row shown when the liked-songs text file exists but can't be read; %s is the underlying error.
-#: addon\globalPlugins\freeAudio\radioDialog.py:6281
+#: addon\globalPlugins\freeAudio\radioDialog.py:6318
 #, python-format
 msgid "Could not read file: %s"
 msgstr "No se pudo leer el archivo: %s"
 
 #. Translators: Spoken when the liked-songs filter matches nothing (list has real songs, just none matching the filter text).
-#: addon\globalPlugins\freeAudio\radioDialog.py:6303
+#: addon\globalPlugins\freeAudio\radioDialog.py:6340
 msgid "No results found"
 msgstr "No se encontraron resultados"
 
 #. Translators: Plural forms spoken after filtering the liked-songs list; %d is how many songs match.
-#: addon\globalPlugins\freeAudio\radioDialog.py:6306
+#: addon\globalPlugins\freeAudio\radioDialog.py:6343
 #, python-format
 msgid "%d song"
 msgid_plural "%d songs"
@@ -4016,7 +4037,7 @@ msgstr[0] "%d canción"
 msgstr[1] "%d canciones"
 
 #. Translators: Body of the bulk-remove confirmation dialog for liked songs; %d is how many songs are marked.
-#: addon\globalPlugins\freeAudio\radioDialog.py:6417
+#: addon\globalPlugins\freeAudio\radioDialog.py:6454
 #, python-format
 msgid "Do you want to remove the %d marked song from liked songs?"
 msgid_plural "Do you want to remove the %d marked songs from liked songs?"
@@ -4025,19 +4046,19 @@ msgstr[1] ""
 "¿Quieres eliminar las canciones marcadas %d de las canciones favoritas?"
 
 #. Translators: Title of the bulk-remove confirmation dialog for liked songs.
-#: addon\globalPlugins\freeAudio\radioDialog.py:6422
+#: addon\globalPlugins\freeAudio\radioDialog.py:6459
 msgid "Remove Songs"
 msgstr "Eliminar canciones"
 
 #. Translators: Spoken if writing the updated liked-songs file back to disk fails; %s is the underlying error message.
-#: addon\globalPlugins\freeAudio\radioDialog.py:6435
-#: addon\globalPlugins\freeAudio\radioDialog.py:6534
+#: addon\globalPlugins\freeAudio\radioDialog.py:6472
+#: addon\globalPlugins\freeAudio\radioDialog.py:6571
 #, python-format
 msgid "Could not remove song: %s"
 msgstr "No se pudo eliminar la canción: %s"
 
 #. Translators: Spoken after bulk-removing marked liked songs; %d is how many were removed.
-#: addon\globalPlugins\freeAudio\radioDialog.py:6439
+#: addon\globalPlugins\freeAudio\radioDialog.py:6476
 #, python-format
 msgid "%d song removed"
 msgid_plural "%d songs removed"
@@ -4045,40 +4066,40 @@ msgstr[0] "%d canción eliminada"
 msgstr[1] "%d canciones eliminadas"
 
 #. Translators: Body of the remove-confirmation dialog; %s is the song string as stored in the liked-songs file (e.g. "Artist - Title").
-#: addon\globalPlugins\freeAudio\radioDialog.py:6507
+#: addon\globalPlugins\freeAudio\radioDialog.py:6544
 #, python-format
 msgid "Do you want to remove \"%s\" from liked songs?"
 msgstr "¿Quieres eliminar \"%s\" de las canciones favoritas?"
 
 #. Translators: Title of the remove-song confirmation dialog.
-#: addon\globalPlugins\freeAudio\radioDialog.py:6509
+#: addon\globalPlugins\freeAudio\radioDialog.py:6546
 msgid "Remove Song"
 msgstr "Eliminar Canción"
 
 #. Translators: Spoken after successfully removing a song; %s is the removed song string.
-#: addon\globalPlugins\freeAudio\radioDialog.py:6541
+#: addon\globalPlugins\freeAudio\radioDialog.py:6578
 #, python-format
 msgid "Removed: %s"
 msgstr "Eliminado: %s"
 
 #. Translators: Spoken after the Refresh button reloads the liked-songs list from disk.
-#: addon\globalPlugins\freeAudio\radioDialog.py:6562
+#: addon\globalPlugins\freeAudio\radioDialog.py:6599
 msgid "Liked songs list refreshed"
 msgstr "Lista de canciones favoritas actualizada"
 
 #. Translators: Spoken when a lyrics lookup starts for the selected liked song.
-#: addon\globalPlugins\freeAudio\radioDialog.py:6570
+#: addon\globalPlugins\freeAudio\radioDialog.py:6607
 msgid "Fetching lyrics…"
 msgstr "Obteniendo letra…"
 
 #. Translators: Spoken when a lyrics lookup for a liked song finds nothing; %s is the song string.
-#: addon\globalPlugins\freeAudio\radioDialog.py:6579
+#: addon\globalPlugins\freeAudio\radioDialog.py:6616
 #, python-format
 msgid "Lyrics not found for: %s"
 msgstr "Letra no encontrada para: %s"
 
 #. Translators: Accessible name/hint for the podcast search field: it accepts either a search phrase or a direct feed URL, and searches or subscribes on Enter.
-#: addon\globalPlugins\freeAudio\radioDialog.py:6604
+#: addon\globalPlugins\freeAudio\radioDialog.py:6641
 msgid ""
 "Search podcasts, or enter a podcast feed URL. Press enter to search or add"
 msgstr ""
@@ -4101,14 +4122,14 @@ msgstr ""
 #. _set_jukebox_results_visible(), mirroring
 #. _set_podcast_results_visible()'s reasoning exactly.
 #. Translators: Label above the list of audio files found by the device search.
-#: addon\globalPlugins\freeAudio\radioDialog.py:6615
-#: addon\globalPlugins\freeAudio\radioDialog.py:8025
-#: addon\globalPlugins\freeAudio\radioDialog.py:9288
+#: addon\globalPlugins\freeAudio\radioDialog.py:6652
+#: addon\globalPlugins\freeAudio\radioDialog.py:8062
+#: addon\globalPlugins\freeAudio\radioDialog.py:9325
 msgid "Search results:"
 msgstr "Resultados de la búsqueda:"
 
 #. Translators: Accessible name for the podcast search-results list.
-#: addon\globalPlugins\freeAudio\radioDialog.py:6619
+#: addon\globalPlugins\freeAudio\radioDialog.py:6656
 msgid "Podcast search results"
 msgstr "Resultados de búsqueda de podcasts"
 
@@ -4118,122 +4139,122 @@ msgstr "Resultados de búsqueda de podcasts"
 #. (Applications key / Shift+F10), not a button. Hidden alongside the
 #. search results list until a search has been performed.
 #. Translators: Label above the read-only episode list previewing a selected search result, before subscribing.
-#: addon\globalPlugins\freeAudio\radioDialog.py:6629
+#: addon\globalPlugins\freeAudio\radioDialog.py:6666
 msgid "Episodes in selected result:"
 msgstr "Episodios en resultado seleccionado:"
 
 #. Translators: Accessible name for the episode-preview list.
-#: addon\globalPlugins\freeAudio\radioDialog.py:6633
+#: addon\globalPlugins\freeAudio\radioDialog.py:6670
 msgid "Episode preview for selected search result"
 msgstr "Vista previa del episodio para el resultado de búsqueda seleccionado"
 
 #. --- Subscriptions list ---
 #. Translators: Label above the list of subscribed podcast feeds.
-#: addon\globalPlugins\freeAudio\radioDialog.py:6644
+#: addon\globalPlugins\freeAudio\radioDialog.py:6681
 msgid "Subscriptions:"
 msgstr "Suscripciones:"
 
 #. Translators: Accessible name for the podcast-subscriptions list.
 #. Translators: Check box in the clean-up dialog; deletes the podcast subscriptions.
-#: addon\globalPlugins\freeAudio\radioDialog.py:6647
+#: addon\globalPlugins\freeAudio\radioDialog.py:6684
 #: addon\globalPlugins\freeAudio\resetDialog.py:91
 msgid "Podcast subscriptions"
 msgstr "Suscripciones a podcasts"
 
 #. Translators: Accessible name for the read-only feed-details text field.
-#: addon\globalPlugins\freeAudio\radioDialog.py:6655
+#: addon\globalPlugins\freeAudio\radioDialog.py:6692
 msgid "Feed details"
 msgstr "Detalles del feed"
 
 #. Translators: Accessible name/hint for the episode filter field.
-#: addon\globalPlugins\freeAudio\radioDialog.py:6665
+#: addon\globalPlugins\freeAudio\radioDialog.py:6702
 msgid "Filter episodes by title or number"
 msgstr "Filtrar episodios por título o número"
 
 #. --- Episodes list ---
 #. Translators: Label above the list of episodes for the selected subscription.
-#: addon\globalPlugins\freeAudio\radioDialog.py:6671
+#: addon\globalPlugins\freeAudio\radioDialog.py:6708
 msgid "Episodes:"
 msgstr "Episodios:"
 
 #. Translators: Accessible name for the podcast-episodes list.
-#: addon\globalPlugins\freeAudio\radioDialog.py:6674
+#: addon\globalPlugins\freeAudio\radioDialog.py:6711
 msgid "Podcast episodes"
 msgstr "Episodios de podcasts"
 
 #. Translators: Accessible name for the read-only episode-details text field.
 #. Translators: Field-name row header for the multi-line block of episode metadata (author, published date, duration, description) built by radioDialog.py's _format_podcast_episode_lines().
-#: addon\globalPlugins\freeAudio\radioDialog.py:6687
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:903
+#: addon\globalPlugins\freeAudio\radioDialog.py:6724
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1007
 msgid "Episode details"
 msgstr "Detalles del episodio"
 
 #. Translators: Button label; downloads the currently selected episode to disk.
 #. Translators: Context-menu item; downloads a permanent local copy of the selected episode.
-#: addon\globalPlugins\freeAudio\radioDialog.py:6696
-#: addon\globalPlugins\freeAudio\radioDialog.py:7858
+#: addon\globalPlugins\freeAudio\radioDialog.py:6733
+#: addon\globalPlugins\freeAudio\radioDialog.py:7895
 msgid "&Download Episode"
 msgstr "&Descargar episodio"
 
 #. Translators: Subscribed-podcast list entry; {title} is the podcast name and {count} the number of episodes.
-#: addon\globalPlugins\freeAudio\radioDialog.py:6758
+#: addon\globalPlugins\freeAudio\radioDialog.py:6795
 msgid "{title} ({count} episode)"
 msgid_plural "{title} ({count} episodes)"
 msgstr[0] "{title} ({count} episodio)"
 msgstr[1] "{title} ({count} episodios)"
 
 #. Translators: Placeholder item shown in the podcast subscriptions list when there are none, so a screen reader has something to read.
-#: addon\globalPlugins\freeAudio\radioDialog.py:6762
+#: addon\globalPlugins\freeAudio\radioDialog.py:6799
 msgid "No subscriptions yet."
 msgstr "Aún no hay suscripciones."
 
 #. Translators: Spoken when refreshing every subscribed podcast feed at once (as opposed to a single feed).
-#: addon\globalPlugins\freeAudio\radioDialog.py:6801
+#: addon\globalPlugins\freeAudio\radioDialog.py:6838
 msgid "Updating podcast feeds..."
 msgstr "Actualizando feeds de podcasts..."
 
 #. Translators: Spoken after all subscribed feeds finish refreshing.
-#: addon\globalPlugins\freeAudio\radioDialog.py:6819
+#: addon\globalPlugins\freeAudio\radioDialog.py:6856
 msgid "Podcast feeds updated."
 msgstr "Feeds de podcast actualizados."
 
 #. Translators: Spoken when subscribing to a feed by pasted URL (as opposed to from a search result).
-#: addon\globalPlugins\freeAudio\radioDialog.py:6827
+#: addon\globalPlugins\freeAudio\radioDialog.py:6864
 msgid "Fetching podcast feed..."
 msgstr "Obteniendo feed de podcast..."
 
 #. Translators: Spoken when subscribing to a feed fails; %s is the underlying error.
 #. Translators: Same error as _on_podcast_add_done, spoken here after subscribing directly from a search result instead of a pasted URL.
-#: addon\globalPlugins\freeAudio\radioDialog.py:6839
-#: addon\globalPlugins\freeAudio\radioDialog.py:7638
+#: addon\globalPlugins\freeAudio\radioDialog.py:6876
+#: addon\globalPlugins\freeAudio\radioDialog.py:7675
 #, python-format
 msgid "Could not add feed: %s"
 msgstr "No se pudo añadir el feed: %s"
 
 #. Translators: Spoken after successfully subscribing to a feed; %s is the feed title.
 #. Translators: Same confirmation as _on_podcast_add_done, spoken here after subscribing directly from a search result.
-#: addon\globalPlugins\freeAudio\radioDialog.py:6844
-#: addon\globalPlugins\freeAudio\radioDialog.py:7641
+#: addon\globalPlugins\freeAudio\radioDialog.py:6881
+#: addon\globalPlugins\freeAudio\radioDialog.py:7678
 #, python-format
 msgid "Feed added: %s"
 msgstr "Feed añadido: %s"
 
 #. Translators: Spoken after saving a podcast-feed-specific audio profile; %(feed)s is the feed title.
-#: addon\globalPlugins\freeAudio\radioDialog.py:6881
+#: addon\globalPlugins\freeAudio\radioDialog.py:6918
 #, python-format
 msgid "Audio profile saved for %(feed)s"
 msgstr "Perfil de audio guardado para %(feed)s"
 
 #. Translators: Spoken after clearing a feed's saved audio profile; %(feed)s is the feed title.
-#: addon\globalPlugins\freeAudio\radioDialog.py:6891
+#: addon\globalPlugins\freeAudio\radioDialog.py:6928
 #, python-format
 msgid "Audio profile cleared for %(feed)s"
 msgstr "Perfil de audio borrado para %(feed)s"
 
 #. Translators: Plural forms for the episode-count line in the feed-details text block.
 #. Translators: Plural forms spoken after filtering the episode list; %d is how many match. Same wording as the feed-details episode count above.
-#: addon\globalPlugins\freeAudio\radioDialog.py:6905
-#: addon\globalPlugins\freeAudio\radioDialog.py:6974
+#: addon\globalPlugins\freeAudio\radioDialog.py:6942
+#: addon\globalPlugins\freeAudio\radioDialog.py:7011
 #, python-format
 msgid "%d episode"
 msgid_plural "%d episodes"
@@ -4241,41 +4262,41 @@ msgstr[0] "%d episodio"
 msgstr[1] "%d episodios"
 
 #. Translators: Placeholder item shown in the episode list when the selected podcast has no (matching) episodes, so a screen reader has something to read.
-#: addon\globalPlugins\freeAudio\radioDialog.py:6950
+#: addon\globalPlugins\freeAudio\radioDialog.py:6987
 msgid "No episodes yet."
 msgstr "Aún no hay episodios."
 
 #. Translators: Spoken when the episode filter matches nothing.
-#: addon\globalPlugins\freeAudio\radioDialog.py:6971
+#: addon\globalPlugins\freeAudio\radioDialog.py:7008
 msgid "No episodes found"
 msgstr "No se encontraron episodios"
 
 #. Translators: Spoken after successfully refreshing a feed; %s is the feed title.
-#: addon\globalPlugins\freeAudio\radioDialog.py:7017
+#: addon\globalPlugins\freeAudio\radioDialog.py:7054
 #, python-format
 msgid "Feed refreshed: %s"
 msgstr "Feed actualizado: %s"
 
 #. Translators: Body of the unsubscribe-confirmation dialog; %s is the podcast feed title.
-#: addon\globalPlugins\freeAudio\radioDialog.py:7032
+#: addon\globalPlugins\freeAudio\radioDialog.py:7069
 #, python-format
 msgid "Do you want to remove the feed \"%s\"?"
 msgstr "¿Quieres eliminar el feed \"%s\"?"
 
 #. Translators: Title of the unsubscribe-confirmation dialog.
-#: addon\globalPlugins\freeAudio\radioDialog.py:7034
+#: addon\globalPlugins\freeAudio\radioDialog.py:7071
 msgid "Remove Feed"
 msgstr "Eliminar Feed"
 
 #. Translators: Spoken after successfully unsubscribing from a feed; %s is the feed title.
-#: addon\globalPlugins\freeAudio\radioDialog.py:7052
+#: addon\globalPlugins\freeAudio\radioDialog.py:7089
 #, python-format
 msgid "Feed removed: %s"
 msgstr "Feed eliminado: %s"
 
 #. Translators: Spoken when trying to download an episode that was already downloaded before; %s is the existing filename.
 #. Translators: Spoken when the episode was already downloaded before; %s is the existing filename. Same wording as the Podcasts tab download action.
-#: addon\globalPlugins\freeAudio\radioDialog.py:7396
+#: addon\globalPlugins\freeAudio\radioDialog.py:7433
 #: addon\globalPlugins\freeAudio\recordingMixin.py:55
 #, python-format
 msgid "File already exists: %s"
@@ -4283,7 +4304,7 @@ msgstr "El archivo ya existe: %s"
 
 #. Translators: Spoken when an episode download starts; %s is the episode title.
 #. Translators: Spoken when the Ctrl+Win+V episode download starts; %s is the episode title.
-#: addon\globalPlugins\freeAudio\radioDialog.py:7400
+#: addon\globalPlugins\freeAudio\radioDialog.py:7437
 #: addon\globalPlugins\freeAudio\recordingMixin.py:59
 #, python-format
 msgid "Downloading: %s"
@@ -4292,8 +4313,8 @@ msgstr "Descargando: %s"
 #. Translators: Spoken when a podcast episode download finishes; %s is the saved filename.
 #. Translators: Spoken when every part of a book downloaded successfully; %s is the book title.
 #. Translators: Spoken when the Ctrl+Win+V episode download finishes; %s is the saved filename.
-#: addon\globalPlugins\freeAudio\radioDialog.py:7407
-#: addon\globalPlugins\freeAudio\radioDialog.py:9246
+#: addon\globalPlugins\freeAudio\radioDialog.py:7444
+#: addon\globalPlugins\freeAudio\radioDialog.py:9283
 #: addon\globalPlugins\freeAudio\recordingMixin.py:65
 #, python-format
 msgid "Download complete: %s"
@@ -4303,8 +4324,8 @@ msgstr "Descarga finalizada: %s"
 #. Translators: Spoken when a book download fails entirely (zero parts saved); %s is the error message, or the book title if no specific error was captured.
 #. Translators: Spoken when the Ctrl+Win+V episode download fails; %s is the underlying error.
 #. Translators: Spoken when downloading the new-version installer file fails; %s is the underlying error message.
-#: addon\globalPlugins\freeAudio\radioDialog.py:7410
-#: addon\globalPlugins\freeAudio\radioDialog.py:9257
+#: addon\globalPlugins\freeAudio\radioDialog.py:7447
+#: addon\globalPlugins\freeAudio\radioDialog.py:9294
 #: addon\globalPlugins\freeAudio\recordingMixin.py:68
 #: addon\globalPlugins\freeAudio\__init__.py:1760
 #, python-format
@@ -4312,23 +4333,23 @@ msgid "Download failed: %s"
 msgstr "Descarga fallida: %s"
 
 #. Translators: Spoken when the podcast search/subscribe field is submitted empty.
-#: addon\globalPlugins\freeAudio\radioDialog.py:7449
+#: addon\globalPlugins\freeAudio\radioDialog.py:7486
 msgid "Please enter a search term or podcast feed URL."
 msgstr ""
 "Por favor, introduzca un término de búsqueda o la URL del feed del podcast."
 
 #. Translators: Spoken when a podcast keyword search starts.
-#: addon\globalPlugins\freeAudio\radioDialog.py:7461
+#: addon\globalPlugins\freeAudio\radioDialog.py:7498
 msgid "Searching for podcasts..."
 msgstr "Buscando podcasts..."
 
 #. Translators: Spoken when a podcast keyword search returns no results.
-#: addon\globalPlugins\freeAudio\radioDialog.py:7475
+#: addon\globalPlugins\freeAudio\radioDialog.py:7512
 msgid "No podcasts found."
 msgstr "No se encontraron podcasts."
 
 #. Translators: Spoken after a podcast keyword search finds results; %d is the count.
-#: addon\globalPlugins\freeAudio\radioDialog.py:7483
+#: addon\globalPlugins\freeAudio\radioDialog.py:7520
 #, python-format
 msgid "%d podcast found."
 msgid_plural "%d podcasts found."
@@ -4337,93 +4358,93 @@ msgstr[1] "%d podcasts encontrados."
 
 #. Translators: Placeholder row shown in the episode-preview list when the selected search result has no usable feed link.
 #. Translators: Spoken when trying to subscribe directly from a search result that has no usable feed link.
-#: addon\globalPlugins\freeAudio\radioDialog.py:7506
-#: addon\globalPlugins\freeAudio\radioDialog.py:7623
+#: addon\globalPlugins\freeAudio\radioDialog.py:7543
+#: addon\globalPlugins\freeAudio\radioDialog.py:7660
 msgid "This podcast has no feed URL."
 msgstr "Este podcast no tiene URL de feed."
 
 #. Translators: Placeholder row shown in the episode-preview list while fetching a feed to preview.
-#: addon\globalPlugins\freeAudio\radioDialog.py:7512
+#: addon\globalPlugins\freeAudio\radioDialog.py:7549
 msgid "Loading episodes..."
 msgstr "Cargando los episodios..."
 
 #. Translators: Placeholder row shown in the episode-preview list when a previewed feed has no episodes.
-#: addon\globalPlugins\freeAudio\radioDialog.py:7530
+#: addon\globalPlugins\freeAudio\radioDialog.py:7567
 msgid "No episodes found."
 msgstr "No se encontraron episodios."
 
 #. Translators: Context-menu item (podcast episode) that stops the short preview sample that is currently playing. & marks the access key.
 #. Translators: Context-menu item that stops the short preview sample of a search result that is currently playing. & marks the access key.
 #. Translators: Context-menu item (jukebox device-search result) that stops the short preview sample that is currently playing. & marks the access key.
-#: addon\globalPlugins\freeAudio\radioDialog.py:7600
-#: addon\globalPlugins\freeAudio\radioDialog.py:8456
-#: addon\globalPlugins\freeAudio\radioDialog.py:9550
+#: addon\globalPlugins\freeAudio\radioDialog.py:7637
+#: addon\globalPlugins\freeAudio\radioDialog.py:8493
+#: addon\globalPlugins\freeAudio\radioDialog.py:9587
 msgid "&Stop Preview"
 msgstr "&Detener vista previa"
 
 #. Translators: Context-menu item (podcast episode) that plays a short preview sample of the selected episode. & marks the access key.
 #. Translators: Context-menu item that plays a short preview sample of the selected search result before adding it. & marks the access key.
 #. Translators: Context-menu item (jukebox device-search result) that plays a short preview sample of the selected result. & marks the access key.
-#: addon\globalPlugins\freeAudio\radioDialog.py:7602
-#: addon\globalPlugins\freeAudio\radioDialog.py:8458
-#: addon\globalPlugins\freeAudio\radioDialog.py:9552
+#: addon\globalPlugins\freeAudio\radioDialog.py:7639
+#: addon\globalPlugins\freeAudio\radioDialog.py:8495
+#: addon\globalPlugins\freeAudio\radioDialog.py:9589
 msgid "&Preview"
 msgstr "&Vista previa"
 
 #. Translators: Spoken when subscribing to a feed directly from a search result.
-#: addon\globalPlugins\freeAudio\radioDialog.py:7627
+#: addon\globalPlugins\freeAudio\radioDialog.py:7664
 msgid "Adding feed..."
 msgstr "Añadiendo feed..."
 
 #. Translators: Context-menu item; subscribes to the selected podcast search result.
-#: addon\globalPlugins\freeAudio\radioDialog.py:7726
+#: addon\globalPlugins\freeAudio\radioDialog.py:7763
 msgid "&Subscribe"
 msgstr "&Suscríbete"
 
 #. Translators: Context-menu item; re-fetches the selected feed for new episodes right now.
-#: addon\globalPlugins\freeAudio\radioDialog.py:7745
+#: addon\globalPlugins\freeAudio\radioDialog.py:7782
 msgid "&Refresh Feed"
 msgstr "&Actualizar Feed"
 
 #. Translators: Context-menu item; unsubscribes from the selected feed.
-#: addon\globalPlugins\freeAudio\radioDialog.py:7749
+#: addon\globalPlugins\freeAudio\radioDialog.py:7786
 msgid "Re&move Feed"
 msgstr "Eli&minar Feed"
 
 #. Translators: Context menu item - saves an audio profile (volume/effects/speed) that applies to every episode of this podcast
-#: addon\globalPlugins\freeAudio\radioDialog.py:7755
-#: addon\globalPlugins\freeAudio\radioDialog.py:7871
+#: addon\globalPlugins\freeAudio\radioDialog.py:7792
+#: addon\globalPlugins\freeAudio\radioDialog.py:7908
 msgid "Save Audio Pr&ofile for This Podcast"
 msgstr "Guardar pe&rfil de audio para este podcast"
 
 #. Translators: Context-menu item; copies the feed's URL to the clipboard.
-#: addon\globalPlugins\freeAudio\radioDialog.py:7766
+#: addon\globalPlugins\freeAudio\radioDialog.py:7803
 msgid "&Copy Feed URL"
 msgstr "&Copiar URL del feed"
 
 #. Translators: Context-menu item; plays the selected episode.
-#: addon\globalPlugins\freeAudio\radioDialog.py:7854
+#: addon\globalPlugins\freeAudio\radioDialog.py:7891
 msgid "&Play Episode"
 msgstr "&Reproducir episodio"
 
 #. Translators: Context-menu item; copies the episode's direct audio URL to the clipboard.
-#: addon\globalPlugins\freeAudio\radioDialog.py:7882
+#: addon\globalPlugins\freeAudio\radioDialog.py:7919
 msgid "&Copy Episode URL"
 msgstr "&Copiar URL del episodio"
 
 #. Translators: Spoken after any "Copy ..." context-menu action succeeds (URL, path, etc.) - a single generic confirmation shared by all of them.
-#: addon\globalPlugins\freeAudio\radioDialog.py:7897
+#: addon\globalPlugins\freeAudio\radioDialog.py:7934
 msgid "Copied to clipboard"
 msgstr "Copiado al portapapeles"
 
 #. Translators: Source-name label for a book from the Project Gutenberg Open Audiobook Collection.
-#: addon\globalPlugins\freeAudio\radioDialog.py:7958
+#: addon\globalPlugins\freeAudio\radioDialog.py:7995
 #: addon\globalPlugins\freeAudio\settingsPanel.py:540
 msgid "Project Gutenberg"
 msgstr "Project Gutenberg"
 
 #. Translators: Accessible name of the audio book search field - searches both GETEM and LibriVox at once
-#: addon\globalPlugins\freeAudio\radioDialog.py:7993
+#: addon\globalPlugins\freeAudio\radioDialog.py:8030
 msgid ""
 "Search audio books by title, author, narrator, subject, or publisher. Press "
 "enter to search"
@@ -4432,30 +4453,30 @@ msgstr ""
 "para buscar"
 
 #. Translators: Accessible name for the audio-book search-results list.
-#: addon\globalPlugins\freeAudio\radioDialog.py:8029
+#: addon\globalPlugins\freeAudio\radioDialog.py:8066
 msgid "Audio book search results"
 msgstr "Resultados de la búsqueda de audiolibros"
 
 #. --- Library list ---
 #. Translators: Label above the user's saved audio-book library list.
-#: addon\globalPlugins\freeAudio\radioDialog.py:8040
+#: addon\globalPlugins\freeAudio\radioDialog.py:8077
 msgid "My Library:"
 msgstr "Mi biblioteca:"
 
 #. Translators: Accessible name for the audio-book library list.
-#: addon\globalPlugins\freeAudio\radioDialog.py:8043
+#: addon\globalPlugins\freeAudio\radioDialog.py:8080
 msgid "Audio books library"
 msgstr "Biblioteca de audiolibros"
 
 #. Translators: Accessible name for the read-only audio-book details text field.
 #. Translators: Field-name row header for the multi-line block of audio-book metadata (author, narrator, publisher, etc.) built by radioDialog.py's _format_audiobook_lines().
-#: addon\globalPlugins\freeAudio\radioDialog.py:8056
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1030
+#: addon\globalPlugins\freeAudio\radioDialog.py:8093
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1134
 msgid "Audio book details"
 msgstr "Detalles del audiolibro"
 
 #. Translators: Spoken when the user tries to search but disabled every audio-book source (GETEM/LibriVox/Project Gutenberg) in Settings.
-#: addon\globalPlugins\freeAudio\radioDialog.py:8230
+#: addon\globalPlugins\freeAudio\radioDialog.py:8267
 msgid ""
 "No audio book sources are enabled. Enable at least one in freeAudio settings."
 msgstr ""
@@ -4464,18 +4485,18 @@ msgstr ""
 
 #. Translators: Spoken while a keyword search across the enabled audio-book sources is in progress.
 #. Translators: Placeholder row shown in the results list while a device search is in progress.
-#: addon\globalPlugins\freeAudio\radioDialog.py:8298
-#: addon\globalPlugins\freeAudio\radioDialog.py:9444
+#: addon\globalPlugins\freeAudio\radioDialog.py:8335
+#: addon\globalPlugins\freeAudio\radioDialog.py:9481
 msgid "Searching..."
 msgstr "Búsqueda..."
 
 #. Translators: Spoken when an audio-book search returns no results.
-#: addon\globalPlugins\freeAudio\radioDialog.py:8354
+#: addon\globalPlugins\freeAudio\radioDialog.py:8391
 msgid "No audio books found."
 msgstr "No se encontraron audiolibros."
 
 #. Translators: Spoken after an audio-book search finds results; %d is the count.
-#: addon\globalPlugins\freeAudio\radioDialog.py:8361
+#: addon\globalPlugins\freeAudio\radioDialog.py:8398
 #, python-format
 msgid "%d audio book found."
 msgid_plural "%d audio books found."
@@ -4483,62 +4504,62 @@ msgstr[0] "%d audiolibro encontrado."
 msgstr[1] "%d audiolibros encontrados."
 
 #. Translators: Spoken when trying to add a search result that is already saved.
-#: addon\globalPlugins\freeAudio\radioDialog.py:8428
+#: addon\globalPlugins\freeAudio\radioDialog.py:8465
 msgid "This audio book is already in your library."
 msgstr "Este audiolibro ya está en tu biblioteca."
 
 #. Translators: Spoken after successfully adding a book to the library; %s is the book title.
-#: addon\globalPlugins\freeAudio\radioDialog.py:8432
+#: addon\globalPlugins\freeAudio\radioDialog.py:8469
 #, python-format
 msgid "Added to library: %s"
 msgstr "Añadido a la biblioteca: %s"
 
 #. Translators: Generic fallback spoken if adding the book to the library fails for an unspecified reason.
-#: addon\globalPlugins\freeAudio\radioDialog.py:8437
+#: addon\globalPlugins\freeAudio\radioDialog.py:8474
 msgid "Could not add to library."
 msgstr "No se pudo añadir a la biblioteca."
 
 #. Translators: Context-menu item; subscribes/saves the selected search result to the audio-book library.
-#: addon\globalPlugins\freeAudio\radioDialog.py:8449
+#: addon\globalPlugins\freeAudio\radioDialog.py:8486
 msgid "&Add to Library"
 msgstr "&Añadir a la biblioteca"
 
 #. Translators: Context-menu item; downloads a permanent local copy of the selected book/chapter. Same wording as in the library list's menu.
 #. Translators: Context-menu item; downloads a permanent local copy of the selected book/chapter.
-#: addon\globalPlugins\freeAudio\radioDialog.py:8466
-#: addon\globalPlugins\freeAudio\radioDialog.py:9031
+#: addon\globalPlugins\freeAudio\radioDialog.py:8503
+#: addon\globalPlugins\freeAudio\radioDialog.py:9068
 msgid "&Download Book"
 msgstr "&Descargar libro"
 
 #. Translators: Context-menu item; copies the book's detail-page URL to the clipboard. Same wording as in the library list's menu.
 #. Translators: Context-menu item; copies the book's detail-page URL to the clipboard.
-#: addon\globalPlugins\freeAudio\radioDialog.py:8470
-#: addon\globalPlugins\freeAudio\radioDialog.py:9037
+#: addon\globalPlugins\freeAudio\radioDialog.py:8507
+#: addon\globalPlugins\freeAudio\radioDialog.py:9074
 msgid "&Copy the URL"
 msgstr "&Copiar la URL"
 
 #. Translators: Placeholder item shown in the audio book library when it is empty, so a screen reader has something to read.
-#: addon\globalPlugins\freeAudio\radioDialog.py:8562
+#: addon\globalPlugins\freeAudio\radioDialog.py:8599
 msgid "The library is empty."
 msgstr "La biblioteca está vacía."
 
 # | msgid "Do you want to remove \"%s\" from liked songs?"
 #. Translators: Body of the confirmation dialog shown when Delete is pressed on an audio book in the library; %s is the book title.
-#: addon\globalPlugins\freeAudio\radioDialog.py:8600
+#: addon\globalPlugins\freeAudio\radioDialog.py:8637
 #, python-format
 msgid "Do you want to remove \"%s\" from the library?"
 msgstr "¿Quieres eliminar \"%s\" de la biblioteca?"
 
 #. Translators: Title of the confirmation dialog for removing one audio book from the library (same as the bulk-remove dialog).
 #. Translators: Title of the bulk-remove confirmation dialog for audio books.
-#: addon\globalPlugins\freeAudio\radioDialog.py:8602
-#: addon\globalPlugins\freeAudio\radioDialog.py:8673
+#: addon\globalPlugins\freeAudio\radioDialog.py:8639
+#: addon\globalPlugins\freeAudio\radioDialog.py:8710
 msgid "Remove From Library"
 msgstr "Eliminar de la biblioteca"
 
 # | msgid "Do you want to remove \"%s\" from liked songs?"
 #. Translators: Body of the bulk-remove confirmation dialog for audio books; %d is how many books are marked.
-#: addon\globalPlugins\freeAudio\radioDialog.py:8668
+#: addon\globalPlugins\freeAudio\radioDialog.py:8705
 #, python-format
 msgid "Do you want to remove the %d marked book from the library?"
 msgid_plural "Do you want to remove the %d marked books from the library?"
@@ -4546,7 +4567,7 @@ msgstr[0] "¿Quieres eliminar el libro marcado %d de la biblioteca?"
 msgstr[1] "¿Quieres eliminar los libros marcados %d de la biblioteca?"
 
 #. Translators: Spoken after bulk-removing marked audio books from the library; %d is how many were removed.
-#: addon\globalPlugins\freeAudio\radioDialog.py:8690
+#: addon\globalPlugins\freeAudio\radioDialog.py:8727
 #, python-format
 msgid "%d book removed"
 msgid_plural "%d books removed"
@@ -4556,110 +4577,110 @@ msgstr[1] "%d libros eliminados"
 #. Translators: Spoken while resolving a book's chapter list before playing it for the first time; %s is the book title.
 #. Translators: Spoken when starting a specific GETEM chapter/part; %s is the chapter title.
 #. Translators: Same message as _play_getem_book, spoken here while resolving a book's chapter list before downloading it.
-#: addon\globalPlugins\freeAudio\radioDialog.py:8725
-#: addon\globalPlugins\freeAudio\radioDialog.py:8780
-#: addon\globalPlugins\freeAudio\radioDialog.py:9176
+#: addon\globalPlugins\freeAudio\radioDialog.py:8762
+#: addon\globalPlugins\freeAudio\radioDialog.py:8817
+#: addon\globalPlugins\freeAudio\radioDialog.py:9213
 #, python-format
 msgid "Loading: %s"
 msgstr "Cargando: %s"
 
 #. Translators: Spoken when Shift+F4 (next part) is pressed on the last part of a book, meaning the whole book is now finished; %s is the book title.
 #. Translators: Spoken when a jukebox folder finishes playing all its tracks; %s is the folder/entry title.
-#: addon\globalPlugins\freeAudio\radioDialog.py:8926
-#: addon\globalPlugins\freeAudio\radioDialog.py:8987
+#: addon\globalPlugins\freeAudio\radioDialog.py:8963
+#: addon\globalPlugins\freeAudio\radioDialog.py:9024
 #, python-format
 msgid "Finished: %s"
 msgstr "Finalizado: %s"
 
 #. Translators: Context-menu item; plays the selected audio-book/chapter from the library.
-#: addon\globalPlugins\freeAudio\radioDialog.py:9025
+#: addon\globalPlugins\freeAudio\radioDialog.py:9062
 msgid "&Play Media"
 msgstr "&Reproducir medios"
 
 #. Translators: Context menu item - saves an audio profile (volume/effects/speed) that applies to every part/chapter of this audio book
-#: addon\globalPlugins\freeAudio\radioDialog.py:9043
+#: addon\globalPlugins\freeAudio\radioDialog.py:9080
 msgid "Save Audio Pr&ofile for This Book"
 msgstr "Guardar pe&rfil de audio para este libro"
 
 #. Translators: Context-menu item; removes the selected book from the saved library.
-#: addon\globalPlugins\freeAudio\radioDialog.py:9054
+#: addon\globalPlugins\freeAudio\radioDialog.py:9091
 msgid "&Remove from the Library"
 msgstr "&Eliminar de la biblioteca"
 
 #. Translators: Spoken after saving an audio profile that applies to every part of a GETEM audio book; %(book)s is the book title.
-#: addon\globalPlugins\freeAudio\radioDialog.py:9083
+#: addon\globalPlugins\freeAudio\radioDialog.py:9120
 #, python-format
 msgid "Audio profile saved for %(book)s"
 msgstr "Perfil de audio guardado para %(book)s"
 
 #. Translators: Spoken after clearing a book's saved audio profile; %(book)s is the book title.
-#: addon\globalPlugins\freeAudio\radioDialog.py:9098
+#: addon\globalPlugins\freeAudio\radioDialog.py:9135
 #, python-format
 msgid "Audio profile cleared for %(book)s"
 msgstr "Perfil de audio borrado para %(book)s"
 
 #. Translators: Spoken after removing a book from the audio-book library; %s is the book title.
-#: addon\globalPlugins\freeAudio\radioDialog.py:9128
+#: addon\globalPlugins\freeAudio\radioDialog.py:9165
 #, python-format
 msgid "Removed from library: %s"
 msgstr "Eliminado de la biblioteca: %s"
 
 #. Translators: Spoken when a pasted book-detail link can't be resolved to a real book.
-#: addon\globalPlugins\freeAudio\radioDialog.py:9160
+#: addon\globalPlugins\freeAudio\radioDialog.py:9197
 msgid "Could not find this audio book."
 msgstr "No se pudo encontrar este audiolibro."
 
 #. Translators: Spoken when trying to download a book whose chapter/part list resolved to nothing playable.
-#: addon\globalPlugins\freeAudio\radioDialog.py:9197
+#: addon\globalPlugins\freeAudio\radioDialog.py:9234
 msgid "No audio parts found for this book."
 msgstr "No se encontraron partes de audio para este libro."
 
 #. Translators: Spoken when trying to start a download for a book that is already downloading; %s is the book title.
-#: addon\globalPlugins\freeAudio\radioDialog.py:9207
+#: addon\globalPlugins\freeAudio\radioDialog.py:9244
 #, python-format
 msgid "Already downloading: %s"
 msgstr "Ya descargando: %s"
 
 #. Translators: Spoken when a book download starts; %s is the book title.
-#: addon\globalPlugins\freeAudio\radioDialog.py:9212
+#: addon\globalPlugins\freeAudio\radioDialog.py:9249
 #, python-format
 msgid "Downloading book: %s"
 msgstr "Descargando libro: %s"
 
 #. Translators: Spoken when a book download partially fails; %(saved)d is the number of parts saved, %(total)d the total number of parts, %(title)s the book title, %(error)s the error from the last failed part.
-#: addon\globalPlugins\freeAudio\radioDialog.py:9249
+#: addon\globalPlugins\freeAudio\radioDialog.py:9286
 #, python-format
 msgid ""
 "Downloaded %(saved)d of %(total)d parts of %(title)s. Last error: %(error)s"
 msgstr ""
-"Descargado %(saved)d de %(total)d partes de %(title)s. Último error: "
-"%(error)s"
+"Descargado %(saved)d de %(total)d partes de %(title)s. Último error: %(error)"
+"s"
 
 #. Translators: Label for the jukebox device-search field.
-#: addon\globalPlugins\freeAudio\radioDialog.py:9276
+#: addon\globalPlugins\freeAudio\radioDialog.py:9313
 msgid "Search on devices:"
 msgstr "Buscar en dispositivos:"
 
 #. Translators: Accessible name/hint for the jukebox device-search field: searches local audio files by filename.
-#: addon\globalPlugins\freeAudio\radioDialog.py:9279
+#: addon\globalPlugins\freeAudio\radioDialog.py:9316
 msgid "Search audio files on your computer by filename. Press enter to search"
 msgstr ""
 "Busca archivos de audio en tu computadora por nombre de archivo. Pulsa Intro "
 "para buscar"
 
 #. Translators: Accessible name for the device-search results list.
-#: addon\globalPlugins\freeAudio\radioDialog.py:9292
+#: addon\globalPlugins\freeAudio\radioDialog.py:9329
 msgid "Audio files found on your devices"
 msgstr "Archivos de audio encontrados en tus dispositivos"
 
 #. --- Jukebox entries (manually added files/folders) ---
 #. Translators: Label above the list of files/folders already added to the jukebox library.
-#: addon\globalPlugins\freeAudio\radioDialog.py:9303
+#: addon\globalPlugins\freeAudio\radioDialog.py:9340
 msgid "Jukebox:"
 msgstr "Jukebox:"
 
 #. Translators: Accessible name for the jukebox library list.
-#: addon\globalPlugins\freeAudio\radioDialog.py:9306
+#: addon\globalPlugins\freeAudio\radioDialog.py:9343
 msgid "Files and folders in your jukebox"
 msgstr "Archivos y carpetas en tu jukebox"
 
@@ -4668,47 +4689,47 @@ msgstr "Archivos y carpetas en tu jukebox"
 #. "folder" entry it's every audio file found inside it. See
 #. jukebox.JukeboxEntry.tracks(). ---
 #. Translators: Label above the list of tracks contained in the selected jukebox entry (a folder's individual audio files).
-#: addon\globalPlugins\freeAudio\radioDialog.py:9315
+#: addon\globalPlugins\freeAudio\radioDialog.py:9352
 msgid "Tracks:"
 msgstr "Pistas:"
 
 #. Translators: Accessible name for the jukebox tracks list.
-#: addon\globalPlugins\freeAudio\radioDialog.py:9318
+#: addon\globalPlugins\freeAudio\radioDialog.py:9355
 msgid "Tracks in the selected jukebox item"
 msgstr "Pistas en el elemento seleccionado del jukebox"
 
 #. Translators: Button label; adds a single audio file (via a file picker) to the jukebox library.
-#: addon\globalPlugins\freeAudio\radioDialog.py:9329
+#: addon\globalPlugins\freeAudio\radioDialog.py:9366
 msgid "Add &File..."
 msgstr "Añadir un &archivo..."
 
 #. Translators: Button label; adds a whole folder (via a folder picker) to the jukebox library.
-#: addon\globalPlugins\freeAudio\radioDialog.py:9331
+#: addon\globalPlugins\freeAudio\radioDialog.py:9368
 msgid "Add F&older..."
 msgstr "Añadir una &carpeta..."
 
 #. Translators: Button label; removes the selected file/folder from the jukebox library.
-#: addon\globalPlugins\freeAudio\radioDialog.py:9333
+#: addon\globalPlugins\freeAudio\radioDialog.py:9370
 msgid "&Remove"
 msgstr "&Eliminar"
 
 #. Translators: Button label; opens a file-save dialog to export the jukebox library (JSON or M3U).
-#: addon\globalPlugins\freeAudio\radioDialog.py:9347
+#: addon\globalPlugins\freeAudio\radioDialog.py:9384
 msgid "E&xport Jukebox..."
 msgstr "E&xportar jukebox..."
 
 #. Translators: Button label; opens a file-picker to import jukebox entries from a JSON or M3U file.
-#: addon\globalPlugins\freeAudio\radioDialog.py:9350
+#: addon\globalPlugins\freeAudio\radioDialog.py:9387
 msgid "&Import Jukebox..."
 msgstr "&Importar jukebox..."
 
 #. Translators: Spoken when a jukebox device search starts; %s is the search text.
-#: addon\globalPlugins\freeAudio\radioDialog.py:9446
+#: addon\globalPlugins\freeAudio\radioDialog.py:9483
 #, python-format
 msgid "Searching devices for \"%s\"..."
 msgstr "Buscando dispositivos para \"%s\"..."
 
-#: addon\globalPlugins\freeAudio\radioDialog.py:9455
+#: addon\globalPlugins\freeAudio\radioDialog.py:9492
 #, python-format
 msgid "Still searching, %d file checked"
 msgid_plural "Still searching, %d files checked"
@@ -4717,19 +4738,19 @@ msgstr[1] "Buscando todavía, %d archivos revisados"
 
 #. Translators: Placeholder row shown in the results list when a device search finds nothing.
 #. Translators: Spoken alongside the placeholder row above.
-#: addon\globalPlugins\freeAudio\radioDialog.py:9478
-#: addon\globalPlugins\freeAudio\radioDialog.py:9480
+#: addon\globalPlugins\freeAudio\radioDialog.py:9515
+#: addon\globalPlugins\freeAudio\radioDialog.py:9517
 msgid "No matching audio files found."
 msgstr "No se encontraron archivos de audio coincidentes."
 
 #. Translators: One jukebox device-search result: file name, then the folder it is in; %(name)s is the file name, %(folder)s the containing folder.
-#: addon\globalPlugins\freeAudio\radioDialog.py:9484
+#: addon\globalPlugins\freeAudio\radioDialog.py:9521
 #, python-format
 msgid "%(name)s – %(folder)s"
 msgstr "%(name)s – %(folder)s"
 
 #. Translators: Plural forms spoken after a successful device search; %d is how many audio files were found.
-#: addon\globalPlugins\freeAudio\radioDialog.py:9488
+#: addon\globalPlugins\freeAudio\radioDialog.py:9525
 #, python-format
 msgid "%d file found."
 msgid_plural "%d files found."
@@ -4739,31 +4760,31 @@ msgstr[1] "%d archivos encontrados."
 #. Translators: Same confirmation as adding a folder; spoken here after adding a single audio file from a device-search result.
 #. Translators: Same confirmation as adding a single file; spoken here after adding a single folder to the jukebox.
 #. Translators: Spoken after successfully adding an Explorer file or folder to the jukebox; %s is its display title.
-#: addon\globalPlugins\freeAudio\radioDialog.py:9538
-#: addon\globalPlugins\freeAudio\radioDialog.py:10077
+#: addon\globalPlugins\freeAudio\radioDialog.py:9575
+#: addon\globalPlugins\freeAudio\radioDialog.py:10114
 #: addon\appModules\explorer.py:213
 #, python-format
 msgid "Added to jukebox: %s"
 msgstr "Añadido al jukebox: %s"
 
 #. Translators: Context-menu item; adds the selected device-search result to the jukebox library.
-#: addon\globalPlugins\freeAudio\radioDialog.py:9558
+#: addon\globalPlugins\freeAudio\radioDialog.py:9595
 msgid "&Add to Jukebox"
 msgstr "&Añadir al Jukebox"
 
 #. Translators: Placeholder item shown in the jukebox library list when it is empty, so a screen reader has something to read.
-#: addon\globalPlugins\freeAudio\radioDialog.py:9587
+#: addon\globalPlugins\freeAudio\radioDialog.py:9624
 msgid "The jukebox is empty."
 msgstr "El jukebox está vacío."
 
 #. Translators: Placeholder item shown in the jukebox tracks list when no entry is selected or it contains no tracks, so a screen reader has something to read.
-#: addon\globalPlugins\freeAudio\radioDialog.py:9649
+#: addon\globalPlugins\freeAudio\radioDialog.py:9686
 msgid "No tracks."
 msgstr "Sin pistas."
 
 # | msgid "Do you want to remove \"%s\" from liked songs?"
 #. Translators: Body of the bulk-remove confirmation dialog for jukebox entries; %d is how many entries are marked.
-#: addon\globalPlugins\freeAudio\radioDialog.py:9886
+#: addon\globalPlugins\freeAudio\radioDialog.py:9923
 #, python-format
 msgid "Do you want to remove the %d marked entry from the jukebox?"
 msgid_plural "Do you want to remove the %d marked entries from the jukebox?"
@@ -4773,13 +4794,13 @@ msgstr[1] "¿Quieres eliminar las entradas marcadas %d del jukebox?"
 # | msgid "Removed from jukebox: %s"
 #. Translators: Title of the bulk-remove confirmation dialog for jukebox entries.
 #. Translators: Title of the jukebox remove-confirmation dialog.
-#: addon\globalPlugins\freeAudio\radioDialog.py:9891
-#: addon\globalPlugins\freeAudio\radioDialog.py:10094
+#: addon\globalPlugins\freeAudio\radioDialog.py:9928
+#: addon\globalPlugins\freeAudio\radioDialog.py:10131
 msgid "Remove From Jukebox"
 msgstr "Eliminar del Jukebox"
 
 #. Translators: Spoken after bulk-removing marked jukebox entries; %d is how many were removed.
-#: addon\globalPlugins\freeAudio\radioDialog.py:9903
+#: addon\globalPlugins\freeAudio\radioDialog.py:9940
 #, python-format
 msgid "%d entry removed"
 msgid_plural "%d entries removed"
@@ -4788,38 +4809,38 @@ msgstr[1] "%d entradas eliminadas"
 
 #. Translators: Context-menu item; plays the selected track from within a jukebox folder entry.
 #. Translators: Context-menu item; plays the selected jukebox file/folder.
-#: addon\globalPlugins\freeAudio\radioDialog.py:9964
-#: addon\globalPlugins\freeAudio\radioDialog.py:10220
+#: addon\globalPlugins\freeAudio\radioDialog.py:10001
+#: addon\globalPlugins\freeAudio\radioDialog.py:10257
 msgid "&Play"
 msgstr "&Reproducir"
 
 #. Translators: Jukebox track context menu item - saves an audio profile (volume/effects/speed/transpose) that applies to this file
 #. Translators: Jukebox context menu item - saves an audio profile (volume/effects/speed/transpose) that applies to this file
-#: addon\globalPlugins\freeAudio\radioDialog.py:9970
-#: addon\globalPlugins\freeAudio\radioDialog.py:10251
+#: addon\globalPlugins\freeAudio\radioDialog.py:10007
+#: addon\globalPlugins\freeAudio\radioDialog.py:10288
 msgid "Save Audio Pr&ofile for This File"
 msgstr "Guardar pe&rfil de audio para este archivo"
 
 #. Translators: Context-menu item; copies the selected track's file path to the clipboard.
 #. Translators: Context-menu item; copies the selected entry's file/folder path to the clipboard.
-#: addon\globalPlugins\freeAudio\radioDialog.py:9980
-#: addon\globalPlugins\freeAudio\radioDialog.py:10262
+#: addon\globalPlugins\freeAudio\radioDialog.py:10017
+#: addon\globalPlugins\freeAudio\radioDialog.py:10299
 msgid "&Copy Path"
 msgstr "&Copiar la ruta"
 
 #. Translators: File-type filter label for the add-audio-files picker; %s is a glob pattern of supported extensions (e.g. '*.mp3;*.ogg'), also appended raw after the '|' as required by the file-dialog format - don't translate the pattern itself.
-#: addon\globalPlugins\freeAudio\radioDialog.py:9989
+#: addon\globalPlugins\freeAudio\radioDialog.py:10026
 #, python-format
 msgid "Audio files (%s)"
 msgstr "Archivos de audio (%s)"
 
 #. Translators: Title of the file-picker dialog for adding files to the jukebox.
-#: addon\globalPlugins\freeAudio\radioDialog.py:9993
+#: addon\globalPlugins\freeAudio\radioDialog.py:10030
 msgid "Add audio files to the jukebox"
 msgstr "Añadir archivos de audio al jukebox"
 
 #. Translators: Plural forms spoken after adding files to the jukebox via the file picker; %d is how many were added.
-#: addon\globalPlugins\freeAudio\radioDialog.py:10024
+#: addon\globalPlugins\freeAudio\radioDialog.py:10061
 #, python-format
 msgid "%d file added."
 msgid_plural "%d files added."
@@ -4827,12 +4848,12 @@ msgstr[0] "%d archivo añadido."
 msgstr[1] "%d archivos añadidos."
 
 #. Translators: Title of the dialog used to add one or more folders to the jukebox at once.
-#: addon\globalPlugins\freeAudio\radioDialog.py:10052
+#: addon\globalPlugins\freeAudio\radioDialog.py:10089
 msgid "Add folders to the jukebox"
 msgstr "Añadir carpetas al jukebox"
 
 #. Translators: Plural forms spoken after adding several folders to the jukebox in one go (one folder picker used repeatedly); %d is how many folders were added.
-#: addon\globalPlugins\freeAudio\radioDialog.py:10080
+#: addon\globalPlugins\freeAudio\radioDialog.py:10117
 #, python-format
 msgid "%d folder added."
 msgid_plural "%d folders added."
@@ -4841,136 +4862,136 @@ msgstr[1] "%d carpetas añadidas."
 
 # | msgid "Do you want to remove \"%s\" from liked songs?"
 #. Translators: Body of the remove-confirmation dialog; %s is the jukebox entry title.
-#: addon\globalPlugins\freeAudio\radioDialog.py:10092
+#: addon\globalPlugins\freeAudio\radioDialog.py:10129
 #, python-format
 msgid "Do you want to remove \"%s\" from the jukebox?"
 msgstr "¿Quieres eliminar \"%s\" del jukebox?"
 
 #. Translators: Spoken after successfully removing a jukebox entry; %s is its title.
-#: addon\globalPlugins\freeAudio\radioDialog.py:10124
+#: addon\globalPlugins\freeAudio\radioDialog.py:10161
 #, python-format
 msgid "Removed from jukebox: %s"
 msgstr "Eliminado del jukebox: %s"
 
 #. Translators: Spoken after re-scanning a jukebox folder entry for changes on device; %s is the folder's title.
-#: addon\globalPlugins\freeAudio\radioDialog.py:10145
+#: addon\globalPlugins\freeAudio\radioDialog.py:10182
 #, python-format
 msgid "Rescanned: %s"
 msgstr "Reescaneado: %s"
 
 #. Translators: Spoken after saving an audio profile for a single jukebox file; %(file)s is its display name.
-#: addon\globalPlugins\freeAudio\radioDialog.py:10159
+#: addon\globalPlugins\freeAudio\radioDialog.py:10196
 #, python-format
 msgid "Audio profile saved for %(file)s"
 msgstr "Perfil de audio guardado para %(file)s"
 
 #. Translators: Spoken after clearing a jukebox file's saved audio profile; %(file)s is its display name.
-#: addon\globalPlugins\freeAudio\radioDialog.py:10168
+#: addon\globalPlugins\freeAudio\radioDialog.py:10205
 #, python-format
 msgid "Audio profile cleared for %(file)s"
 msgstr "Perfil de audio borrado para %(file)s"
 
 #. Translators: Context-menu item; re-scans a jukebox folder entry for added/removed files on device.
-#: addon\globalPlugins\freeAudio\radioDialog.py:10225
+#: addon\globalPlugins\freeAudio\radioDialog.py:10262
 msgid "&Rescan Folder"
 msgstr "&Volver a escanear la carpeta"
 
 #. Translators: Title of the lyrics dialog; %s is the song string (e.g. "Artist - Title").
-#: addon\globalPlugins\freeAudio\radioDialog.py:10276
+#: addon\globalPlugins\freeAudio\radioDialog.py:10313
 #, python-format
 msgid "Lyrics — %s"
 msgstr "Letras — %s"
 
 #. Translators: Heading inside the lyrics dialog restating which song the lyrics are for; %s is the song string.
-#: addon\globalPlugins\freeAudio\radioDialog.py:10283
+#: addon\globalPlugins\freeAudio\radioDialog.py:10320
 #, python-format
 msgid "Lyrics for: %s"
 msgstr "Letra de: %s"
 
 #. Translators: Accessible name for the read-only lyrics text area.
-#: addon\globalPlugins\freeAudio\radioDialog.py:10293
+#: addon\globalPlugins\freeAudio\radioDialog.py:10330
 msgid "Lyrics"
 msgstr "Letras"
 
 #. Translators: Title of the dialog for manually adding a custom station by stream URL.
-#: addon\globalPlugins\freeAudio\radioDialog.py:10323
+#: addon\globalPlugins\freeAudio\radioDialog.py:10360
 msgid "Add Custom Station"
 msgstr "Añadir emisora personalizada"
 
 #. Translators: Label for the custom-station name field.
-#: addon\globalPlugins\freeAudio\radioDialog.py:10327
+#: addon\globalPlugins\freeAudio\radioDialog.py:10364
 msgid "Station name:"
 msgstr "Nombre de la emisora:"
 
 #. Translators: Label for the custom-station stream-URL field.
-#: addon\globalPlugins\freeAudio\radioDialog.py:10332
+#: addon\globalPlugins\freeAudio\radioDialog.py:10369
 msgid "Stream URL:"
 msgstr "Stream URL:"
 
 #. Translators: Button label; opens Radio Browser's own website to submit this station to their public directory (separate from just adding it locally to freeAudio).
-#: addon\globalPlugins\freeAudio\radioDialog.py:10346
+#: addon\globalPlugins\freeAudio\radioDialog.py:10383
 msgid "Add to &Radio Browser directory…"
 msgstr "Añadir al directorio de &Radio Browser…"
 
 #. Translators: Button label; confirms and adds the custom station to favourites.
-#: addon\globalPlugins\freeAudio\radioDialog.py:10351
+#: addon\globalPlugins\freeAudio\radioDialog.py:10388
 msgid "&Add"
 msgstr "&Añadir"
 
 #. Translators: Status text shown next to the Test URL button when it's pressed with an empty URL field.
 #. Translators: Spoken alongside the status text above.
-#: addon\globalPlugins\freeAudio\radioDialog.py:10374
-#: addon\globalPlugins\freeAudio\radioDialog.py:10376
+#: addon\globalPlugins\freeAudio\radioDialog.py:10411
+#: addon\globalPlugins\freeAudio\radioDialog.py:10413
 msgid "Please enter a URL first."
 msgstr "Por favor ingrese una URL primero."
 
 #. Translators: Status text shown next to the Test URL button while the check is in progress.
-#: addon\globalPlugins\freeAudio\radioDialog.py:10380
+#: addon\globalPlugins\freeAudio\radioDialog.py:10417
 msgid "Checking…"
 msgstr "Comprobación…"
 
 #. Translators: Spoken when the URL check starts.
-#: addon\globalPlugins\freeAudio\radioDialog.py:10382
+#: addon\globalPlugins\freeAudio\radioDialog.py:10419
 msgid "Checking stream URL, please wait…"
 msgstr "Comprobando la URL del flujo, espera por favor…"
 
 #. Translators: Status text shown next to the Test URL button when the stream checked out as playable; the '✓' is a visual checkmark, not meant to be read as punctuation.
-#: addon\globalPlugins\freeAudio\radioDialog.py:10396
+#: addon\globalPlugins\freeAudio\radioDialog.py:10433
 msgid "✓ Stream reachable"
 msgstr "✓ Flujo accesible"
 
 #. Translators: Spoken when the stream check succeeds.
-#: addon\globalPlugins\freeAudio\radioDialog.py:10399
+#: addon\globalPlugins\freeAudio\radioDialog.py:10436
 msgid "Stream is reachable."
 msgstr "El flujo es accesible."
 
 #. Translators: Status text shown when the stream check failed; the '✗' is a visual cross mark, %s is the specific error from check_stream_url().
-#: addon\globalPlugins\freeAudio\radioDialog.py:10402
+#: addon\globalPlugins\freeAudio\radioDialog.py:10439
 #, python-format
 msgid "✗ %s"
 msgstr "✗ %s"
 
 #. Translators: Spoken when the stream check fails; %s is the specific error from check_stream_url().
-#: addon\globalPlugins\freeAudio\radioDialog.py:10405
+#: addon\globalPlugins\freeAudio\radioDialog.py:10442
 #, python-format
 msgid "Stream check failed: %s"
 msgstr "Error en la comprobación del flujo: %s"
 
 #. Translators: Title of the dialog for editing an existing scheduled recording; %s is the station name.
-#: addon\globalPlugins\freeAudio\radioDialog.py:10423
+#: addon\globalPlugins\freeAudio\radioDialog.py:10460
 #, python-format
 msgid "Edit Schedule — %s"
 msgstr "Editar la programación — %s"
 
 #. Translators: 'Save' button label; commits the edited schedule entry.
-#: addon\globalPlugins\freeAudio\radioDialog.py:10507
+#: addon\globalPlugins\freeAudio\radioDialog.py:10544
 msgid "&Save"
 msgstr "&Guardar"
 
 #. Translators: Fallback episode title used for the downloaded filename if the currently playing episode has no name.
 #. Translators: Field-name row header in this dialog's podcast-episode details table; value is the episode title.
 #: addon\globalPlugins\freeAudio\recordingMixin.py:44
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:887
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:991
 msgid "Episode"
 msgstr "Episodio"
 
@@ -4988,7 +5009,7 @@ msgstr "Se detuvo la grabación de la canción: %s"
 #. Translators: Fallback spoken when song-capture is stopped but no output path was returned (e.g. nothing was actually captured).
 #. Translators: Fallback spoken when auto-stop finds nothing to save (e.g. capture just started).
 #: addon\globalPlugins\freeAudio\recordingMixin.py:116
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1249
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1353
 msgid "Song recording stopped"
 msgstr "Se detuvo la grabación de la canción"
 
@@ -5843,7 +5864,7 @@ msgid "Recognition failed: %s"
 msgstr "El reconocimiento falló: %s"
 
 #. Translators: Name of an NVDA command (Ctrl+Win+I); its behaviour escalates with repeated presses as the description itself explains.
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:166
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:265
 msgid ""
 "Announce currently playing station. Press twice for full details, three "
 "times to copy track info, four times to force music recognition."
@@ -5854,8 +5875,8 @@ msgstr ""
 
 #. Translators: First line of the What's Playing announcement when nothing is playing but one or more scheduled recordings are still running silently in the background; station names are appended after it, joined with two spaces.
 #. Translators: Same as the Ctrl+Win+I version, spoken here by the F2 dialog equivalent.
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:179
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:480
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:278
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:581
 msgid "Radio inactive. Active scheduled recordings:"
 msgstr "Radio inactiva. Grabaciones programadas activas:"
 
@@ -5866,31 +5887,31 @@ msgstr "Radio inactiva. Grabaciones programadas activas:"
 #. Translators: Same "not active" message as elsewhere, spoken here by the F2 dialog equivalent of What's Playing.
 #. Translators: Same "not active" message as elsewhere, spoken here when F8 (stop) is pressed with nothing playing and no recordings active.
 #. Translators: Same "not active" message as elsewhere, spoken here by this hotkey-triggered station announcement.
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:185
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:376
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:396
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:445
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:486
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:706
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:723
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:284
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:477
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:497
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:546
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:587
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:809
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:826
 msgid "freeAudio is not active"
 msgstr "freeAudio no está activo"
 
 #. Translators: Announcement spoken by Ctrl+Win+I (What's Playing) when the station provides an ICY track title; %(station)s is the station name, %(track)s the current track.
 #. Translators: Same What's Playing announcement as script_whatsPlaying, spoken here by the F2 in-dialog variant (_whats_playing_from_dialog); %(station)s/%(track)s as above.
 #. Translators: Same Playing announcement as script_whatsPlaying, spoken here by this hotkey-triggered variant.
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:213
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:526
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:739
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:312
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:627
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:842
 #, python-format
 msgid "Playing: %(station)s — %(track)s"
 msgstr "Reproduciendo:: %(station)s — %(track)s"
 
 #. Translators: Same What's Playing announcement, used when no ICY track title is available - just the station name.
 #. Translators: Same fallback as script_whatsPlaying, used when no ICY track title is available.
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:218
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:531
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:744
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:317
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:632
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:847
 #, python-format
 msgid "Playing: %s"
 msgstr "Reproduciendo: %s"
@@ -5899,10 +5920,10 @@ msgstr "Reproduciendo: %s"
 #. Translators: Same active-recording announcement as the playing-state case, appended here when paused.
 #. Translators: Same active-recording announcement as script_whatsPlaying.
 #. Translators: Same active-recording announcement as script_whatsPlaying's paused case.
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:233
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:272
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:543
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:573
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:333
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:373
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:645
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:676
 #, python-format
 msgid "Recording: %s"
 msgstr "Grabación: %s"
@@ -5910,9 +5931,9 @@ msgstr "Grabación: %s"
 #. Translators: What's Playing announcement when playback is paused rather than actively playing; %s is the station/track name.
 #. Translators: Same Paused announcement as script_whatsPlaying, spoken here by the F2 dialog equivalent.
 #. Translators: Same Paused announcement as elsewhere, spoken here by this hotkey-triggered variant.
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:246
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:551
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:758
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:346
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:653
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:862
 #, python-format
 msgid "Paused: %s"
 msgstr "En pausa: %s"
@@ -5920,9 +5941,9 @@ msgstr "En pausa: %s"
 #. Translators: Spoken by the triple-press action before kicking off Shazam recognition, since no ICY track title was available to just copy.
 #. Translators: Same as the What's Playing triple-press case, spoken before starting Shazam recognition.
 #. Translators: Same as the Ctrl+Win+I triple-press case, spoken here by the F2 dialog equivalent before starting Shazam recognition.
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:338
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:427
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:626
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:439
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:528
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:729
 msgid "No track metadata found. Starting music recognition…"
 msgstr ""
 "No se encontraron metadatos de pista. Iniciando el reconocimiento de música…"
@@ -5930,9 +5951,9 @@ msgstr ""
 #. Translators: Spoken when the fourth press starts forced Shazam recognition, regardless of whether ICY metadata exists.
 #. Translators: Same as elsewhere, spoken when this standalone gesture starts forced Shazam recognition.
 #. Translators: Same as the Ctrl+Win+I fourth-press case, spoken here by the F2 dialog equivalent.
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:361
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:456
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:646
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:462
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:557
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:749
 msgid "Starting music recognition…"
 msgstr "Iniciar el reconocimiento de música…"
 
@@ -5941,7 +5962,7 @@ msgstr "Iniciar el reconocimiento de música…"
 #. Provided as an unbound gesture so users who have difficulty with
 #. rapid key presses can assign a single keystroke to this action.
 #. Translators: Name of an NVDA command; unbound-gesture equivalent of pressing Ctrl+Win+I (or F2 in the dialog) twice.
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:370
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:471
 msgid "Show details of the currently playing station"
 msgstr "Mostrar detalles de la emisora que se está reproduciendo actualmente"
 
@@ -5951,7 +5972,7 @@ msgstr "Mostrar detalles de la emisora que se está reproduciendo actualmente"
 #. Provided as an unbound gesture so users who have difficulty with
 #. rapid key presses can assign a single keystroke to this action.
 #. Translators: Name of an NVDA command; unbound-gesture equivalent of pressing Ctrl+Win+I (or F2 in the dialog) three times.
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:389
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:490
 msgid ""
 "Copy current track info to clipboard, or start music recognition if "
 "unavailable"
@@ -5964,119 +5985,119 @@ msgstr ""
 #. Provided as an unbound gesture so users who have difficulty with
 #. rapid key presses can assign a single keystroke to this action.
 #. Translators: Name of an NVDA command; unbound-gesture equivalent of pressing Ctrl+Win+I (or F2 in the dialog) four times.
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:438
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:539
 msgid "Force music recognition for the currently playing stream"
 msgstr ""
 "Forzar el reconocimiento de música para el stream de transmisión que se está "
 "reproduciendo actualmente"
 
 #. Translators: Field-name row header for the parent podcast feed's URL.
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:892
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:996
 msgid "Podcast"
 msgstr "Podcast"
 
 #. Translators: Field-name row header for the resolved episode audio URL.
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:908
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1012
 msgid "Episode URL"
 msgstr "URL del episodio"
 
 # | msgid "Tracks:"
 #. Translators: Field-name row header for a local jukebox file; value is the track title/filename.
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:926
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1030
 msgid "Track"
 msgstr "Pista"
 
 #. Translators: Field-name row header for the track's full file path.
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:931
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1035
 msgid "File"
 msgstr "Archivo"
 
 #. Translators: Field-name row header for the track's file size.
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:936
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1040
 msgid "Size"
 msgstr "Tamaño"
 
 # | msgid "Duration: %s"
 #. Translators: Field-name row header for the track's duration.
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:941
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1045
 msgid "Duration"
 msgstr "Duración"
 
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:951
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1055
 #, python-format
 msgid "%d kbps"
 msgstr "%d kbps"
 
 #. Translators: Field-name row header for the track's sample rate; value has its own %.1f-based unit string.
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:956
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1060
 msgid "Sample rate"
 msgstr "Frecuencia de muestreo"
 
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:956
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1060
 #, python-format
 msgid "%.1f kHz"
 msgstr "%.1f kHz"
 
 #. Translators: shown as a jukebox track's channel count in the details dialog
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:961
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1065
 msgid "Mono"
 msgstr "Mono"
 
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:961
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1065
 msgid "Stereo"
 msgstr "Estéreo"
 
 #. Translators: Field-name row header for the track's channel count (mono/stereo/etc.).
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:963
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1067
 msgid "Channels"
 msgstr "Canales"
 
 #. Translators: Field-name row header for the track's bit depth; value has its own %d-based unit string.
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:968
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1072
 msgid "Bit depth"
 msgstr "Profundidad de bits"
 
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:968
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1072
 #, python-format
 msgid "%d-bit"
 msgstr "%d-bit"
 
 #. Translators: Field-name row header in this dialog's audio-book details table; value is the book title.
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:994
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1098
 msgid "Book"
 msgstr "Libro"
 
 #. Translators: Field-name row header for the current chapter/part when both its position and the total count are known; value is "Title (n/total)".
 #. Translators: Same field-name row header as above, used when the chapter position/total count is not known - just the chapter title.
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1003
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1008
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1107
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1112
 msgid "Chapter"
 msgstr "Capítulo"
 
 #. Translators: Field-name row header for the book's GETEM detail-page URL.
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1035
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1139
 msgid "Book link"
 msgstr "Enlace al libro"
 
 #. Translators: Spoken after the triple-press/F2/gesture actions copy the current ICY track title to the clipboard; %s is the copied text.
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1200
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1304
 #, python-format
 msgid "Copied: %s"
 msgstr "Copiado: %s"
 
 #. Translators: Spoken if the system clipboard can't be opened for the copy.
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1203
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1307
 msgid "Could not access clipboard"
 msgstr "No se pudo acceder al portapapeles"
 
 #. Translators: Spoken instead of saving a duplicate when the copied track is already in likedSongs.txt; %s is the track text.
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1221
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1325
 #, python-format
 msgid "Already in liked songs: %s"
 msgstr "Ya en las canciones favoritas: %s"
 
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1245
-#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1285
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1349
+#: addon\globalPlugins\freeAudio\trackInfoMixin.py:1389
 #, python-format
 msgid "Song recording saved: %s"
 msgstr "Grabación de canción guardada: %s"
@@ -6481,6 +6502,40 @@ msgstr ""
 #: buildVars.py:26
 msgid ""
 "\n"
+"## Changes Since 26.0\n"
+"\n"
+"### New\n"
+"- Numpad number entry: Turn on NumLock in the command layer to type item "
+"numbers on the numpad (Ins is 0). Entry ends when the number is played, on "
+"Esc, on NumLock again, or after a few idle seconds.\n"
+"- Item/group toggle: Tap Shift alone while typing a number to switch between "
+"item and group numbers. The new mode is announced with a tone and a message. "
+"Shift+digit on the digit row still enters group numbers.\n"
+"- Enter: Opens the station browser on the active list's tab and focuses the "
+"playing item.\n"
+"- Alt+1 to Alt+5: Directly select stations, favourites, podcasts, audio "
+"books or jukebox.\n"
+"- Numpad / and *: Seek backward and forward in small steps, with NumLock on "
+"or off.\n"
+"\n"
+"### Changed\n"
+"- V and Shift+V: Now silently stop only the playing item, without asking any "
+"question. Recordings, the station list and your position in it are kept. F8 "
+"still performs a full stop.\n"
+"- Navigation after stopping: Previous/next item and group, typed numbers, "
+"Home, End and Alt+1 to Alt+5 now work from the stopped item.\n"
+"- X: Restarts a podcast episode, audiobook part or jukebox track from the "
+"beginning, whether it is playing, paused or stopped. Radio behaves as "
+"before, and C and Space still pause and resume.\n"
+"\n"
+"### Fixed\n"
+"- Home, End and Alt+1 to Alt+5 can now switch from All Stations to "
+"Favourites while the playing station is a favourite. Playback continues "
+"uninterrupted.\n"
+"- Typed numbers now pick from the correct list after switching.\n"
+"- Resumed jukebox tracks now remember their folder and track number, so "
+"previous/next and automatic advance work correctly.\n"
+"\n"
 "## Changes Since 25.7\n"
 "\n"
 "### Command Layer\n"
@@ -6498,21 +6553,18 @@ msgid ""
 "\n"
 "#### Playback and Navigation\n"
 "\n"
-"| Shortcut | Action |\n"
-"|---|---|\n"
-"| `Z`, `Numpad4`, `F3`, `Ctrl+←` | Previous item |\n"
-"| `B`, `Numpad6`, `F4`, `Ctrl+→` | Next item |\n"
-"| `Shift+F3`, `S`, `Numpad7` | Previous group |\n"
-"| `Shift+F4`, `D`, `Numpad9` | Next group |\n"
-"| `Numpad1` / `Numpad3` | Jump 10 items backward / forward |\n"
-"| `Home` / `Numpad-` | Switch to the previous source |\n"
-"| `End` / `Numpad+` | Switch to the next source |\n"
-"| `←` / `→`, `J` / `K` | Rewind / fast-forward |\n"
-"| `Alt+←` / `Alt+→`, `Alt+J` / `Alt+K` | Fine seek |\n"
-"| `Shift+←` / `Shift+→`, `Ctrl+J` / `Ctrl+K` | Transpose pitch down / up |\n"
-"| `Page Up` / `Page Down`, `Shift+J` / `Shift+K` | Playback speed up / down "
-"|\n"
-"| `↑` / `↓`, `Numpad8` / `Numpad2`, `F5` / `F6` | Volume up / down |\n"
+"- `Z`, `Numpad4`, `F3`, `Ctrl+←` — Previous item\n"
+"- `B`, `Numpad6`, `F4`, `Ctrl+→` — Next item\n"
+"- `Shift+F3`, `S`, `Numpad7` — Previous group\n"
+"- `Shift+F4`, `D`, `Numpad9` — Next group\n"
+"- `Numpad1` / `Numpad3` — Jump 10 items backward / forward\n"
+"- `Home` / `Numpad-` — Switch to the previous source\n"
+"- `End` / `Numpad+` — Switch to the next source\n"
+"- `←` / `→`, `J` / `K` — Rewind / fast-forward\n"
+"- `Alt+←` / `Alt+→`, `Alt+J` / `Alt+K` — Fine seek\n"
+"- `Shift+←` / `Shift+→`, `Ctrl+J` / `Ctrl+K` — Transpose pitch down / up\n"
+"- `Page Up` / `Page Down`, `Shift+J` / `Shift+K` — Playback speed up / down\n"
+"- `↑` / `↓`, `Numpad8` / `Numpad2`, `F5` / `F6` — Volume up / down\n"
 "\n"
 "Group navigation depends on what is playing: podcasts switch feeds and start "
 "the new feed’s first episode, refreshing it if needed; audio books switch "
@@ -6520,52 +6572,46 @@ msgid ""
 "\n"
 "#### Playback Controls and Information\n"
 "\n"
-"| Shortcut | Action |\n"
-"|---|---|\n"
-"| `X` | Play or resume; announces if playback is already running |\n"
-"| `C`, `Space`, `Numpad0`, `P` | Pause / resume |\n"
-"| `V`, `F8` | Stop |\n"
-"| `Shift+V` | Fade out and stop |\n"
-"| `F2` | Announce what is playing |\n"
-"| `I`, `Numpad5` | Announce what is playing; repeated presses give details, "
-"copy track information, or start music recognition |\n"
+"- `X` — Play or resume; announces if playback is already running\n"
+"- `C`, `Space`, `Numpad0`, `P` — Pause / resume\n"
+"- `V`, `F8` — Stop\n"
+"- `Shift+V` — Fade out and stop\n"
+"- `F2` — Announce what is playing\n"
+"- `I`, `Numpad5` — Announce what is playing; repeated presses give details, "
+"copy track information, or start music recognition\n"
 "\n"
 "#### Station Browser and FreeAudio Commands\n"
 "\n"
-"| Shortcut | Action |\n"
-"|---|---|\n"
-"| `F1` | Open help |\n"
-"| `F`, `F9` | Open Favourites |\n"
-"| `R` | Open the Station Browser |\n"
-"| `O` / `L` / `U` | Open Podcasts / Audio Books / Jukebox |\n"
-"| `W` | Open the recordings folder |\n"
-"| `E` | Start or stop recording; repeated presses select current-song or "
-"every-song recording |\n"
-"| `T` | Toggle time-shift buffering |\n"
-"| `G` | Go to a time in the playing podcast, audio book, or jukebox track |\n"
-"| `F7` | Pause / resume |\n"
-"| `F11` | Choose the output device |\n"
-"| `F12` | Add a bookmark |\n"
-"| `Ctrl+E` | Toggle the equalizer |\n"
-"| `Ctrl+P` | Choose an equalizer preset |\n"
-"| `Ctrl+Page Up` / `Ctrl+Page Down` | Previous / next Favourites category |\n"
+"- `F1` — Open help\n"
+"- `F`, `F9` — Open Favourites\n"
+"- `R` — Open the Station Browser\n"
+"- `O` / `L` / `U` — Open Podcasts / Audio Books / Jukebox\n"
+"- `W` — Open the recordings folder\n"
+"- `E` — Start or stop recording; repeated presses select current-song or "
+"every-song recording\n"
+"- `T` — Toggle time-shift buffering\n"
+"- `G` — Go to a time in the playing podcast, audio book, or jukebox track\n"
+"- `F7` — Pause / resume\n"
+"- `F11` — Choose the output device\n"
+"- `F12` — Add a bookmark\n"
+"- `Ctrl+E` — Toggle the equalizer\n"
+"- `Ctrl+P` — Choose an equalizer preset\n"
+"- `Ctrl+Page Up` / `Ctrl+Page Down` — Previous / next Favourites category\n"
 "\n"
 "#### Other Commands and Number Entry\n"
 "\n"
-"| Shortcut | Action |\n"
-"|---|---|\n"
-"| `M` | Mute / unmute freeAudio |\n"
-"| `N` | Toggle freeAudio notifications |\n"
-"| `A` | Add the playing station to Favourites, or download the playing "
-"podcast episode / audio book |\n"
-"| `Q` | Force music recognition |\n"
-"| `Ctrl+M` / `Shift+M` | Toggle audio mirroring / Obligato mode |\n"
-"| `1`–`0` on the main number row | Enter an item number; it plays after a "
-"short pause |\n"
-"| `Shift+1`–`Shift+0` | Enter a group number: podcast feed, jukebox entry, "
-"or audio book part |\n"
-"| `Ctrl+1`–`Ctrl+0` | Toggle audio effects |\n"
-"| `Esc` | Turn off the command layer |\n"
+"- `M` — Mute / unmute freeAudio\n"
+"- `N` — Toggle freeAudio notifications\n"
+"- `A` — Add the playing station to Favourites, or download the playing "
+"podcast episode / audio book\n"
+"- `Q` — Force music recognition\n"
+"- `Ctrl+M` / `Shift+M` — Toggle audio mirroring / Obligato mode\n"
+"- `1`–`0` on the main number row — Enter an item number; it plays after a "
+"short pause\n"
+"- `Shift+1`–`Shift+0` — Enter a group number: podcast feed, jukebox entry, "
+"or audio book part\n"
+"- `Ctrl+1`–`Ctrl+0` — Toggle audio effects\n"
+"- `Esc` — Turn off the command layer\n"
 "\n"
 "### Equalizer Presets and Browser Navigation\n"
 "\n"
@@ -6589,6 +6635,42 @@ msgid ""
 "longer offered for resuming playback.\n"
 msgstr ""
 "\n"
+"## Cambios desde la versión 26.0\n"
+"\n"
+"### Novedades\n"
+"- Introducción numérica en el teclado numérico: activa el bloqueo numérico "
+"en la capa de comandos para escribir números de elemento (Insert es 0). "
+"Termina al reproducirse el número, con Esc, con Bloq Num de nuevo o tras "
+"unos segundos de inactividad.\n"
+"- Alternar elemento/grupo: pulsa solo Shift mientras escribes un número para "
+"cambiar entre números de elemento y de grupo. El nuevo modo se anuncia con "
+"un tono y un mensaje. Shift+dígito en la fila numérica sigue introduciendo "
+"números de grupo.\n"
+"- Intro: abre el Navegador de emisoras en la pestaña de la lista activa y "
+"enfoca el elemento en reproducción.\n"
+"- Alt+1 a Alt+5: seleccionan directamente emisoras, favoritos, podcasts, "
+"audiolibros o jukebox.\n"
+"- Numpad / y *: retroceden y avanzan en pasos pequeños, con el bloqueo "
+"numérico activado o desactivado.\n"
+"\n"
+"### Cambios\n"
+"- V y Shift+V: ahora detienen en silencio solo el elemento en reproducción, "
+"sin preguntar nada. Se conservan las grabaciones, la lista de emisoras y tu "
+"posición en ella. F8 sigue haciendo una detención completa.\n"
+"- Navegación tras detener: elemento y grupo anterior/siguiente, números "
+"escritos, Inicio, Fin y Alt+1 a Alt+5 funcionan desde el elemento detenido.\n"
+"- X: reinicia desde el principio un episodio de podcast, parte de audiolibro "
+"o pista del jukebox, esté en reproducción, en pausa o detenido. La radio se "
+"comporta como antes, y C y Espacio siguen pausando y reanudando.\n"
+"\n"
+"### Correcciones\n"
+"- Inicio, Fin y Alt+1 a Alt+5 ya pueden cambiar de Todas las emisoras a "
+"Favoritos cuando la emisora en reproducción es favorita. La reproducción "
+"continúa sin interrupción.\n"
+"- Los números escritos eligen de la lista correcta tras cambiar.\n"
+"- Las pistas del jukebox reanudadas recuerdan su carpeta y número, por lo "
+"que anterior/siguiente y el avance automático funcionan correctamente.\n"
+"\n"
 "## Cambios desde la versión 25.7\n"
 "\n"
 "### Capa de comandos\n"
@@ -6608,22 +6690,20 @@ msgstr ""
 "\n"
 "#### Reproducción y navegación\n"
 "\n"
-"| Atajo | Acción |\n"
-"|---|---|\n"
-"| `Z`, `Numpad4`, `F3`, `Ctrl+←` | Elemento anterior |\n"
-"| `B`, `Numpad6`, `F4`, `Ctrl+→` | Elemento siguiente |\n"
-"| `Shift+F3`, `S`, `Numpad7` | Grupo anterior |\n"
-"| `Shift+F4`, `D`, `Numpad9` | Grupo siguiente |\n"
-"| `Numpad1` / `Numpad3` | Saltar 10 elementos hacia atrás / adelante |\n"
-"| `Inicio` / `Numpad-` | Cambiar a la fuente anterior |\n"
-"| `Fin` / `Numpad+` | Cambiar a la fuente siguiente |\n"
-"| `←` / `→`, `J` / `K` | Retroceder / avanzar rápido |\n"
-"| `Alt+←` / `Alt+→`, `Alt+J` / `Alt+K` | Búsqueda precisa |\n"
-"| `Shift+←` / `Shift+→`, `Ctrl+J` / `Ctrl+K` | Bajar / subir el tono |\n"
-"| `RePág` / `AvPág`, `Shift+J` / `Shift+K` | Aumentar / disminuir la "
-"velocidad de reproducción |\n"
-"| `↑` / `↓`, `Numpad8` / `Numpad2`, `F5` / `F6` | Aumentar / disminuir el "
-"volumen |\n"
+"- `Z`, `Numpad4`, `F3`, `Ctrl+←` — Elemento anterior\n"
+"- `B`, `Numpad6`, `F4`, `Ctrl+→` — Elemento siguiente\n"
+"- `Shift+F3`, `S`, `Numpad7` — Grupo anterior\n"
+"- `Shift+F4`, `D`, `Numpad9` — Grupo siguiente\n"
+"- `Numpad1` / `Numpad3` — Saltar 10 elementos hacia atrás / adelante\n"
+"- `Inicio` / `Numpad-` — Cambiar a la fuente anterior\n"
+"- `Fin` / `Numpad+` — Cambiar a la fuente siguiente\n"
+"- `←` / `→`, `J` / `K` — Retroceder / avanzar rápido\n"
+"- `Alt+←` / `Alt+→`, `Alt+J` / `Alt+K` — Búsqueda precisa\n"
+"- `Shift+←` / `Shift+→`, `Ctrl+J` / `Ctrl+K` — Bajar / subir el tono\n"
+"- `RePág` / `AvPág`, `Shift+J` / `Shift+K` — Aumentar / disminuir la "
+"velocidad de reproducción\n"
+"- `↑` / `↓`, `Numpad8` / `Numpad2`, `F5` / `F6` — Aumentar / disminuir el "
+"volumen\n"
 "\n"
 "La navegación por grupos depende de lo que se esté reproduciendo: los "
 "podcasts cambian de feed e inician el primer episodio del nuevo feed, "
@@ -6633,57 +6713,49 @@ msgstr ""
 "\n"
 "#### Controles de reproducción e información\n"
 "\n"
-"| Atajo | Acción |\n"
-"|---|---|\n"
-"| `X` | Reproducir o reanudar; anuncia si la reproducción ya está en curso "
-"|\n"
-"| `C`, `Espacio`, `Numpad0`, `P` | Pausar / reanudar |\n"
-"| `V`, `F8` | Detener |\n"
-"| `Shift+V` | Fundido encadenado y detener |\n"
-"| `F2` | Anunciar qué se está reproduciendo |\n"
-"| `I`, `Numpad5` | Anunciar qué se está reproduciendo; pulsaciones repetidas "
+"- `X` — Reproducir o reanudar; anuncia si la reproducción ya está en curso\n"
+"- `C`, `Espacio`, `Numpad0`, `P` — Pausar / reanudar\n"
+"- `V`, `F8` — Detener\n"
+"- `Shift+V` — Fundido encadenado y detener\n"
+"- `F2` — Anunciar qué se está reproduciendo\n"
+"- `I`, `Numpad5` — Anunciar qué se está reproduciendo; pulsaciones repetidas "
 "ofrecen detalles, copian la información de la pista o inician el "
-"reconocimiento de música |\n"
+"reconocimiento de música\n"
 "\n"
 "#### Navegador de emisoras y órdenes de freeAudio\n"
 "\n"
-"| Atajo | Acción |\n"
-"|---|---|\n"
-"| `F1` | Abrir la ayuda |\n"
-"| `F`, `F9` | Abrir Favoritos |\n"
-"| `R` | Abrir el Navegador de emisoras |\n"
-"| `O` / `L` / `U` | Abrir Podcasts / Audiolibros / Jukebox |\n"
-"| `W` | Abrir la carpeta de grabaciones |\n"
-"| `E` | Iniciar o detener la grabación; pulsaciones repetidas seleccionan la "
-"grabación de la canción actual o de cada canción |\n"
-"| `T` | Activar o desactivar el búfer de desplazamiento temporal |\n"
-"| `G` | Ir a un tiempo específico en el podcast, audiolibro o pista del "
-"jukebox en reproducción |\n"
-"| `F7` | Pausar / reanudar |\n"
-"| `F11` | Elegir el dispositivo de salida |\n"
-"| `F12` | Añadir un marcador |\n"
-"| `Ctrl+E` | Activar o desactivar el ecualizador |\n"
-"| `Ctrl+P` | Elegir un preajuste del ecualizador |\n"
-"| `Ctrl+RePág` / `Ctrl+AvPág` | Categoría de Favoritos anterior / siguiente "
-"|\n"
+"- `F1` — Abrir la ayuda\n"
+"- `F`, `F9` — Abrir Favoritos\n"
+"- `R` — Abrir el Navegador de emisoras\n"
+"- `O` / `L` / `U` — Abrir Podcasts / Audiolibros / Jukebox\n"
+"- `W` — Abrir la carpeta de grabaciones\n"
+"- `E` — Iniciar o detener la grabación; pulsaciones repetidas seleccionan la "
+"grabación de la canción actual o de cada canción\n"
+"- `T` — Activar o desactivar el búfer de desplazamiento temporal\n"
+"- `G` — Ir a un tiempo específico en el podcast, audiolibro o pista del "
+"jukebox en reproducción\n"
+"- `F7` — Pausar / reanudar\n"
+"- `F11` — Elegir el dispositivo de salida\n"
+"- `F12` — Añadir un marcador\n"
+"- `Ctrl+E` — Activar o desactivar el ecualizador\n"
+"- `Ctrl+P` — Elegir un preajuste del ecualizador\n"
+"- `Ctrl+RePág` / `Ctrl+AvPág` — Categoría de Favoritos anterior / siguiente\n"
 "\n"
 "#### Otras órdenes e introducción numérica\n"
 "\n"
-"| Atajo | Acción |\n"
-"|---|---|\n"
-"| `M` | Silenciar / activar el sonido de freeAudio |\n"
-"| `N` | Activar o desactivar las notificaciones de freeAudio |\n"
-"| `A` | Añadir la emisora en reproducción a Favoritos, o descargar el "
-"episodio de podcast / audiolibro en reproducción |\n"
-"| `Q` | Forzar el reconocimiento de música |\n"
-"| `Ctrl+M` / `Shift+M` | Activar o desactivar espejo de audio / modo "
-"Obligato |\n"
-"| `1`–`0` en la fila numérica principal | Introducir un número de elemento; "
-"se reproduce tras una breve pausa |\n"
-"| `Shift+1`–`Shift+0` | Introducir un número de grupo: feed de podcast, "
-"entrada del jukebox o parte del audiolibro |\n"
-"| `Ctrl+1`–`Ctrl+0` | Activar o desactivar efectos de audio |\n"
-"| `Esc` | Desactivar la capa de comandos |\n"
+"- `M` — Silenciar / activar el sonido de freeAudio\n"
+"- `N` — Activar o desactivar las notificaciones de freeAudio\n"
+"- `A` — Añadir la emisora en reproducción a Favoritos, o descargar el "
+"episodio de podcast / audiolibro en reproducción\n"
+"- `Q` — Forzar el reconocimiento de música\n"
+"- `Ctrl+M` / `Shift+M` — Activar o desactivar espejo de audio / modo "
+"Obligato\n"
+"- `1`–`0` en la fila numérica principal — Introducir un número de elemento; "
+"se reproduce tras una breve pausa\n"
+"- `Shift+1`–`Shift+0` — Introducir un número de grupo: feed de podcast, "
+"entrada del jukebox o parte del audiolibro\n"
+"- `Ctrl+1`–`Ctrl+0` — Activar o desactivar efectos de audio\n"
+"- `Esc` — Desactivar la capa de comandos\n"
 "\n"
 "### Preajustes del ecualizador y navegación en el explorador\n"
 "\n"
@@ -6703,10 +6775,9 @@ msgstr ""
 "- Los episodios de podcast previsualizados desde los resultados de búsqueda "
 "ahora permiten avanzar, retroceder y cambiar el tono durante la "
 "reproducción.\n"
-"- Las búsquedas en el jukbox anuncian el progreso en discos grandes e "
+"- Las búsquedas en el jukebox anuncian el progreso en discos grandes e "
 "incluyen la ruta de la carpeta de cada resultado.\n"
 "- Los menús contextuales omiten las acciones que no se aplican al elemento "
 "seleccionado.\n"
 "- Eliminar audiolibros requiere confirmación. Las entradas eliminadas del "
 "jukebox ya no se ofrecen para reanudar la reproducción.\n"
-

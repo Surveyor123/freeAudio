@@ -131,38 +131,48 @@ De laag heeft geen standaardtoetsencombinatie. Wijs er een toe aan **De freeAudi
 ### Gedrag van de laag
 
 - **De laag blijft aan** zolang je afspeelopdrachten gebruikt zoals `Z`, `X`, `C`, `V`, de pijltoetsen of de volumetoetsen, dus je kunt ze zo vaak indrukken als je wilt.
-- **De laag schakelt zichzelf uit** wanneer een opdracht een nieuw venster, een keuzevenster of een map opent, zodat het nieuwe venster het toetsenbord normaal ontvangt. Dit zijn `R`, `F`, `L`, `O`, `U`, `W`, `G`, `F1`, `F9`, `F11`, `Ctrl+P`, `Ctrl+M` en `Shift+M`. `Esc` schakelt de laag ook uit.
+- **De laag schakelt zichzelf uit** wanneer een opdracht een nieuw venster, een keuzevenster of een map opent, zodat het nieuwe venster het toetsenbord normaal ontvangt. Dit zijn `R`, `F`, `L`, `O`, `U`, `W`, `G`, `Enter`, `F1`, `F9`, `F11`, `Ctrl+P`, `Ctrl+M` en `Shift+M`. `Esc` schakelt de laag ook uit.
 - **Elke toets die de laag niet gebruikt** schakelt de laag uit en doet daarna wat hij normaal doet: een letter wordt getypt, `Alt+Tab` wisselt van venster, een NVDA-opdracht wordt uitgevoerd, enzovoort. De laag slokt nooit een toets op.
-- **Twee dingen laten de laag aan:** modificatietoetsen die op zichzelf worden ingedrukt (zodat combinaties zoals `Shift+V` werken) en de systeemtoetsen voor volume en media (volume hoger, volume lager, dempen, afspelen/pauzeren, stoppen, volgende en vorige), die werken zoals gewoonlijk.
+- **Drie dingen laten de laag aan:** modificatietoetsen die op zichzelf worden ingedrukt (zodat combinaties zoals `Shift+V` werken), de systeemtoetsen voor volume en media (volume hoger, volume lager, dempen, afspelen/pauzeren, stoppen, volgende en vorige), die werken zoals gewoonlijk, en `NVDA+F12`, zodat u de tijd en datum kunt horen (twee keer drukken voor de datum) zonder de laag te verlaten.
 - **De toets die je aan de laag hebt toegewezen** werkt altijd, ook als het een gewone toets is, zodat je hem ook kunt gebruiken om de laag uit te schakelen.
 - Zolang de Invoerhulp van NVDA aan staat, wordt de laag overgeslagen zodat je toetsen gewoon kunt verkennen.
-- Alle `Numpad`-sneltoetsen van de opdrachtlaag werken hetzelfde, of NumLock nu aan of uit staat. De toetsen van het numerieke toetsenblok behouden hun eigen opdrachten, ook wanneer ze bij uitgeschakelde NumLock navigatietoetsen zoals `Home`, `End`, `Insert` of `Page Up` versturen.
+- Alle `Numpad`-sneltoetsen van de opdrachtlaag werken hetzelfde, of NumLock nu aan of uit staat. De toetsen van het numerieke toetsenblok behouden hun eigen opdrachten, ook wanneer ze bij uitgeschakelde NumLock navigatietoetsen zoals `Home`, `End`, `Insert` of `Page Up` versturen. De enige uitzondering is de met `NumLock` gestarte nummerinvoer, beschreven in [Een item afspelen op nummer](#een-item-afspelen-op-nummer).
 
 ### Afspeeltoetsen (Winamp-stijl)
 
 | Toets | Functie |
 |---|---|
 | `Z` of `Numpad4` | Vorig item (zelfde als `Ctrl+Win+F3`) |
-| `X` | Afspelen: hervat als gepauzeerd, of start het laatste station; zegt anders “Speelt al” |
+| `X` | Vanaf het begin afspelen: een podcastaflevering, luisterboekdeel of jukeboxnummer begint opnieuw, of het nu speelt, gepauzeerd of gestopt is. Radio heeft geen begin: die hervat als gepauzeerd, start het laatste station als gestopt en zegt anders “Speelt al”. |
 | `C`, `Spatie` of `Numpad0` | Pauzeren / hervatten (zelfde als `Ctrl+Win+P`) |
-| `V` | Stoppen |
-| `Shift+V` | Uitfaden en stoppen: het volume daalt in ongeveer twee seconden tot stilte, het afspelen stopt en het volume wordt hersteld |
+| `V` | Alleen het spelende item stoppen: opnames lopen door, er wordt niets gevraagd of aangekondigd en de lijst waaruit u afspeelde blijft behouden. Zie [Na het stoppen met V](#na-het-stoppen-met-v). |
+| `Shift+V` | Uitfaden en stoppen, zoals `V`: het volume daalt in ongeveer twee seconden tot stilte, het afspelen stopt en het volume wordt hersteld |
 | `B` of `Numpad6` | Volgend item (zelfde als `Ctrl+Win+F4`) |
 | `Numpad1` / `Numpad3` | Springt 10 items terug / vooruit binnen de lijst die wordt afgespeeld: stations, podcastafleveringen, luisterboeken of jukeboxnummers. De sprong stopt bij het eerste of laatste item en zegt dat. |
 | `←` / `→` | Terugspoelen / vooruitspoelen (zelfde als `Ctrl+Win+J` / `Ctrl+Win+K`) |
-| `Alt+←` / `Alt+→` | Fijn spoelen, 1 seconde |
+| `Alt+←` / `Alt+→` of `Numpad/` / `Numpad*` | Fijn terug- / vooruitspoelen, 1 seconde |
 | `Ctrl+←` / `Ctrl+→` | Vorig / volgend item (zelfde als `F3` / `F4`) |
 | `Shift+←` / `Shift+→` | Transponeren omlaag / omhoog (zelfde als `Shift+Win+J` / `K`) |
 | `Page Up` / `Page Down` | Afspeelsnelheid hoger / lager (zelfde als `Ctrl+Win+Shift+K` / `J`) |
 | `↑` / `↓` of `Numpad8` / `Numpad2` | Volume hoger / lager |
 
+### Na het stoppen met V
+
+`V` en `Shift+V` stoppen alleen wat er speelt. Anders dan `F8` (en `Ctrl+Win+S`), die freeAudio volledig stoppen, vragen wat er met actieve opnames moet gebeuren en de afspeellijst vergeten, laten ze al het andere zoals het is. Het gestopte item blijft het huidige, dus de volgende druk op `X` speelt het opnieuw vanaf het begin, en `Z`, `B`, `S`, `D`, `Numpad4` / `Numpad6`, `Numpad7` / `Numpad9`, `F3` / `F4`, `Shift+F3` / `Shift+F4`, getypte nummers, `Home` / `End` en `Alt+1` tot en met `Alt+5` werken allemaal vanaf dat item: de vorige of volgende aflevering, het boek, deel, nummer, de feed of zender wordt gestart. Dit geldt tot er iets anders wordt afgespeeld.
+
+Spoelen is niet mogelijk bij een gestopt item. Pauzeren en hervatten blijven op `C`, `Spatie` en `Numpad0`, die verdergaan waar het item was.
+
 ### Een item afspelen op nummer
 
-Typ een getal met de cijfertoetsen `1` tot en met `0` (de rij boven de letters, niet het numerieke toetsenblok). NVDA zegt elk cijfer terwijl je typt; na een korte pauze wordt het item met dat nummer afgespeeld, geteld vanaf 1. In welke lijst wordt geteld, hangt af van wat er wordt afgespeeld, net als bij `Numpad1` / `Numpad3`: **radio** — de stationslijst waaruit het is gestart; **podcast** — de aflevering met dat nummer, zoals genummerd in de feed (bij een feed waarvan de afleveringen niet genummerd zijn, de positie in de lijst); **luisterboek** — de boeken in je bibliotheek; **jukebox** — de nummers van de map. Als er bijvoorbeeld een podcast wordt afgespeeld, speelt het typen van `1` `2` aflevering 12 af. Een nummer dat niet bestaat wordt gemeld (“Geen item 12”, of “Geen aflevering 12” bij een podcast) en er verandert niets. Houd `Shift` ingedrukt terwijl je het nummer typt om in plaats daarvan een item op groepsniveau te kiezen: bij een afgespeelde **podcast** het nummer van een geabonneerde podcast, waarvan de eerste vermelde aflevering wordt afgespeeld; bij de **jukebox** het nummer van een vermelding in de hoofdlijst van de jukebox (een map hervat waar je hem het laatst hebt achtergelaten); bij een **luisterboek** het nummer van een deel van het boek dat wordt afgespeeld. Radio heeft geen groepen, dus `Shift` maakt daar geen verschil. Er kunnen maximaal vijf cijfers worden getypt en de laag uitschakelen voordat de pauze voorbij is, annuleert het nummer.
+Typ een getal met de cijfertoetsen `1` tot en met `0` (de rij boven de letters, niet het numerieke toetsenblok). NVDA zegt elk cijfer terwijl je typt; na een korte pauze wordt het item met dat nummer afgespeeld, geteld vanaf 1. In welke lijst wordt geteld, hangt af van wat er wordt afgespeeld, net als bij `Numpad1` / `Numpad3`: **radio** — de stationslijst waaruit het is gestart; **podcast** — de aflevering met dat nummer, zoals genummerd in de feed (bij een feed waarvan de afleveringen niet genummerd zijn, de positie in de lijst); **luisterboek** — de boeken in je bibliotheek; **jukebox** — de nummers van de map. Als er bijvoorbeeld een podcast wordt afgespeeld, speelt het typen van `1` `2` aflevering 12 af. Een nummer dat niet bestaat wordt gemeld (“Geen item 12”, of “Geen aflevering 12” bij een podcast) en er verandert niets. Houd `Shift` ingedrukt terwijl je een cijfer van de cijferrij typt, of tik op `Shift` zoals hieronder beschreven, om in plaats daarvan een item op groepsniveau te kiezen: bij een afgespeelde **podcast** het nummer van een geabonneerde podcast, waarvan de eerste vermelde aflevering wordt afgespeeld; bij de **jukebox** het nummer van een vermelding in de hoofdlijst van de jukebox (een map hervat waar je hem het laatst hebt achtergelaten); bij een **luisterboek** het nummer van een deel van het boek dat wordt afgespeeld. Radio heeft geen groepen, dus `Shift` maakt daar geen verschil. Er kunnen maximaal vijf cijfers worden getypt en de laag uitschakelen voordat de pauze voorbij is, annuleert het nummer.
+
+**Typen met het numpad:** druk op `NumLock` en NVDA zegt “Nummerinvoer”. De cijfers `Numpad0` tot en met `Numpad9` (`Insert` telt als 0 als NumLock uit staat) typen dan een nummer zoals de cijferrij, tot het nummer wordt afgespeeld. Opnieuw `NumLock`, `Esc` of de laag uitschakelen beëindigt de invoer zonder af te spelen, en na ongeveer vier seconden zonder cijfer stopt ze vanzelf, zodat de toetsen nooit als cijfers blijven hangen. De toets `NumLock` bereikt Windows niet in de laag, dus de werkelijke NumLock-stand verandert niet en de melding “NumLock aan / uit” van NVDA wordt daar onderdrukt.
+
+**Groepsnummers met een tik op Shift:** terwijl u een nummer typt, op het numpad of de cijferrij, wisselt `Shift` los indrukken en loslaten tussen een itemnummer en een groepsnummer, met een korte piep (hoog voor groep, laag voor item) en de woorden “Groepsnummer” of “Itemnummer”. `Shift` samen met een andere toets, zoals `Shift+4`, is alleen een modificatietoets en verandert niets.
 
 ### Het soort item wisselen met Home en End of Numpad min en plus
 
-`End` / `Numpad+` en `Home` / `Numpad-` lopen vooruit en achteruit door de soorten items die freeAudio afspeelt: **Alle stations**, **Favorieten**, **Podcasts**, **Luisterboeken** en **Jukebox**, met een omslag aan de uiteinden. Elke stap wordt aangekondigd met het aantal items in die lijst, bijvoorbeeld “Podcasts, 8 items” (“Podcasts, 1 item” voor één enkel item). Langs een soort lopen speelt niets af: ongeveer een seconde na de laatste toetsaanslag begint het soort waarop je bent gestopt. Zo kun je van radio naar een podcast of luisterboek wisselen zonder de stationsverkenner te openen, en alle andere laagtoetsen (`Z`, `B`, `S`, `D`, de nummers, `Numpad1` / `Numpad3`) werken dan op het nieuwe soort.
+`End` / `Numpad+` en `Home` / `Numpad-` lopen vooruit en achteruit door de soorten items die freeAudio afspeelt: **Alle stations**, **Favorieten**, **Podcasts**, **Luisterboeken** en **Jukebox**, met een omslag aan de uiteinden. Elke stap wordt aangekondigd met het aantal items in die lijst, bijvoorbeeld “Podcasts, 8 items” (“Podcasts, 1 item” voor één enkel item). Langs een soort lopen speelt niets af: ongeveer een seconde na de laatste toetsaanslag begint het soort waarop je bent gestopt. `Alt+1` tot en met `Alt+5` gaan direct naar een van deze soorten, in dezelfde volgorde: `Alt+1` Alle stations, `Alt+2` Favorieten, `Alt+3` Podcasts, `Alt+4` Luisterboeken en `Alt+5` Jukebox. De toets van de soort die al speelt kondigt alleen het aantal items aan. Zo kun je van radio naar een podcast of luisterboek wisselen zonder de stationsverkenner te openen, en alle andere laagtoetsen (`Z`, `B`, `S`, `D`, de nummers, `Numpad1` / `Numpad3`) werken dan op het nieuwe soort.
 
 - **Wat er begint:** het item van dat soort dat je het laatst in deze NVDA-sessie hebt afgespeeld. Als er geen is, het eerste item van de lijst: het eerste station van de stationslijst van de stationsverkenner (zoek eerst in het venster als die leeg is), de eerste favoriet van de huidige categorie, de eerste vermelde aflevering van de eerste geabonneerde podcast, het eerste luisterboek in je bibliotheek of de eerste jukeboxvermelding. Podcastafleveringen, luisterboeken en jukeboxmappen hervatten waar je gebleven was, net als overal elders. Een geabonneerde podcast heeft pas afleveringen nadat hij in deze sessie is opgehaald (het venster doet dat wanneer het tabblad Podcasts wordt geopend), dus als hij er nog geen heeft, vernieuwt freeAudio hem eerst op de achtergrond (“Feed vernieuwen: …”) en speelt daarna af. Hetzelfde geldt voor nummers die met `Shift` voor podcasts zijn getypt.
 - **Het stappen begint bij het item dat wordt afgespeeld:** als een favoriet wordt afgespeeld, gaat `End` naar Podcasts. Als er niets wordt afgespeeld, gaat `End` naar Alle stations en `Home` naar Jukebox.
@@ -180,7 +190,8 @@ Dit zijn de opdrachtlaag-equivalenten van de sneltoetsen van de stationsverkenne
 | `Shift+F3` / `Shift+F4` | Vorige / volgende feed, deel of vermelding. Bij podcasts start het de eerste aflevering van de nieuwe feed en vernieuwt het die eerst als de afleveringenlijst niet is geladen. |
 | `F5` / `F6` | Volume lager / hoger |
 | `F7` | Pauzeren / hervatten |
-| `F8` | Stoppen |
+| `F8` | freeAudio volledig stoppen, zoals `Ctrl+Win+S` (gebruik `V` om alleen het spelende item te stoppen) |
+| `Enter` of `Numpad Enter` | De stationsverkenner openen op het tabblad van de actieve lijst: de soort die met `Home` / `End` of `Alt+1` tot en met `Alt+5` is gekozen, anders de spelende soort, anders Alle stations. Staat het spelende item in die lijst, dan komt de toetsenbordfocus daarop. |
 | `F9` | Opent het tabblad Favorieten (een favoriet hernoemen gebeurt in het venster) |
 | `F11` | Kiest het uitvoerapparaat |
 | `F12` | Voegt een bladwijzer toe |
@@ -858,7 +869,7 @@ Wil je direct naar een bekende positie springen in plaats van stap voor stap te 
 - Typ het tijdstip als uren:minuten:seconden, minuten:seconden of alleen seconden — bijvoorbeeld `1:02:03`, `23:45` of `90`. Het eerste getal mag groter zijn dan 59, dus `90:00` betekent negentig minuten, handig bij lange luisterboeken.
 - Als de lengte van het bestand bekend is, wordt die in het venster getoond. Wordt wat je typte niet begrepen, of ligt het op of na het einde van het bestand, dan legt het venster uit waarom en blijft het geopend met je tekst nog in het veld, zodat je die kunt corrigeren.
 - Druk op `Enter` om te springen, of op `Escape` om te sluiten zonder te verplaatsen. NVDA kondigt daarna de verstreken en resterende tijd aan, zoals na elke andere zoekactie.
-- De knop **Naar begin gaan** springt direct naar het begin van het huidige bestand, zonder dat je een tijdstip hoeft te typen.
+- De knop **Naar begin gaan** (`Alt+G`) springt direct naar het begin van het huidige bestand, zonder dat je een tijdstip hoeft te typen.
 - Het afspelen gaat door terwijl het venster openstaat. De sprong gaat precies naar het getypte tijdstip, hoever het afspelen intussen ook is gekomen.
 - Anders dan de zoektoetsen gaat `Ctrl+Win+G` nooit door naar het vorige of volgende luisterboekdeel of jukeboxnummer — het blijft altijd binnen het huidige bestand. De nieuwe positie wordt onthouden om te kunnen hervatten, zoals bij elke zoekactie.
 - Bij live radio, of als er niets speelt, meldt NVDA dat Naar tijdstip gaan alleen beschikbaar is voor podcasts, luisterboeken en jukeboxbestanden.

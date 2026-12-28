@@ -131,38 +131,48 @@ A camada não tem combinação de teclas predefinida. Atribua uma ao comando **A
 ### Comportamento da Camada
 
 - **A camada mantém-se ativa** enquanto utiliza comandos de reprodução como `Z`, `X`, `C`, `V`, as teclas de seta ou as teclas de volume, pelo que pode premi-las as vezes que quiser.
-- **A camada desativa-se sozinha** quando um comando abre uma nova janela, seletor ou pasta, para que a nova janela receba o teclado normalmente. São elas `R`, `F`, `L`, `O`, `U`, `W`, `G`, `F1`, `F9`, `F11`, `Ctrl+P`, `Ctrl+M` e `Shift+M`. `Esc` também a desativa.
+- **A camada desativa-se sozinha** quando um comando abre uma nova janela, seletor ou pasta, para que a nova janela receba o teclado normalmente. São elas `R`, `F`, `L`, `O`, `U`, `W`, `G`, `Enter`, `F1`, `F9`, `F11`, `Ctrl+P`, `Ctrl+M` e `Shift+M`. `Esc` também a desativa.
 - **Qualquer tecla que a camada não utilize** desativa a camada e depois faz o que normalmente faz: uma letra é escrita, `Alt+Tab` muda de janela, um comando do NVDA é executado, e assim por diante. A camada nunca engole uma tecla.
-- **Duas coisas mantêm a camada ativa:** as teclas modificadoras premidas isoladamente (para que combinações como `Shift+V` funcionem) e as teclas de volume e de multimédia do sistema (aumentar volume, diminuir volume, silenciar, reproduzir/pausar, parar, seguinte e anterior), que funcionam como habitualmente.
+- **Três coisas mantêm a camada ativa:** as teclas modificadoras premidas isoladamente (para que combinações como `Shift+V` funcionem), as teclas de volume e de multimédia do sistema (aumentar volume, diminuir volume, silenciar, reproduzir/pausar, parar, seguinte e anterior), que funcionam como habitualmente, e `NVDA+F12`, para poder ouvir a hora e a data (prima duas vezes para a data) sem sair da camada.
 - **A tecla que atribuiu à camada** funciona sempre, mesmo que seja uma tecla simples, pelo que a pode usar também para desativar a camada.
 - Enquanto a Ajuda de Entrada do NVDA estiver ativa, a camada é ignorada para que possa explorar as teclas normalmente.
-- Todos os atalhos `Numpad` da camada de comandos funcionam da mesma forma com o NumLock ativado ou desativado. As teclas do teclado numérico mantêm os seus próprios comandos mesmo quando o NumLock desativado as faz enviar teclas de navegação como `Home`, `End`, `Insert` ou `Page Up`.
+- Todos os atalhos `Numpad` da camada de comandos funcionam da mesma forma com o NumLock ativado ou desativado. As teclas do teclado numérico mantêm os seus próprios comandos mesmo quando o NumLock desativado as faz enviar teclas de navegação como `Home`, `End`, `Insert` ou `Page Up`. A única exceção é a introdução de números iniciada com `NumLock`, descrita em [Reproduzir um Item por Número](#reproduzir-um-item-por-número).
 
 ### Teclas de Reprodução (Estilo Winamp)
 
 | Tecla | Função |
 |---|---|
 | `Z` ou `Numpad4` | Item anterior (igual a `Ctrl+Win+F3`) |
-| `X` | Reproduzir: retoma se estiver em pausa, ou inicia a última estação; caso contrário diz “Já em reprodução” |
+| `X` | Reproduzir desde o início: um episódio de podcast, parte de audiolivro ou faixa do jukebox recomeça, esteja a tocar, em pausa ou parado. A rádio, que não tem início, retoma se estiver em pausa, inicia a última estação se estiver parada e, caso contrário, diz “Já em reprodução”. |
 | `C`, `Espaço` ou `Numpad0` | Pausar / retomar (igual a `Ctrl+Win+P`) |
-| `V` | Parar |
-| `Shift+V` | Desvanecer e parar: o volume desce até ao silêncio em cerca de dois segundos, a reprodução pára e o volume é restaurado |
+| `V` | Parar apenas o item em reprodução: as gravações continuam, nada é perguntado nem anunciado e a lista de onde estava a reproduzir é mantida. Ver [Depois de Parar com V](#depois-de-parar-com-v). |
+| `Shift+V` | Desvanecer e parar, como `V`: o volume desce até ao silêncio em cerca de dois segundos, a reprodução pára e o volume é restaurado |
 | `B` ou `Numpad6` | Item seguinte (igual a `Ctrl+Win+F4`) |
 | `Numpad1` / `Numpad3` | Salta 10 itens para trás / para a frente, dentro da lista em reprodução: estações, episódios de podcast, audiolivros ou faixas do jukebox. O salto pára no primeiro ou no último item e di-lo. |
 | `←` / `→` | Recuar / avançar (igual a `Ctrl+Win+J` / `Ctrl+Win+K`) |
-| `Alt+←` / `Alt+→` | Avanço fino, 1 segundo |
+| `Alt+←` / `Alt+→` ou `Numpad/` / `Numpad*` | Recuo / avanço fino, 1 segundo |
 | `Ctrl+←` / `Ctrl+→` | Item anterior / seguinte (igual a `F3` / `F4`) |
 | `Shift+←` / `Shift+→` | Transpor para baixo / para cima (igual a `Shift+Win+J` / `K`) |
 | `Page Up` / `Page Down` | Aumentar / diminuir a velocidade de reprodução (igual a `Ctrl+Win+Shift+K` / `J`) |
 | `↑` / `↓` ou `Numpad8` / `Numpad2` | Aumentar / diminuir o volume |
 
+### Depois de Parar com V
+
+`V` e `Shift+V` param apenas o que está a tocar. Ao contrário de `F8` (e `Ctrl+Win+S`), que param completamente o freeAudio, perguntam o que fazer com as gravações ativas e esquecem a lista de reprodução, deixam tudo o resto como está. O item parado continua a ser o atual, pelo que a próxima pressão de `X` o reproduz desde o início, e `Z`, `B`, `S`, `D`, `Numpad4` / `Numpad6`, `Numpad7` / `Numpad9`, `F3` / `F4`, `Shift+F3` / `Shift+F4`, os números escritos, `Home` / `End` e `Alt+1` a `Alt+5` funcionam a partir dele: é iniciado o episódio, livro, parte, faixa, feed ou estação anterior ou seguinte. Isto dura até ser reproduzida outra coisa.
+
+Não é possível avançar ou recuar num item parado. Pausar e retomar continuam em `C`, `Espaço` e `Numpad0`, que prosseguem do ponto onde o item estava.
+
 ### Reproduzir um Item por Número
 
-Escreva um número com as teclas de dígitos de `1` a `0` (a fila por cima das letras, não o teclado numérico). O NVDA diz cada dígito à medida que o escreve; após uma curta pausa, o item com esse número é reproduzido, contando a partir de 1. A lista em que conta depende do que está em reprodução, tal como em `Numpad1` / `Numpad3`: **rádio** — a lista de estações a partir da qual foi iniciado; **podcast** — o episódio com esse número, conforme numerado no feed (num feed cujos episódios não são numerados, a posição na lista); **audiolivro** — os livros da sua biblioteca; **jukebox** — as faixas da pasta. Por exemplo, com um podcast em reprodução, escrever `1` `2` reproduz o episódio 12. Um número que não existe é anunciado (“Não existe o item 12”, ou “Não existe o episódio 12” num podcast) e nada muda. Mantenha `Shift` premido ao escrever o número para escolher antes um item ao nível do grupo: com um **podcast** em reprodução, o número de um podcast subscrito, cujo primeiro episódio listado é reproduzido; no **jukebox**, o número de uma entrada da lista principal do jukebox (uma pasta retoma onde a deixou pela última vez); num **audiolivro**, o número de uma parte do livro em reprodução. O rádio não tem grupos, pelo que `Shift` não faz diferença aí. Podem escrever-se até cinco dígitos, e desativar a camada antes de a pausa terminar cancela o número.
+Escreva um número com as teclas de dígitos de `1` a `0` (a fila por cima das letras, não o teclado numérico). O NVDA diz cada dígito à medida que o escreve; após uma curta pausa, o item com esse número é reproduzido, contando a partir de 1. A lista em que conta depende do que está em reprodução, tal como em `Numpad1` / `Numpad3`: **rádio** — a lista de estações a partir da qual foi iniciado; **podcast** — o episódio com esse número, conforme numerado no feed (num feed cujos episódios não são numerados, a posição na lista); **audiolivro** — os livros da sua biblioteca; **jukebox** — as faixas da pasta. Por exemplo, com um podcast em reprodução, escrever `1` `2` reproduz o episódio 12. Um número que não existe é anunciado (“Não existe o item 12”, ou “Não existe o episódio 12” num podcast) e nada muda. Mantenha `Shift` premido ao escrever um dígito da fila de números, ou toque em `Shift` como descrito abaixo, para escolher antes um item ao nível do grupo: com um **podcast** em reprodução, o número de um podcast subscrito, cujo primeiro episódio listado é reproduzido; no **jukebox**, o número de uma entrada da lista principal do jukebox (uma pasta retoma onde a deixou pela última vez); num **audiolivro**, o número de uma parte do livro em reprodução. O rádio não tem grupos, pelo que `Shift` não faz diferença aí. Podem escrever-se até cinco dígitos, e desativar a camada antes de a pausa terminar cancela o número.
+
+**Escrever no teclado numérico:** prima `NumLock` e o NVDA diz “Introdução de números”. Os dígitos `Numpad0` a `Numpad9` (`Insert` conta como 0 com o NumLock desativado) escrevem então um número como a fila de números, até o número ser reproduzido. Premir `NumLock` novamente, `Esc` ou desativar a camada termina sem reproduzir, e a introdução também termina sozinha após cerca de quatro segundos sem dígitos, para que as teclas não fiquem presas como dígitos. A tecla `NumLock` não chega ao Windows na camada, pelo que o estado real do NumLock não muda, e o anúncio “NumLock ativado / desativado” do NVDA é suprimido.
+
+**Números de grupo com um toque em Shift:** enquanto se escreve um número, no teclado numérico ou na fila de números, premir e soltar `Shift` isoladamente alterna entre número de item e número de grupo, com um bipe curto (agudo para grupo, grave para item) e as palavras “Número de grupo” ou “Número de item”. `Shift` usado com outra tecla, como `Shift+4`, é apenas um modificador e não altera nada.
 
 ### Mudar o Tipo de Item com Home e End ou Numpad Menos e Mais
 
-`End` / `Numpad+` e `Home` / `Numpad-` percorrem para a frente e para trás os tipos de item que o freeAudio reproduz: **Todas as Estações**, **Favoritos**, **Podcasts**, **Audiolivros** e **Jukebox**, voltando ao início ou ao fim nos extremos. Cada passo é anunciado com o número de itens dessa lista, por exemplo “Podcasts, 8 itens” (“Podcasts, 1 item” para um só). Passar por um tipo não reproduz nada: cerca de um segundo após a última pressão, começa o tipo onde parou. Isto permite-lhe mudar do rádio para um podcast ou audiolivro sem abrir o Navegador de Estações, e todas as outras teclas da camada (`Z`, `B`, `S`, `D`, os números, `Numpad1` / `Numpad3`) passam então a atuar no novo tipo.
+`End` / `Numpad+` e `Home` / `Numpad-` percorrem para a frente e para trás os tipos de item que o freeAudio reproduz: **Todas as Estações**, **Favoritos**, **Podcasts**, **Audiolivros** e **Jukebox**, voltando ao início ou ao fim nos extremos. Cada passo é anunciado com o número de itens dessa lista, por exemplo “Podcasts, 8 itens” (“Podcasts, 1 item” para um só). Passar por um tipo não reproduz nada: cerca de um segundo após a última pressão, começa o tipo onde parou. `Alt+1` a `Alt+5` vão diretamente para um destes tipos, pela mesma ordem: `Alt+1` Todas as Estações, `Alt+2` Favoritos, `Alt+3` Podcasts, `Alt+4` Audiolivros e `Alt+5` Jukebox. Premir a tecla do tipo que já está em reprodução apenas anuncia o número de itens. Isto permite-lhe mudar do rádio para um podcast ou audiolivro sem abrir o Navegador de Estações, e todas as outras teclas da camada (`Z`, `B`, `S`, `D`, os números, `Numpad1` / `Numpad3`) passam então a atuar no novo tipo.
 
 - **O que começa:** o item desse tipo que reproduziu por último nesta sessão do NVDA. Se não houver nenhum, o primeiro item da sua lista: a primeira estação da lista de estações do Navegador de Estações (pesquise primeiro na janela se estiver vazia), o primeiro favorito da categoria atual, o primeiro episódio listado do primeiro podcast subscrito, o primeiro audiolivro da sua biblioteca ou a primeira entrada do jukebox. Os episódios de podcast, os audiolivros e as pastas do jukebox retomam onde ficou, como em qualquer outro lado. Um podcast subscrito só tem os seus episódios depois de ser obtido nesta sessão (a janela fá-lo quando o separador Podcasts é aberto), pelo que, se ainda não os tiver, o freeAudio atualiza-o primeiro, em segundo plano (“A atualizar o feed: …”), e depois reproduz. O mesmo se aplica aos números escritos com `Shift` para podcasts.
 - **A navegação parte do item em reprodução:** se um favorito estiver em reprodução, `End` vai para Podcasts. Sem nada em reprodução, `End` vai para Todas as Estações e `Home` para Jukebox.
@@ -180,7 +190,8 @@ Estes são os equivalentes, na camada de comandos, dos atalhos do Navegador de E
 | `Shift+F3` / `Shift+F4` | Feed / parte / entrada anterior / seguinte. Nos podcasts, inicia o primeiro episódio do novo feed e atualiza-o primeiro se a sua lista de episódios não tiver sido carregada. |
 | `F5` / `F6` | Diminuir / aumentar o volume |
 | `F7` | Pausar / retomar |
-| `F8` | Parar |
+| `F8` | Parar completamente o freeAudio, como `Ctrl+Win+S` (use `V` para parar apenas o item em reprodução) |
+| `Enter` ou `Numpad Enter` | Abrir o Navegador de Estações no separador da lista ativa: o tipo escolhido com `Home` / `End` ou `Alt+1` a `Alt+5`, senão o tipo em reprodução, senão Todas as Estações. Se o item em reprodução estiver nessa lista, o foco do teclado fica nele. |
 | `F9` | Abre o separador Favoritos (a mudança de nome de um favorito faz-se na janela) |
 | `F11` | Escolhe o dispositivo de saída |
 | `F12` | Adiciona um marcador |
@@ -846,7 +857,7 @@ Para saltar diretamente para uma posição conhecida, em vez de avançar por pas
 - Escreva o instante como horas:minutos:segundos, minutos:segundos ou apenas segundos — por exemplo `1:02:03`, `23:45` ou `90`. O primeiro número pode ser superior a 59, pelo que `90:00` significa noventa minutos, o que é útil em audiolivros longos.
 - Quando a duração do ficheiro é conhecida, é mostrada na janela. Se o que escreveu não for compreendido, ou estiver no fim do ficheiro ou depois dele, a janela explica o motivo e permanece aberta com o seu texto no campo, para o poder corrigir.
 - Prima `Enter` para saltar, ou `Escape` para sair sem mover. O NVDA anuncia então o tempo decorrido e restante, como depois de qualquer outra navegação.
-- O botão **Ir para o início** salta diretamente para o início do ficheiro atual, sem ter de escrever um instante.
+- O botão **Ir para o início** (`Alt+V`) salta diretamente para o início do ficheiro atual, sem ter de escrever um instante.
 - A reprodução continua enquanto a janela está aberta. O salto vai exatamente para o instante escrito, por mais que a reprodução tenha avançado entretanto.
 - Ao contrário das teclas de navegação, `Ctrl+Win+G` nunca passa para a parte anterior ou seguinte do audiolivro nem para outra faixa do jukebox — fica sempre no ficheiro atual. A nova posição é memorizada para retomar, como em qualquer navegação.
 - Na rádio em direto, ou quando nada está a tocar, o NVDA informa que Ir para um instante só está disponível para podcasts, audiolivros e ficheiros do jukebox.

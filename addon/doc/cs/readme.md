@@ -131,38 +131,48 @@ Vrstva nemá výchozí kombinaci kláves. Přiřaďte ji příkazu **Přepnout p
 ### Chování vrstvy
 
 - **Vrstva zůstává zapnutá**, dokud používáte příkazy přehrávání, například `Z`, `X`, `C`, `V`, klávesy šipek nebo klávesy hlasitosti, takže je můžete mačkat, kolikrát chcete.
-- **Vrstva se sama vypne**, když příkaz otevře nové okno, výběr nebo složku, aby nové okno dostávalo klávesnici normálně. Jde o klávesy `R`, `F`, `L`, `O`, `U`, `W`, `G`, `F1`, `F9`, `F11`, `Ctrl+P`, `Ctrl+M` a `Shift+M`. Vypne ji také `Esc`.
+- **Vrstva se sama vypne**, když příkaz otevře nové okno, výběr nebo složku, aby nové okno dostávalo klávesnici normálně. Jde o klávesy `R`, `F`, `L`, `O`, `U`, `W`, `G`, `Enter`, `F1`, `F9`, `F11`, `Ctrl+P`, `Ctrl+M` a `Shift+M`. Vypne ji také `Esc`.
 - **Každá klávesa, kterou vrstva nepoužívá**, vrstvu vypne a poté udělá to, co obvykle: písmeno se napíše, `Alt+Tab` přepne okna, spustí se příkaz NVDA a tak dále. Vrstva žádnou klávesu nepohltí.
-- **Dvě věci nechávají vrstvu zapnutou:** samostatně stisknuté modifikační klávesy (takže fungují kombinace jako `Shift+V`) a systémové klávesy hlasitosti a médií (hlasitěji, tišeji, ztlumit, přehrát/pozastavit, zastavit, další a předchozí), které fungují jako obvykle.
+- **Tři věci nechávají vrstvu zapnutou:** samostatně stisknuté modifikační klávesy (takže fungují kombinace jako `Shift+V`), systémové klávesy hlasitosti a médií (hlasitěji, tišeji, ztlumit, přehrát/pozastavit, zastavit, další a předchozí), které fungují jako obvykle, a `NVDA+F12`, abyste si mohli poslechnout čas a datum (dvojím stiskem datum), aniž byste vrstvu opustili.
 - **Klávesa, kterou jste vrstvě přiřadili**, funguje vždy, i když je to obyčejná klávesa, takže ji můžete použít i k vypnutí vrstvy.
 - Když je zapnutá nápověda ke vstupu NVDA, vrstva se obchází, abyste mohli klávesy normálně zkoumat.
-- Všechny zkratky `Numpad` příkazové vrstvy fungují stejně, ať je NumLock zapnutý, nebo vypnutý. Klávesy numerické klávesnice si zachovávají vlastní příkazy, i když je vypnutý NumLock nutí odesílat navigační klávesy, například `Home`, `End`, `Insert` nebo `Page Up`.
+- Všechny zkratky `Numpad` příkazové vrstvy fungují stejně, ať je NumLock zapnutý, nebo vypnutý. Klávesy numerické klávesnice si zachovávají vlastní příkazy, i když je vypnutý NumLock nutí odesílat navigační klávesy, například `Home`, `End`, `Insert` nebo `Page Up`. Jedinou výjimkou je zadávání čísel spuštěné klávesou `NumLock`, popsané v části [Přehrání položky podle čísla](#přehrání-položky-podle-čísla).
 
 ### Klávesy přehrávání (styl Winampu)
 
 | Klávesa | Funkce |
 |---|---|
 | `Z` nebo `Numpad4` | Předchozí položka (stejně jako `Ctrl+Win+F3`) |
-| `X` | Přehrát: pokračuje, pokud je pozastaveno, nebo spustí poslední stanici; jinak řekne „Již hraje“ |
+| `X` | Přehrát od začátku: epizoda podcastu, část audioknihy nebo skladba jukeboxu začne znovu, ať hraje, je pozastavená nebo zastavená. Rádio začátek nemá: po pozastavení pokračuje, po zastavení spustí poslední stanici a jinak řekne „Již hraje“. |
 | `C`, `Mezerník` nebo `Numpad0` | Pozastavit / obnovit (stejně jako `Ctrl+Win+P`) |
-| `V` | Zastavit |
-| `Shift+V` | Ztlumit a zastavit: hlasitost klesne během asi dvou sekund do ticha, přehrávání se zastaví a hlasitost se obnoví |
+| `V` | Zastavit pouze přehrávanou položku: nahrávání běží dál, na nic se neptá, nic neoznamuje a seznam, ze kterého se hrálo, zůstane. Viz [Po zastavení klávesou V](#po-zastavení-klávesou-v). |
+| `Shift+V` | Ztlumit a zastavit, jako `V`: hlasitost klesne během asi dvou sekund do ticha, přehrávání se zastaví a hlasitost se obnoví |
 | `B` nebo `Numpad6` | Další položka (stejně jako `Ctrl+Win+F4`) |
 | `Numpad1` / `Numpad3` | Skok o 10 položek zpět / vpřed v přehrávaném seznamu: stanic, epizod podcastu, audioknih nebo skladeb jukeboxu. Skok se zastaví na první nebo poslední položce a oznámí to. |
 | `←` / `→` | Přetočit zpět / vpřed (stejně jako `Ctrl+Win+J` / `Ctrl+Win+K`) |
-| `Alt+←` / `Alt+→` | Jemné přetáčení, 1 sekunda |
+| `Alt+←` / `Alt+→` nebo `Numpad/` / `Numpad*` | Jemné přetáčení zpět / vpřed, 1 sekunda |
 | `Ctrl+←` / `Ctrl+→` | Předchozí / další položka (stejně jako `F3` / `F4`) |
 | `Shift+←` / `Shift+→` | Transpozice níže / výše (stejně jako `Shift+Win+J` / `K`) |
 | `Page Up` / `Page Down` | Rychlejší / pomalejší přehrávání (stejně jako `Ctrl+Win+Shift+K` / `J`) |
 | `↑` / `↓` nebo `Numpad8` / `Numpad2` | Hlasitěji / tišeji |
 
+### Po zastavení klávesou V
+
+`V` a `Shift+V` zastaví jen to, co hraje. Na rozdíl od `F8` (a `Ctrl+Win+S`), které freeAudio zastaví úplně, zeptají se na aktivní nahrávání a zapomenou seznam přehrávání, ponechávají vše ostatní beze změny. Zastavená položka zůstává aktuální, takže další stisk `X` ji přehraje od začátku a `Z`, `B`, `S`, `D`, `Numpad4` / `Numpad6`, `Numpad7` / `Numpad9`, `F3` / `F4`, `Shift+F3` / `Shift+F4`, zadaná čísla, `Home` / `End` a `Alt+1` až `Alt+5` fungují od ní: spustí se předchozí nebo další epizoda, kniha, část, skladba, kanál nebo stanice. To platí, dokud se nepřehraje něco jiného.
+
+U zastavené položky nelze přetáčet. Pozastavení a obnovení zůstávají na `C`, `Mezerník` a `Numpad0`, které pokračují tam, kde položka byla.
+
 ### Přehrání položky podle čísla
 
-Zadejte číslo číselnými klávesami `1` až `0` (řada nad písmeny, ne numerická klávesnice). NVDA vyslovuje každou číslici, jak ji píšete; po krátké pauze se přehraje položka s tímto číslem, počítáno od 1. V jakém seznamu se počítá, závisí na tom, co hraje, stejně jako u `Numpad1` / `Numpad3`: **rádio** — seznam stanic, ze kterého bylo spuštěno; **podcast** — epizoda s tímto číslem, jak je očíslována v kanálu (u kanálu, jehož epizody nejsou číslovány, pozice v seznamu); **audiokniha** — knihy ve vaší knihovně; **jukebox** — skladby složky. Například když hraje podcast, zadání `1` `2` přehraje epizodu 12. Neexistující číslo se oznámí („Položka 12 neexistuje“, nebo „Epizoda 12 neexistuje“ u podcastu) a nic se nezmění. Podržíte-li při zadávání čísla `Shift`, vybere se místo toho položka na úrovni skupiny: když hraje **podcast**, číslo odebíraného podcastu, jehož první uvedená epizoda se přehraje; u **jukeboxu** číslo záznamu v hlavním seznamu jukeboxu (složka pokračuje tam, kde jste skončili); u **audioknihy** číslo části právě přehrávané knihy. Rádio skupiny nemá, takže `Shift` tam nic nemění. Lze zadat až pět číslic a vypnutí vrstvy před koncem pauzy číslo zruší.
+Zadejte číslo číselnými klávesami `1` až `0` (řada nad písmeny, ne numerická klávesnice). NVDA vyslovuje každou číslici, jak ji píšete; po krátké pauze se přehraje položka s tímto číslem, počítáno od 1. V jakém seznamu se počítá, závisí na tom, co hraje, stejně jako u `Numpad1` / `Numpad3`: **rádio** — seznam stanic, ze kterého bylo spuštěno; **podcast** — epizoda s tímto číslem, jak je očíslována v kanálu (u kanálu, jehož epizody nejsou číslovány, pozice v seznamu); **audiokniha** — knihy ve vaší knihovně; **jukebox** — skladby složky. Například když hraje podcast, zadání `1` `2` přehraje epizodu 12. Neexistující číslo se oznámí („Položka 12 neexistuje“, nebo „Epizoda 12 neexistuje“ u podcastu) a nic se nezmění. Podržíte-li `Shift` při zadávání číslice z číselné řady, nebo na `Shift` ťuknete, jak je popsáno níže, vybere se místo toho položka na úrovni skupiny: když hraje **podcast**, číslo odebíraného podcastu, jehož první uvedená epizoda se přehraje; u **jukeboxu** číslo záznamu v hlavním seznamu jukeboxu (složka pokračuje tam, kde jste skončili); u **audioknihy** číslo části právě přehrávané knihy. Rádio skupiny nemá, takže `Shift` tam nic nemění. Lze zadat až pět číslic a vypnutí vrstvy před koncem pauzy číslo zruší.
+
+**Zadávání na numerické klávesnici:** stiskněte `NumLock` a NVDA řekne „Zadávání čísel“. Číslice `Numpad0` až `Numpad9` (`Insert` se při vypnutém NumLock počítá jako 0) pak zadávají číslo stejně jako číselná řada, dokud se číslo nepřehraje. Další stisk `NumLock`, `Esc` nebo vypnutí vrstvy zadávání ukončí bez přehrání; samo skončí také asi po čtyřech sekundách bez číslice, takže klávesy nezůstanou číslicemi. Klávesa `NumLock` se ve vrstvě do Windows nedostane, skutečný stav NumLock se tedy nemění a hlášení NVDA o zapnutí či vypnutí NumLock je tam potlačeno.
+
+**Čísla skupin ťuknutím na Shift:** při zadávání čísla, na numerické klávesnici nebo v číselné řadě, stisk a uvolnění samotného `Shift` přepíná mezi číslem položky a číslem skupiny, s krátkým pípnutím (vysoké pro skupinu, nízké pro položku) a slovy „Číslo skupiny“ nebo „Číslo položky“. `Shift` použitý s jinou klávesou, například `Shift+4`, je jen modifikátor a nic nemění.
 
 ### Přepínání druhu položky klávesami Home a End nebo Numpad Minus a Plus
 
-`End` / `Numpad+` a `Home` / `Numpad-` procházejí vpřed a zpět druhy položek, které freeAudio přehrává: **Všechny stanice**, **Oblíbené**, **Podcasty**, **Audioknihy** a **Jukebox**, na koncích se zalomí. Každý krok se oznámí s počtem položek v daném seznamu, například „Podcasty, 8 položek“ („Podcasty, 1 položka“ u jediné). Přechod přes některý druh nic nepřehraje: asi sekundu po posledním stisku se spustí druh, na kterém jste se zastavili. Můžete tak přejít z rádia na podcast nebo audioknihu bez otevření Prohlížeče stanic a všechny ostatní klávesy vrstvy (`Z`, `B`, `S`, `D`, čísla, `Numpad1` / `Numpad3`) pak fungují na novém druhu.
+`End` / `Numpad+` a `Home` / `Numpad-` procházejí vpřed a zpět druhy položek, které freeAudio přehrává: **Všechny stanice**, **Oblíbené**, **Podcasty**, **Audioknihy** a **Jukebox**, na koncích se zalomí. Každý krok se oznámí s počtem položek v daném seznamu, například „Podcasty, 8 položek“ („Podcasty, 1 položka“ u jediné). Přechod přes některý druh nic nepřehraje: asi sekundu po posledním stisku se spustí druh, na kterém jste se zastavili. `Alt+1` až `Alt+5` přejdou přímo na jeden z těchto druhů ve stejném pořadí: `Alt+1` Všechny stanice, `Alt+2` Oblíbené, `Alt+3` Podcasty, `Alt+4` Audioknihy a `Alt+5` Jukebox. Stisk klávesy druhu, který už hraje, pouze oznámí počet jeho položek. Můžete tak přejít z rádia na podcast nebo audioknihu bez otevření Prohlížeče stanic a všechny ostatní klávesy vrstvy (`Z`, `B`, `S`, `D`, čísla, `Numpad1` / `Numpad3`) pak fungují na novém druhu.
 
 - **Co se spustí:** položka daného druhu, kterou jste v této relaci NVDA přehrávali naposledy. Pokud žádná není, první položka jeho seznamu: první stanice ze seznamu stanic Prohlížeče stanic (je-li prázdný, nejprve v okně vyhledejte), první oblíbená stanice aktuální kategorie, první uvedená epizoda prvního odebíraného podcastu, první audiokniha ve vaší knihovně nebo první záznam jukeboxu. Epizody podcastů, audioknihy a složky jukeboxu pokračují tam, kde jste skončili, stejně jako všude jinde. Odebíraný podcast má epizody až po jejich stažení v této relaci (okno to dělá při otevření karty Podcasty), takže pokud je ještě nemá, freeAudio ho nejprve na pozadí obnoví („Obnovuje se kanál: …“) a poté přehraje. Totéž platí pro čísla podcastů zadaná se `Shift`.
 - **Procházení začíná od přehrávané položky:** když hraje oblíbená stanice, `End` přejde na Podcasty. Když nic nehraje, `End` přejde na Všechny stanice a `Home` na Jukebox.
@@ -180,7 +190,8 @@ Jsou to ekvivalenty zkratek Prohlížeče stanic v příkazové vrstvě. Bez akt
 | `Shift+F3` / `Shift+F4` | Předchozí / další kanál, část nebo záznam. U podcastů spustí první epizodu nového kanálu a nejprve jej obnoví, pokud nemá načtený seznam epizod. |
 | `F5` / `F6` | Tišeji / hlasitěji |
 | `F7` | Pozastavit / obnovit |
-| `F8` | Zastavit |
+| `F8` | Úplně zastaví freeAudio, jako `Ctrl+Win+S` (k zastavení pouze přehrávané položky použijte `V`) |
+| `Enter` nebo `Numpad Enter` | Otevře Prohlížeč stanic na kartě aktivního seznamu: druhu zvoleného pomocí `Home` / `End` nebo `Alt+1` až `Alt+5`, jinak přehrávaného, jinak Všech stanic. Je-li přehrávaná položka v tomto seznamu, přejde na ni fokus klávesnice. |
 | `F9` | Otevře kartu Oblíbené (přejmenování oblíbené stanice se provádí v okně) |
 | `F11` | Vybere výstupní zařízení |
 | `F12` | Přidá záložku |
@@ -846,7 +857,7 @@ Chcete-li skočit přímo na známou pozici místo posouvání po krocích, stis
 - Zadejte čas jako hodiny:minuty:sekundy, minuty:sekundy nebo jen sekundy — například `1:02:03`, `23:45` nebo `90`. První číslo může být větší než 59, takže `90:00` znamená devadesát minut, což se hodí u dlouhých audioknih.
 - Je-li délka souboru známa, zobrazí se v okně. Pokud zadanému času nelze porozumět nebo leží na konci souboru či za ním, okno vysvětlí důvod a zůstane otevřené s vaším textem v poli, abyste ho mohli opravit.
 - Klávesou `Enter` přejdete, klávesou `Escape` okno zavřete bez posunu. NVDA poté oznámí uplynulý a zbývající čas, stejně jako po jakémkoli jiném přetočení.
-- Tlačítko **Přejít na začátek** skočí rovnou na začátek aktuálního souboru, bez zadávání času.
+- Tlačítko **Přejít na začátek** (`Alt+P`) skočí rovnou na začátek aktuálního souboru, bez zadávání času.
 - Přehrávání při otevřeném okně pokračuje. Skok míří přesně na zadaný čas, ať se přehrávání mezitím posunulo kamkoli.
 - Na rozdíl od kláves pro přetáčení `Ctrl+Win+G` nikdy nepřejde na předchozí nebo další část audioknihy či skladbu v jukeboxu — vždy zůstane v aktuálním souboru. Nová pozice se pro obnovení přehrávání zapamatuje jako po každém přetočení.
 - U živého rádia nebo když nic nehraje, NVDA oznámí, že přechod na čas je dostupný jen pro podcasty, audioknihy a soubory v jukeboxu.

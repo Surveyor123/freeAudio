@@ -131,38 +131,48 @@ Warstwa nie ma domyślnego skrótu. Przypisz go do polecenia **Przełącz warstw
 ### Zachowanie warstwy
 
 - **Warstwa pozostaje włączona**, gdy używasz poleceń odtwarzania, takich jak `Z`, `X`, `C`, `V`, klawisze strzałek lub klawisze głośności, więc możesz je naciskać tyle razy, ile chcesz.
-- **Warstwa sama się wyłącza**, gdy polecenie otwiera nowe okno, selektor lub folder, aby nowe okno normalnie otrzymywało klawiaturę. Dotyczy to klawiszy `R`, `F`, `L`, `O`, `U`, `W`, `G`, `F1`, `F9`, `F11`, `Ctrl+P`, `Ctrl+M` i `Shift+M`. Wyłącza ją także `Esc`.
+- **Warstwa sama się wyłącza**, gdy polecenie otwiera nowe okno, selektor lub folder, aby nowe okno normalnie otrzymywało klawiaturę. Dotyczy to klawiszy `R`, `F`, `L`, `O`, `U`, `W`, `G`, `Enter`, `F1`, `F9`, `F11`, `Ctrl+P`, `Ctrl+M` i `Shift+M`. Wyłącza ją także `Esc`.
 - **Każdy klawisz, którego warstwa nie używa**, wyłącza warstwę, a następnie robi to, co zwykle: litera zostaje wpisana, `Alt+Tab` przełącza okna, uruchamia się polecenie NVDA i tak dalej. Warstwa nigdy nie połyka klawisza.
-- **Dwie rzeczy pozostawiają warstwę włączoną:** klawisze modyfikujące naciskane samodzielnie (dzięki temu działają kombinacje takie jak `Shift+V`) oraz systemowe klawisze głośności i multimediów (głośniej, ciszej, wyciszenie, odtwarzaj/wstrzymaj, zatrzymaj, następny i poprzedni), które działają jak zwykle.
+- **Trzy rzeczy pozostawiają warstwę włączoną:** klawisze modyfikujące naciskane samodzielnie (dzięki temu działają kombinacje takie jak `Shift+V`), systemowe klawisze głośności i multimediów (głośniej, ciszej, wyciszenie, odtwarzaj/wstrzymaj, zatrzymaj, następny i poprzedni), które działają jak zwykle, oraz `NVDA+F12`, dzięki czemu można usłyszeć godzinę i datę (naciśnij dwa razy, aby usłyszeć datę) bez opuszczania warstwy.
 - **Skrót przypisany do warstwy** działa zawsze, nawet jeśli jest zwykłym klawiszem, więc możesz go użyć także do wyłączenia warstwy.
 - Gdy włączona jest Pomoc wejścia NVDA, warstwa jest pomijana, abyś mógł normalnie poznawać klawisze.
-- Wszystkie skróty `Numpad` warstwy poleceń działają tak samo niezależnie od tego, czy NumLock jest włączony, czy wyłączony. Klawisze klawiatury numerycznej zachowują własne polecenia, nawet gdy wyłączony NumLock sprawia, że wysyłają klawisze nawigacyjne, takie jak `Home`, `End`, `Insert` czy `Page Up`.
+- Wszystkie skróty `Numpad` warstwy poleceń działają tak samo niezależnie od tego, czy NumLock jest włączony, czy wyłączony. Klawisze klawiatury numerycznej zachowują własne polecenia, nawet gdy wyłączony NumLock sprawia, że wysyłają klawisze nawigacyjne, takie jak `Home`, `End`, `Insert` czy `Page Up`. Jedynym wyjątkiem jest wprowadzanie liczb uruchamiane klawiszem `NumLock`, opisane w sekcji [Odtwarzanie elementu według numeru](#odtwarzanie-elementu-według-numeru).
 
 ### Klawisze sterowania odtwarzaniem (styl Winampa)
 
 | Klawisz | Funkcja |
 |---|---|
 | `Z` lub `Numpad4` | Poprzedni element (jak `Ctrl+Win+F3`) |
-| `X` | Odtwarzaj: wznawia, jeśli wstrzymano, lub uruchamia ostatnią stację; w przeciwnym razie mówi „Już odtwarzane” |
+| `X` | Odtwarzaj od początku: odcinek podcastu, część audiobooka lub utwór jukeboksa zaczyna się od nowa, niezależnie od tego, czy jest odtwarzany, wstrzymany czy zatrzymany. Radio nie ma początku: wznawia, jeśli wstrzymano, uruchamia ostatnią stację, jeśli zatrzymano, a w przeciwnym razie mówi „Już odtwarzane”. |
 | `C`, `Spacja` lub `Numpad0` | Wstrzymaj / wznów (jak `Ctrl+Win+P`) |
-| `V` | Zatrzymaj |
-| `Shift+V` | Wyciszenie i zatrzymanie: głośność opada do ciszy w ciągu około dwóch sekund, odtwarzanie się zatrzymuje, a głośność zostaje przywrócona |
+| `V` | Zatrzymaj tylko odtwarzany element: nagrania trwają, nie pada żadne pytanie, nic nie jest ogłaszane, a lista, z której odtwarzano, zostaje zachowana. Zobacz [Po zatrzymaniu klawiszem V](#po-zatrzymaniu-klawiszem-v). |
+| `Shift+V` | Wyciszenie i zatrzymanie, jak `V`: głośność opada do ciszy w ciągu około dwóch sekund, odtwarzanie się zatrzymuje, a głośność zostaje przywrócona |
 | `B` lub `Numpad6` | Następny element (jak `Ctrl+Win+F4`) |
 | `Numpad1` / `Numpad3` | Przeskok o 10 elementów wstecz / naprzód na odtwarzanej liście: stacji, odcinków podcastu, audiobooków lub utworów jukeboksa. Przeskok zatrzymuje się na pierwszym lub ostatnim elemencie i o tym informuje. |
 | `←` / `→` | Przewiń wstecz / do przodu (jak `Ctrl+Win+J` / `Ctrl+Win+K`) |
-| `Alt+←` / `Alt+→` | Dokładne przewijanie, 1 sekunda |
+| `Alt+←` / `Alt+→` lub `Numpad/` / `Numpad*` | Dokładne przewijanie wstecz / naprzód, 1 sekunda |
 | `Ctrl+←` / `Ctrl+→` | Poprzedni / następny element (jak `F3` / `F4`) |
 | `Shift+←` / `Shift+→` | Transpozycja w dół / w górę (jak `Shift+Win+J` / `K`) |
 | `Page Up` / `Page Down` | Szybsze / wolniejsze odtwarzanie (jak `Ctrl+Win+Shift+K` / `J`) |
 | `↑` / `↓` lub `Numpad8` / `Numpad2` | Głośniej / ciszej |
 
+### Po zatrzymaniu klawiszem V
+
+`V` i `Shift+V` zatrzymują tylko to, co jest odtwarzane. W przeciwieństwie do `F8` (i `Ctrl+Win+S`), które całkowicie zatrzymują freeAudio, pytają, co zrobić z aktywnymi nagraniami, i zapominają listę odtwarzania, pozostawiają wszystko inne bez zmian. Zatrzymany element pozostaje bieżący, więc kolejne naciśnięcie `X` odtwarza go od początku, a `Z`, `B`, `S`, `D`, `Numpad4` / `Numpad6`, `Numpad7` / `Numpad9`, `F3` / `F4`, `Shift+F3` / `Shift+F4`, wpisywane numery, `Home` / `End` oraz `Alt+1` do `Alt+5` działają od niego: uruchamiany jest poprzedni lub następny odcinek, książka, część, utwór, kanał lub stacja. Trwa to do odtworzenia czegoś innego.
+
+Przewijanie zatrzymanego elementu nie jest dostępne. Wstrzymywanie i wznawianie pozostaje pod `C`, `Spacja` i `Numpad0`, które kontynuują od miejsca, w którym był element.
+
 ### Odtwarzanie elementu według numeru
 
-Wpisz numer klawiszami cyfr od `1` do `0` (rząd nad literami, nie klawiatura numeryczna). NVDA wymawia każdą cyfrę w trakcie pisania; po krótkiej przerwie odtwarzany jest element o tym numerze, licząc od 1. To, w której liście liczony jest numer, zależy od tego, co jest odtwarzane, tak samo jak przy `Numpad1` / `Numpad3`: **radio** — lista stacji, z której je uruchomiono; **podcast** — odcinek o tym numerze, zgodnie z numeracją w kanale (w kanale, którego odcinki nie są numerowane, pozycja na liście); **audiobook** — książki w Twojej bibliotece; **jukebox** — utwory folderu. Na przykład gdy odtwarzany jest podcast, wpisanie `1` `2` odtwarza odcinek 12. Nieistniejący numer jest ogłaszany („Brak elementu 12” lub „Brak odcinka 12” w przypadku podcastu) i nic się nie zmienia. Przytrzymaj `Shift` podczas wpisywania numeru, aby zamiast tego wybrać element na poziomie grupy: gdy odtwarzany jest **podcast** — numer subskrybowanego podcastu, którego pierwszy wymieniony odcinek zostaje odtworzony; w **jukeboksie** — numer pozycji na głównej liście jukeboksa (folder wznawia od miejsca, w którym go ostatnio zostawiono); w **audiobooku** — numer części odtwarzanej książki. Radio nie ma grup, więc `Shift` nic tam nie zmienia. Można wpisać do pięciu cyfr, a wyłączenie warstwy przed końcem przerwy anuluje numer.
+Wpisz numer klawiszami cyfr od `1` do `0` (rząd nad literami, nie klawiatura numeryczna). NVDA wymawia każdą cyfrę w trakcie pisania; po krótkiej przerwie odtwarzany jest element o tym numerze, licząc od 1. To, w której liście liczony jest numer, zależy od tego, co jest odtwarzane, tak samo jak przy `Numpad1` / `Numpad3`: **radio** — lista stacji, z której je uruchomiono; **podcast** — odcinek o tym numerze, zgodnie z numeracją w kanale (w kanale, którego odcinki nie są numerowane, pozycja na liście); **audiobook** — książki w Twojej bibliotece; **jukebox** — utwory folderu. Na przykład gdy odtwarzany jest podcast, wpisanie `1` `2` odtwarza odcinek 12. Nieistniejący numer jest ogłaszany („Brak elementu 12” lub „Brak odcinka 12” w przypadku podcastu) i nic się nie zmienia. Przytrzymaj `Shift` podczas wpisywania cyfry z rzędu cyfr albo naciśnij sam `Shift` w sposób opisany niżej, aby zamiast tego wybrać element na poziomie grupy: gdy odtwarzany jest **podcast** — numer subskrybowanego podcastu, którego pierwszy wymieniony odcinek zostaje odtworzony; w **jukeboksie** — numer pozycji na głównej liście jukeboksa (folder wznawia od miejsca, w którym go ostatnio zostawiono); w **audiobooku** — numer części odtwarzanej książki. Radio nie ma grup, więc `Shift` nic tam nie zmienia. Można wpisać do pięciu cyfr, a wyłączenie warstwy przed końcem przerwy anuluje numer.
+
+**Wpisywanie z klawiatury numerycznej:** naciśnij `NumLock`, a NVDA powie „Wprowadzanie liczb”. Cyfry od `Numpad0` do `Numpad9` (`Insert` liczy się jako 0 przy wyłączonym NumLock) wpisują wtedy numer tak jak rząd cyfr, aż numer zostanie odtworzony. Ponowny `NumLock`, `Esc` lub wyłączenie warstwy kończy wprowadzanie bez odtwarzania; kończy się ono też samo po około czterech sekundach bez cyfry, więc klawisze nie pozostają cyframi. Klawisz `NumLock` w warstwie nie dociera do systemu Windows, więc rzeczywisty stan NumLock się nie zmienia, a komunikat NVDA o włączeniu lub wyłączeniu NumLock jest tam pomijany.
+
+**Numery grup po naciśnięciu Shift:** podczas wpisywania numeru, na klawiaturze numerycznej lub w rzędzie cyfr, naciśnięcie i puszczenie samego `Shift` przełącza między numerem elementu a numerem grupy, z krótkim sygnałem (wysokim dla grupy, niskim dla elementu) i słowami „Numer grupy” lub „Numer pozycji”. `Shift` użyty razem z innym klawiszem, np. `Shift+4`, jest tylko modyfikatorem i niczego nie zmienia.
 
 ### Przełączanie rodzaju elementu klawiszami Home i End lub Numpad Minus i Plus
 
-`End` / `Numpad+` i `Home` / `Numpad-` przechodzą do przodu i do tyłu przez rodzaje elementów odtwarzanych przez freeAudio: **Wszystkie stacje**, **Ulubione**, **Podcasty**, **Audiobooki** i **Jukebox**, zawijając się na końcach. Każdy krok jest ogłaszany wraz z liczbą elementów na tej liście, na przykład „Podcasty, 8 elementów” („Podcasty, 1 element” dla pojedynczego). Przejście obok jakiegoś rodzaju niczego nie odtwarza: około sekundy po ostatnim naciśnięciu zaczyna się rodzaj, na którym się zatrzymano. Dzięki temu możesz przejść z radia na podcast lub audiobook bez otwierania Przeglądarki stacji, a wszystkie pozostałe klawisze warstwy (`Z`, `B`, `S`, `D`, numery, `Numpad1` / `Numpad3`) działają wtedy na nowym rodzaju.
+`End` / `Numpad+` i `Home` / `Numpad-` przechodzą do przodu i do tyłu przez rodzaje elementów odtwarzanych przez freeAudio: **Wszystkie stacje**, **Ulubione**, **Podcasty**, **Audiobooki** i **Jukebox**, zawijając się na końcach. Każdy krok jest ogłaszany wraz z liczbą elementów na tej liście, na przykład „Podcasty, 8 elementów” („Podcasty, 1 element” dla pojedynczego). Przejście obok jakiegoś rodzaju niczego nie odtwarza: około sekundy po ostatnim naciśnięciu zaczyna się rodzaj, na którym się zatrzymano. `Alt+1` do `Alt+5` przechodzą bezpośrednio do jednego z tych rodzajów, w tej samej kolejności: `Alt+1` Wszystkie stacje, `Alt+2` Ulubione, `Alt+3` Podcasty, `Alt+4` Audiobooki i `Alt+5` Jukebox. Naciśnięcie klawisza rodzaju, który już jest odtwarzany, tylko ogłasza liczbę jego elementów. Dzięki temu możesz przejść z radia na podcast lub audiobook bez otwierania Przeglądarki stacji, a wszystkie pozostałe klawisze warstwy (`Z`, `B`, `S`, `D`, numery, `Numpad1` / `Numpad3`) działają wtedy na nowym rodzaju.
 
 - **Co się zaczyna:** element tego rodzaju, który odtwarzano ostatnio w tej sesji NVDA. Jeśli takiego nie ma, pierwszy element jego listy: pierwsza stacja z listy stacji Przeglądarki stacji (jeśli jest pusta, najpierw wyszukaj coś w oknie), pierwsza ulubiona stacja bieżącej kategorii, pierwszy wymieniony odcinek pierwszego subskrybowanego podcastu, pierwszy audiobook w bibliotece albo pierwsza pozycja jukeboksa. Odcinki podcastów, audiobooki i foldery jukeboksa wznawiają od miejsca, w którym przerwano, tak jak wszędzie indziej. Subskrybowany podcast ma swoje odcinki dopiero po pobraniu w tej sesji (okno robi to przy otwarciu karty Podcasty), więc jeśli jeszcze ich nie ma, freeAudio najpierw odświeża go w tle („Odświeżanie kanału: …”), a potem odtwarza. To samo dotyczy numerów wpisywanych z `Shift` dla podcastów.
 - **Przechodzenie zaczyna się od odtwarzanego elementu:** jeśli odtwarzana jest ulubiona stacja, `End` przechodzi do Podcastów. Gdy nic nie jest odtwarzane, `End` przechodzi do Wszystkich stacji, a `Home` do Jukeboksa.
@@ -180,7 +190,8 @@ To odpowiedniki skrótów Przeglądarki stacji w warstwie poleceń. Bez aktywnej
 | `Shift+F3` / `Shift+F4` | Poprzedni / następny kanał, część lub pozycja. W podcastach uruchamia pierwszy odcinek nowego kanału i najpierw go odświeża, jeśli jego lista odcinków nie została załadowana. |
 | `F5` / `F6` | Ciszej / głośniej |
 | `F7` | Wstrzymaj / wznów |
-| `F8` | Zatrzymaj |
+| `F8` | Całkowicie zatrzymaj freeAudio, jak `Ctrl+Win+S` (aby zatrzymać tylko odtwarzany element, użyj `V`) |
+| `Enter` lub `Numpad Enter` | Otwórz Przeglądarkę stacji na karcie aktywnej listy: rodzaju wybranego przez `Home` / `End` lub `Alt+1` do `Alt+5`, w przeciwnym razie odtwarzanego, a w ostateczności Wszystkich stacji. Jeśli odtwarzany element jest na tej liście, fokus klawiatury trafia na niego. |
 | `F9` | Otwiera kartę Ulubione (zmiana nazwy ulubionej stacji odbywa się w oknie) |
 | `F11` | Wybiera urządzenie wyjściowe |
 | `F12` | Dodaje zakładkę |
@@ -848,7 +859,7 @@ Aby od razu przejść do znanej pozycji zamiast przewijać krok po kroku, naciś
 - Wpisz czas jako godziny:minuty:sekundy, minuty:sekundy lub same sekundy — na przykład `1:02:03`, `23:45` lub `90`. Pierwsza liczba może być większa niż 59, więc `90:00` oznacza dziewięćdziesiąt minut, co przydaje się przy długich audiobookach.
 - Jeśli długość pliku jest znana, jest pokazywana w oknie. Gdy wpisany czas jest niezrozumiały albo wypada na końcu pliku lub za nim, okno wyjaśnia powód i pozostaje otwarte z Twoim tekstem w polu, abyś mógł go poprawić.
 - Naciśnij `Enter`, aby przejść, lub `Escape`, aby zamknąć okno bez przesuwania. NVDA ogłosi wtedy czas, który upłynął, i pozostały, tak jak po każdym innym przewinięciu.
-- Przycisk **Przejdź na początek** przechodzi od razu na początek bieżącego pliku, bez wpisywania czasu.
+- Przycisk **Przejdź na początek** (`Alt+P`) przechodzi od razu na początek bieżącego pliku, bez wpisywania czasu.
 - Odtwarzanie trwa przy otwartym oknie. Przejście prowadzi dokładnie do wpisanego czasu, niezależnie od tego, jak daleko odtwarzanie zdążyło tymczasem dojść.
 - W przeciwieństwie do klawiszy przewijania `Ctrl+Win+G` nigdy nie przechodzi do poprzedniej ani następnej części audiobooka czy utworu z jukeboksa — zawsze pozostaje w bieżącym pliku. Nowa pozycja jest zapamiętywana na potrzeby wznowienia, jak po każdym przewinięciu.
 - W radiu na żywo lub gdy nic nie gra, NVDA informuje, że przejście do czasu jest dostępne tylko dla podcastów, audiobooków i plików jukeboksa.
