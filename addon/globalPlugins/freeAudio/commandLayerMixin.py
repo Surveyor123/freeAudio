@@ -971,8 +971,10 @@ class CommandLayerMixin:
 
 	def _cl_poll_shift_release(self, count):
 		try:
-			import winUser
-			down = bool(winUser.user32.GetAsyncKeyState(0x10) & 0x8000)
+			# Straight from ctypes: NVDA's winUser.user32 is deprecated and
+			# logged a warning on every poll.
+			import ctypes
+			down = bool(ctypes.windll.user32.GetAsyncKeyState(0x10) & 0x8000)
 		except Exception:
 			down = False
 		if down and count < _SHIFT_POLL_MAX:
