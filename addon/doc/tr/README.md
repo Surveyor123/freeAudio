@@ -12,10 +12,10 @@ freeAudio, ekran okuyucu NVDA için geliştirilmiş, tüm özellikleriyle donan�
 - **Kayıt** — Çalan içeriği anında, tek bir şarkıyı başından sonuna kadar, bir istasyondaki her şarkıyı siz durdurana kadar ayrı bir dosyaya kaydedin veya tek seferlik ve tekrarlanan kayıtlar planlayın — tüm bunlar oynatmayı kesintiye uğratmadan yapılır — bkz. [Kayıt](#kayıt).
 - **Zaman kaydırma (canlı radyoyu geri sarma)** — Canlı bir istasyonu bir DVR gibi duraklatın ve geri sarın, ardından istediğinizde canlıya tekrar yetişin — bkz. [Zaman Kaydırma (Canlı Radyoyu Geri Sarma)](#zaman-kaydırma-canlı-radyoyu-geri-sarma). Tamponu, istasyon değiştirirken veya durdururken isteğe bağlı olarak kayıt olarak saklayabilirsiniz.
 - **Müzik tanıma ve beğenilen şarkılar** — istasyonun hakkında bilgi yayınlamadığı parçaları Shazam tabanlı tanıma ile belirleyin, beğendiğiniz şarkıları bir metin dosyasına kaydedin ve sözlerini bulun — bkz. [Müzik Tanıma](#müzik-tanıma) ve [Beğenilen Şarkılar](#beğenilen-şarkılar).
-- **Ses profilleri ve efektler** — Her bir istasyon, podcast, sesli kitap veya müzik kutusu parçası için ayrı ses seviyesi, efekt, EQ ve oynatma hızı ayarları kaydedin; BASS arka ucu üzerinden gerçek zamanlı efektler (Chorus, Reverb, EQ güçlendireleri ve daha fazlası) uygulayın — bkz. [İstasyon Ses Profili](#i̇stasyon-ses-profili).
-- **Transpose (perde kaydırma)** — Podcast, sesli kitap ve müzik kutusu parçalarının perdesini, hızını değiştirmeden yukarı veya aşağı kaydırın; eklentiyle birlikte gelen `bass_fx` bileşenini kullanır — bkz. [Transpose (Perde Kaydırma)](#transpose-perde-kaydırma).
+- **Ses profilleri ve efektler** — Her bir istasyon, podcast, sesli kitap veya müzik kutusu parçası için ayrı ses seviyesi, efekt, EQ ve oynatma hızı ayarları kaydedin; BASS arka ucu üzerinden gerçek zamanlı efektler (Koro, Yankı, EQ güçlendirmeleri ve daha fazlası) uygulayın — bkz. [İstasyon Ses Profili](#i̇stasyon-ses-profili).
+- **Perde değişimi (transpose)** — Podcast, sesli kitap ve müzik kutusu parçalarının perdesini, hızını değiştirmeden yukarı veya aşağı kaydırın; eklentiyle birlikte gelen `bass_fx` bileşenini kullanır — bkz. [Perde Değişimi](#perde-değişimi-transpose).
 - **Ses yansıtma** — Aynı akışı, hoparlör ve kulaklık gibi iki ses çıkış aygıtına eş zamanlı olarak gönderin — bkz. [Ses Yansıtma](#ses-yansıtma).
-- **Obligato modu (sürekli fon müziği)** — Seçtiğiniz bir favori istasyonu, kendi çıkış aygıtında ve kendi ses seviyesinde, ana medyada ne çalıyor olursa olsun fonda çalın — bkz. [Obligato Modu](#obligato-modu).
+- **Sürekli fon modu (Obligato)** — Seçtiğiniz bir favori istasyonu, kendi çıkış aygıtında ve kendi ses seviyesinde, ana medyada ne çalıyor olursa olsun fonda çalın — bkz. [Sürekli Fon Modu](#sürekli-fon-modu-obligato).
 - **Zamanlayıcılar** — Favori bir istasyonun belirli bir saatte çalmaya başlamasını veya oynatmanın durmasını planlayın — bkz. [Zamanlayıcı](#zamanlayıcı).
 - **Komut katmanı** — Windows'ta her yerden freeAudio'yu, ek tuş basılmadan tek tuşlarla denetleyen isteğe bağlı bir klavye kipi; Winamp tarzı bir oynatma denetimi (`Z` `X` `C` `V` `B`) sunar ve pencereyi açmadan tüm pencere kısayollarını kullanmanızı sağlar — bkz. [Komut Katmanı](#komut-katmanı).
 - **Derinlemesine klavye ve braille erişimi** — Her özelliğe tamamen klavyeden ulaşılabilir; Windows'ta her yerden çalışan genel kısayollar (pencereyi açmadan istasyon, bölüm, kitap ve parçalar arasında geçmek için `Ctrl+Win+F3` / `Ctrl+Win+F4` dahil), tek tek favori istasyonlar, müzik kutusu öğeleri ve sesli kitaplar için doğrudan kısayollar ve freeAudio'nun tüm sesli bildirimleri için isteğe bağlı braille çıkışı bulunur.
@@ -68,22 +68,22 @@ Bu kısayolların bazıları Windows'un kendi kullandığı kısayollarla çakı
 | `Ctrl+Win+S` | Durdur | Çalan istasyonu tamamen durdurur ve oynatıcıyı sıfırlar. Ayarlar'daki tampon kaydetme seçeneği açıksa (bkz. [İstasyon Değiştirirken veya Durdururken Tamponu Kaydetme](#i̇stasyon-değiştirirken-veya-durdururken-tamponu-kaydetme)) istasyonun tamponu önce kayıt klasörüne kaydedilir. |
 | `Ctrl+Win+→` | Sonraki favori | Favoriler listesindeki bir sonraki istasyona geçer. Liste sonuna gelindiğinde başa döner. |
 | `Ctrl+Win+←` | Önceki favori | Favoriler listesindeki bir önceki istasyona geçer. Listenin başındayken sona atlar. |
-| `Ctrl+Win+F3` | Önceki öğe | İstasyon Tarayıcısı'ndaki `F3` tuşu, pencere kapalıyken de kullanılabilir. Ne yaptığı, o an çalan şeye bağlıdır: **radyo** — önceki istasyon; **podcast** — önceki bölüm; **sesli kitap** — önceki kitap; **müzik kutusu** — klasördeki önceki parça. Bir listenin başındayken başta olduğunuzu bildirir. Hiçbir şey çalmıyorsa tuş değiştirilmeden Windows'a iletilir. Bkz. [Tarayıcı Kapalıyken Öğeleri Atlama](#tarayıcı-kapalıyken-öğeleri-atlama). |
-| `Ctrl+Win+F4` | Sonraki öğe | İstasyon Tarayıcısı'ndaki `F4` tuşu, pencere kapalıyken de kullanılabilir: o an çalana göre sonraki istasyon, podcast bölümü, sesli kitap veya müzik kutusu parçası. |
-| `Ctrl+Win+Shift+F3` | Önceki akış / bölüm / öğe | İstasyon Tarayıcısı'ndaki `Shift+F3` tuşu, pencere kapalıyken de kullanılabilir: **radyo** — önceki istasyon (`Ctrl+Win+F3` ile aynı); **podcast** — abone olunan önceki podcast; **sesli kitap** — kitabın önceki bölümü; **müzik kutusu** — önceki müzik kutusu öğesi (dosya ya da klasör). |
-| `Ctrl+Win+Shift+F4` | Sonraki akış / bölüm / öğe | İstasyon Tarayıcısı'ndaki `Shift+F4` tuşu, pencere kapalıyken de kullanılabilir: o an çalana göre sonraki istasyon, abone olunan podcast, sesli kitap bölümü veya müzik kutusu öğesi. |
+| `Ctrl+Win+F3` | Önceki öğe | İstasyon Tarayıcısı'ndaki `F3` tuşu, pencere kapalıyken de kullanılabilir. Ne yaptığı, o an çalan şeye bağlıdır: **radyo** — önceki istasyon; **podcast** — önceki bölüm; **sesli kitap** — kitabın önceki bölümü; **müzik kutusu** — klasördeki önceki parça. Bir listenin başındayken başta olduğunuzu bildirir. Hiçbir şey çalmıyorsa tuş değiştirilmeden Windows'a iletilir. Bkz. [Tarayıcı Kapalıyken Öğeleri Atlama](#tarayıcı-kapalıyken-öğeleri-atlama). |
+| `Ctrl+Win+F4` | Sonraki öğe | İstasyon Tarayıcısı'ndaki `F4` tuşu, pencere kapalıyken de kullanılabilir: o an çalana göre sonraki istasyon, podcast bölümü, sesli kitap bölümü veya müzik kutusu parçası. |
+| `Ctrl+Win+Shift+F3` | Önceki akış / kitap / öğe | İstasyon Tarayıcısı'ndaki `Shift+F3` tuşu, pencere kapalıyken de kullanılabilir: **radyo** — önceki istasyon (`Ctrl+Win+F3` ile aynı); **podcast** — abone olunan önceki podcast; **sesli kitap** — önceki kitap; **müzik kutusu** — önceki müzik kutusu öğesi (dosya ya da klasör). |
+| `Ctrl+Win+Shift+F4` | Sonraki akış / kitap / öğe | İstasyon Tarayıcısı'ndaki `Shift+F4` tuşu, pencere kapalıyken de kullanılabilir: o an çalana göre sonraki istasyon, abone olunan podcast, sesli kitap veya müzik kutusu öğesi. |
 | `Ctrl+Win+↑` | Ses artır | Ses seviyesini 5 birim artırır; azami 200. |
 | `Ctrl+Win+↓` | Ses azalt | Ses seviyesini 5 birim düşürür; asgari 0. |
 | `Ctrl+Win+V` | Favorilere ekle / Medyayı İndir | O an çalan istasyonu favoriler listesine ekler veya çalan podcast bölümünü ya da sesli kitabı indirir. İstasyon zaten listedeyse veya medya zaten indirilmişse bildirir. Bir müzik kutusu parçası çalarken uygulanamaz; freeAudio, bu kısayolun yalnızca istasyonlar, podcastler veya sesli kitaplar için olduğunu bildirir. |
 | `Ctrl+Win+Shift+K` | Oynatma hızını artır | Bir podcast bölümünün, sesli kitabın veya müzik kutusu parçasının oynatma hızını 0.1x artırır (perde korunarak). Aralık: 0.5x ila 2.0x. |
 | `Ctrl+Win+Shift+J` | Oynatma hızını azalt | Bir podcast bölümünün, sesli kitabın veya müzik kutusu parçasının oynatma hızını 0.1x azaltır. |
-| `Shift+Win+K` | Perdeyi yükselt (transpose up) | Bir podcast bölümünün, sesli kitabın veya müzik kutusu parçasının perdesini, hızını değiştirmeden bir tam sesin sekizde biri (0.25 yarım ton) adımlarla yükseltir. Aralık: −12.00 ile +12.00 yarım ton. Bkz. [Transpose (Perde Kaydırma)](#transpose-perde-kaydırma). |
-| `Shift+Win+J` | Perdeyi düşür (transpose down) | Perdeyi, hızı değiştirmeden 1/8 tam ses adımlarıyla düşürür. |
+| `Shift+Win+K` | Perdeyi yükselt | Bir podcast bölümünün, sesli kitabın veya müzik kutusu parçasının perdesini, hızını değiştirmeden bir tam sesin sekizde biri (0.25 yarım ton) adımlarla yükseltir. Aralık: −12.00 ile +12.00 yarım ton. Bkz. [Perde Değişimi](#perde-değişimi-transpose). |
+| `Shift+Win+J` | Perdeyi düşür | Perdeyi, hızı değiştirmeden 1/8 tam ses adımlarıyla düşürür. |
 | `Ctrl+Win+F12` | Yer imi ekle | Bir sesli kitap bölümünün, podcast bölümünün veya müzik kutusu parçasının geçerli oynatma konumuna yer imi ekler. Canlı radyo istasyonlarında kullanılamaz. Bkz. [Yer İmleri](#yer-i̇mleri). |
-| `Ctrl+Win+İ` | İstasyon bilgisi | O an çalan istasyon adını, podcast bölümünü, sesli kitabı veya müzik kutusu parçasını seslendirir. İki kez basıldığında ülke, tür, bit hızı gibi ayrıntıları bir iletişim kutusunda gösterir. Üç kez basıldığında çalan parça bilgisi (ICY metadata) varsa panoya kopyalar; yoksa Shazam ile müzik tanıma başlatır. Dört kez basıldığında çalan parça bilgisi (ICY metadata) yanlışsa müzik tanıma servisini başlatmaya zorlar. Bir kayıt sürerken adı da duyurulur; her-şarkı kaydı sırasında bu, o anda kaydedilen şarkıdır. |
+| `Ctrl+Win+İ` | İstasyon bilgisi | O an çalan istasyon adını, podcast bölümünü, sesli kitabı veya müzik kutusu parçasını seslendirir. İki kez basıldığında ülke, tür, bit hızı gibi ayrıntıları bir iletişim kutusunda gösterir. Üç kez basıldığında çalan parça bilgisi (ICY meta verisi) varsa panoya kopyalar; yoksa Shazam ile müzik tanıma başlatır. Dört kez basıldığında çalan parça bilgisi (ICY meta verisi) yanlışsa müzik tanıma servisini başlatmaya zorlar. Bir kayıt sürerken adı da duyurulur; her-şarkı kaydı sırasında bu, o anda kaydedilen şarkıdır. |
 | `Ctrl+Win+M` | Ses yansıtma | O an çalan akışı veya medyayı eş zamanlı olarak ek bir ses çıkış aygıtına yansıtır. Yansıtmayı durdurmak için tekrar basın. |
-| `Ctrl+Win+Shift+M` | Obligato modu (fon müziği) | Seçtiğiniz bir favori istasyonu, ana medyada ne çalarsa çalsın, kendi çıkış aygıtında ve kendi ses seviyesinde fonda çalar. İlk basışta istasyon, çıkış aygıtı ve göreli ses seviyesini seçebileceğiniz bir iletişim kutusu açılır. Durdurmak için tekrar basın. |
-| `Ctrl+Win+E` | Kayıt (anlık / şarkı / her şarkı) | Geçerli istasyonu kaydetmeye başlamak için bir kez basın; durdurmak için tekrar basın. **İki kez** basarak **geçerli şarkıyı** kaydedin: dosya parçanın adını alır ve parça değiştiğinde kayıt kendiliğinden durur. **Üç kez** basarak siz durdurana kadar **her şarkıyı** kaydedin: her şarkı kendi dosyasına kaydedilir. Bir şarkı veya her-şarkı kaydı sürerken durdurmak için iki kez basın. Oynatma tüm kayıt kiplerinde kesintisiz sürer. Şarkı ve her-şarkı kaydı yalnızca akışın içinde parça başlıkları (ICY metadata) gönderen istasyonlarda çalışır; her-şarkı kaydı HLS (`.m3u8`) istasyonlarında çalışmaz. Bkz. [Kayıt](#kayıt). |
+| `Ctrl+Win+Shift+M` | Sürekli fon modu (Obligato) | Seçtiğiniz bir favori istasyonu, ana medyada ne çalarsa çalsın, kendi çıkış aygıtında ve kendi ses seviyesinde fonda çalar. İlk basışta istasyon, çıkış aygıtı ve göreli ses seviyesini seçebileceğiniz bir iletişim kutusu açılır. Durdurmak için tekrar basın. |
+| `Ctrl+Win+E` | Kayıt (anlık / şarkı / her şarkı) | Geçerli istasyonu kaydetmeye başlamak için bir kez basın; durdurmak için tekrar basın. **İki kez** basarak **geçerli şarkıyı** kaydedin: dosya parçanın adını alır ve parça değiştiğinde kayıt kendiliğinden durur. **Üç kez** basarak siz durdurana kadar **her şarkıyı** kaydedin: her şarkı kendi dosyasına kaydedilir. Bir şarkı veya her-şarkı kaydı sürerken durdurmak için iki kez basın. Oynatma tüm kayıt kiplerinde kesintisiz sürer. Şarkı ve her-şarkı kaydı yalnızca akışın içinde parça başlıkları (ICY meta verisi) gönderen istasyonlarda çalışır; her-şarkı kaydı HLS (`.m3u8`) istasyonlarında çalışmaz. Bkz. [Kayıt](#kayıt). |
 | `Ctrl+Win+W` | Kayıt klasörünü aç | Kaydedilen dosyaların bulunduğu klasörü Dosya Gezgini'nde açar. |
 | `Ctrl+Win+J` | Zaman kaydırma geri sarma / podcast, sesli kitap ve müzik kutusu'nda geri atlama | Canlı radyoda: 15 saniye geri sarar. İlk basış zaman kaydırma moduna girer; her ek basış freeAudio ayarlarında belirlenen tampon sınırına kadar 15 saniye daha geri gider. Zaman kaydırma tamponunun Ayarlar'dan etkinleştirilmesi gerekir. Podcast, sesli kitap veya müzik kutusu parçasında ise bu tuş dosya içinde atlama yapar ve basış şekline göre ölçeklenir: **basılı tutmak** öncekiyle aynı şekilde tekrar başına 5 saniye geri gider; **tek bir dokunuş** 12 saniye geri sarar; hızlıca **iki dokunuş** 1 dakika geri sarar; **üç veya daha fazla dokunuş** 5 dakika geri sarar. Bir dokunuş dizisinde yalnızca bir atlama gerçekleşir ve bu, ulaşılan dokunuş sayısına göre boyutlandırılır — dokunuşlar toplanmaz. Zaman kaydırma ayarından bağımsız çalışır. |
 | `Ctrl+Win+K` | Zaman kaydırma ileri sarma / podcast, sesli kitap ve müzik kutusu'nda ileri atlama | Canlı radyoda: zaman kaydırma modundayken 15 saniye ileri sarar. Canlı yayın kenarına ulaşıldığında oynatma otomatik olarak canlıya döner ve yeniden geri sarılana kadar bu komut işlevsiz kalır. Podcast, sesli kitap veya müzik kutusu parçasında ise bu tuş yukarıdaki `Ctrl+Win+J` ile aynı dokunuş/basılı-tutma ölçeklemesini kullanarak dosya içinde ileri atlar (basılı tutma = tekrar başına 5 saniye; 1 dokunuş = 12 saniye; 2 dokunuş = 1 dakika; 3+ dokunuş = 5 dakika). Zaman kaydırma ayarından bağımsız çalışır. |
@@ -108,7 +108,7 @@ Bu kısayolların bazıları Windows'un kendi kullandığı kısayollarla çakı
 |---|---|---|
 | Radyo istasyonu | İstasyonun en son başlatıldığı listede (Tüm İstasyonlar sonuçları veya Favoriler) önceki / sonraki istasyon; uçlarda başa veya sona döner. İstasyon o listede yoksa favoriler listesi kullanılır. | `Shift` olmadan ile aynı. |
 | Podcast bölümü | Aynı akışın önceki / sonraki bölümü. | Abone olunan önceki / sonraki podcast. Bir akışı vurgulayacak liste olmadığından, akışın listedeki ilk bölümü çalınır. |
-| Sesli kitap | Kitaplığınızdaki önceki / sonraki kitap; en son dinlediğiniz bölümden devam eder. | Mevcut kitabın önceki / sonraki bölümü. |
+| Sesli kitap | Çalan kitabın önceki / sonraki bölümü (tek dosyalık kitaplarda [30 dakikalık bölümler](#bölümler-ve-kitaplar-arasında-geçiş) hâlinde). | Kitaplığınızdaki önceki / sonraki kitap; en son dinlediğiniz bölümden devam eder. |
 | Müzik Kutusu parçası | Çalan klasörün önceki / sonraki parçası. | Müzik Kutusu listesindeki önceki / sonraki öğe; bir klasör en son kaldığı yerden devam eder. |
 
 Bilmeniz gerekenler:
@@ -143,12 +143,12 @@ Katmanın varsayılan bir tuş kombinasyonu yoktur. NVDA Menüsü → Tercihler 
 | Tuş | İşlev |
 |---|---|
 | `Z` veya `Numpad4` | Önceki öğe (`Ctrl+Win+F3` ile aynı) |
-| `X` | Baştan oynat: podcast bölümü, sesli kitap bölümü veya müzik kutusu parçası çalıyor, duraklatılmış ya da durdurulmuş olsun baştan başlar. Başlangıcı olmayan radyoda ise duraklatılmışsa devam eder, durdurulmuşsa son istasyonu başlatır, aksi halde “Zaten çalıyor” der. |
+| `X` | Baştan oynat: podcast bölümü, sesli kitap bölümü veya müzik kutusu parçası çalıyor, duraklatılmış ya da durdurulmuş olsun baştan başlar. Başlangıcı olmayan radyoda ise duraklatılmışsa devam eder, durdurulmuşsa son istasyonu başlatır, aksi halde “Zaten çalınıyor” der. |
 | `C`, `Boşluk` veya `Numpad0` | Duraklat / devam et (`Ctrl+Win+P` ile aynı) |
 | `V` | Yalnızca çalan öğeyi durdur: kayıtlar sürer, soru sorulmaz, hiçbir şey duyurulmaz ve çaldığınız liste korunur. Bkz. [V ile Durdurduktan Sonra](#v-ile-durdurduktan-sonra). |
 | `Shift+V` | `V` gibi, sesi kısarak durdur: ses yaklaşık iki saniyede sessizliğe iner, oynatma durur ve ses eski düzeyine döner |
 | `B` veya `Numpad6` | Sonraki öğe (`Ctrl+Win+F4` ile aynı) |
-| `Numpad1` / `Numpad3` | Çalmakta olan listede (istasyonlar, podcast bölümleri, sesli kitaplar veya müzik kutusu parçaları) 10 öğe geri / ileri atlar. Atlama ilk ya da son öğede durur ve bunu söyler. |
+| `Numpad1` / `Numpad3` | Çalmakta olan listede (istasyonlar, podcast bölümleri, sesli kitap bölümleri veya müzik kutusu parçaları) 10 öğe geri / ileri atlar. Atlama ilk ya da son öğede durur ve bunu söyler. |
 | `←` / `→` | Geri / ileri sar (`Ctrl+Win+J` / `Ctrl+Win+K` ile aynı) |
 | `Alt+←` / `Alt+→` veya `Numpad/` / `Numpad*` | Geri / ileri ince sarma, 1 saniye |
 | `Ctrl+←` / `Ctrl+→` | Önceki / sonraki öğe (`F3` / `F4` ile aynı) |
@@ -164,7 +164,7 @@ Durdurulmuş bir öğede sarma yapılamaz. Duraklatma ve sürdürme, öğenin ka
 
 ### Numara ile Öğe Oynatma
 
-Rakam tuşlarıyla (`1` ile `0`; harflerin üstündeki sıra, sayı tuş takımı değil) bir numara yazın. NVDA yazdığınız her rakamı söyler; kısa bir beklemeden sonra bu numaralı öğe çalınır, sayım 1'den başlar. Numaranın hangi listede sayıldığı, `Numpad1` / `Numpad3` gibi, çalmakta olana bağlıdır: **radyo** — başlatıldığı istasyon listesi; **podcast** — akışta numaralandırıldığı şekliyle bu numaralı bölüm (bölümleri numaralandırılmamış bir akışta listedeki sıra); **sesli kitap** — kitaplığınızdaki kitaplar; **müzik kutusu** — klasörün parçaları. Örneğin bir podcast çalarken `1` `2` yazmak 12. bölümü çalar. Olmayan bir numara duyurulur (“12 numaralı öğe yok” ya da podcast için “12 numaralı bölüm yok”) ve hiçbir şey değişmez. Bunun yerine grup düzeyinde bir öğe seçmek için sayı satırındaki bir rakamı yazarken `Shift` tuşunu basılı tutun veya aşağıda anlatıldığı gibi `Shift` tuşuna dokunun: bir **podcast** çalarken abone olunan podcast'in numarası (ilk listelenen bölümü çalınır); **müzik kutusunda** ana müzik kutusu listesindeki bir girişin numarası (klasör en son kaldığınız yerden devam eder); bir **sesli kitapta** çalmakta olan kitabın bir bölümünün numarası. Radyoda grup olmadığından `Shift` orada fark yaratmaz. En fazla beş rakam yazılabilir; bekleme bitmeden katmanı kapatmak numarayı iptal eder.
+Rakam tuşlarıyla (`1` ile `0`; harflerin üstündeki sıra, sayı tuş takımı değil) bir numara yazın. NVDA yazdığınız her rakamı söyler; kısa bir beklemeden sonra bu numaralı öğe çalınır, sayım 1'den başlar. Numaranın hangi listede sayıldığı, `Numpad1` / `Numpad3` gibi, çalmakta olana bağlıdır: **radyo** — başlatıldığı istasyon listesi; **podcast** — akışta numaralandırıldığı şekliyle bu numaralı bölüm (bölümleri numaralandırılmamış bir akışta listedeki sıra); **sesli kitap** — çalan kitabın bölümleri (bkz. [Bölümler ve Kitaplar Arasında Geçiş](#bölümler-ve-kitaplar-arasında-geçiş)); **müzik kutusu** — klasörün parçaları. Örneğin bir podcast çalarken `1` `2` yazmak 12. bölümü çalar. Olmayan bir numara duyurulur (“12 öğesi yok” ya da podcast için “12 nolu bölüm yok”) ve hiçbir şey değişmez. Bunun yerine grup düzeyinde bir öğe seçmek için sayı satırındaki bir rakamı yazarken `Shift` tuşunu basılı tutun veya aşağıda anlatıldığı gibi `Shift` tuşuna dokunun: bir **podcast** çalarken abone olunan podcast'in numarası (ilk listelenen bölümü çalınır); **müzik kutusunda** ana müzik kutusu listesindeki bir girişin numarası (klasör en son kaldığınız yerden devam eder); bir **sesli kitapta** kitaplığınızdaki bir kitabın numarası. Radyoda grup olmadığından `Shift` orada fark yaratmaz. En fazla beş rakam yazılabilir; bekleme bitmeden katmanı kapatmak numarayı iptal eder.
 
 **Sayı tuş takımıyla yazma:** `NumLock` tuşuna basın, NVDA “Sayı girişi” der. Ardından `Numpad0` - `Numpad9` rakamları (NumLock kapalıyken `Insert` 0 sayılır), numara çalınana kadar sayı satırı gibi numara yazar. `NumLock` tuşuna yeniden basmak, `Esc` veya katmanı kapatmak girişi çalmadan bitirir; yaklaşık dört saniye rakam yazılmazsa da kendiliğinden biter, böylece sayı tuşları rakam modunda takılı kalmaz. `NumLock` tuşu katmandayken Windows'a ulaşmaz; bu yüzden gerçek NumLock durumu değişmez ve NVDA'nın “NumLock açık / kapalı” duyurusu burada bastırılır.
 
@@ -187,7 +187,7 @@ Bunlar, İstasyon Tarayıcısı kısayollarının komut katmanındaki karşılı
 | `F1` | Yardımı açar |
 | `F2` | Çalmakta olanı duyurur |
 | `F3` / `F4` | Önceki / sonraki öğe |
-| `Shift+F3` / `Shift+F4` | Önceki / sonraki akış, bölüm veya giriş. Podcast'lerde yeni akışın ilk bölümünü başlatır; bölüm listesi yüklenmemişse önce yeniler. |
+| `Shift+F3` / `Shift+F4` | Önceki / sonraki akış, kitap veya giriş. Podcast'lerde yeni akışın ilk bölümünü başlatır; bölüm listesi yüklenmemişse önce yeniler. |
 | `F5` / `F6` | Sesi azalt / artır |
 | `F7` | Duraklat / devam et |
 | `F8` | freeAudio'yu `Ctrl+Win+S` gibi tamamen durdur (yalnızca çalan öğeyi durdurmak için `V` kullanın) |
@@ -196,7 +196,7 @@ Bunlar, İstasyon Tarayıcısı kısayollarının komut katmanındaki karşılı
 | `F11` | Çıkış aygıtını seçer |
 | `F12` | Yer imi ekler |
 | `Ctrl+E` | Ekolayzeri açar veya kapatır |
-| `Ctrl+P` | Bir ekolayzer ön ayarı seçer |
+| `Ctrl+P` | Bir ekolayzer hazır ayarı seçer |
 | `Ctrl+1` ile `Ctrl+0` | On ses efektini açıp kapatır; bkz. [Efekt Kısayolları](#efekt-kısayolları) |
 
 ### Ctrl+Win Kısayollarından Gelen Tuşlar
@@ -218,7 +218,7 @@ Bunlar, İstasyon Tarayıcısı kısayollarının komut katmanındaki karşılı
 | `Alt+J` / `Alt+K` | `Ctrl+Win+Alt+J` / `K` | İnce geri / ileri sarma (1 saniye) |
 | `Shift+J` / `Shift+K` | `Ctrl+Win+Shift+J` / `K` | Oynatma hızını azalt / artır |
 | `Ctrl+J` / `Ctrl+K` | `Shift+Win+J` / `K` | Perdeyi azalt / artır |
-| `S` / `D` veya `Numpad7` / `Numpad9` | `Ctrl+Win+Shift+F3` / `F4` | Önceki / sonraki akış, bölüm veya giriş; penceredeki `Shift+F3` / `Shift+F4` gibi |
+| `S` / `D` veya `Numpad7` / `Numpad9` | `Ctrl+Win+Shift+F3` / `F4` | Önceki / sonraki akış, kitap veya giriş; penceredeki `Shift+F3` / `Shift+F4` gibi |
 | `Ctrl+Page Up` / `Ctrl+Page Down` | `Ctrl+Win+Page Up` / `Page Down` | Önceki / sonraki favori kategorisi |
 
 `F2`, `I` / `Numpad5` veya `P` tuşuna art arda iki kez basmak, normal kısayolda çift basışın yaptığını yapar ve katman ikinci basışta kendini kapatır. Kısa süre içinde gelen üçüncü bir basış yine aynı çoklu basışın parçası sayılır (örneğin `Ctrl+Win+P` üç kez basıldığında).
@@ -232,7 +232,7 @@ Bunlar, İstasyon Tarayıcısı kısayollarının komut katmanındaki karşılı
 | `A` | Favorilere ekler ya da çalan podcast bölümünü veya sesli kitabı indirir (`Ctrl+Win+V` ile aynı) |
 | `Q` | İstasyon parça bilgisi gönderse bile Shazam müzik tanımasını hemen başlatır (`Ctrl+Win+I` tuşuna dört kez basmakla aynı); bkz. [Müzik Tanıma](#müzik-tanıma) |
 | `Ctrl+M` | Ses yansıtma (`Ctrl+Win+M` ile aynı) |
-| `Shift+M` | Obligato kipi (`Ctrl+Win+Shift+M` ile aynı) |
+| `Shift+M` | Sürekli fon modu (`Ctrl+Win+Shift+M` ile aynı) |
 
 ## İstasyon Tarayıcısı
 
@@ -248,7 +248,7 @@ Filtrelerin yanındaki **Sırala** listesi üç sıralama sunar: alfabetik, puan
 
 Tarayıcı penceresinin alt kısmında sekmelerin dışında yer alan **Çıkış Cihazı** açılır listesi, o an BASS tarafından tanınan ses çıkış aygıtlarını listeler. Listeden bir aygıt seçildiğinde ses çıkışı anında o aygıta yönlendirilir ve seçim kalıcı olarak kaydedilir; bir sonraki oturumda aynı aygıt otomatik olarak kullanılır. Seçili aygıt sisteme bağlı değilse otomatik olarak sistem varsayılanına dönülür. İstasyon Tarayıcısı içindeyken herhangi bir yerden `F11` tuşuna basarak daha basit, isteğe bağlı bir aygıt seçicisi açabilirsiniz. Bu seçici otomatik olarak gösterilmez; yalnızca BASS birden fazla fiziksel çıkış aygıtı algıladığında açılır. Yalnızca bir aygıt varsa seçim yapmaya gerek yoktur ve freeAudio sistem varsayılan çıkışını kullanır.
 
-Aynı bölümde yer alan **Ses Seviyesi** (0–200) ve **Efektler** denetimleri, pencere açıkken anlık olarak ayarlanabilir. Efektler listesinden Chorus, Compressor, Distortion, Echo, Flanger, Gargle, Reverb, Weird ile EQ: Bass Boost, EQ: Treble Boost ve EQ: Vocal Boost seçenekleri aynı anda birden fazla seçilerek etkinleştirilebilir; değişiklikler çalan akışa anında uygulanır. Her efekt, klavyeden elinizi kaldırmadan `Ctrl+1` ile `Ctrl+0` arasındaki kısayollarla da anında açılıp kapatılabilir — aşağıdaki [Efekt Kısayolları](#efekt-kısayolları) bölümüne bakın.
+Aynı bölümde yer alan **Ses Seviyesi** (0–200) ve **Efektler** denetimleri, pencere açıkken anlık olarak ayarlanabilir. Efektler listesinden Koro, Kompresör, Distorsiyon, Eko, Flanger, Gargara, Yankı, Tuhaf ile EQ: Bas Güçlendirme, EQ: Tiz Güçlendirme ve EQ: Vokal Güçlendirme seçenekleri aynı anda birden fazla seçilerek etkinleştirilebilir; değişiklikler çalan akışa anında uygulanır. Her efekt, klavyeden elinizi kaldırmadan `Ctrl+1` ile `Ctrl+0` arasındaki kısayollarla da anında açılıp kapatılabilir — aşağıdaki [Efekt Kısayolları](#efekt-kısayolları) bölümüne bakın.
 
 EQ efektlerinden biri veya birkaçı etkinleştirildiğinde, her aktif band için bir **kazanç denetimi** otomatik olarak görünür. Kazanç −15 dB ile +15 dB arasında ayarlanabilir; varsayılan değerler Bas +9 dB, Tiz +9 dB ve Vokal +6 dB'dir. Kazanç denetimleri yalnızca işaretli EQ bandları için gösterilir, efekt kapatıldığında otomatik olarak gizlenir. Kazanç değerleri genel olarak kaydedilir ve bir sonraki oturumda geri yüklenir.
 
@@ -256,17 +256,17 @@ Pencerenin alt kısmında ayrıca **Çal/Duraklat** düğmesi bulunur. Herhangi 
 
 **İstasyon Listesini Güncelle** düğmesi, periyodik arka plan güncellemesini beklemek yerine yerel istasyon kataloğunu Radio Browser API'siyle anında yeniden eşitler. Güncelleme sürerken düğme devre dışı kalır ve NVDA bir güncellemenin sürmekte olduğunu bildirir; mevcut güncelleme tamamlanmadan düğmeye tekrar basarsanız NVDA zaten bir güncellemenin sürmekte olduğunu söyler. Güncelleme tamamlandığında NVDA istasyon listesinin güncellendiğini bildirir ve o an ekranda gösterilen arama sonuçları veya ülke listesi, yeni verileri yansıtacak şekilde otomatik olarak yenilenir.
 
-Listede bir istasyon üzerinde `Alt+Enter` tuşuna basmak (ya da içerik menüsünden **İstasyon Detayları**'nı seçmek) o istasyona ait ülke, dil, tür, format, bit hızı, web sitesi ve akış adresi gibi bilgileri ayrı bir iletişim kutusunda gösterir. İletişim kutusunda her alan ayrı bir salt-okunur metin kutusunda yer alır; Tab tuşuyla alanlar arasında gezinilebilir ve **Tümünü panoya kopyala** düğmesiyle tüm bilgiler tek seferde panoya alınabilir. Bu, hem Tüm İstasyonlar hem de Favoriler sekmesinde bulunur. Pencerede ayrıca istasyonun o anda yayınladığı parçayı gösteren bir **Şimdi çalıyor** alanı bulunur; istasyon çalmıyorsa freeAudio yayınını arka planda kısaca denetler ve yanıtı alınca alanı doldurur.
+Listede bir istasyon üzerinde `Alt+Enter` tuşuna basmak (ya da içerik menüsünden **İstasyon Ayrıntıları**'nı seçmek) o istasyona ait ülke, dil, tür, format, bit hızı, web sitesi ve akış adresi gibi bilgileri ayrı bir iletişim kutusunda gösterir. İletişim kutusunda her alan ayrı bir salt-okunur metin kutusunda yer alır; Tab tuşuyla alanlar arasında gezinilebilir ve **Tümünü panoya kopyala** düğmesiyle tüm bilgiler tek seferde panoya alınabilir. Bu, hem Tüm İstasyonlar hem de Favoriler sekmesinde bulunur. Pencerede ayrıca istasyonun o anda yayınladığı parçayı gösteren bir **Şimdi çalıyor** alanı bulunur; istasyon çalmıyorsa freeAudio yayınını arka planda kısaca denetler ve yanıtı alınca alanı doldurur.
 
 ### İstasyon Bağlam Menüsü
 
 Tüm İstasyonlar veya Favoriler listesinde bir istasyona sağ tıklayarak ya da istasyonu seçip Uygulamalar tuşuna veya `Shift+F10`'a basarak hızlı eylemler içeren bir bağlam menüsü açabilirsiniz:
 
-- **İstasyon Detayları** — yukarıda açıklanan istasyon listesindeki `Alt+Enter` ile aynıdır.
+- **İstasyon Ayrıntıları** — yukarıda açıklanan istasyon listesindeki `Alt+Enter` ile aynıdır.
 - **Favorilere Ekle** *(Tüm İstasyonlar sekmesi)* / **İstasyonu Sil** *(Favoriler sekmesi)*.
 - **İstasyonu Yeniden Adlandır** *(Favoriler sekmesi)* — `F9` ile aynıdır.
-- **Bu İstasyon İçin Ses Profili Kaydet** / **Ses Profilini Temizle** *(Favoriler sekmesi)* — bkz. [İstasyon Ses Profili](#i̇stasyon-ses-profili).
-- **Adresi Test Et** — seçili istasyonun akışının, oynatmayı başlatmadan şu an erişilebilir olup olmadığını denetler ve sonucu (erişilebilir ya da HTTP hatası veya ağ zaman aşımı gibi başarısızlık nedeni) seslendirir.
+- **Ses Profilini bu İstasyon için Kaydet** / **Ses Profilini sil** *(Favoriler sekmesi)* — bkz. [İstasyon Ses Profili](#i̇stasyon-ses-profili).
+- **URL'yi Test Et** — seçili istasyonun akışının, oynatmayı başlatmadan şu an erişilebilir olup olmadığını denetler ve sonucu (erişilebilir ya da HTTP hatası veya ağ zaman aşımı gibi başarısızlık nedeni) seslendirir.
 
 Yalnızca geçerli sekme ve seçim için geçerli olan öğeler gösterilir; geçerli olmayan girişler (örneğin favori olmayan bir istasyonda İstasyonu Sil) menüde yer almaz.
 
@@ -279,11 +279,11 @@ Aşağıdaki tuşlar yalnızca İstasyon Tarayıcısı penceresi etkinken çalı
 | Kısayol | İşlev | Açıklama |
 |---|---|---|
 | `F1` | Yardım kılavuzu | Eklentinin yardım dosyasını varsayılan tarayıcıda açar. Önce etkin NVDA diline ait kılavuz aranır; yoksa varsayılan kılavuz açılır. |
-| `F2` | Ne çalıyor | Çalan istasyonu ve parça adını seslendirir. İki kez basıldığında ülke, tür, bit hızı gibi ayrıntıları bir iletişim kutusunda gösterir. Üç kez basıldığında çalan parça bilgisi (ICY metadata) varsa panoya kopyalar; yoksa Shazam ile müzik tanıma başlatır. Dört kez basıldığında çalan parça bilgisi (ICY metadata) yanlışsa müzik tanıma servisini başlatmaya zorlar. Bir kayıt sürerken adı da duyurulur. |
-| `F3` | Önceki öğe | Tüm İstasyonlar veya Favoriler sekmesinde bir önceki istasyona geçer ve hemen çalmaya başlar. Podcastler sekmesinde bölüm listesindeki bir önceki bölüme geçer ve çalar. Sesli Kitaplar sekmesinde bir önceki kitaba geçer ve çalar. Müzik Kutusu sekmesinde seçili müzik kutusu öğesindeki bir önceki parçaya geçer ve çalar; bir klasörde sonraki parçalar kendiliğinden başlamaya devam eder. Genel karşılığı `Ctrl+Win+F3`'tür — bkz. [Tarayıcı Kapalıyken Öğeleri Atlama](#tarayıcı-kapalıyken-öğeleri-atlama). |
-| `F4` | Sonraki öğe | Tüm İstasyonlar veya Favoriler sekmesinde bir sonraki istasyona geçer ve hemen çalmaya başlar. Podcastler sekmesinde bir sonraki bölüme geçer ve çalar. Sesli Kitaplar sekmesinde bir sonraki kitaba geçer ve çalar. Müzik Kutusu sekmesinde bir sonraki parçaya geçer ve çalar; bir klasörde sonraki parçalar kendiliğinden başlamaya devam eder. Genel karşılığı `Ctrl+Win+F4`'tür. |
-| `Shift+F3` | Önceki akış / bölüm / öğe | Podcastler sekmesinde: abonelikler listesinde bir üst akışa geçer. Sesli Kitaplar sekmesinde: o an çalan kitabın bir önceki bölümüne geçer. Müzik Kutusu sekmesinde: ana listede bir üst müzik kutusu öğesine (dosya ya da klasör) geçer. Genel karşılığı `Ctrl+Win+Shift+F3`'tür ve öğeyi ayrıca çalar. |
-| `Shift+F4` | Sonraki akış / bölüm / öğe | Podcastler sekmesinde: abonelikler listesinde bir alt akışa geçer. Sesli Kitaplar sekmesinde: o an çalan kitabın bir sonraki bölümüne geçer. Müzik Kutusu sekmesinde: ana listede bir alt müzik kutusu öğesine geçer. Genel karşılığı `Ctrl+Win+Shift+F4`'tür ve öğeyi ayrıca çalar. |
+| `F2` | Ne çalıyor | Çalan istasyonu ve parça adını seslendirir. İki kez basıldığında ülke, tür, bit hızı gibi ayrıntıları bir iletişim kutusunda gösterir. Üç kez basıldığında çalan parça bilgisi (ICY meta verisi) varsa panoya kopyalar; yoksa Shazam ile müzik tanıma başlatır. Dört kez basıldığında çalan parça bilgisi (ICY meta verisi) yanlışsa müzik tanıma servisini başlatmaya zorlar. Bir kayıt sürerken adı da duyurulur. |
+| `F3` | Önceki öğe | Tüm İstasyonlar veya Favoriler sekmesinde bir önceki istasyona geçer ve hemen çalmaya başlar. Podcastler sekmesinde bölüm listesindeki bir önceki bölüme geçer ve çalar. Sesli Kitaplar sekmesinde kitabın bir önceki bölümüne geçer ve çalar. Müzik Kutusu sekmesinde seçili müzik kutusu öğesindeki bir önceki parçaya geçer ve çalar; bir klasörde sonraki parçalar kendiliğinden başlamaya devam eder. Genel karşılığı `Ctrl+Win+F3`'tür — bkz. [Tarayıcı Kapalıyken Öğeleri Atlama](#tarayıcı-kapalıyken-öğeleri-atlama). |
+| `F4` | Sonraki öğe | Tüm İstasyonlar veya Favoriler sekmesinde bir sonraki istasyona geçer ve hemen çalmaya başlar. Podcastler sekmesinde bir sonraki bölüme geçer ve çalar. Sesli Kitaplar sekmesinde kitabın bir sonraki bölümüne geçer ve çalar. Müzik Kutusu sekmesinde bir sonraki parçaya geçer ve çalar; bir klasörde sonraki parçalar kendiliğinden başlamaya devam eder. Genel karşılığı `Ctrl+Win+F4`'tür. |
+| `Shift+F3` | Önceki akış / kitap / öğe | Podcastler sekmesinde: abonelikler listesinde bir üst akışa geçer. Sesli Kitaplar sekmesinde: bir önceki kitaba geçer ve çalar. Müzik Kutusu sekmesinde: ana listede bir üst müzik kutusu öğesine (dosya ya da klasör) geçer. Genel karşılığı `Ctrl+Win+Shift+F3`'tür ve öğeyi ayrıca çalar. |
+| `Shift+F4` | Sonraki akış / kitap / öğe | Podcastler sekmesinde: abonelikler listesinde bir alt akışa geçer. Sesli Kitaplar sekmesinde: bir sonraki kitaba geçer ve çalar. Müzik Kutusu sekmesinde: ana listede bir alt müzik kutusu öğesine geçer. Genel karşılığı `Ctrl+Win+Shift+F4`'tür ve öğeyi ayrıca çalar. |
 | `F5` | Ses azalt | Ses seviyesini 5 birim düşürür (asgari 0). |
 | `F6` | Ses artır | Ses seviyesini 5 birim artırır (azami 200). |
 | `F7` | Duraklat / devam et | Çalan istasyon varsa duraklatır; duraklatılmışsa ve medya yüklüyse oynatmayı sürdürür. |
@@ -304,8 +304,8 @@ Aşağıdaki tuşlar yalnızca İstasyon Tarayıcısı penceresi etkinken çalı
 | `Page Down` | Oynatma hızını azalt | Podcastler, Sesli Kitaplar veya Müzik Kutusu öğe listelerinde: oynatma hızını azaltır; genel `Ctrl+Win+Shift+J` komutuyla aynıdır. Bu, bu listelerin altındaki yer imi listelerinde de geçerlidir (bkz. [Yer İmleri](#yer-i̇mleri)). |
 | `Alt+→` | Hassas ileri sarma (1 saniye) | İstasyon Tarayıcısı'nın herhangi bir sekmesinde, bir şey yüklüyken: genel `Ctrl+Win+Alt+K` komutu gibi tam olarak 1 saniye ileri sarar. Bkz. [Hassas Sarma (1 Saniye)](#hassas-sarma-1-saniye). |
 | `Alt+←` | Hassas geri sarma (1 saniye) | İstasyon Tarayıcısı'nın herhangi bir sekmesinde, bir şey yüklüyken: genel `Ctrl+Win+Alt+J` komutu gibi tam olarak 1 saniye geri sarar. |
-| `Ctrl+→` | Sonraki bölüm / kitap / parça | Podcastler sekmesinde: bir sonraki bölüme geçer ve çalar. Sesli Kitaplar sekmesinde (kitaplık listesi odaklanmışken): bir sonraki kitaba geçer. Müzik Kutusu sekmesinde (ana liste ya da parça listesi odaklanmışken): seçili müzik kutusu öğesindeki bir sonraki parçaya geçer ve çalar. |
-| `Ctrl+←` | Önceki bölüm / kitap / parça | Podcastler sekmesinde: bir önceki bölüme geçer ve çalar. Sesli Kitaplar sekmesinde: bir önceki kitaba geçer. Müzik Kutusu sekmesinde: seçili müzik kutusu öğesindeki bir önceki parçaya geçer ve çalar. |
+| `Ctrl+→` | Sonraki bölüm / parça | Podcastler sekmesinde: bir sonraki bölüme geçer ve çalar. Sesli Kitaplar sekmesinde (kitaplık veya yer imi listesi odaklanmışken): kitabın bir sonraki bölümüne geçer. Müzik Kutusu sekmesinde (ana liste ya da parça listesi odaklanmışken): seçili müzik kutusu öğesindeki bir sonraki parçaya geçer ve çalar. |
+| `Ctrl+←` | Önceki bölüm / parça | Podcastler sekmesinde: bir önceki bölüme geçer ve çalar. Sesli Kitaplar sekmesinde (kitaplık veya yer imi listesi odaklanmışken): kitabın bir önceki bölümüne geçer. Müzik Kutusu sekmesinde: seçili müzik kutusu öğesindeki bir önceki parçaya geçer ve çalar. |
 | `Enter` | Çal / Ekle | Bir istasyon veya bölüm listesinde: seçili öğeyi hemen çalmaya başlar. Müzik Kutusu sekmesinin arama sonuçlarında: seçili dosyayı müzik kutusu'na ekler. Müzik Kutusu sekmesinin öğe veya parça listesinde: odaklanan öğeyi doğrudan çalar. Tüm İstasyonlar ve Favoriler listelerinde `Shift+Enter`, seçili istasyonun o anda yayınladığı parçayı çalmayı başlatmadan seslendirir. |
 | `Boşluk` | Çal / Duraklat / Önizle | Çalan bir şey varsa duraklatır; yoksa seçili öğeyi çalmaya başlar. Müzik Kutusu sekmesinin arama sonuçlarında: seçili dosyanın önizlemesini açar/kapatır (çal/durdur). Müzik Kutusu sekmesinin öğe veya parça listesinde: çalıyorsa duraklatır, yoksa odaklanan öğeyi çalar. |
 | `Ctrl+Tab` | Sonraki sekme | Bir sonraki sekmeye geçer (Tüm İstasyonlar → Favoriler → Kayıt → Zamanlayıcı → Beğenilen Şarkılar → Podcastler → Sesli Kitaplar → Müzik Kutusu → Ekolayzer). |
@@ -323,16 +323,16 @@ Aşağıdaki tuşlar yalnızca İstasyon Tarayıcısı penceresi etkinken çalı
 
 | Kısayol | İşlev | Açıklama |
 |---|---|---|
-| `Ctrl+1` | Chorus'u aç/kapat | Chorus efektini açar veya kapatır ve çalan akışa anında uygular. |
-| `Ctrl+2` | Compressor'ı aç/kapat | Compressor efektini açar veya kapatır ve çalan akışa anında uygular. |
-| `Ctrl+3` | Distortion'ı aç/kapat | Distortion efektini açar veya kapatır ve çalan akışa anında uygular. |
-| `Ctrl+4` | Echo'yu aç/kapat | Echo efektini açar veya kapatır ve çalan akışa anında uygular. |
+| `Ctrl+1` | Koro'yu aç/kapat | Koro efektini açar veya kapatır ve çalan akışa anında uygular. |
+| `Ctrl+2` | Kompresör'ü aç/kapat | Kompresör efektini açar veya kapatır ve çalan akışa anında uygular. |
+| `Ctrl+3` | Distorsiyon'u aç/kapat | Distorsiyon efektini açar veya kapatır ve çalan akışa anında uygular. |
+| `Ctrl+4` | Eko'yu aç/kapat | Eko efektini açar veya kapatır ve çalan akışa anında uygular. |
 | `Ctrl+5` | Flanger'ı aç/kapat | Flanger efektini açar veya kapatır ve çalan akışa anında uygular. |
-| `Ctrl+6` | Gargle'ı aç/kapat | Gargle efektini açar veya kapatır ve çalan akışa anında uygular. |
-| `Ctrl+7` | Reverb'i aç/kapat | Reverb efektini açar veya kapatır ve çalan akışa anında uygular. |
-| `Ctrl+8` | EQ: Bass Boost'u aç/kapat | Bass Boost EQ bandını açar veya kapatır ve çalan akışa anında uygular. |
-| `Ctrl+9` | EQ: Treble Boost'u aç/kapat | Treble Boost EQ bandını açar veya kapatır ve çalan akışa anında uygular. |
-| `Ctrl+0` | EQ: Vocal Boost'u aç/kapat | Vocal Boost EQ bandını açar veya kapatır ve çalan akışa anında uygular. |
+| `Ctrl+6` | Gargara'yı aç/kapat | Gargara efektini açar veya kapatır ve çalan akışa anında uygular. |
+| `Ctrl+7` | Yankı'yı aç/kapat | Yankı efektini açar veya kapatır ve çalan akışa anında uygular. |
+| `Ctrl+8` | EQ: Bas Güçlendirme'yi aç/kapat | Bass Boost EQ bandını açar veya kapatır ve çalan akışa anında uygular. |
+| `Ctrl+9` | EQ: Tiz Güçlendirme'yi aç/kapat | Treble Boost EQ bandını açar veya kapatır ve çalan akışa anında uygular. |
+| `Ctrl+0` | EQ: Vokal Güçlendirme'yi aç/kapat | Vocal Boost EQ bandını açar veya kapatır ve çalan akışa anında uygular. |
 
 Her kısayol, **Efektler** listesindeki ilgili öğeyi işaretlemek veya işaretini kaldırmakla aynı etkiyi yaratır: NVDA efektin açıldığını veya kapandığını bildirir, değişiklik otomatik olarak kaydedilir ve ilgili bandın kazanç denetimi (varsa) buna göre görünür veya gizlenir.
 
@@ -341,9 +341,9 @@ Her kısayol, **Efektler** listesindeki ilgili öğeyi işaretlemek veya işaret
 | Kısayol | İşlev | Açıklama |
 |---|---|---|
 | `Ctrl+E` | Ekolayzeri aç / kapat | Her sekmede: geçerli sekmeden ayrılmadan on bir bantlı ekolayzeri açar veya kapatır. NVDA, ekolayzerin açıldığını mı kapandığını mı duyurur. |
-| `Ctrl+P` | Ön ayar seç | Her sekmede: ekolayzer ön ayarlarını içeren bir iletişim kutusu açar. Birini seçmek onu uygular, kapalıysa ekolayzeri açar ve adını duyurur. Bkz. [On Bir Bantlı Ekolayzer](#on-bir-bantlı-ekolayzer). |
-| `Ctrl+S` | Ön ayarı kaydet | Ekolayzer sekmesinde: kaydırıcıları seçili ön ayara kaydeder (**Özel** seçiliyken Ön Ayarı Farklı Kaydet gibi çalışır). |
-| `Ctrl+Shift+S` | Ön ayarı farklı kaydet | Ekolayzer sekmesinde: bir ad ister ve kaydırıcıları yeni bir ön ayar olarak kaydeder. |
+| `Ctrl+P` | Hazır ayar seç | Her sekmede: ekolayzer hazır ayarlarını içeren bir iletişim kutusu açar. Birini seçmek onu uygular, kapalıysa ekolayzeri açar ve adını duyurur. Bkz. [On Bir Bantlı Ekolayzer](#on-bir-bantlı-ekolayzer). |
+| `Ctrl+S` | Hazır ayarı kaydet | Ekolayzer sekmesinde: kaydırıcıları seçili hazır ayara kaydeder (**Özel** seçiliyken Hazır Ayarı Farklı Kaydet gibi çalışır). |
+| `Ctrl+Shift+S` | Hazır ayarı farklı kaydet | Ekolayzer sekmesinde: bir ad ister ve kaydırıcıları yeni bir hazır ayar olarak kaydeder. |
 
 #### Alt Kısayolları
 
@@ -393,12 +393,12 @@ Favoriler, Beğenilen Şarkılar, Sesli Kitaplar kitaplığı ve Müzik Kutusu l
 - Vurgulanan bir öğe üzerinde **`.`** (nokta) tuşuna basarak işaretleyin veya işareti kaldırın. Favori istasyonlar, eklenmiş bir seçim sayısı veya satırın ikinci bir yapay okunuşu olmadan, mevcut çevrilmiş "İşaretlendi: …" veya "İşaret kaldırıldı: …" iletisini bir kez kullanır. İşaretli bir öğenin satırı "(işaretli)" olarak etiketlenir; böylece listede gezinirken durumu net kalır.
 - Mevcut öğeden listedeki ilk öğeye kadar olan tüm öğeleri işaretlemek veya işaretini kaldırmak için **`Shift+Home`**, son öğeye kadar olanları işaretlemek veya işaretini kaldırmak için **`Shift+End`** tuşlarına basın. Aralığın işaretlenip işaretlenmeyeceği mevcut öğenin kendi durumuna göre belirlenir; böylece tüm aralık tek işlemde aynı yönde hareket eder. Ardından odak aralığın diğer ucuna taşınır ve NVDA kaç öğenin değiştiğini bildirir.
 - **`Delete`** tuşuna basarak işaretli tüm öğeleri tek seferde kaldırın. Hiçbir şey işaretli değilse, `Delete` yine de yalnızca o an seçili öğeyi kaldırır; Sesli Kitaplar kitaplığında freeAudio önce onay ister.
-- Her listenin sağ tıklama bağlam menüsünde (Uygulamalar tuşu / `Shift+F10`), yalnızca en az bir öğe işaretliyken etkinleşen ve aynı işlemi yapan bir **Seçilenleri Kaldır** komutu bulunur.
+- Her listenin sağ tıklama bağlam menüsünde (Uygulamalar tuşu / `Shift+F10`), yalnızca en az bir öğe işaretliyken etkinleşen ve aynı işlemi yapan bir **Seçilileri Kaldır** komutu bulunur.
 - Silme işleminden önce, kaç öğenin kaldırılacağını özetleyen tek bir onay iletişim kutusu açılır.
 
 İşaretler liste başınadır ve öğeler kaldırıldığında (veya tek tek işaretleri kaldırıldığında) temizlenir; oturumlar arasında saklanmaz.
 
-Podcastler, Sesli Kitaplar ve Müzik Kutusu sekmelerindeki yer imi listeleri de aynı `.` ile işaretlemeyi kullanır; **Seçilenleri Sil**, **İşaretli Yer İmleri Arasını Tekrarla** ve **İşaretli Yer İmleri Arasını Ses Alıntısı Olarak Kaydet** komutları işaretli yer imleri üzerinde çalışır — bkz. [Yer İmleri](#yer-i̇mleri).
+Podcastler, Sesli Kitaplar ve Müzik Kutusu sekmelerindeki yer imi listeleri de aynı `.` ile işaretlemeyi kullanır; **Seçilenleri Sil**, **İşaretli Yer İmleri Arasında Tekrarla** ve **İşaretli Yer İmleri Arasını sesli Alıntı Olarak Kaydet** komutları işaretli yer imleri üzerinde çalışır — bkz. [Yer İmleri](#yer-i̇mleri).
 
 ### Favorileri Dışa ve İçe Aktarma
 
@@ -407,7 +407,7 @@ Favoriler sekmesi, istasyon listenizi yedeklemenizi ve geri yüklemenizi sağlay
 **Favorileri Dışa Aktar…** — tüm favoriler listenizi bir dosyaya kaydeder. Kaydetme iletişim kutusunda iki format arasından seçim yapabilirsiniz:
 
 - **JSON** (`.json`) — istasyon adlarını, akış URL'lerini ve tüm meta verileri koruyan eksiksiz bir yedek. Listeyi daha sonra geri yüklemek veya başka bir bilgisayara taşımak için önerilir.
-- **M3U oynatma listesi** (`.m3u`) — çoğu medya oynatıcısı ve radyo uygulamasıyla uyumlu standart bir oynatma listesi formatı. M3U tüm istasyon meta verilerini saklamaz; bu nedenle M3U'dan geri yükleme, JSON yedeğine kıyasla daha az ayrıntıyla sonuçlanabilir.
+- **M3U çalma listesi** (`.m3u`) — çoğu medya oynatıcısı ve radyo uygulamasıyla uyumlu standart bir oynatma listesi formatı. M3U tüm istasyon meta verilerini saklamaz; bu nedenle M3U'dan geri yükleme, JSON yedeğine kıyasla daha az ayrıntıyla sonuçlanabilir.
 
 **Favorileri İçe Aktar…** — daha önce dışa aktarılmış bir JSON veya M3U dosyasından istasyonları yükler. Dosyayı seçtikten sonra istasyonların nasıl ekleneceği sorulur:
 
@@ -422,7 +422,7 @@ Başarılı bir içe aktarmanın ardından favoriler listesi, zamanlı kayıt is
 Favoriler bir klasöre/gruba ait olabilir; bu, listede istasyon adının ardından "— Grup" sonekiyle gösterilir (örneğin, "NPR Newscast — NPR").
 
 - **M3U'dan içe aktarma** — dosya, istasyonları klasörlere ayırmak için `group-title` etiketini (DVBViewer ve diğer çoğu M3U düzenleyicisi ile oynatıcısının kullandığı kural) kullanıyorsa, freeAudio bunu okur ve içe aktarma sırasında her istasyonun grubunu korur. Favorilerinizi tekrar M3U'ya aktarmak aynı etiketi yazar; böylece klasör yapısı freeAudio'dan geçen bir gidiş-dönüşte korunur.
-- **Elle grup atama veya kaldırma** — bir veya daha fazla favoriyi `.` ile işaretleyin (yukarıdaki [Birden Fazla Öğeyi İşaretleme ve Kaldırma](#birden-fazla-öğeyi-i̇şaretleme-ve-kaldırma) bölümüne bakın), ardından bağlam menüsünden (Uygulamalar tuşu / `Shift+F10`) **Gruba Ata…** seçeneğini seçip bir grup adı yazın. İşaretli favorileri grubundan çıkarmak için alanı boş bırakın. Hiçbir şey işaretli değilse, komut o an seçili olan favoriye uygulanır.
+- **Elle grup atama veya kaldırma** — bir veya daha fazla favoriyi `.` ile işaretleyin (yukarıdaki [Birden Fazla Öğeyi İşaretleme ve Kaldırma](#birden-fazla-öğeyi-i̇şaretleme-ve-kaldırma) bölümüne bakın), ardından bağlam menüsünden (Uygulamalar tuşu / `Shift+F10`) **Grup ata...** seçeneğini seçip bir grup adı yazın. İşaretli favorileri grubundan çıkarmak için alanı boş bırakın. Hiçbir şey işaretli değilse, komut o an seçili olan favoriye uygulanır.
 - **Gruba göre filtreleme** — favoriler listesinin üzerindeki Filtre alanı grup adlarıyla da eşleşir ve her biri farklı bir alanla eşleşebilen birden fazla kelimeyi kabul eder. Örneğin, `Houston Classical` yazmak, bu tam ifade hiçbir yerde geçmese bile "Houston Public Media Classical" istasyonunu bulur — "Houston" grup adıyla, "Classical" ise istasyon adıyla eşleşir.
 
 ### Favorileri Yeniden Sıralama
@@ -448,28 +448,28 @@ Radio Browser'da bulunmayan bir istasyon eklemek için Özel İstasyon Ekle dü�
 
 Bu iletişim kutusunda iki ek düğme daha bulunur:
 
-- **Adresi Test Et** — istasyonu eklemeden önce girdiğiniz akış adresini denetler ve erişilebilir olup olmadığını seslendirir. Bir yazım hatasını veya ölü bir bağlantıyı favoriler listenize eklenmeden önce yakalamak için kullanışlıdır.
+- **URL'yi Test Et** — istasyonu eklemeden önce girdiğiniz akış adresini denetler ve erişilebilir olup olmadığını seslendirir. Bir yazım hatasını veya ölü bir bağlantıyı favoriler listenize eklenmeden önce yakalamak için kullanışlıdır.
 - **Radio Browser dizinine ekle…** — istasyonu doğrulandıktan sonra daha geniş Radio Browser topluluğuyla paylaşabilmeniz için [Radio Browser gönderim sayfasını](https://www.radio-browser.info/add) varsayılan tarayıcınızda açar. Gönderim formunun neler beklediğini görmek için yukarıdaki [Radio Browser'a İstasyon Ekleme](#radio-browsera-i̇stasyon-ekleme) bölümüne bakın.
 
 ### İstasyon Ses Profili
 
-**Bu İstasyon İçin Ses Profili Kaydet** seçili hedef istasyonu belirtir
+**Ses Profilini bu İstasyon için Kaydet** seçili hedef istasyonu belirtir
 ve birbirinden bağımsız olarak birleştirilen altı seçenek sunar:
 
 | Seçenek | Güncellenen ayarlar |
 | --- | --- |
-| Yalnızca ses seviyesi | Oynatma ses seviyesi |
+| Yalnızca ses düzeyi | Oynatma ses seviyesi |
 | Yalnızca efektler | Etkin efektler ve güçlendirme parametreleri |
-| Ses seviyesi ve efektler | Yukarıdakilerin ikisi de |
+| Ses düzeyi ve efektler | Yukarıdakilerin ikisi de |
 | Yalnızca ekolayzer | Grafik EQ Açık/Kapalı durumu ve on bir bandın tüm kazançları |
-| Ses seviyesi ve ekolayzer | Ses seviyesi ve grafik EQ |
-| Ses seviyesi, ekolayzer ve efektler | Üç grubun tümü |
+| Ses düzeyi ve ekolayzer | Ses seviyesi ve grafik EQ |
+| Ses düzeyi, ekolayzer ve efektler | Üç grubun tümü |
 
 Seçilmeyen gruplar ve bilinmeyen eski alanlar korunur. İstasyon değişikliklerinde,
 eksik gruplar önceki istasyonun geçersiz kılmalarını değil, genel yapılandırmayı
 kullanır. Bir profil uygulandığında oynatıcı ve görüntülenen değerler güncellenir;
 bu değerler genel yapılandırmaya yazılmaz. Bir istasyonun, Tümü ve tüm özel
-kategoriler tarafından paylaşılan tek bir profili vardır. Diğer medya, hız/transpose
+kategoriler tarafından paylaşılan tek bir profili vardır. Diğer medya, hız/perde
 tercihlerini korur.
 
 Eski `volume`, `fx` ve `eq_gains` alanları yıkıcı bir geçiş yapılmadan yüklenmeye
@@ -487,7 +487,7 @@ Elle yapılan EQ denetimleri, o an görüntülenen diğer istasyon bantlarını 
 ilgili genel varsayılanları eskisi gibi günceller. EQ sayfasının Kaydet düğmesi,
 görüntülenen eğrinin tamamını istasyon profili olarak değil, genel yapılandırma
 olarak saklar. Ses Profili Kaydet, oynatıcının mevcut ayarlarını yakalar.
-**Ses Profilini Temizle** istasyonun profilinin tamamını kaldırır; sonraki
+**Ses Profilini sil** istasyonun profilinin tamamını kaldırır; sonraki
 oynatma genel varsayılanları kullanır. Tek bir grubu ayrıca temizleyen bir komut
 eklenmemiştir. Her iki profil düğmesi de seçili bir favori istasyon gerektirir.
 
@@ -502,35 +502,35 @@ içeren UTF-8 favori dosyaları kabul edilir.
 
 On bir kaydırıcı **32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 12000 ve 16000 Hz** bantlarını, 1 dB adımlarla **−20 ile +20 dB** arasında denetler. Bir kaydırıcıya Tab ve Shift+Tab ile ulaşın, ardından NVDA'nın kendi ses kaydırıcıları gibi ayarlayın: `↑` ve `Page Up` değeri artırır, `↓` ve `Page Down` azaltır, `Page Up` ve `Page Down` her seferinde 3 dB değiştirir, `Home` ve `End` en yüksek ve en düşük değere atlar. NVDA, bir banda odaklanıldığında (Tab ile gezinme dahil) frekansı duyurur. Ok tuşlarıyla yapılan ayarlarda, yerel erişilebilir kaydırıcı üzerinden ikinci bir kuyruklanan ileti olmadan yalnızca dB cinsinden işaretli değer duyurulur. Değişiklikler oynatma sırasında etkili olur.
 
-**Ön ayar** listesi onay kutusuyla kaydırıcılar arasında yer alır. Bir ön ayar seçmek on bir kaydırıcının tamamını onun eğrisine ayarlar ve ekolayzer kapalıysa açar. Yerleşik ön ayarlar Düz, Klasik, Kulüp, Dans, Bas Güçlendirme, Tiz Güçlendirme, Kulaklık, Canlı, Parti, Pop, Reggae, Rock, Ska, Yumuşak, Techno ve Konuşma'dır (daha az gürültü ve daha net sesler; podcast'ler ve sesli kitaplar için kullanışlıdır); ardından kendi eklediğiniz ön ayarlar gelir. Bunlar başlangıç noktalarıdır: yerleşik eğriler ılımlıdır ve hiçbir bant +9 dB'nin üzerine çıkmaz. **Özel**, kaydırıcıların bir ön ayara ait olmadığı anlamına gelir; yeniden seçmek en son elle oluşturduğunuz eğriyi geri getirir. Bir ön ayar seçiliyken kaydırıcıyı oynatmak o ön ayarı seçili tutar ve siz onu kaydedene ya da başka birini seçene kadar “(değiştirildi)” olarak işaretler. On bir bandın hepsini yeniden 0 dB'ye almak için **Düz**'ü seçin.
+**Hazır ayar** listesi onay kutusuyla kaydırıcılar arasında yer alır. Bir hazır ayar seçmek on bir kaydırıcının tamamını onun eğrisine ayarlar ve ekolayzer kapalıysa açar. Yerleşik hazır ayarlar Düz, Klasik, Kulüp, Dans, Bas Güçlendirme, Tiz Güçlendirme, Kulaklık, Canlı, Parti, Pop, Reggae, Rock, Ska, Yumuşak, Techno ve Konuşma'dır (daha az gürültü ve daha net sesler; podcast'ler ve sesli kitaplar için kullanışlıdır); ardından kendi eklediğiniz hazır ayarlar gelir. Bunlar başlangıç noktalarıdır: yerleşik eğriler ılımlıdır ve hiçbir bant +9 dB'nin üzerine çıkmaz. **Özel**, kaydırıcıların bir hazır ayara ait olmadığı anlamına gelir; yeniden seçmek en son elle oluşturduğunuz eğriyi geri getirir. Bir hazır ayar seçiliyken kaydırıcıyı oynatmak o hazır ayarı seçili tutar ve siz onu kaydedene ya da başka birini seçene kadar “(düzenlendi)” olarak işaretler. On bir bandın hepsini yeniden 0 dB'ye almak için **Düz**'ü seçin.
 
-Ön ayarlar düzenlenebilir, silinebilir ve eklenebilir:
+Hazır ayarlar düzenlenebilir, silinebilir ve eklenebilir:
 
-- **`Ctrl+S`**, kaydırıcıları seçili ön ayara (yerleşik olanlar dahil) kaydeder. **Özel** seçiliyken Ön Ayarı Farklı Kaydet gibi çalışır.
-- **`Ctrl+Shift+S`** bir ad ister ve kaydırıcıları yeni bir ön ayar olarak kaydeder. Ad zaten kullanılıyorsa, değiştirilmeden önce size sorulur.
-- Ön ayar listesinin bağlam menüsü (Uygulamalar tuşu, `Shift+F10` veya sağ tık) **Ön Ayarı Kaydet**, **Ön Ayarı Farklı Kaydet**, **Ön Ayarı Sil** ve **Varsayılan Ön Ayarları Geri Yükle** seçeneklerini sunar. Sil, onayınızdan sonra seçili ön ayarı kaldırır; yerleşik olanlar da dahildir. Varsayılan Ön Ayarları Geri Yükle, silinen yerleşik ön ayarları geri getirir ve onlarda yaptığınız değişiklikleri atar; sizin oluşturduğunuz ön ayarlar korunur.
-- Değişiklikleriniz NVDA'nın yapılandırma klasöründeki `freeAudio_eq_presets.json` dosyasında saklanır. Hiç değiştirmediğiniz yerleşik ön ayarlar bu nedenle eklenti güncellemeleriyle yine de iyileştirilebilir.
-- Bir ön ayar yalnızca kaydırıcıları doldurur. Bir eğriyi tek bir istasyon için saklamak istiyorsanız onu istasyonun ses profiline kaydedin (bkz. [İstasyon Ses Profili](#i̇stasyon-ses-profili)).
+- **`Ctrl+S`**, kaydırıcıları seçili hazır ayara (yerleşik olanlar dahil) kaydeder. **Özel** seçiliyken Hazır Ayarı Farklı Kaydet gibi çalışır.
+- **`Ctrl+Shift+S`** bir ad ister ve kaydırıcıları yeni bir hazır ayar olarak kaydeder. Ad zaten kullanılıyorsa, değiştirilmeden önce size sorulur.
+- Hazır ayar listesinin bağlam menüsü (Uygulamalar tuşu, `Shift+F10` veya sağ tık) **Hazır Ayarı Kaydet**, **Hazır Ayarı Farklı Kaydet**, **Hazır Ayarı Sil** ve **Varsayılan Hazır Ayarları Geri Yükle** seçeneklerini sunar. Sil, onayınızdan sonra seçili hazır ayarı kaldırır; yerleşik olanlar da dahildir. Varsayılan Hazır Ayarları Geri Yükle, silinen yerleşik hazır ayarları geri getirir ve onlarda yaptığınız değişiklikleri atar; sizin oluşturduğunuz hazır ayarlar korunur.
+- Değişiklikleriniz NVDA'nın yapılandırma klasöründeki `freeAudio_eq_presets.json` dosyasında saklanır. Hiç değiştirmediğiniz yerleşik hazır ayarlar bu nedenle eklenti güncellemeleriyle yine de iyileştirilebilir.
+- Bir hazır ayar yalnızca kaydırıcıları doldurur. Bir eğriyi tek bir istasyon için saklamak istiyorsanız onu istasyonun ses profiline kaydedin (bkz. [İstasyon Ses Profili](#i̇stasyon-ses-profili)).
 
-`Ctrl+E` (ekolayzeri aç/kapat) ve `Ctrl+P` (bir iletişim kutusunda ön ayar seç) İstasyon Tarayıcısı'nın her sekmesinde çalışır; böylece sekme değiştirmeden ön ayarları değiştirebilirsiniz.
+`Ctrl+E` (ekolayzeri aç/kapat) ve `Ctrl+P` (bir iletişim kutusunda hazır ayar seç) İstasyon Tarayıcısı'nın her sekmesinde çalışır; böylece sekme değiştirmeden hazır ayarları değiştirebilirsiniz.
 
 Kaydırıcı değerleri siz değiştirdikçe uygulanır ve NVDA'nın yapılandırmasına yazılır, NVDA başladığında geri yüklenir. Ekolayzer, istasyonlar ve diğer medya genelinde genel varsayılanlar sağlar; kayıtlı bir grafik EQ profili olan öğe bu varsayılanların yerine geçer. Yüklenmiş bir istasyon eğrisini düzenlemek ya da açıp kapatmak diğer bantlarını korur. Mevcut kazanç ayarları, 16000 Hz dahil, bant konumlarını korur. Eski 62 Hz kazancı artık 64 Hz'i denetler. Yeni 32 Hz 0 dB ile başlar; eski dokuz bantlı ayarlar ayrıca düz bir 12000 Hz bandı alır.
 
-Tüm bantlar 0 dB'deyken ekolayzer özgün ses seviyesini korur. Her kaydırıcı kendi tepe (peaking) filtresini, genel ses seviyesini otomatik olarak değiştirmeden ayarlar. Oynatma akışları ve DSP geri çağrıları 32 bit kayan nokta (float) kullanır; bu sayede EQ değerleri, son kanal ses seviyesi karıştırmasına kadar tam ölçeğin üzerinde korunur. Bu nedenle oynatma ses seviyesini düşürmek, kaçınılabilir dahili PCM16 kırpılmasını (clipping) önler; yeterince büyük artışlar yine de nihai çıkışı aşırı yükleyebilir. Sabit bir ön yükseltici (preamp), otomatik normalleştirme veya yeni bir sınırlayıcı (limiter) yoktur. Tuhaf (Weird) efekti, açık bir float-tampon dönüşümüyle özgün PCM16 alanındaki aktarımını korur.
+Tüm bantlar 0 dB'deyken ekolayzer özgün ses seviyesini korur. Her kaydırıcı kendi tepe (peaking) filtresini, genel ses seviyesini otomatik olarak değiştirmeden ayarlar. Oynatma akışları ve DSP geri çağrıları 32 bit kayan nokta (float) kullanır; bu sayede EQ değerleri, son kanal ses seviyesi karıştırmasına kadar tam ölçeğin üzerinde korunur. Bu nedenle oynatma ses seviyesini düşürmek, kaçınılabilir dahili PCM16 kırpılmasını (clipping) önler; yeterince büyük artışlar yine de nihai çıkışı aşırı yükleyebilir. Sabit bir ön yükseltici (preamp), otomatik normalleştirme veya yeni bir sınırlayıcı (limiter) yoktur. Tuhaf efekti, açık bir float-tampon dönüşümüyle özgün PCM16 alanındaki aktarımını korur.
 
 Tarayıcı kapalıyken ekolayzeri açıp kapatmak için NVDA Menüsü → Tercihler → Girdi Hareketleri → **freeAudio** altında **Ekolayzırı Aç/Kapa** komutuna bir hareket atayın. Bu komutun varsayılan bir hareketi yoktur. Mevcut Bass, Treble ve Vocal Boost efektleri, on bir bantlı ekolayzerin yanında kullanılabilir kalır.
 
-## Tuhaf (Weird) Efekti
+## Tuhaf Efekti
 
-**Tuhaf**, İstasyon Tarayıcısı'ndaki ve freeAudio Ayarları'ndaki Efektler listesinde **Reverb**'ten hemen sonra yer alır. Düzeltilmiş (rectified), doğrusal olmayan sesini açmak veya kapatmak için işaretleyin ya da işaretini kaldırın. Ekolayzer ve diğer efektlerle birlikte kullanılabilir.
+**Tuhaf**, İstasyon Tarayıcısı'ndaki ve freeAudio Ayarları'ndaki Efektler listesinde **Yankı**'dan hemen sonra yer alır. Düzeltilmiş (rectified), doğrusal olmayan sesini açmak veya kapatmak için işaretleyin ya da işaretini kaldırın. Ekolayzer ve diğer efektlerle birlikte kullanılabilir.
 
-Bir favori istasyon için durumunu kaydetmek üzere **Ses Profilini Kaydet**'i kullanın ve **Yalnızca efektler** veya **Ses seviyesi ve efektler** seçeneğini seçin. Kaydedilen açık/kapalı durumu, istasyonun diğer efektleriyle birlikte geri yüklenir. Profili olmayan istasyonlar genel efekt ayarlarını kullanır. **Tuhafı Aç/Kapa** komutu da NVDA'nın Girdi Hareketleri iletişim kutusunda **freeAudio** altında bulunur; varsayılan bir hareketi yoktur.
+Bir favori istasyon için durumunu kaydetmek üzere **Ses Profilini Kaydet**'i kullanın ve **Yalnızca efektler** veya **Ses düzeyi ve efektler** seçeneğini seçin. Kaydedilen açık/kapalı durumu, istasyonun diğer efektleriyle birlikte geri yüklenir. Profili olmayan istasyonlar genel efekt ayarlarını kullanır. **Tuhafı Aç/Kapa** komutu da NVDA'nın Girdi Hareketleri iletişim kutusunda **freeAudio** altında bulunur; varsayılan bir hareketi yoktur.
 
 ## Müzik Tanıma
 
-`Ctrl+Win+İ` kısayoluna üç kez basıldığında çalan akış için Shazam tabanlı müzik tanıma başlar. Tanıma yalnızca ICY metadata (istasyon tarafından yayınlanan parça bilgisi) mevcut olmadığında başlar; metadata varsa bunun yerine panoya kopyalanır. `Ctrl+Win+İ` kısayoluna dört kez basmak, istasyon metadata gönderse bile tanımayı zorlar; bu, metadata yanlış olduğunda işe yarar.
+`Ctrl+Win+İ` kısayoluna üç kez basıldığında çalan akış için Shazam tabanlı müzik tanıma başlar. Tanıma yalnızca ICY meta verisi (istasyon tarafından yayınlanan parça bilgisi) mevcut olmadığında başlar; meta veri varsa bunun yerine panoya kopyalanır. `Ctrl+Win+İ` kısayoluna dört kez basmak, istasyon meta veri gönderse bile tanımayı zorlar; bu, meta veri yanlış olduğunda işe yarar.
 
-Tanıma şöyle çalışır: ffmpeg kullanılarak akıştan kısa bir ses örneği alınır (ffmpeg kendini bir medya oynatıcı gibi tanıttığı için bilinmeyen programları reddeden istasyonlar da yanıt verir), Shazam parmak izi algoritması uygulanır ve sonuç Shazam'ın sunucularına gönderilir. Tanıma başarılı olursa parça adı, sanatçı, albüm ve yayın yılı NVDA tarafından duyurulur ve otomatik olarak panoya kopyalanır. **Beğenilen şarkıları metin dosyasına kaydet** seçeneği etkinse tanıma sonucu ayrıca `likedSongs.txt` dosyasına eklenir.
+Tanıma şöyle çalışır: ffmpeg kullanılarak akıştan kısa bir ses örneği alınır (ffmpeg kendini bir medya oynatıcı gibi tanıttığı için bilinmeyen programları reddeden istasyonlar da yanıt verir), Shazam parmak izi algoritması uygulanır ve sonuç Shazam'ın sunucularına gönderilir. Tanıma başarılı olursa parça adı, sanatçı, albüm ve yayın yılı NVDA tarafından duyurulur ve otomatik olarak panoya kopyalanır. **Beğenilen şarkıları bir metin dosyasına kaydet** seçeneği etkinse tanıma sonucu ayrıca `likedSongs.txt` dosyasına eklenir.
 
 Tanıma, gerçekten duyduğunuz sesten örnek alır. Canlı bir istasyonu zaman kaydırma ile geri sardıysanız örnek canlı uçtan değil dinlediğiniz noktadan alınır; podcast bölümlerinde, sesli kitaplarda ve jukebox parçalarında ise geçerli oynatma konumundan alınır.
 
@@ -555,7 +555,7 @@ ffmpeg akışı doğrudan okuyamıyorsa — örneğin istasyon bağlantısını 
 - **Çok odalı** — Bluetooth hoparlör ve dahili hoparlörden eş zamanlı çalın; sesi başka bir odaya taşımak için ek yazılım gerekmez.
 - **Uzaktan izleme** — Ekran paylaşımı veya uzak masaüstü oturumunda hem yerel hem de uzak taraf aynı akışı eş zamanlı duyabilir.
 
-## Obligato Modu
+## Sürekli Fon Modu (Obligato)
 
 `Ctrl+Win+Shift+M` kısayolu, favori bir istasyonu ana oynatıcıdan tamamen ayrı bir ses motorunda fonda çalar — yaptığınız asıl işin altında akan yumuşak bir müzik zemini gibi.
 
@@ -565,18 +565,18 @@ ffmpeg akışı doğrudan okuyamıyorsa — örneğin istasyon bağlantısını 
 - **Ses çıkışı** — fon istasyonunun hangi aygıttan çalacağı: **Ana çıkışla aynı** (varsayılan), **Sistem varsayılanı** veya freeAudio'nun gördüğü belirli bir aygıt.
 - **Fon ses seviyesi** — fon istasyonunun, ana oynatıcının o anki ses seviyesine oranla ne kadar yüksek çalacağı (%25, %50, %75, %100, %125 veya %150). Seçimleriniz bir sonraki sefer için hatırlanır.
 
-Başladıktan sonra fon istasyonu ana oynatıcıdan bağımsız olarak çalmaya devam eder — ana oynatıcıda istasyon, podcast veya sesli kitap değiştirmek, hatta oynatmayı tamamen durdurmak Obligato modunu kesintiye uğratmaz. Buna karşın iki şey otomatik olarak ana oynatıcıya bağlı kalır:
+Başladıktan sonra fon istasyonu ana oynatıcıdan bağımsız olarak çalmaya devam eder — ana oynatıcıda istasyon, podcast veya sesli kitap değiştirmek, hatta oynatmayı tamamen durdurmak Sürekli fon modunu kesintiye uğratmaz. Buna karşın iki şey otomatik olarak ana oynatıcıya bağlı kalır:
 
 - **Ses seviyesi** — fon sesi, ana oynatıcının o anki ses seviyesinin seçtiğiniz yüzdesinde sürekli tutulur; bu nedenle ana ses seviyesini artırıp azaltmak (`Ctrl+Win+↑`/`↓`) fon müziğini de aynı oranda değiştirir.
 - **Duraklatma** — ana oynatıcıyı duraklatmak (`Ctrl+Win+P`) fon istasyonunu da duraklatır, ana oynatıcıyı devam ettirmek fon istasyonunu da devam ettirir. Ana oynatıcının tamamen durdurulması bir duraklatma sayılmaz; bu durumda fon istasyonu çalmaya devam eder.
 
-Obligato modunu durdurmak için istediğiniz an tekrar `Ctrl+Win+Shift+M` tuşlarına basın.
+Sürekli fon modunu durdurmak için istediğiniz an tekrar `Ctrl+Win+Shift+M` tuşlarına basın.
 
 ## Kayıt
 
 Kayıtlar varsayılan olarak `Belgeler\freeAudio Recordings\` klasörüne kaydedilir. Dosya adı istasyon adını (veya şarkı kaydı modunda parça adını) ve kayıt başlangıç saatini içerir. Kayıt klasörü NVDA Menüsü → Tercihler → Ayarlar → freeAudio → **Kayıt klasörü** seçeneğinden istediğiniz zaman değiştirilebilir.
 
-**Kayıt çıkış formatı** ayarı, tamamlanan kayıtların nasıl kaydedileceğini belirler:
+**Kayıt çıktı formatı** ayarı, tamamlanan kayıtların nasıl kaydedileceğini belirler:
 
 - **Orijinal akış formatı**, akışı alındığı hâliyle yazar. Bu nedenle bir HLS yayını `.ts` dosyası olarak kaydedilebilir.
 - **Yalnızca ses, orijinal codec**, video/kapsayıcı katmanını sesi yeniden kodlamadan kaldırır. Örneğin bir HLS `.ts` kaydındaki AAC sesi, yayın kalitesini koruyarak genellikle `.m4a` olarak kaydedilir.
@@ -584,7 +584,7 @@ Kayıtlar varsayılan olarak `Belgeler\freeAudio Recordings\` klasörüne kayded
 
 **Anlık kayıt:** Bir istasyon çalarken `Ctrl+Win+E` tuşuna bir kez basın. Durdurmak için tekrar basın. Oynatma süresince kesintisiz devam eder.
 
-**Şarkı kaydı (geçerli şarkı):** ICY metadata yayınlayan bir istasyon çalarken `Ctrl+Win+E` tuşuna **iki kez** hızlıca basın. Kayıt, ikinci basıştan kısa bir süre sonra başlar — üçüncü kez basmanız ihtimaline karşı freeAudio kısa bir süre bekler — ve geçerli parça başlığıyla adlandırılır. İstasyon bir sonraki parçayı duyurduğunda kayıt o noktada durur ve NVDA kaydedilen dosya adını bildirir. Erken bitirmek için `Ctrl+Win+E` tuşuna yine iki kez basın. Geçerli istasyon ICY metadata yayınlamıyorsa şarkı kaydı kullanılamaz ve NVDA sizi bilgilendirir.
+**Şarkı kaydı (geçerli şarkı):** ICY meta verisi yayınlayan bir istasyon çalarken `Ctrl+Win+E` tuşuna **iki kez** hızlıca basın. Kayıt, ikinci basıştan kısa bir süre sonra başlar — üçüncü kez basmanız ihtimaline karşı freeAudio kısa bir süre bekler — ve geçerli parça başlığıyla adlandırılır. İstasyon bir sonraki parçayı duyurduğunda kayıt o noktada durur ve NVDA kaydedilen dosya adını bildirir. Erken bitirmek için `Ctrl+Win+E` tuşuna yine iki kez basın. Geçerli istasyon ICY meta verisi yayınlamıyorsa şarkı kaydı kullanılamaz ve NVDA sizi bilgilendirir.
 
 **Her şarkıyı kaydetme:** İstasyonun çaldığı her şarkıyı siz durdurana kadar kaydetmek için `Ctrl+Win+E` tuşuna **üç kez** hızlıca basın. freeAudio tek bir bağlantıyı açık tutar ve her parça değişiminde yeni bir dosya başlatır; böylece şarkılar arasında hiçbir şey kaybolmaz. Her şarkı, parçanın adı ve başladığı zamanla adlandırılan ayrı bir dosyaya kaydedilir. Kayıt başladığında NVDA her şarkının kaydedildiğini duyurur ve geçerli başlığı söyler. Durdurmak için `Ctrl+Win+E` tuşuna iki kez basın; NVDA kaç şarkının kaydedildiğini bildirir.
 
@@ -592,30 +592,30 @@ Her şarkıyı kaydetmeyle ilgili birkaç ayrıntı:
 
 - İlk şarkı (tuşlara bastığınız andan itibaren kaydedilen) ve son şarkı (durdurduğunuzda kesilen) eksiktir; bu yüzden dosya adlarında **(partial)** bulunur — örneğin `Artist - Title (partial) - 2026-10-09 10-15.mp3`.
 - 15 saniyeden kısa parçalar — jingle'lar, reklam girişleri veya iki değer arasında gidip gelen bir başlık — kaydedilmez, atılır.
-- İstasyonun parça başlıklarını ses akışının içinde (ICY metadata) göndermesi gerekir. HLS (`.m3u8`) istasyonları ve başlıkları bu şekilde göndermeyen sunucular şarkılara bölünemez; NVDA size bunu söyler ve hiçbir şey kaydedilmez.
+- İstasyonun parça başlıklarını ses akışının içinde (ICY meta verisi) göndermesi gerekir. HLS (`.m3u8`) istasyonları ve başlıkları bu şekilde göndermeyen sunucular şarkılara bölünemez; NVDA size bunu söyler ve hiçbir şey kaydedilmez.
 - Çalışırken `Ctrl+Win+İ`, başladığı şarkıyı değil, o anda kaydedilen şarkıyı duyurur.
 
-**Zamanlanmış kayıt:** Tarayıcıda Kayıt sekmesini açın. Favorilerden bir istasyon seçin, başlangıç saatini SS:DD biçiminde ve süreyi dakika cinsinden girin, bir veya daha fazla aktif gün seçin, ardından tekrar modu ve kayıt modu belirleyin:
+**Planlı kayıt:** Tarayıcıda Kayıt sekmesini açın. Favorilerden bir istasyon seçin, başlangıç saatini SS:DD biçiminde ve süreyi dakika cinsinden girin, bir veya daha fazla aktif gün seçin, ardından tekrar modu ve kayıt modu belirleyin:
 
-İstasyon listesinin üzerindeki **Filtre** alanı, favoriler listesini gerçek zamanlı olarak daraltmanıza olanak tanır, böylece zamanlamak istediğiniz istasyonu hızlıca bulabilirsiniz.
+İstasyon listesinin üzerindeki **Filtrele** alanı, favoriler listesini gerçek zamanlı olarak daraltmanıza olanak tanır, böylece zamanlamak istediğiniz istasyonu hızlıca bulabilirsiniz.
 
 **Aktif günler:** Haftanın bir veya daha fazla gününü işaretleyin. Tek seferlik modda işaretlenen her gün için ayrı bir kayıt girişi oluşturulur; her giriş o günün bir sonraki tarihine ayarlanır. Tekrar modunda ise kayıt yalnızca işaretlenen günlerde tekrarlanır. Hiçbir gün seçilmezse kayıt belirli günlerle kısıtlanmaz.
 
-**Tekrar modu:**
+**Tekrarlama:**
 
-- **Bir kez kaydet** — seçilen her gün için tek seferlik kayıt oluşturur. Her giriş o günün bir sonraki tarihine alınır; bugünün saati geçmişse otomatik olarak bir sonraki haftaya taşınır.
-- **Haftalık tekrar** — seçilen aktif günlerde çizelgeden kaldırılana kadar her hafta tekrarlanır.
+- **Yalnızca bir kez** — seçilen her gün için tek seferlik kayıt oluşturur. Her giriş o günün bir sonraki tarihine alınır; bugünün saati geçmişse otomatik olarak bir sonraki haftaya taşınır.
+- **Haftalık olarak tekrarla** — seçilen aktif günlerde çizelgeden kaldırılana kadar her hafta tekrarlanır.
 
-**Kaydı kaydet:** Her zamanlanmış kayıt için, varsayılan kayıt klasörüne veya özel bir klasöre kaydetmeyi seçebilirsiniz. Klasörü etkileşimli olarak seçmek için **Gözat...** düğmesini kullanın. Seçilen klasör kullanılamaz hale gelirse, kayıt varsayılan klasöre yönlendirilir ve bilgilendirilirsiniz.
+**Sesi şuraya kaydet:** Her planlı kayıt için, varsayılan kayıt klasörüne veya özel bir klasöre kaydetmeyi seçebilirsiniz. Klasörü etkileşimli olarak seçmek için **Gözat...** düğmesini kullanın. Seçilen klasör kullanılamaz hale gelirse, kayıt varsayılan klasöre yönlendirilir ve bilgilendirilirsiniz.
 
-**Kayıt modu:**
+**Kayıt sırasında oynatma:**
 
-- **Dinleyerek kaydet** — eş zamanlı olarak çalar ve kaydeder. BASS arka ucu üzerinden bir oynatma başlatılır.
+- **Dinlerken kaydet** — eş zamanlı olarak çalar ve kaydeder. BASS arka ucu üzerinden bir oynatma başlatılır.
 - **Yalnızca kaydet** — herhangi bir ses çıkışı olmaksızın arka planda sessizce kaydeder; kayıt motoru doğrudan akışa bağlanır.
 
-Program eklendikten sonra aşağıdaki listede görünür. Bir programı silmek için **Seçili Olanı Kaldır** düğmesini veya programı düzenlemek için **Seçili Olanı Düzenle** düğmesini kullanarak zamanını, süresini, tekrarını, aktif günlerini, kayıt modunu veya çıktı klasörünü değiştirebilirsiniz.
+Program eklendikten sonra aşağıdaki listede görünür. Bir programı silmek için **Seçiliyi Kaldır** düğmesini veya programı düzenlemek için **Seçileni Düzenle** düğmesini kullanarak zamanını, süresini, tekrarını, aktif günlerini, kayıt modunu veya çıktı klasörünü değiştirebilirsiniz.
 
-NVDA kayıt başladığında ve bittiğinde bildirim verir. Zamanlanmış bir kayıt devam ederken NVDA yeniden başlatılırsa kayıt başlangıçta otomatik olarak devam eder.
+NVDA kayıt başladığında ve bittiğinde bildirim verir. Planlı bir kayıt devam ederken NVDA yeniden başlatılırsa kayıt başlangıçta otomatik olarak devam eder.
 
 **Kayıtlar nasıl bağlanır:** Anlık, şarkı ve her-şarkı kayıtları, duyduğunuzu kopyalamak yerine istasyona kendi bağlantılarını açar; bu yüzden anlık veya her-şarkı kaydı, oynatmayı duraklattığınızda ya da başka bir istasyona geçtiğinizde de sürer — başladığı istasyonla devam eder. Bir kayıt sürerken `Ctrl+Win+S` ile oynatmayı durdurmak önce onay ister, çünkü bu aynı zamanda kaydı da bitirir. Ayrı bağlantının bedeli, her yeni bağlantıya kısa bir reklam sunan bir istasyonun bu reklamı dosyanın başına koyabilmesidir.
 
@@ -631,7 +631,7 @@ Bu özellik **varsayılan olarak devre dışıdır**. NVDA Menüsü → Tercihle
 
 ### Nasıl Çalışır
 
-Etkinleştirildiğinde freeAudio, normal oynatmadan bağımsız olarak, şu anda çalan istasyonu arka planda sürekli olarak yerel bir döngüsel tampona kaydeder. Tampon, **Zaman kaydırma tamponu süresi** ayarında belirlenen uzunluğa kadar en son sesi tutar; yeni ses geldikçe eski ses baştan otomatik olarak atılır, böylece tampon her zaman canlı uca göre "yakın geçmişi" temsil eder.
+Etkinleştirildiğinde freeAudio, normal oynatmadan bağımsız olarak, şu anda çalan istasyonu arka planda sürekli olarak yerel bir döngüsel tampona kaydeder. Tampon, **Zaman kaydırmalı arabellek süresi** ayarında belirlenen uzunluğa kadar en son sesi tutar; yeni ses geldikçe eski ses baştan otomatik olarak atılır, böylece tampon her zaman canlı uca göre "yakın geçmişi" temsil eder.
 
 - **`Ctrl+Win+J`** — 15 saniye geri sar. İlk basış sizi canlı oynatmadan canlı kenarının 15 saniye gerisinde zaman kaydırma oynatmasına geçirir; her ek basış tampon sınırına kadar 15 saniye daha geri gider.
 - **`Ctrl+Win+K`** — Zaman kaydırma modundayken 15 saniye ileri sarar. Canlı yayın kenarına ulaşıldığında oynatma otomatik olarak canlı akışa döner ve NVDA "Canlıya dön" duyurusunu yapar — normal dinlemeye dönmek için fazladan bir şey yapmanız gerekmez.
@@ -657,14 +657,14 @@ Bir istasyonun çalma listesi hiç okunamazsa (örneğin bozuk veya erişilemeye
 
 ### İstasyon Değiştirirken veya Durdururken Tamponu Kaydetme
 
-Varsayılan olarak tampon, bir istasyondan ayrıldığınızda silinir. İçindekileri saklamak isterseniz NVDA Menüsü → Tercihler → Ayarlar → freeAudio altında **Zaman kaydırma tamponunu, istasyon değiştirirken veya durdururken kayıt klasörüne kaydet** seçeneğini açın. Seçenek **varsayılan olarak kapalıdır** ve yalnızca zaman kaydırma tamponunun kendisi etkinken kullanılabilir (aksi halde onay kutusu devre dışı görünür).
+Varsayılan olarak tampon, bir istasyondan ayrıldığınızda silinir. İçindekileri saklamak isterseniz NVDA Menüsü → Tercihler → Ayarlar → freeAudio altında **İstasyon değiştirirken veya durdururken zaman kaydırma tamponunu kayıtlar klasörüne kaydet** seçeneğini açın. Seçenek **varsayılan olarak kapalıdır** ve yalnızca zaman kaydırma tamponunun kendisi etkinken kullanılabilir (aksi halde onay kutusu devre dışı görünür).
 
 Açıkken:
 
 - Başka bir istasyona geçtiğinizde veya `Ctrl+Win+S` ile oynatmayı durdurduğunuzda freeAudio, ayrıldığınız istasyonun tamponunu silmek yerine kaydeder. Canlı bir istasyondan podcast bölümüne, sesli kitaba veya müzik kutusu parçasına geçmek de istasyon değiştirmek sayılır. Dosya yerine konduğunda NVDA "Zaman kaydırma tamponu kaydedildi:" ifadesini ve ardından dosya adını duyurur.
 - Dosya kayıt klasörünüze (varsayılan olarak `Belgeler\freeAudio Recordings\` ya da Ayarlar'da belirlediğiniz klasör) kaydedilir ve anlık kayıt gibi adlandırılır: istasyon adı ile kaydedildiği tarih ve saat. Aynı adda bir dosya varsa `(2)` gibi bir numara eklenir.
-- **Kayıt çıkış formatı** ayarı anlık kayıtlardaki gibi aynen uygulanır: özgün akış, ayıklanmış ses veya MP3. Dönüştürme arka planda yapılır; bu yüzden istasyon değiştirmek hiçbir zaman gecikmez.
-- Yalnızca tamponda hâlâ bulunan ses kaydedilir — en fazla **Zaman kaydırma tamponu süresi** ayarındaki uzunlukta, çünkü daha eski ses zaten atılmıştır.
+- **Kayıt çıktı formatı** ayarı anlık kayıtlardaki gibi aynen uygulanır: özgün akış, ayıklanmış ses veya MP3. Dönüştürme arka planda yapılır; bu yüzden istasyon değiştirmek hiçbir zaman gecikmez.
+- Yalnızca tamponda hâlâ bulunan ses kaydedilir — en fazla **Zaman kaydırmalı arabellek süresi** ayarındaki uzunlukta, çünkü daha eski ses zaten atılmıştır.
 - 10 saniyeden kısa sesi olan tampon kaydedilmez; böylece istasyonlar arasında hızla gezinmek kayıt klasörünüzü küçük dosyalarla doldurmaz.
 
 Oynatma siz istemeden sona erdiğinde — örneğin istasyonla bağlantı kalıcı olarak koptuğunda — ya da NVDA kapatıldığında veya yeniden başlatıldığında tampon **kaydedilmez**. Duraklatıp sürdürmek ya da aynı istasyona yeniden bağlanmak da kaydetmez, çünkü bu durumlarda tampon kaldığı yerden devam eder.
@@ -672,7 +672,7 @@ Oynatma siz istemeden sona erdiğinde — örneğin istasyonla bağlantı kalıc
 ### Gereksinimler ve Sınırlamalar
 
 - **BASS arka ucunu gerektirir**; freeAudio, [Oynatma](#oynatma) bölümünde açıklandığı gibi çalma için her zaman bu arka ucu kullanır.
-- Tamponun uzunluğu **Zaman kaydırma tamponu süresi** ayarıyla belirlenir — bkz. [Ayarlar](#ayarlar).
+- Tamponun uzunluğu **Zaman kaydırmalı arabellek süresi** ayarıyla belirlenir — bkz. [Ayarlar](#ayarlar).
 - Tampon istasyona özgüdür: istasyon değiştirme, oynatmayı durdurma veya NVDA'yı yeniden başlatma tamponu sıfırlar ve baştan başlatır. Bunun istisnası, tamponu kaydetme seçeneğinin açık olmasıdır (bkz. [İstasyon Değiştirirken veya Durdururken Tamponu Kaydetme](#i̇stasyon-değiştirirken-veya-durdururken-tamponu-kaydetme)): bu durumda tampon istasyon değiştirdiğinizde veya durdurduğunuzda saklanır, ancak NVDA yeniden başlatılırken yine saklanmaz.
 - Zaman kaydırmalı oynatma geçici bir yerel tampon dosyası kullanır. Varsayılan olarak kayıtlı bir dosya üretmez — istasyon değiştirirken veya durdururken saklamak için tamponu kaydetmeyi açın (bkz. [İstasyon Değiştirirken veya Durdururken Tamponu Kaydetme](#i̇stasyon-değiştirirken-veya-durdururken-tamponu-kaydetme)) ya da dinlerken kaydetmek için Anlık Kayıt'ı (`Ctrl+Win+E`) kullanın.
 
@@ -680,15 +680,15 @@ Oynatma siz istemeden sona erdiğinde — örneğin istasyonla bağlantı kalıc
 
 İstasyon tarayıcısında Zamanlayıcı sekmesini açın (`Alt+4`). İki tür zamanlayıcı eklenebilir:
 
-Alarm zamanlayıcısı için bir istasyon seçerken, istasyon listesinin üzerindeki **Filtre** alanı favoriler listesini gerçek zamanlı olarak daraltmanıza olanak tanır.
+Alarm zamanlayıcısı için bir istasyon seçerken, istasyon listesinin üzerindeki **Filtrele** alanı favoriler listesini gerçek zamanlı olarak daraltmanıza olanak tanır.
 
-**Alarm — radyoyu başlat:** Belirtilen saatte favoriler listesinden seçilen istasyonu otomatik olarak çalmaya başlar. İstasyonu seçin ve saati SS:DD biçiminde girin.
+**Belirtilen saatte radyoyu başlat (alarm):** Belirtilen saatte favoriler listesinden seçilen istasyonu otomatik olarak çalmaya başlar. İstasyonu seçin ve saati SS:DD biçiminde girin.
 
-**Uyku — radyoyu durdur:** Belirtilen saatte oynatmayı durdurur. Zamanlayıcı tetiklendiğinde ses 60 saniye boyunca kademeli olarak kısılır, ardından oynatma durur. İstasyon seçmeye gerek yoktur; yalnızca saat girilmesi yeterlidir.
+**Belirtilen saatte radyoyu durdur (uyku):** Belirtilen saatte oynatmayı durdurur. Zamanlayıcı tetiklendiğinde ses 60 saniye boyunca kademeli olarak kısılır, ardından oynatma durur. İstasyon seçmeye gerek yoktur; yalnızca saat girilmesi yeterlidir.
 
 Her iki tür için de girilen saat geçmişse işlem ertesi güne planlanır. Aynı saatte zaten bir zamanlayıcı varsa (türü ne olursa olsun) yeni zamanlayıcı eklenmesi engellenir; çakışma hakkında bilgi verilir ve mevcut girişin önce kaldırılması istenir. Bekleyen zamanlayıcılar sekmede listelenir; listeden seçip Seçili Zamanlayıcıyı Kaldır düğmesine basılarak iptal edilebilir.
 
-**Tekrarlayan zamanlayıcılar:** **Tekrar** altında, varsayılan tek seferlik seçenek yerine **Haftalık tekrar**'ı seçerek zamanlayıcının bir kez yerine her hafta tetiklenmesini sağlayabilirsiniz. Ardından gelen **Aktif günler** onay kutuları listesi, hangi günlerde tekrarlanacağını seçmenize olanak tanır; tüm günleri işaretsiz bırakmak her gün tekrarlanması anlamına gelir. Tekrarlayan bir zamanlayıcı, bekleyen zamanlayıcılar listesinden kaldırılana kadar programına uygun olarak tetiklenmeye devam eder — tetiklendikten sonra kaybolan tek seferlik bir giriş değildir.
+**Tekrarlayan zamanlayıcılar:** **Tekrar** altında, varsayılan tek seferlik seçenek yerine **Haftalık olarak tekrarla**'yı seçerek zamanlayıcının bir kez yerine her hafta tetiklenmesini sağlayabilirsiniz. Ardından gelen **Aktif günler** onay kutuları listesi, hangi günlerde tekrarlanacağını seçmenize olanak tanır; tüm günleri işaretsiz bırakmak her gün tekrarlanması anlamına gelir. Tekrarlayan bir zamanlayıcı, bekleyen zamanlayıcılar listesinden kaldırılana kadar programına uygun olarak tetiklenmeye devam eder — tetiklendikten sonra kaybolan tek seferlik bir giriş değildir.
 
 ## Podcastler
 
@@ -716,7 +716,7 @@ Bir podcast akışını iki şekilde ekleyebilirsiniz:
 
 - **Arama** alanına bir anahtar kelime (podcast adı, konu veya sunucu adı) yazın ve Enter'a basın.
 - freeAudio, iTunes podcast dizininde arama yapar ve eşleşen podcastleri **Arama sonuçları** listesinde gösterir.
-- Bir sonucu seçmek o akışı arka planda getirir ve bölümlerini hemen altındaki **Seçili sonuçtaki bölümler** listesinde gösterir; böylece abone olmaya karar vermeden önce programın gerçekte neler içerdiğini önizleyebilirsiniz — bkz. aşağıdaki [Abone Olmadan Önce Bölümleri Önizleme](#abone-olmadan-önce-bölümleri-önizleme).
+- Bir sonucu seçmek o akışı arka planda getirir ve bölümlerini hemen altındaki **Seçilen akıştaki bölümler** listesinde gösterir; böylece abone olmaya karar vermeden önce programın gerçekte neler içerdiğini önizleyebilirsiniz — bkz. aşağıdaki [Abone Olmadan Önce Bölümleri Önizleme](#abone-olmadan-önce-bölümleri-önizleme).
 - Gördüğünüzden/duyduğunuzdan memnun kaldığınızda sonucu seçip `Enter`'a basın ya da bağlam menüsünü açıp (Uygulamalar tuşu / `Shift+F10` veya sağ tık) **Abone Ol**'u seçerek aboneliklerinize ekleyin. Akış hemen eklenir ve abonelikler listenizde görünür. Ayrı bir "Seçileni Aramadan Ekle" düğmesi yoktur — arama sonuçlarından abone olmanın tek yolu `Enter` veya bağlam menüsüdür; bu, arayüzü sade ve erişilebilir tutar.
 
 > **İpucu:** Arama alanına doğrudan bir akış URL'si de yazabilirsiniz — geçerli bir URL'ye benziyorsa eklenti onu arama yapmadan akış olarak eklemeyi dener.
@@ -725,7 +725,7 @@ Bir podcast akışını iki şekilde ekleyebilirsiniz:
 
 ### Abone Olmadan Önce Bölümleri Önizleme
 
-Bir aboneliğe karar vermeden önce, bir podcastin bölümlerini doğrudan arama sonuçlarından dinleyebilirsiniz. **Arama sonuçları** listesinde bir podcast seçtiğinizde freeAudio o akışı getirir ve bölümlerini — başlık ve yayın tarihiyle — altındaki **Seçili sonuçtaki bölümler** listesinde gösterir.
+Bir aboneliğe karar vermeden önce, bir podcastin bölümlerini doğrudan arama sonuçlarından dinleyebilirsiniz. **Arama sonuçları** listesinde bir podcast seçtiğinizde freeAudio o akışı getirir ve bölümlerini — başlık ve yayın tarihiyle — altındaki **Seçilen akıştaki bölümler** listesinde gösterir.
 
 - Bu önizleme listesinde bir bölüm seçip `Enter`'a basın ya da bağlam menüsünü açıp (Uygulamalar tuşu / `Shift+F10` veya sağ tık) **Önizle**'yi seçerek normal oynatıcı üzerinden çalmaya başlayabilirsiniz. Olağan tüm oynatma denetimleri (duraklat, ses seviyesi, zaman kaydırma vb.) diğer herhangi bir istasyon veya bölümde olduğu gibi burada da çalışır.
 - Önizleme listesindeki bir bölüm çalarken `←` / `→` ile sarma ve `Shift+←` / `Shift+→` ile perde değiştirme, abone olunan bölüm listesindeki gibi burada da çalışır.
@@ -743,8 +743,8 @@ Birkaç akış eklediğinizde bunlar **Abonelikler** listesinde görünür. Her 
 **Akışlar için bağlam menüsü:** Bir akışa sağ tıklayarak ya da onu seçip Uygulamalar tuşuna / `Shift+F10`'a basarak şu seçenekleri içeren bir menü açabilirsiniz:
 
 - **Akışı Yenile** — yeni bölümleri şimdi getirir.
-- **Bu Podcast İçin Ses Profili Kaydet** / **Ses Profilini Temizle** — bkz. [Podcast Ses Profili](#podcast-ses-profili).
-- **Akışı Kaldır** — aboneliği siler.
+- **Ses Profilini bu Podcast için Kaydet** / **Ses Profilini sil** — bkz. [Podcast Ses Profili](#podcast-ses-profili).
+- **Akışı Sil** — aboneliği siler.
 - **Akış URL'sini Kopyala** — akış URL'sini panoya kopyalar.
 
 ### Bölümlere Göz Atma ve Çalma
@@ -769,9 +769,9 @@ Abonelikler listesinde bir akış seçin; bölümleri aşağıdaki **Bölümler*
 
 **Bölümler için bağlam menüsü:** Bir bölüme sağ tıklayarak ya da onu seçip Uygulamalar tuşuna / `Shift+F10`'a basarak şu seçenekleri içeren bir menü açabilirsiniz:
 
-- **Bölümü Çal** — çalmaya başlar.
+- **Bölümü Oynat** — çalmaya başlar.
 - **Bölümü İndir** — bölüm dosyasını kayıt klasörünüze indirir.
-- **Bu Podcast İçin Ses Profili Kaydet** / **Ses Profilini Temizle** — akışın kendi bağlam menüsündekiyle aynı komutlardır; Abonelikler listesine geri dönmenize gerek kalmasın diye burada da bulunur. Yine de her zaman tüm podcast için tek bir profil kaydeder, yalnızca bu bölüm için ayrı bir profil değil — bkz. [Podcast Ses Profili](#podcast-ses-profili).
+- **Ses Profilini bu Podcast için Kaydet** / **Ses Profilini sil** — akışın kendi bağlam menüsündekiyle aynı komutlardır; Abonelikler listesine geri dönmenize gerek kalmasın diye burada da bulunur. Yine de her zaman tüm podcast için tek bir profil kaydeder, yalnızca bu bölüm için ayrı bir profil değil — bkz. [Podcast Ses Profili](#podcast-ses-profili).
 - **Bölüm URL'sini Kopyala** — doğrudan ses URL'sini panoya kopyalar.
 
 ### Bölümleri İndirme
@@ -780,7 +780,7 @@ Bir bölüm seçip **Bölümü İndir** düğmesine tıklayın (ya da bağlam me
 
 ### Bölümleri Filtreleme
 
-Bölüm listesinin üzerinde bir **Filtre** alanı bulunur. Yazdıkça bölüm listesi gerçek zamanlı olarak filtrelenir; başlığında yazılan metni içeren veya bölüm numarası tam olarak eşleşen bölümler gösterilir — böylece `47` yazmak, başlığında "47" hiç geçmese bile doğrudan 47. bölüme atlar. NVDA her değişiklikten sonra eşleşen bölüm sayısını bildirir. Filtre alanından `Aşağı` ok tuşuna basarak odağı doğrudan filtrelenmiş listeye taşıyabilirsiniz.
+Bölüm listesinin üzerinde bir **Filtrele** alanı bulunur. Yazdıkça bölüm listesi gerçek zamanlı olarak filtrelenir; başlığında yazılan metni içeren veya bölüm numarası tam olarak eşleşen bölümler gösterilir — böylece `47` yazmak, başlığında "47" hiç geçmese bile doğrudan 47. bölüme atlar. NVDA her değişiklikten sonra eşleşen bölüm sayısını bildirir. Filtre alanından `Aşağı` ok tuşuna basarak odağı doğrudan filtrelenmiş listeye taşıyabilirsiniz.
 
 ### Podcast Oynatma Ayrıntıları
 
@@ -809,9 +809,9 @@ Canlı bir radyo istasyonunda zaman kaydırma tamponunda 1 saniye ilerlerler. `C
 
 **Oynatma hızı:** Podcast bölümlerinin, sesli kitapların ve müzik kutusu parçalarının oynatma hızını `Ctrl+Win+Shift+K` (hızlandır) ve `Ctrl+Win+Shift+J` (yavaşlat) ile ayarlayabilirsiniz. Hız, perde korunarak 0.1x artışlarla 0.5x ile 2.0x arasında değişir.
 
-**Transpose (perde kaydırma):** Oynatma hızından bağımsız olarak, bir podcast bölümünün, sesli kitabın veya müzik kutusu parçasının perdesini `Shift+Win+K` / `Shift+Win+J` ile yukarı veya aşağı kaydırabilirsiniz — bkz. [Transpose (Perde Kaydırma)](#transpose-perde-kaydırma).
+**Perde değişimi:** Oynatma hızından bağımsız olarak, bir podcast bölümünün, sesli kitabın veya müzik kutusu parçasının perdesini `Shift+Win+K` / `Shift+Win+J` ile yukarı veya aşağı kaydırabilirsiniz — bkz. [Perde Değişimi](#perde-değişimi-transpose).
 
-**Devam ettirme ses efekti:** Bir bölüm kaydedilmiş konumundan devam ederken freeAudio, kaydedilen noktaya atlarken ayrı bir kanalda kısa bir kaset yükleme sesi çalar; böylece bu sırada bölümün kendi sesi 0:00'dan itibaren duyulur şekilde çalmaz. Bu, **İstasyon geçiş efekti** ayarından bağımsızdır — o ayar yalnızca canlı radyo istasyonları arasında geçişi etkiler, podcast, sesli kitap veya müzik kutusu parçalarının devam ettirilmesini değil.
+**Devam ettirme ses efekti:** Bir bölüm kaydedilmiş konumundan devam ederken freeAudio, kaydedilen noktaya atlarken ayrı bir kanalda kısa bir kaset yükleme sesi çalar; böylece bu sırada bölümün kendi sesi 0:00'dan itibaren duyulur şekilde çalmaz. Bu, **İstasyon değiştirirken çapraz geçiş** ayarından bağımsızdır — o ayar yalnızca canlı radyo istasyonları arasında geçişi etkiler, podcast, sesli kitap veya müzik kutusu parçalarının devam ettirilmesini değil.
 
 ### Belirli Bir Zamana Gitme
 
@@ -827,29 +827,29 @@ Arama tuşlarıyla adım adım ilerlemek yerine bilinen bir konuma doğrudan atl
 
 ### Podcast Ses Profili
 
-Abonelikler listesinde bir podcaste ya da onun herhangi bir bölümüne sağ tıklayıp **Bu Podcast İçin Ses Profili Kaydet**'i seçerek mevcut ses seviyesini, efektleri, EQ kazançlarını ve/veya oynatma hızını o podcaste özgü bir profil olarak kaydedebilirsiniz. O podcastin herhangi bir bölümü çaldığında kaydedilen ayarlar otomatik olarak uygulanır; global varsayılanların yerine geçer. Komut hem akışın hem de bölümün bağlam menüsünden erişilebilir olduğundan, Abonelikler listesine geri dönmeden ulaşabilirsiniz — her iki durumda da her zaman tüm podcast için tek bir profil kaydedilir, bölüm başına ayrı bir profil değil.
+Abonelikler listesinde bir podcaste ya da onun herhangi bir bölümüne sağ tıklayıp **Ses Profilini bu Podcast için Kaydet**'i seçerek mevcut ses seviyesini, efektleri, EQ kazançlarını ve/veya oynatma hızını o podcaste özgü bir profil olarak kaydedebilirsiniz. O podcastin herhangi bir bölümü çaldığında kaydedilen ayarlar otomatik olarak uygulanır; global varsayılanların yerine geçer. Komut hem akışın hem de bölümün bağlam menüsünden erişilebilir olduğundan, Abonelikler listesine geri dönmeden ulaşabilirsiniz — her iki durumda da her zaman tüm podcast için tek bir profil kaydedilir, bölüm başına ayrı bir profil değil.
 
 15 seçenekli bir iletişim kutusu tam olarak neyin kaydedileceğini seçmenizi sağlar:
 
-- **Yalnızca ses seviyesi**
+- **Yalnızca ses düzeyi**
 - **Yalnızca efektler**
-- **Ses seviyesi ve efektler**
-- **Ses seviyesi ve oynatma hızı**
+- **Ses düzeyi ve efektler**
+- **Ses düzeyi ve oynatma hızı**
 - **Efektler ve oynatma hızı**
 - **Yalnızca oynatma hızı**
-- **Ses seviyesi, efektler ve oynatma hızı**
-- **Yalnızca perde kaydırma**
-- **Ses seviyesi ve perde kaydırma**
-- **Efektler ve perde kaydırma**
-- **Oynatma hızı ve perde kaydırma**
-- **Ses seviyesi, efektler ve perde kaydırma**
-- **Ses seviyesi, oynatma hızı ve perde kaydırma**
-- **Efektler, oynatma hızı ve perde kaydırma**
-- **Ses seviyesi, efektler, oynatma hızı ve perde kaydırma**
+- **Ses düzeyi, efektler ve oynatma hızı**
+- **Yalnızca perde değişimi**
+- **Ses seviyesi ve perde değişimi**
+- **Efektler ve perde değişimi**
+- **Oynatma hızı ve perde değişimi**
+- **Ses seviyesi, efektler ve perde değişimi**
+- **Ses seviyesi, oynatma hızı ve perde değişimi**
+- **Efektler, oynatma hızı ve perde değişimi**
+- **Ses seviyesi, efektler, oynatma hızı ve perde değişimi**
 
 Yalnızca seçtiğiniz parçalar profile yazılır; dışarıda bıraktığınız her şey daha önce kaydedilmiş haliyle kalır. Örneğin, ses seviyesi/efekt profili zaten kayıtlı bir podcastte **Yalnızca oynatma hızı**'nı seçmek yalnızca hızı günceller, geri kalanına dokunmaz.
 
-**Ses Profilini Temizle**, her iki bağlam menüsünden de podcastin kayıtlı profilini kaldırır. Yalnızca podcastin o an kayıtlı bir profili varsa etkindir.
+**Ses Profilini sil**, her iki bağlam menüsünden de podcastin kayıtlı profilini kaldırır. Yalnızca podcastin o an kayıtlı bir profili varsa etkindir.
 
 ### Podcast Veri Depolama
 
@@ -910,19 +910,34 @@ Seçilen sonuçla ilgili bilgiler — yazar, seslendiren, yayıncı, biçim ve b
 Eklediğiniz kitaplar, başlık, yazar ve biçimi gösteren **Kitaplık** listesinde görünür. Birini seçmek ayrıntılarını aşağıda gösterir.
 
 - Seçili kitabı oynatmak için `Enter` veya `Boşluk`'a basın. Hiçbir şey yüklenmemişse `Boşluk` başlatır; zaten bir şey çalıyorsa `Boşluk` bunun yerine duraklatır, oynatıcının geri kalanıyla eşleşir.
-- Sesli Kitaplar sekmesinde bir önceki / sonraki **kitaba** geçmek ve hemen oynatmaya başlamak için `F3` / `F4` kullanın. Kitaplık listesi odaklanmışken `Ctrl+←` / `Ctrl+→` de aynısını yapar.
-- Bunun yerine o an çalan kitabın **bölümleri** arasında geçiş yapmak için `Shift+F3` / `Shift+F4` kullanın — Podcastler sekmesinin tersidir; orada F3/F4 bölümler arasında, Shift+F3/F4 ise akışlar arasında geçiş yapar. Bunun nedeni, bir kitabın birden fazla bölümü olsa bile tek bir kitaplık girişi olmasıdır, bu nedenle daha ince taneli "bölüm" gezintisi burada Shift ile değiştirilmiş tuşlara yerleştirilmiştir.
-- İstasyon Tarayıcısı kapalıyken `Ctrl+Win+F3` / `Ctrl+Win+F4` (önceki / sonraki kitap) ve `Ctrl+Win+Shift+F3` / `Ctrl+Win+Shift+F4` (önceki / sonraki bölüm) aynı işi yapar — bkz. [Tarayıcı Kapalıyken Öğeleri Atlama](#tarayıcı-kapalıyken-öğeleri-atlama).
+- Bir kitabın **bölümleri** arasında geçmek için `F3` / `F4`, **kitaplar** arasında geçmek için `Shift+F3` / `Shift+F4` kullanın — bkz. aşağıdaki [Bölümler ve Kitaplar Arasında Geçiş](#bölümler-ve-kitaplar-arasında-geçiş).
 
 **Kitaplık girişleri için bağlam menüsü:** Bir kitaba sağ tıklayın veya seçip Uygulamalar tuşuna / `Shift+F10`'a basarak şu seçenekleri içeren bir menü açın:
 
 - **Medyayı Oynat** — oynatmaya başlar, `Enter` ile aynı.
 - **Kitabı İndir** — kitabın her bölümünü indirir; aşağıdaki [Sesli Kitapları İndirme](#sesli-kitapları-i̇ndirme) bölümüne bakın.
 - **URL'yi Kopyala** — kitabın katalog sayfası URL'sini panoya kopyalar (GETEM kitapları için GETEM katalog sayfası, LibriVox, Project Gutenberg veya Internet Archive kitapları için archive.org ayrıntı sayfası).
-- **Bu Kitap İçin Ses Profili Kaydet** / **Ses Profilini Temizle** — bkz. aşağıdaki [Sesli Kitap Ses Profili](#sesli-kitap-ses-profili).
+- **Ses Profilini bu Kitap için Kaydet** / **Ses Profilini sil** — bkz. aşağıdaki [Sesli Kitap Ses Profili](#sesli-kitap-ses-profili).
 - **Kitaplıktan Kaldır** — kitabı kitaplığınızdan siler.
 
 Birden fazla kitabı aynı anda işaretleyip hepsini birlikte kaldırabilirsiniz — bkz. Favoriler altındaki [Birden Fazla Öğeyi İşaretleme ve Kaldırma](#birden-fazla-öğeyi-i̇şaretleme-ve-kaldırma).
+
+### Bölümler ve Kitaplar Arasında Geçiş
+
+Sesli kitaplar, Podcast'ler ve Müzik Kutusu sekmeleriyle aynı düzeni izler: yalın tuşlar çalan kitabın içinde, `Shift`'li tuşlar ise kitaplar arasında gezinir.
+
+| Nerede | Önceki / sonraki bölüm | Önceki / sonraki kitap |
+|---|---|---|
+| Sesli Kitaplar sekmesi | `F3` / `F4`; kitaplık veya yer imi listesinde `Ctrl+←` / `Ctrl+→` | `Shift+F3` / `Shift+F4` |
+| İstasyon Tarayıcısı kapalıyken | `Ctrl+Win+F3` / `Ctrl+Win+F4` | `Ctrl+Win+Shift+F3` / `Ctrl+Win+Shift+F4` |
+| [Komut katmanı](#komut-katmanı) | `Z` / `B` | `S` / `D` |
+
+**Tek dosyadan oluşan kitapların** gerçek bölümleri yoktur; freeAudio bunlarda **30 dakikalık bölümler** hâlinde gezinir. Örneğin 2 saat 10 dakikalık bir kitap 5 bölümden oluşur; sonuncusu 10 dakikadır.
+
+- Bir bölüme geçmek dosyada o noktaya atlar ve NVDA bölüm numarasını duyurur, örneğin "Ayrım 3 / 5". İstasyon bilgisi (`Ctrl+Win+I`) duyurusu da bu sırayla biter.
+- "Önceki bölüm", bulunduğunuz bölümde 5 saniyeden fazla ilerlediyseniz o bölümün başına döner; aksi hâlde bir önceki bölüme geçer.
+- Komut katmanında yazdığınız numara o bölümü çalar; `Numpad1` / `Numpad3` 10 bölüm atlar.
+- Atlama başarısız olursa, örneğin o nokta henüz indirilmediyse, NVDA "Bölüme atlanamadı" der. Biraz sonra yeniden deneyin.
 
 ### Oynatma ve Devam Etme
 
@@ -930,15 +945,15 @@ Birden fazla kitabı aynı anda işaretleyip hepsini birlikte kaldırabilirsiniz
 
 Bir bölüm bittiğinde freeAudio, aynı kitabın bir sonraki bölümünü otomatik olarak başlatır — elle seçmenize gerek yoktur. Bu, o sırada İstasyon Tarayıcısı penceresi kapalı olsa bile gerçekleşir; Kitaplık listesinde gösterilen "şu an çalıyor" bölümü, pencere bir dahaki sefere açıldığında otomatik olarak güncellenir.
 
-Oynatma, bölümün tamamını önce indirmek yerine küçük bir yerel aktarıcı üzerinden akar, böylece dinleme ilk baytlar gelir gelmez başlar — podcastlerin kullandığı aynı anında başlama davranışı. Tüm olağan oynatıcı kontrolleri (duraklat, ses seviyesi, zaman kaydırma, oynatma hızı, transpose, çıkış aygıtı vb.) bir sesli kitapta, bir istasyon veya podcast bölümünde olduğu gibi çalışır.
+Oynatma, bölümün tamamını önce indirmek yerine küçük bir yerel aktarıcı üzerinden akar, böylece dinleme ilk baytlar gelir gelmez başlar — podcastlerin kullandığı aynı anında başlama davranışı. Tüm olağan oynatıcı kontrolleri (duraklat, ses seviyesi, zaman kaydırma, oynatma hızı, perde değişimi, çıkış aygıtı vb.) bir sesli kitapta, bir istasyon veya podcast bölümünde olduğu gibi çalışır.
 
 Podcastlerde olduğu gibi, bir kitabı kayıtlı konumundan devam ettirmek de freeAudio kaydedilen noktaya atlarken kısa bir kaset yükleme sesi çalar — bkz. [Podcast Oynatma Ayrıntıları](#podcast-oynatma-ayrıntıları) bölümündeki **Devam ettirme ses efekti** notu.
 
 ### Sesli Kitap Ses Profili
 
-Kitaplık listenizde bir kitaba sağ tıklayıp **Bu Kitap İçin Ses Profili Kaydet**'i seçerek mevcut ses seviyesini, efektleri, EQ kazançlarını ve/veya oynatma hızını o kitaba özgü bir profil olarak kaydedebilirsiniz. Kitap (veya onun herhangi bir bölümü) çaldığında kaydedilen ayarlar otomatik olarak uygulanır; global varsayılanların yerine geçer. Bu, yukarıdaki [Podcast Ses Profili](#podcast-ses-profili) ile tamamen aynı şekilde çalışır; aynı kayıt seçenekleri (herhangi bir kombinasyonda ses seviyesi, efektler ve/veya oynatma hızı) ve aynı kısmi güncelleme davranışı geçerlidir.
+Kitaplık listenizde bir kitaba sağ tıklayıp **Ses Profilini bu Kitap için Kaydet**'i seçerek mevcut ses seviyesini, efektleri, EQ kazançlarını ve/veya oynatma hızını o kitaba özgü bir profil olarak kaydedebilirsiniz. Kitap (veya onun herhangi bir bölümü) çaldığında kaydedilen ayarlar otomatik olarak uygulanır; global varsayılanların yerine geçer. Bu, yukarıdaki [Podcast Ses Profili](#podcast-ses-profili) ile tamamen aynı şekilde çalışır; aynı kayıt seçenekleri (herhangi bir kombinasyonda ses seviyesi, efektler ve/veya oynatma hızı) ve aynı kısmi güncelleme davranışı geçerlidir.
 
-**Ses Profilini Temizle**, kitabın kayıtlı profilini kaldırır; yalnızca kitabın o an kayıtlı bir profili varsa etkindir.
+**Ses Profilini sil**, kitabın kayıtlı profilini kaldırır; yalnızca kitabın o an kayıtlı bir profili varsa etkindir.
 
 ### Sesli Kitapları İndirme
 
@@ -965,21 +980,21 @@ Sesli Kitaplar sekmesinde birleşik gösterilseler de, her kaynak kendi kitaplı
 
 ## Yerel Müzik Kutusu
 
-freeAudio'nun **Müzik Kutusu** sekmesi, bilgisayarınızda zaten bulunan ses dosyalarını iki farklı yolla çalmanıza olanak tanır: herhangi bir bağlı sürücüyü dosya adına göre arayabilir veya dosya ve klasörlerden kalıcı, kişisel bir kütüphane oluşturabilirsiniz. Buradan çalınan her parça, bir podcast ya da sesli kitap gibi davranır — otomatik devam etme, kademeli geri/ileri sarma, oynatma hızı, perde kaydırma ve öğe başına ses profilleri tamamen aynı şekilde çalışır.
+freeAudio'nun **Müzik Kutusu** sekmesi, bilgisayarınızda zaten bulunan ses dosyalarını iki farklı yolla çalmanıza olanak tanır: herhangi bir bağlı sürücüyü dosya adına göre arayabilir veya dosya ve klasörlerden kalıcı, kişisel bir kütüphane oluşturabilirsiniz. Buradan çalınan her parça, bir podcast ya da sesli kitap gibi davranır — otomatik devam etme, kademeli geri/ileri sarma, oynatma hızı, perde değişimi ve öğe başına ses profilleri tamamen aynı şekilde çalışır.
 
 ### Müzik Kutusu Sekmesine Erişim
 
 İstasyon tarayıcısını `Ctrl+Win+R` ile açın ve `Ctrl+Tab` veya `Alt+8` ile **Müzik Kutusu** sekmesine geçin; ya da Windows'ta herhangi bir yerden genel kısayol `Ctrl+Win+U` ile doğrudan açın. Sekme üç ana bölümden oluşur:
 
-1. **Diski ara** — bağlı ve hazır durumdaki her sürücüyü tarayarak dosya adında yazdığınız metni içeren ses dosyalarını bulan bir metin alanı. Aramayı başlatmak için `Enter`'a basın.
+1. **Cihazlarınızda arayın** — bağlı ve hazır durumdaki her sürücüyü tarayarak dosya adında yazdığınız metni içeren ses dosyalarını bulan bir metin alanı. Aramayı başlatmak için `Enter`'a basın.
 2. **Arama sonuçları** — bir arama yapıldıktan sonra görünen ve eşleşen dosyaları listeleyen liste. O ana kadar gizlidir; böylece aranacak bir şey olmadığında sekme dağınık görünmez.
 3. **Müzik Kutusu ve Parçalar** — eklediğiniz öğelerin kalıcı listesi ve hemen altında seçili öğedeki parçaların listesi (bir dosya öğesinde yalnızca o dosya; bir klasör öğesinde içinde bulunan tüm ses dosyaları). Parçalar listesini bir **Yer imleri** listesi izler ve seçili parçanın yer imlerini gösterir — bkz. [Yer İmleri](#yer-i̇mleri).
 
-**Dosya Ekle…**, **Klasör Ekle…**, **Kaldır**, **Müzik Kutusu'nu Dışa Aktar…** ve **Müzik Kutusu'nu İçe Aktar…** düğmeleri sekmenin en altında yer alır.
+**Dosya Ekle…**, **Klasör Ekle…**, **Müzik Kutusundan Çıkar**, **Müzik kutusunu dışa aktar...** ve **Müzik kutusunu içe aktar...** düğmeleri sekmenin en altında yer alır.
 
 ### Disk Üzerinde Dosya Arama
 
-**Diski ara** alanına dosya adının herhangi bir bölümünü yazın ve `Enter`'a basın. freeAudio bağlı her sürücüyü — sabit diskler, USB sürücüler, hafıza kartları — tarayarak dosya adında arama metnini içeren ses dosyalarını (`.mp3`, `.wav`, `.ogg`, `.flac`, `.m4a`, `.m4b`, `.aac`, `.wma`, `.opus` ve birkaç biçim daha) arar. Arama arka planda çalışır, böylece NVDA yanıt vermeye devam eder. Ağ sürücüleri varsayılan olarak atlanır; çünkü bir ağ paylaşımını aramak bir saniyelik aramayı dakikalar süren bir aramaya dönüştürebilir ya da paylaşıma ulaşılamıyorsa takılıp kalabilir. Bunları dahil etmek için ayarlarda **Müzik kutusunda ararken ağ sürücülerini dahil et** seçeneğini açın.
+**Cihazlarınızda arayın** alanına dosya adının herhangi bir bölümünü yazın ve `Enter`'a basın. freeAudio bağlı her sürücüyü — sabit diskler, USB sürücüler, hafıza kartları — tarayarak dosya adında arama metnini içeren ses dosyalarını (`.mp3`, `.wav`, `.ogg`, `.flac`, `.m4a`, `.m4b`, `.aac`, `.wma`, `.opus` ve birkaç biçim daha) arar. Arama arka planda çalışır, böylece NVDA yanıt vermeye devam eder. Ağ sürücüleri varsayılan olarak atlanır; çünkü bir ağ paylaşımını aramak bir saniyelik aramayı dakikalar süren bir aramaya dönüştürebilir ya da paylaşıma ulaşılamıyorsa takılıp kalabilir. Bunları dahil etmek için ayarlarda **Müzik kutusu için arama yaparken ağ sürücülerini de dahil et** seçeneğini açın.
 
 Büyük bir diskteki arama biraz zaman alabilir. NVDA yaklaşık her 10 saniyede bir aramanın hâlâ sürdüğünü ve şimdiye kadar kaç dosyanın denetlendiğini duyurur. Her sonuç, dosya adını ve ardından içinde bulunduğu klasörü gösterir; örneğin `song.mp3 – D:\Music\Album`.
 
@@ -994,7 +1009,7 @@ Müzik Kutusu listesi kalıcı, kişisel kütüphanenizdir. İki tür öğe ekle
 
 - **Dosya Ekle…** — bir veya daha fazla ses dosyasını tek seferde ekleyebileceğiniz bir dosya seçici açar.
 - **Klasör Ekle…** — tek seferde birden fazla klasör seçebileceğiniz bir klasör seçici açar. Seçilen her klasörün içinde (alt klasörleri dahil) bulunan her ses dosyası, o klasörün **parçalarından** biri olarak işlenir. Her klasör, Müzik Kutusu listenizde kendi tek girişi olarak eklenir; içindeki dosyalar o klasör seçiliyken Parçalar listesinde görünür. Seçici kapandığında NVDA kaç klasör eklendiğini bildirir.
-- **Kaldır** — seçili öğeyi Müzik Kutusu'ndan siler. Bir klasör öğesini kaldırmak, diskteki dosyaları silmez; yalnızca klasörü unutur. Birden fazla öğeyi aynı anda işaretleyip hepsini birlikte kaldırabilirsiniz — bkz. Favoriler altındaki [Birden Fazla Öğeyi İşaretleme ve Kaldırma](#birden-fazla-öğeyi-i̇şaretleme-ve-kaldırma).
+- **Müzik Kutusundan Çıkar** — seçili öğeyi Müzik Kutusu'ndan siler. Bir klasör öğesini kaldırmak, diskteki dosyaları silmez; yalnızca klasörü unutur. Birden fazla öğeyi aynı anda işaretleyip hepsini birlikte kaldırabilirsiniz — bkz. Favoriler altındaki [Birden Fazla Öğeyi İşaretleme ve Kaldırma](#birden-fazla-öğeyi-i̇şaretleme-ve-kaldırma).
 
 Müzik Kutusu listeniz otomatik olarak kaydedilir, böylece NVDA'yı yeniden başlatsanız da korunur. Klasör içerikleri isteğe bağlı olarak taranır ve önbelleğe alınır; böylece çok büyük koleksiyonlarda bile klasör eklemek anlıktır — tam tarama, o klasörü ilk seçtiğinizde yapılır. freeAudio dışında bir klasöre dosya eklerseniz, klasörün bağlam menüsündeki **Klasörü Yeniden Tara** öğesini kullanarak bunları alabilirsiniz.
 
@@ -1026,7 +1041,7 @@ Müzik Kutusu'ndan çalınan her parça, tam yerel-medya davranışına sahiptir
 - **Kademeli atlama:** `Ctrl+Win+J` / `Ctrl+Win+K`, parça içinde podcast ve sesli kitaplardakiyle aynı dokunuş/basılı-tutma ölçeklemesiyle atlar — basılı tutma tekrar başına 5 saniye, bir dokunuş 12 saniye, iki dokunuş 1 dakika, üç veya daha fazla dokunuş 5 dakika. `Ctrl+Win+Alt+J` / `Ctrl+Win+Alt+K` tam olarak 1 saniye sarar — bkz. [Hassas Sarma (1 Saniye)](#hassas-sarma-1-saniye).
 - **Zamana git:** `Ctrl+Win+G` bir zaman ister (saat:dakika:saniye, dakika:saniye veya saniye) ve geçerli parça içinde doğrudan oraya atlar — bkz. [Belirli Bir Zamana Gitme](#belirli-bir-zamana-gitme).
 - **Oynatma hızı:** `Ctrl+Win+Shift+J` / `Ctrl+Win+Shift+K`, hızı 0.5x ile 2.0x arasında 0.1x adımlarla, perde korunarak ayarlar.
-- **Transpose:** `Shift+Win+J` / `Shift+Win+K`, hızı değiştirmeden perdeyi kaydırır — bkz. [Transpose (Perde Kaydırma)](#transpose-perde-kaydırma).
+- **Perde değişimi:** `Shift+Win+J` / `Shift+Win+K`, hızı değiştirmeden perdeyi kaydırır — bkz. [Perde Değişimi](#perde-değişimi-transpose).
 
 
 > **Not:** Zaman kaydırma tamponu (canlı radyoyu geri sarmak için kullanılır) Müzik Kutusu parçaları için kasıtlı olarak **başlatılmaz** — bunlar zaten atlanabilir yerel dosyalardır, dolayısıyla arka plan yakalamanın bir amacı yoktur ve yalnızca disk alanı tüketir. Geri ve ileri sarma yine de çalışır, çünkü doğrudan çalınan dosya üzerinde işlem yaparlar.
@@ -1039,7 +1054,7 @@ Müzik Kutusu'ndan çalınan her parça, tam yerel-medya davranışına sahiptir
 
 Müzik Kutusu öğeleri bir gruba ait olabilir; bu, listede öğe adının ardından "— Grup" sonekiyle gösterilir, tıpkı [Favorileri Gruplara Ayırma](#favorileri-gruplara-ayırma) bölümündeki gibi:
 
-- Bir veya daha fazla öğeyi `.` ile işaretleyin (yukarıdaki [Birden Fazla Öğeyi İşaretleme ve Kaldırma](#birden-fazla-öğeyi-i̇şaretleme-ve-kaldırma) bölümüne bakın), ardından bağlam menüsünden **Gruba Ata…** seçeneğini seçip bir grup adı yazın. İşaretli öğeleri grubundan çıkarmak için alanı boş bırakın. Hiçbir şey işaretli değilse komut o an seçili öğeye uygulanır.
+- Bir veya daha fazla öğeyi `.` ile işaretleyin (yukarıdaki [Birden Fazla Öğeyi İşaretleme ve Kaldırma](#birden-fazla-öğeyi-i̇şaretleme-ve-kaldırma) bölümüne bakın), ardından bağlam menüsünden **Grup ata...** seçeneğini seçip bir grup adı yazın. İşaretli öğeleri grubundan çıkarmak için alanı boş bırakın. Hiçbir şey işaretli değilse komut o an seçili öğeye uygulanır.
 - Müzik Kutusu listesinin üzerindeki Filtre alanı da, Favorilerde olduğu gibi grup adlarıyla eşleşir.
 
 ### Müzik Kutusunu Yeniden Sıralama
@@ -1050,12 +1065,12 @@ Müzik Kutusu listesinde bir öğe seçiliyken `virgül` tuşuna basarak taşım
 
 Müzik Kutusu sekmesi, sekmenin en altında kütüphanenizi yedeklemenizi ve geri yüklemenizi sağlayan iki düğme içerir:
 
-**Müzik Kutusu'nu Dışa Aktar…** — tüm Müzik Kutusu listenizi bir dosyaya kaydeder. Kaydetme iletişim kutusunda iki format arasından seçim yapabilirsiniz:
+**Müzik kutusunu dışa aktar...** — tüm Müzik Kutusu listenizi bir dosyaya kaydeder. Kaydetme iletişim kutusunda iki format arasından seçim yapabilirsiniz:
 
 - **JSON** (`.json`) — her öğenin yolunu, özel adını, grubunu ve kayıtlı ses profilini koruyan eksiksiz bir yedek. Kütüphanenizi daha sonra geri yüklemek veya başka bir bilgisayara taşımak için önerilir.
-- **M3U oynatma listesi** (`.m3u`) — çoğu medya oynatıcısıyla uyumlu daha hafif bir format; her öğenin yolunu, varsa özel adıyla birlikte önceki bir `#EXTINF` satırında listeler. Gruplar ve ses profilleri M3U'ya dahil edilmez; bu nedenle M3U'dan geri yükleme bu ayrıntıları kaybettirir.
+- **M3U çalma listesi** (`.m3u`) — çoğu medya oynatıcısıyla uyumlu daha hafif bir format; her öğenin yolunu, varsa özel adıyla birlikte önceki bir `#EXTINF` satırında listeler. Gruplar ve ses profilleri M3U'ya dahil edilmez; bu nedenle M3U'dan geri yükleme bu ayrıntıları kaybettirir.
 
-**Müzik Kutusu'nu İçe Aktar…** — daha önce dışa aktarılmış bir JSON veya M3U dosyasından öğeleri yükler. Dosyayı seçtikten sonra öğelerin nasıl ekleneceği sorulur:
+**Müzik kutusunu içe aktar...** — daha önce dışa aktarılmış bir JSON veya M3U dosyasından öğeleri yükler. Dosyayı seçtikten sonra öğelerin nasıl ekleneceği sorulur:
 
 - **Evet (Birleştir)** — içe aktarılan öğeleri mevcut kütüphanenize, var olan hiçbir öğeyi silmeden ekler. Yolu kütüphanenizdeki bir öğeyle eşleşen öğeler tekrar eklenmez.
 - **Hayır (Değiştir)** — mevcut Müzik Kutusu listesini tamamen temizler ve dosyadaki içerikle değiştirir.
@@ -1094,9 +1109,9 @@ Podcastler, Sesli Kitaplar ve Müzik Kutusu sekmelerinin her birinde, ait olduğ
 - **Sesli Kitaplar** — Kitaplık listesinin hemen altında; seçili kitabın tüm bölümlerinin yer imlerini gösterir. Bir kitabın birden çok bölümü varsa her satır bölümün başlığıyla başlar.
 - **Müzik Kutusu** — Parçalar listesinin hemen altında; seçili parçanın yer imlerini gösterir.
 
-Her satır yer iminin adını ve konumunu gösterir. Yer iminin metin notu ya da ses notu varsa **[metin]** veya **[ses notu]** işareti, `.` ile işaretlediğinizde ise **(işaretli)** eklenir. Liste, üstündeki seçimi izler ve pencere açıkken `Ctrl+Win+F12` ile yer imi eklediğinizde de yenilenir.
+Her satır yer iminin adını ve konumunu gösterir. Yer iminin metin notu ya da ses notu varsa **[metin]** veya **[sesli not]** işareti, `.` ile işaretlediğinizde ise **(işaretli)** eklenir. Liste, üstündeki seçimi izler ve pencere açıkken `Ctrl+Win+F12` ile yer imi eklediğinizde de yenilenir.
 
-Bir yer imi listesine odaklanıldığında, üstündeki sekmenin oynatma tuşları orada da çalışır: `←` / `→` sarar, `Shift+←` / `Shift+→` perdeyi değiştirir, `Page Up` / `Page Down` oynatma hızını değiştirir, `Ctrl+←` / `Ctrl+→` önceki veya sonraki bölüme, kitaba ya da parçaya geçer ve `Alt+←` / `Alt+→` 1 saniye sarar.
+Bir yer imi listesine odaklanıldığında, üstündeki sekmenin oynatma tuşları orada da çalışır: `←` / `→` sarar, `Shift+←` / `Shift+→` perdeyi değiştirir, `Page Up` / `Page Down` oynatma hızını değiştirir, `Ctrl+←` / `Ctrl+→` önceki veya sonraki bölüme, kitap bölümüne ya da parçaya geçer ve `Alt+←` / `Alt+→` 1 saniye sarar.
 
 | Tuş | İşlem |
 |---|---|
@@ -1108,15 +1123,15 @@ Bir yer imi listesine odaklanıldığında, üstündeki sekmenin oynatma tuşlar
 
 ### Yer İmi Bağlam Menüsü
 
-- **Yer İminden İtibaren Oynat** — öğe zaten yüklüyse oynatma yer imine atlar; değilse öğe o konumdan başlayarak çalmaya başlar.
+- **Yer iminden oynat** — öğe zaten yüklüyse oynatma yer imine atlar; değilse öğe o konumdan başlayarak çalmaya başlar.
 - **Yeniden Adlandır…** — yer imine özel bir ad verir. Varsayılan ada dönmek için alanı boş bırakın.
 - **Seçilenleri Sil** — işaretli yer imlerini, hiçbiri işaretli değilse odaktakini siler.
 - **Metin Ekle veya Düzenle…** — metin notu için çok satırlı bir alan açar. Metni kaldırmak için boş bırakın.
-- **Ses Notu Ekle…** — göründüğü anda varsayılan mikrofondan kayda başlayan bir iletişim kutusu açar. Kaydı yer imine eklemek için **Durdur ve Kaydet**'e, atmak için **İptal**'e basın. Yeni bir ses notu eklemek öncekinin yerini alır.
+- **Sesli Not Ekle...** — göründüğü anda varsayılan mikrofondan kayda başlayan bir iletişim kutusu açar. Kaydı yer imine eklemek için **Durdur ve Kaydet**'e, atmak için **İptal**'e basın. Yeni bir ses notu eklemek öncekinin yerini alır.
 - **Notları Temizle** — odaktaki yer iminin hem metin notunu hem ses notunu kaldırır. Yalnızca yer iminin notu varsa etkindir.
-- **İşaretli Yer İmleri Arasını Tekrarla** — aşağıya bakın. En az iki yer imi işaretliyse etkindir.
+- **İşaretli Yer İmleri Arasında Tekrarla** — aşağıya bakın. En az iki yer imi işaretliyse etkindir.
 - **Tekrarı Durdur** — tekrar kipini kapatır. Bir tekrar etkinken etkindir.
-- **İşaretli Yer İmleri Arasını Ses Alıntısı Olarak Kaydet** — işaretli yer imleri arasındaki bölümü ses dosyası olarak kaydeder — bkz. [Yer İmleri Arasındaki Bölümü Ses Alıntısı Olarak Kaydetme](#yer-i̇mleri-arasındaki-bölümü-ses-alıntısı-olarak-kaydetme). En az iki yer imi işaretliyse etkindir.
+- **İşaretli Yer İmleri Arasını sesli Alıntı Olarak Kaydet** — işaretli yer imleri arasındaki bölümü ses dosyası olarak kaydeder — bkz. [Yer İmleri Arasındaki Bölümü Ses Alıntısı Olarak Kaydetme](#yer-i̇mleri-arasındaki-bölümü-ses-alıntısı-olarak-kaydetme). En az iki yer imi işaretliyse etkindir.
 
 ### Oynatma Bir Yer İmine Ulaştığında Ne Olur
 
@@ -1128,11 +1143,11 @@ Yer imleri normal oynatma sırasında algılanır. Bir yer iminin üzerinden ile
 
 ### Yer İmleri Arasındaki Bölümü Tekrarlama
 
-Aynı **öğeye** ait iki veya daha fazla yer imini `.` ile işaretleyin, sonra **İşaretli Yer İmleri Arasını Tekrarla**'yı seçin. Oynatma en erken işaretli yer imine atlar ve en erken ile en geç işaretli yer imleri arasında döngüye girer; NVDA iki konumu bildirir. Bu, zor anlaşılan bir bölümü, bir dil öğrenme cümlesini veya çalıştığınız bir müzik parçasını tekrar etmek için kullanışlıdır. Normal oynatmaya dönmek için **Tekrarı Durdur**'u seçin. Tekrar oturumlar arasında kaydedilmez ve farklı bir öğe çalmaya başlarsa tekrar aralığı yok sayılır ve yaklaşık 20 saniye sonra bırakılır.
+Aynı **öğeye** ait iki veya daha fazla yer imini `.` ile işaretleyin, sonra **İşaretli Yer İmleri Arasında Tekrarla**'yı seçin. Oynatma en erken işaretli yer imine atlar ve en erken ile en geç işaretli yer imleri arasında döngüye girer; NVDA iki konumu bildirir. Bu, zor anlaşılan bir bölümü, bir dil öğrenme cümlesini veya çalıştığınız bir müzik parçasını tekrar etmek için kullanışlıdır. Normal oynatmaya dönmek için **Tekrarı Durdur**'u seçin. Tekrar oturumlar arasında kaydedilmez ve farklı bir öğe çalmaya başlarsa tekrar aralığı yok sayılır ve yaklaşık 20 saniye sonra bırakılır.
 
 ### Yer İmleri Arasındaki Bölümü Ses Alıntısı Olarak Kaydetme
 
-Aynı **öğeye** ait iki veya daha fazla yer imini `.` ile işaretleyin, sonra yer imi bağlam menüsünden **İşaretli Yer İmleri Arasını Ses Alıntısı Olarak Kaydet**'i seçin. Tekrar kipinin döngüye alacağı bölümü, yani en erken ile en geç işaretli yer imi arasını keser ve ses dosyası olarak kaydeder. Bunun için klavye kısayolu yoktur; yalnızca bağlam menüsünden kullanılabilir. Öğenin çalıyor olması gerekmez.
+Aynı **öğeye** ait iki veya daha fazla yer imini `.` ile işaretleyin, sonra yer imi bağlam menüsünden **İşaretli Yer İmleri Arasını sesli Alıntı Olarak Kaydet**'i seçin. Tekrar kipinin döngüye alacağı bölümü, yani en erken ile en geç işaretli yer imi arasını keser ve ses dosyası olarak kaydeder. Bunun için klavye kısayolu yoktur; yalnızca bağlam menüsünden kullanılabilir. Öğenin çalıyor olması gerekmez.
 
 - **Nereye kaydedilir:** kayıt klasörünüze (freeAudio ayarlarında belirlenen klasör, varsayılan olarak `Belgeler\freeAudio Recordings`), medyanın adını taşıyan yeni bir alt klasöre: podcast için bölüm başlığı, sesli kitap için kitap adı, müzik kutusu parçası için dosya adı. Windows'un izin vermediği karakterler değiştirilir; klasör yoksa oluşturulur.
 - **Dosya adı:** ilk ve son işaretli yer iminin adları ve ardından iki konum, örneğin `Yer imi 1 - Yer imi 2 (1.23-4.56).mp3`. Windows dosya adlarında iki noktaya izin vermediği için konumlarda iki nokta yerine nokta kullanılır. Birden çok bölümlü bir kitapta bölümün başlığı en başa eklenir. Var olan bir dosyanın üzerine yazılmaz; bunun yerine `(2)` gibi bir sayı eklenir.
@@ -1147,37 +1162,37 @@ Yer imleri NVDA kullanıcı yapılandırma klasöründeki `freeAudio_bookmarks.j
 
 Her yer imi, öğenin kendi devam anahtarına aittir — bölümün URL'si, sesli kitap bölümünün kalıcı katalog URL'si veya müzik kutusu parçasının dosya yolu. Bu nedenle freeAudio dışında taşınan veya adı değiştirilen bir müzik kutusu dosyası farklı bir öğe sayılır ve eski yer imlerini göstermez.
 
-## Transpose (Perde Kaydırma)
+## Perde Değişimi (Transpose)
 
-Transpose, çalan içeriğin **perdesini**, **hızını** değiştirmeden yukarı veya aşağı kaydırır — bir parçayı basitçe hızlandırdığınızda ortaya çıkan "sincap etkisinin" tam tersidir. Belirli bir seslendirenin doğal aralığına uydurmak, müziği daha rahat bir tona aktarmak veya bir kaydı kulağınıza daha rahat oturacak şekilde ayarlamak için kullanışlıdır.
+Perde değişimi, çalan içeriğin **perdesini**, **hızını** değiştirmeden yukarı veya aşağı kaydırır — bir parçayı basitçe hızlandırdığınızda ortaya çıkan "sincap etkisinin" tam tersidir. Belirli bir seslendirenin doğal aralığına uydurmak, müziği daha rahat bir tona aktarmak veya bir kaydı kulağınıza daha rahat oturacak şekilde ayarlamak için kullanışlıdır.
 
-Transpose, **podcastler**, **sesli kitaplar** ve **müzik kutusu parçaları** için kullanılabilir — yani oynatma hızı kısayollarının zaten uygulandığı "yerel, atlanabilir, tempo yetenekli medya" için. Sabit bir perdesi olmadığı için canlı radyo istasyonları için kullanılamaz.
+Perde değişimi, **podcastler**, **sesli kitaplar** ve **müzik kutusu parçaları** için kullanılabilir — yani oynatma hızı kısayollarının zaten uygulandığı "yerel, atlanabilir, tempo yetenekli medya" için. Sabit bir perdesi olmadığı için canlı radyo istasyonları için kullanılamaz.
 
 - **`Shift+Win+K`** — Perdeyi bir adım yükseltir.
 - **`Shift+Win+J`** — Perdeyi bir adım düşürür.
 
 Her adım **bir tam sesin sekizde biri** — yani **0.25 yarım ton** kadardır (bir tam ses 2 yarım ton olduğundan, 8 adım bir tam ses ve 48 adım bir oktav yapar). Aralık **−12.00 ile +12.00 yarım ton**, yani bir tam oktav yukarı veya aşağıdır. NVDA her adımdan sonra yeni değeri bildirir; örneğin "**+1.25 yarım ton**"; 0.0'a dönüldüğünde ise "**Normal perde**" duyurulur.
 
-Transpose, oynatma hızının hatırlanması gibi parçalar arasında da hatırlanır: bir parça çalarken bir kez ayarlanması, sonraki tempo yetenekli parçanın da aynı kaydırmayla başlamasına neden olur — o parçanın kendi kayıtlı ses profili bunu geçersiz kılmadığı sürece. Kayıtlı transposu olmayan bir parça çalmak, perdeyi 0.0'a (Normal perde) geri döndürür — tıpkı aynı kuralın zaten oynatma hızı için de geçerli olması gibi.
+Perde değişimi, oynatma hızının hatırlanması gibi parçalar arasında da hatırlanır: bir parça çalarken bir kez ayarlanması, sonraki tempo yetenekli parçanın da aynı kaydırmayla başlamasına neden olur — o parçanın kendi kayıtlı ses profili bunu geçersiz kılmadığı sürece. Kayıtlı perde değeri olmayan bir parça çalmak, perdeyi 0.0'a (Normal perde) geri döndürür — tıpkı aynı kuralın zaten oynatma hızı için de geçerli olması gibi.
 
 ## Beğenilen Şarkılar
 
-Ayarlar'dan **Beğenilen şarkıları metin dosyasına kaydet** seçeneği açıldığında `Ctrl+Win+İ` kısayoluna üç kez basıldığında panoya kopyalanan parça bilgisi, kayıt klasöründeki `likedSongs.txt` dosyasına da satır satır eklenir (`Belgeler\freeAudio Recordings\likedSongs.txt`).
+Ayarlar'dan **Beğenilen şarkıları bir metin dosyasına kaydet** seçeneği açıldığında `Ctrl+Win+İ` kısayoluna üç kez basıldığında panoya kopyalanan parça bilgisi, kayıt klasöründeki `likedSongs.txt` dosyasına da satır satır eklenir (`Belgeler\freeAudio Recordings\likedSongs.txt`).
 
-ICY metadata mevcut olan istasyonlarda parça adı ve sanatçı bilgisi doğrudan kaydedilir. Metadata bulunmayan istasyonlarda ise Shazam tanıma sonucu aynı dosyaya kaydedilir — her iki kaynak da aynı listeyi paylaşır. Dosya yoksa otomatik oluşturulur; her kayıt dosyanın sonuna eklenir, önceki girişler silinmez.
+ICY meta verisi mevcut olan istasyonlarda parça adı ve sanatçı bilgisi doğrudan kaydedilir. Meta veri bulunmayan istasyonlarda ise Shazam tanıma sonucu aynı dosyaya kaydedilir — her iki kaynak da aynı listeyi paylaşır. Dosya yoksa otomatik oluşturulur; her kayıt dosyanın sonuna eklenir, önceki girişler silinmez.
 
 ## Beğenilen Şarkılar Sekmesi
 
 İstasyon tarayıcısındaki **Beğenilen Şarkılar** sekmesi, `likedSongs.txt` dosyasına kaydedilmiş tüm parçaları listeler. Sekme her açıldığında liste dosyadan otomatik olarak yeniden yüklenir. Bir şarkıya sağ tıklayın veya seçip Uygulamalar tuşuna / `Shift+F10`'a basarak aşağıda açıklanan aynı eylemleri içeren bir bağlam menüsü açın.
 
-Listenin üzerindeki **Filtre** alanı, görüntülenen parçaları gerçek zamanlı olarak daraltmanızı sağlar. Şarkı adının veya sanatçı adının herhangi bir bölümünü yazın; liste her karakter girişinde anında güncellenir. NVDA her değişiklikten sonra eşleşen sonuç sayısını seslendirir. Filtre alanından `Aşağı` ok tuşuna basarak odağı doğrudan listeye taşıyabilirsiniz.
+Listenin üzerindeki **Filtrele** alanı, görüntülenen parçaları gerçek zamanlı olarak daraltmanızı sağlar. Şarkı adının veya sanatçı adının herhangi bir bölümünü yazın; liste her karakter girişinde anında güncellenir. NVDA her değişiklikten sonra eşleşen sonuç sayısını seslendirir. Filtre alanından `Aşağı` ok tuşuna basarak odağı doğrudan listeye taşıyabilirsiniz.
 
 Listeden bir parça seçildiğinde şu işlemler yapılabilir:
 
 - **Spotify'da Çal:** Önce Spotify masaüstü uygulamasını doğrudan açmayı dener. Uygulama kurulu değilse Spotify web sitesine geri döner ve ilk sonucu otomatik oynatır.
 - **YouTube'da Çal (`Alt+O`):** Seçili parçayla YouTube'da arama yapar ve sonuçları varsayılan tarayıcıda açar.
-- **Şarkı Sözlerini Göster:** Seçili parçanın şarkı sözlerini getirir ve görüntüler. Şarkı sözleri [lrclib.net](https://lrclib.net) adresinden alınır (ücretsiz, hesap gerekmez). Arama arka planda çalışırken kısa bir "Şarkı sözleri getiriliyor…" mesajı seslendirilir. Şarkı sözleri bulunursa, NVDA ile okuyabileceğiniz ve panoya kopyalayabileceğiniz salt okunur bir iletişim kutusunda açılır. Şarkı sözleri bulunamazsa NVDA bunu bildirir. Yinelenen istekleri önlemek için bir getirme işlemi devam ederken düğme geçici olarak devre dışı bırakılır.
-- **Sil (`Alt+M`):** Seçili parçayı `likedSongs.txt` dosyasından kaldırır ve listeyi günceller. Liste odaklanmışken `Delete` tuşu da bu düğmeyi tetikler. Birden fazla şarkıyı aynı anda işaretleyip hepsini birlikte kaldırabilirsiniz — bkz. Favoriler altındaki [Birden Fazla Öğeyi İşaretleme ve Kaldırma](#birden-fazla-öğeyi-i̇şaretleme-ve-kaldırma).
+- **Şarkı Sözlerini Göster:** Seçili parçanın şarkı sözlerini getirir ve görüntüler. Şarkı sözleri [lrclib.net](https://lrclib.net) adresinden alınır (ücretsiz, hesap gerekmez). Arama arka planda çalışırken kısa bir "Şarkı sözleri alınıyor…" mesajı seslendirilir. Şarkı sözleri bulunursa, NVDA ile okuyabileceğiniz ve panoya kopyalayabileceğiniz salt okunur bir iletişim kutusunda açılır. Şarkı sözleri bulunamazsa NVDA bunu bildirir. Yinelenen istekleri önlemek için bir getirme işlemi devam ederken düğme geçici olarak devre dışı bırakılır.
+- **Temizle (`Alt+M`):** Seçili parçayı `likedSongs.txt` dosyasından kaldırır ve listeyi günceller. Liste odaklanmışken `Delete` tuşu da bu düğmeyi tetikler. Birden fazla şarkıyı aynı anda işaretleyip hepsini birlikte kaldırabilirsiniz — bkz. Favoriler altındaki [Birden Fazla Öğeyi İşaretleme ve Kaldırma](#birden-fazla-öğeyi-i̇şaretleme-ve-kaldırma).
 - **Yenile (`Alt+E`):** Listeyi dosyadan yeniden yükler.
 
 Spotify, YouTube, Şarkı Sözlerini Göster ve Sil düğmeleri yalnızca listeden gerçek bir parça seçiliyken etkin olur.
@@ -1200,57 +1215,57 @@ NVDA Menüsü → Tercihler → Ayarlar → freeAudio bölümünden aşağıdaki
 
 | Seçenek | Açıklama |
 |---|---|
-| Parça değişimi sesi | Otomatik olarak duyurulan parça değişikliklerinin NVDA sentezleyici mi yoksa seçili bir SAPI5 sesi mi kullanılarak konuşulacağını seçin. |
-| SAPI5 sesi | **Parça değişimi sesi** SAPI5 olarak ayarlandığında, parça değişikliklerini seslendirmek için sistemde yüklü hangi SAPI5 sesinin kullanılacağını belirler. Liste, sistemde kurulu seslerden arka planda doldurulur. |
-| Ses çıkış cihazı | Radyo çalma sesinin yönlendirileceği çıkış aygıtını belirler. Listede sistemdeki BASS uyumlu tüm aygıtlar ve "Sistem varsayılanı" seçeneği yer alır. Kaydedildiğinde değişiklik anında uygulanır; seçili aygıtın bağlantısı kesilirse otomatik olarak sistem varsayılanına dönülür ve değişiklik bildirilir. |
-| Ses aygıtı yenileme modu | freeAudio'nun BASS çıkış aygıtı numaralarını nasıl yenilediğini kontrol eder. **Güvenilir** mod (varsayılan) aygıtları canlı olarak yoklar ve Bluetooth/USB değişikliklerini daha doğru izler, ancak aygıt değişikliklerini biraz yavaşlatabilir. **Hızlı** mod mevcut BASS aygıt listesini kullanır ve daha hızlıdır, ancak BASS veya NVDA yeniden başlatılana kadar aygıt numaraları güncel kalmayabilir. |
-| Ses seviyesi | Eklentinin başlangıç ses seviyesini belirler (0–100). Oynatma sırasında `Ctrl+Win+↑` ses seviyesini 200'e kadar yükseltebilir, ancak burada kaydedilen başlangıç ses seviyesi 100 ile sınırlıdır. |
-| Ses efektleri | NVDA başladığında veya bir istasyon çalmaya başladığında hangi efektlerin (Chorus, Compressor, Distortion, Echo, Flanger, Gargle, Reverb, Weird ve üç EQ artırma seçeneği) aktif olacağını belirler. İstasyon Tarayıcısı'ndaki Efektler listesiyle eşleşecek şekilde birden fazla efekt aynı anda işaretlenebilir. |
-| EQ kazancı (Bas / Tiz / Vokal) | Her EQ bandının kazanç düzeyini dB cinsinden belirler (−15 ile +15 arasında). İlgili EQ efekti etkinleştirildiğinde bu değerler uygulanır ve genel olarak kaydedilir. İstasyona özel geçersiz kılmalar Favoriler sekmesindeki **Ses Profilini Kaydet** düğmesiyle yapılabilir. |
-| İstasyon geçiş efekti | **Canlı radyo istasyonları** arasında geçiş yapılırken uygulanacak davranışı belirler. **Anlık kesme** (varsayılan) yeni istasyon başlamadan önce eskisini hemen durdurur. **Kısa geçiş efekti (1 saniye)** ve **Normal geçiş efekti (2 saniye)** seçeneklerinde yeni istasyon hiç boşluk olmadan hemen başlar; yeni akışın aktif olduğu onaylandıktan sonra eski istasyonun sesi arka planda kademeli olarak azaltılarak kesilir. **İstasyon ayarlama sesi efekti** eski istasyonu hemen durdurur ve yeni istasyon başlamadan önce bir istasyon ayarlama sesi efekti çalar. Anlık kesme seçiliyken herhangi bir performans etkisi yoktur. Podcast, sesli kitap veya müzik kutusu parçaları için geçerli değildir — bunların devam ettirilmesi bu ayardan bağımsız olarak her zaman kendi kısa kaset sesini çalar; bkz. [Podcast Oynatma Ayrıntıları](#podcast-oynatma-ayrıntıları). |
-| NVDA başlangıcında son istasyonu devam ettir | Açıksa NVDA her başlatıldığında en son çalınan istasyon otomatik olarak yeniden başlar. |
-| Parça değişimlerini otomatik seslendir (ICY metadata) | Açıksa çalan istasyon ICY metadata yayınlıyorken parça her değiştiğinde NVDA yeni parça adını otomatik olarak okur. İstasyon değiştiğinde de ilk parça bilgisi anında seslendirilir. Varsayılan olarak kapalıdır. |
-| Bildirimleri sessize al | Açıksa NVDA; istasyon değişikliklerini, oynatma durumu değişikliklerini (çal, duraklat, durdur) ve kayıt olaylarını (başladı, durdu, bitti) anons etmez. Hata mesajları, favori geri bildirimleri, müzik tanıma sonuçları ve güncelleme bildirimleri bu kapsamın dışındadır. Atanmamış bir girdi hareketi aracılığıyla anlık olarak da değiştirilebilir. Varsayılan olarak kapalıdır. |
-| freeAudio mesajlarını braille ekranda göster | Etkinleştirildiğinde, freeAudio bildirimlerini doğrudan braille ekrana da gönderir. Bu, parça başlıkları, istasyon değişiklikleri, oynatma durumu ve ses seviyesi değişiklikleri için kullanışlıdır. Varsayılan olarak kapalıdır. |
-| Zaman kaydırma tamponunu etkinleştir (canlı radyoyu geri sar) | Geri sarma denetimlerini (`Ctrl+Win+J`/`Ctrl+Win+K`) açar veya kapatır ve arka plan kaydını yaklaşık 45 saniyeden **Zaman kaydırma tamponu süresi** ayarına kadar büyütür. Şu anda çalan istasyonun küçük bir arka plan kaydı, bu kapalıyken bile her zaman çalışır — yukarıdaki **Zaman Kaydırma (Canlı Radyoyu Geri Sarma)** bölümündeki nota bakın. `Ctrl+Win+T` ile anında da açılıp kapatılabilir. Varsayılan olarak devre dışıdır — ayrıntılar için yukarıdaki **Zaman Kaydırma (Canlı Radyoyu Geri Sarma)** bölümüne bakın. Podcastleri ve sesli kitapları etkilemez. |
-| Zaman kaydırma tamponu süresi | Geri sarma tamponunun maksimum uzunluğunu belirler. Seçenekler 10 dakikadan 5 saate kadar değişir. Daha uzun tamponlar daha fazla geçici disk alanı tüketir. |
-| Zaman kaydırma tamponunu, istasyon değiştirirken veya durdururken kayıt klasörüne kaydet | Zaman kaydırma tamponu etkinken, ayrıldığınız istasyonun tamponunu silmek yerine kayıt klasörünüze kaydeder; dosya anlık kayıt gibi adlandırılır ve **Kayıt çıkış formatı** ayarı uygulanır. İstasyon değiştirdiğinizde veya `Ctrl+Win+S` ile oynatmayı durdurduğunuzda geçerlidir; yalnızca zaman kaydırma tamponu etkinken kullanılabilir. 10 saniyeden kısa tamponlar kaydedilmez. Varsayılan olarak kapalıdır — bkz. [İstasyon Değiştirirken veya Durdururken Tamponu Kaydetme](#i̇stasyon-değiştirirken-veya-durdururken-tamponu-kaydetme). |
-| Beğenilen şarkıları metin dosyasına kaydet | Açıksa `Ctrl+Win+İ` üç kez basıldığında panoya kopyalanan parça bilgisi, `Belgeler\freeAudio Recordings\likedSongs.txt` dosyasına da eklenir. ICY metadata yoksa Shazam tanıma sonucu da aynı dosyaya kaydedilir. Varsayılan olarak kapalıdır. |
-| Ctrl+Win+P hiçbir şey çalmıyorken basıldığında | Bu kısayola basıldığında ve hiçbir şey çalmıyorken ne yapılacağını belirler: son istasyonu başlat veya favoriler listesini aç. |
-| Ctrl+Win+P iki kez basıldığında | Kısayola art arda iki kez basıldığında gerçekleşecek işlemi seçer: hiçbir şey yapma, favoriler listesini aç, kayıt sekmesini aç veya zamanlayıcı sekmesini aç. "Hiçbir şey yapma" seçiliyken ilk basışta gecikme uygulanmaz ve yanıt anında gerçekleşir. |
-| Ctrl+Win+P üç kez basıldığında | Kısayola art arda üç kez basıldığında gerçekleşecek işlemi seçer: hiçbir şey yapma, favoriler listesini aç, istasyon aramasını aç, kayıt sekmesini aç veya zamanlayıcı sekmesini aç. |
-| Başlangıçta güncellemeleri otomatik denetle | Açıksa NVDA her başlatıldığında arka planda güncelleme kontrolü yapılır; yeni sürüm bulunursa bildirim verilir. Kapatıldığında otomatik kontrol devre dışı kalır, elle kontrol hâlâ kullanılabilir. |
-| Güncellemeleri Şimdi Denetle | Otomatik denetimler kapalı olsa bile yeni bir sürüm olup olmadığını hemen denetleyen bir düğme. Denetim sürerken düğme "Denetleniyor..." yazar. |
-| ffmpeg.exe yolu | Müzik tanıma ve yer imleri arasındaki bölümü ses alıntısı olarak kaydetme için kullanılan ffmpeg.exe'nin konumu. Boş bırakılırsa eklenti klasöründeki ffmpeg.exe otomatik olarak kullanılır. |
-| Kayıt klasörü | Kayıt dosyalarının yazılacağı klasörü belirler. Boş bırakılırsa varsayılan konum olan `Belgeler\freeAudio Recordings\` kullanılır. Gözat düğmesiyle klasör seçilebilir. Değişiklikler kaydedildikten hemen sonra geçerli olur. |
+| Parça değişim sesi | Otomatik olarak duyurulan parça değişikliklerinin NVDA sentezleyici mi yoksa seçili bir SAPI5 sesi mi kullanılarak konuşulacağını seçin. |
+| SAPI5 sesi | **Parça değişim sesi** SAPI5 olarak ayarlandığında, parça değişikliklerini seslendirmek için sistemde yüklü hangi SAPI5 sesinin kullanılacağını belirler. Liste, sistemde kurulu seslerden arka planda doldurulur. |
+| Ses çıkış cihazı (BASS arka ucu) | Radyo çalma sesinin yönlendirileceği çıkış aygıtını belirler. Listede sistemdeki BASS uyumlu tüm aygıtlar ve "Sistem varsayılanı" seçeneği yer alır. Kaydedildiğinde değişiklik anında uygulanır; seçili aygıtın bağlantısı kesilirse otomatik olarak sistem varsayılanına dönülür ve değişiklik bildirilir. |
+| Ses aygıtı yenileme modu (BASS arka ucu) | freeAudio'nun BASS çıkış aygıtı numaralarını nasıl yenilediğini kontrol eder. **Güvenilir, aygıt numaralarını canlı yenile** seçeneği (varsayılan) aygıtları canlı olarak yoklar ve Bluetooth/USB değişikliklerini daha doğru izler, ancak aygıt değişikliklerini biraz yavaşlatabilir. **Hızlı, geçerli BASS aygıt listesini kullan** seçeneği mevcut BASS aygıt listesini kullanır ve daha hızlıdır, ancak BASS veya NVDA yeniden başlatılana kadar aygıt numaraları güncel kalmayabilir. |
+| Ses düzeyi (0-100) | Eklentinin başlangıç ses seviyesini belirler (0–100). Oynatma sırasında `Ctrl+Win+↑` ses seviyesini 200'e kadar yükseltebilir, ancak burada kaydedilen başlangıç ses seviyesi 100 ile sınırlıdır. |
+| Ses efektleri | NVDA başladığında veya bir istasyon çalmaya başladığında hangi efektlerin (Koro, Kompresör, Distorsiyon, Eko, Flanger, Gargara, Yankı, Tuhaf, EQ: Bas Güçlendirme, EQ: Tiz Güçlendirme ve EQ: Vokal Güçlendirme) aktif olacağını belirler. İstasyon Tarayıcısı'ndaki Efektler listesiyle eşleşecek şekilde birden fazla efekt aynı anda işaretlenebilir. |
+| Bas kazancı / Tiz kazancı / Vokal kazancı (dB) | Her EQ bandının kazanç düzeyini dB cinsinden belirler (−15 ile +15 arasında). İlgili EQ efekti etkinleştirildiğinde bu değerler uygulanır ve genel olarak kaydedilir. İstasyona özel geçersiz kılmalar Favoriler sekmesindeki **Ses Profilini bu İstasyon için Kaydet** komutuyla yapılabilir. |
+| İstasyon değiştirirken çapraz geçiş | **Canlı radyo istasyonları** arasında geçiş yapılırken uygulanacak davranışı belirler. **Anında kes (çapraz geçiş yok)** (varsayılan) yeni istasyon başlamadan önce eskisini hemen durdurur. **Kısa çapraz geçiş (1 saniye)** ve **Normal çapraz geçiş (2 saniye)** seçeneklerinde yeni istasyon hiç boşluk olmadan hemen başlar; yeni akışın aktif olduğu onaylandıktan sonra eski istasyonun sesi arka planda kademeli olarak azaltılarak kesilir. **İstasyon ayarlama sesi efekti** eski istasyonu hemen durdurur ve yeni istasyon başlamadan önce bir istasyon ayarlama sesi efekti çalar. Anında kes seçiliyken herhangi bir performans etkisi yoktur. Podcast, sesli kitap veya müzik kutusu parçaları için geçerli değildir — bunların devam ettirilmesi bu ayardan bağımsız olarak her zaman kendi kısa kaset sesini çalar; bkz. [Podcast Oynatma Ayrıntıları](#podcast-oynatma-ayrıntıları). |
+| NVDA başladığında son istasyonu yeniden çal | Açıksa NVDA her başlatıldığında en son çalınan istasyon otomatik olarak yeniden başlar. |
+| Parça değişince otomatik olarak duyur (ICY meta verileri) | Açıksa çalan istasyon ICY meta verisi yayınlıyorken parça her değiştiğinde NVDA yeni parça adını otomatik olarak okur. İstasyon değiştiğinde de ilk parça bilgisi anında seslendirilir. Varsayılan olarak kapalıdır. |
+| Bildirimleri sessize al (istasyon değişiklikleri, oynatma, kayıt) | Açıksa NVDA; istasyon değişikliklerini, oynatma durumu değişikliklerini (çal, duraklat, durdur) ve kayıt olaylarını (başladı, durdu, bitti) anons etmez. Hata mesajları, favori geri bildirimleri, müzik tanıma sonuçları ve güncelleme bildirimleri bu kapsamın dışındadır. Atanmamış bir girdi hareketi aracılığıyla anlık olarak da değiştirilebilir. Varsayılan olarak kapalıdır. |
+| freeAudio iletilerini braille ekranında göster | Etkinleştirildiğinde, freeAudio bildirimlerini doğrudan braille ekrana da gönderir. Bu, parça başlıkları, istasyon değişiklikleri, oynatma durumu ve ses seviyesi değişiklikleri için kullanışlıdır. Varsayılan olarak kapalıdır. |
+| Zaman kaydırma tamponunu etkinleştir (canlı radyoyu geri sar, podcast ya da sesli kitapları etkilemez) | Geri sarma denetimlerini (`Ctrl+Win+J`/`Ctrl+Win+K`) açar veya kapatır ve arka plan kaydını yaklaşık 45 saniyeden **Zaman kaydırmalı arabellek süresi** ayarına kadar büyütür. Şu anda çalan istasyonun küçük bir arka plan kaydı, bu kapalıyken bile her zaman çalışır — yukarıdaki **Zaman Kaydırma (Canlı Radyoyu Geri Sarma)** bölümündeki nota bakın. `Ctrl+Win+T` ile anında da açılıp kapatılabilir. Varsayılan olarak devre dışıdır — ayrıntılar için yukarıdaki **Zaman Kaydırma (Canlı Radyoyu Geri Sarma)** bölümüne bakın. Podcastleri ve sesli kitapları etkilemez. |
+| Zaman kaydırmalı arabellek süresi | Geri sarma tamponunun maksimum uzunluğunu belirler. Seçenekler 10 dakikadan 5 saate kadar değişir. Daha uzun tamponlar daha fazla geçici disk alanı tüketir. |
+| İstasyon değiştirirken veya durdururken zaman kaydırma tamponunu kayıtlar klasörüne kaydet | Zaman kaydırma tamponu etkinken, ayrıldığınız istasyonun tamponunu silmek yerine kayıt klasörünüze kaydeder; dosya anlık kayıt gibi adlandırılır ve **Kayıt çıktı formatı** ayarı uygulanır. İstasyon değiştirdiğinizde veya `Ctrl+Win+S` ile oynatmayı durdurduğunuzda geçerlidir; yalnızca zaman kaydırma tamponu etkinken kullanılabilir. 10 saniyeden kısa tamponlar kaydedilmez. Varsayılan olarak kapalıdır — bkz. [İstasyon Değiştirirken veya Durdururken Tamponu Kaydetme](#i̇stasyon-değiştirirken-veya-durdururken-tamponu-kaydetme). |
+| Beğenilen şarkıları bir metin dosyasına kaydet | Açıksa `Ctrl+Win+İ` üç kez basıldığında panoya kopyalanan parça bilgisi, `Belgeler\freeAudio Recordings\likedSongs.txt` dosyasına da eklenir. ICY meta verisi yoksa Shazam tanıma sonucu da aynı dosyaya kaydedilir. Varsayılan olarak kapalıdır. |
+| CTRL+Win+P tuşlarına çalan ya da duraklatılmış bir istasyon yokken basıldığında | Bu kısayola basıldığında ve hiçbir şey çalmıyorken ne yapılacağını belirler: "Son çalan istasyonu başlat" veya "Favori listesini aç". |
+| CTRL+Win+P tuşlarına iki kez basıldığında | Kısayola art arda iki kez basıldığında gerçekleşecek işlemi seçer: hiçbir şey yapma, favori listesini aç, kayıt sekmesini aç veya zamanlayıcı sekmesini aç. "Hiçbir şey yapma" seçiliyken ilk basışta gecikme uygulanmaz ve yanıt anında gerçekleşir. |
+| CTRL+Win+P tuşlarına üç kez basıldığında | Kısayola art arda üç kez basıldığında gerçekleşecek işlemi seçer: hiçbir şey yapma, favori listesini aç, istasyon aramayı aç, kayıt sekmesini aç veya zamanlayıcı sekmesini aç. |
+| Başlangıçta güncellemeleri otomatik olarak kontrol et | Açıksa NVDA her başlatıldığında arka planda güncelleme kontrolü yapılır; yeni sürüm bulunursa bildirim verilir. Kapatıldığında otomatik kontrol devre dışı kalır, elle kontrol hâlâ kullanılabilir. |
+| Güncellemeleri şimdi Kontrol Et | Otomatik denetimler kapalı olsa bile yeni bir sürüm olup olmadığını hemen kontrol eden bir düğme. Kontrol sürerken düğmede "Kontrol ediliyor..." yazar. |
+| ffmpeg.exe yolu (isteğe bağlı) | Müzik tanıma ve yer imleri arasındaki bölümü ses alıntısı olarak kaydetme için kullanılan ffmpeg.exe'nin konumu. Boş bırakılırsa eklenti klasöründeki ffmpeg.exe otomatik olarak kullanılır. |
+| Kayıtların tutulduğu klasör | Kayıt dosyalarının yazılacağı klasörü belirler. Boş bırakılırsa varsayılan konum olan `Belgeler\freeAudio Recordings\` kullanılır. Gözat düğmesiyle klasör seçilebilir. Değişiklikler kaydedildikten hemen sonra geçerli olur. |
 | Modüller | freeAudio'nun isteğe bağlı bölümlerinin bir onay listesi: **Podcastler**, **Sesli Kitaplar** ve **Müzik Kutusu**. Üçü de varsayılan olarak etkindir. Birinin işaretini kaldırmak, sekmesini İstasyon Tarayıcısı'ndan ve komutlarını NVDA'nın Girdi Hareketleri iletişim kutusundan kaldırır; orada kaydettiğiniz hiçbir şey (abonelikler, kitaplık, Müzik Kutusu listesi) silinmez; yeniden işaretlemek her şeyi geri getirir. Değişiklikler İstasyon Tarayıcısı'nın bir sonraki açılışında uygulanır. |
-| Müzik kutusunda ararken ağ sürücülerini dahil et | Etkinleştirildiğinde Müzik Kutusu'nun **Diski ara** özelliği ağ sürücülerini de tarar. Varsayılan olarak devre dışıdır; çünkü bir ağ paylaşımını aramak dakikalar sürebilir veya paylaşıma ulaşılamıyorsa takılıp kalabilir. |
+| Müzik kutusu için arama yaparken ağ sürücülerini de dahil et | Etkinleştirildiğinde Müzik Kutusu'nun **Cihazlarınızda arayın** özelliği ağ sürücülerini de tarar. Varsayılan olarak devre dışıdır; çünkü bir ağ paylaşımını aramak dakikalar sürebilir veya paylaşıma ulaşılamıyorsa takılıp kalabilir. |
 | Sesli kitap kaynakları | Sesli Kitaplar sekmesinde hangi kaynakların (**GETEM**, **LibriVox**, **Project Gutenberg**, **Internet Archive**) aranıp gösterileceğini belirleyen bir onay kutuları listesi. Varsayılan olarak dördü de açıktır. Bir kaynağın işaretini kaldırmak, o kaynaktan daha önce eklediğiniz kitapları silmeden yalnızca birleşik arama sonuçlarından ve kitaplık listesinden gizler — bkz. [Sesli Kitaplar (GETEM, LibriVox, Project Gutenberg ve Internet Archive)](#sesli-kitaplar-getem-librivox-project-gutenberg-ve-internet-archive). |
 | GETEM kullanıcı adı / GETEM şifresi | Bir kitabın sesini akışla dinlemek veya indirmek için gereken [GETEM](https://getem.boun.edu.tr/) sesli kitap üyelik kimlik bilgileriniz — bkz. [Oturum Açma](#oturum-açma). Windows kullanıcı hesabınıza bağlı olarak diskte Windows Veri Koruma API'si aracılığıyla şifrelenmiş saklanır; asla düz metin olarak tutulmaz. Her iki alanı da boş bırakıp kaydetmek kayıtlı kimlik bilgilerini siler. LibriVox ve Project Gutenberg hesap gerektirmez ve bunlara karşılık gelen bir alanı yoktur. |
-| Kayıt çıkış formatı | Orijinal akışı korur, sesi codec'ini değiştirmeden ayıklar veya tamamlanan kayıtları MP3'e dönüştürür. Varsayılan, orijinal akış formatıdır. |
-| MP3 kayıt bit hızı | Kayıt çıkış formatı MP3 olarak seçildiğinde kullanılacak bit hızını belirler. Varsayılan 128 kb/sn'dir. |
-| İstasyon çalmadan önce internet bağlantısı kontrolünü devre dışı bırak | İstasyon çalmaya başlamadan önce gecikme yaşayan kullanıcılar için önerilir. DNS'in engellendiği durumlarda da faydalıdır. |
-| Temizle: ayarları sıfırla ve kayıtlı verileri sil... | freeAudio'nun ayarlarını sıfırlamak ve kaydettiği verileri silmek için bir iletişim kutusu açan düğme — bkz. [Temizleme: Ayarları Sıfırlama ve Kayıtlı Verileri Silme](#temizleme-ayarları-sıfırlama-ve-kayıtlı-verileri-silme). |
+| Kayıt çıktı formatı | Orijinal akışı korur, sesi codec'ini değiştirmeden ayıklar veya tamamlanan kayıtları MP3'e dönüştürür. Seçenekler: "Orijinal akış formatı (dönüştürme yok)", "Yalnızca ses, orijinal codec (kalite kaybı yok)" ve "MP3 (sesi dönüştür)". Varsayılan, orijinal akış formatıdır. |
+| MP3 kayıt bit hızı | Kayıt çıktı formatı MP3 olarak seçildiğinde kullanılacak bit hızını belirler. Varsayılan 128 kb/sn'dir. |
+| Çalma öncesi internet bağlantısı kontrolünü devre dışı bırak (DNS engellenmişse önerilir) | İstasyon çalmaya başlamadan önce gecikme yaşayan kullanıcılar için önerilir. DNS'in engellendiği durumlarda da faydalıdır. |
+| Temizle: Ayarları sıfırla ve kaydedilen verileri sil... | freeAudio'nun ayarlarını sıfırlamak ve kaydettiği verileri silmek için bir iletişim kutusu açan düğme — bkz. [Temizleme: Ayarları Sıfırlama ve Kayıtlı Verileri Silme](#temizleme-ayarları-sıfırlama-ve-kayıtlı-verileri-silme). |
 
 ### Temizleme: Ayarları Sıfırlama ve Kayıtlı Verileri Silme
 
-freeAudio ayarlar sayfasının altındaki **Temizle: ayarları sıfırla ve kayıtlı verileri sil...** düğmesi **Ayarları sıfırla / kayıtlı verileri sil** iletişim kutusunu açar. NVDA yapılandırma klasöründe freeAudio'nun sakladığı her şeyi onay kutuları olarak listeler. **Varsayılan olarak hiçbiri işaretli değildir.** Her öğe ne kadar yer kapladığını ya da "kayıtlı bir şey yok" bilgisini gösterir:
+freeAudio ayarlar sayfasının altındaki **Temizle: Ayarları sıfırla ve kaydedilen verileri sil...** düğmesi **Ayarları sıfırla / kaydedilen verileri sil** iletişim kutusunu açar. NVDA yapılandırma klasöründe freeAudio'nun sakladığı her şeyi onay kutuları olarak listeler. **Varsayılan olarak hiçbiri işaretli değildir.** Her öğe ne kadar yer kapladığını ya da "hiçbir şey kaydedilmedi" bilgisini gösterir:
 
-- **Ayarlar** — varsayılanlarına sıfırlanır. Kayıt klasörü ve **Beğenilen şarkıları metin dosyasına kaydet** seçeneği korunur.
+- **Ayarlar** — varsayılanlarına sıfırlanır. Kayıt klasörü ve **Beğenilen şarkıları bir metin dosyasına kaydet** seçeneği korunur.
 - **Favori istasyonlar**
 - **İstasyon listesi önbelleği** — gerektiğinde yeniden indirilir.
 - **Podcast abonelikleri**
-- **Sesli kitap kitaplıkları** — GETEM, LibriVox, Project Gutenberg ve Internet Archive.
-- **Kayıtlı GETEM girişi** — saklanan kullanıcı adı ve parola.
+- **Sesli kitap kütüphanesi** — GETEM, LibriVox, Project Gutenberg ve Internet Archive.
+- **Kayıtlı GETEM giriş bilgileri** — saklanan kullanıcı adı ve şifre.
 - **Müzik Kutusu listesi** — müzik dosyalarınız silinmez.
-- **Kayıtlı devam konumları** — podcastler, sesli kitaplar ve Müzik Kutusu klasörleri.
+- **Kaydedilen devam pozisyonları** — podcastler, sesli kitaplar ve Müzik Kutusu klasörleri.
 - **Yer imleri** — metin notu ve ses notu dahil her yer imi.
 - **Uyku zamanlayıcıları ve alarmlar**
-- **Zamanlanmış kayıt planları** — kayıtların kendisi silinmez.
+- **Planlanmış kayıtlar** — kaydedilmiş dosyalar silinmez.
 
-**Tümünü seç** her öğeyi işaretler. **Seçilenleri sıfırla / sil** seçiminizi uygular; hiçbir şey işaretli değilse freeAudio "Hiçbir şey seçilmedi." der. **İptal** (veya `Escape`) iletişim kutusunu hiçbir şey yapmadan kapatır.
+**Tümünü seç** her öğeyi işaretler. **Seçilenleri sıfırla/sil** seçiminizi uygular; hiçbir şey işaretli değilse freeAudio "Hiçbir şey seçili değil." der. **İptal** (veya `Escape`) iletişim kutusunu hiçbir şey yapmadan kapatır.
 
-Herhangi bir şey değiştirilmeden önce freeAudio işaretli öğeleri listeler, bunun geri alınamayacağı konusunda uyarır ve onayınızı ister; varsayılan yanıt **Hayır**'dır. Ardından bir mesaj "Bitti." der ya da kaldırılamayan öğeleri listeler — genellikle bir dosya kullanımda olduğu için. Kayıtlı veriler silinirken İstasyon Tarayıcısı açıksa kapatılır ve bir sonraki açışınızda kalan verilerden yeniden oluşturulur.
+Herhangi bir şey değiştirilmeden önce freeAudio işaretli öğeleri listeler, bunun geri alınamayacağı konusunda uyarır ve onayınızı ister; varsayılan yanıt **Hayır**'dır. Ardından bir mesaj "Tamamlandı." der ya da kaldırılamayan öğeleri listeler — genellikle bir dosya kullanımda olduğu için. Kayıtlı veriler silinirken İstasyon Tarayıcısı açıksa kapatılır ve bir sonraki açışınızda kalan verilerden yeniden oluşturulur.
 
 Kayıtlara, kayıt klasörüne ve beğenilen şarkılar metin dosyasına **asla** dokunulmaz; ayarların sıfırlanması da freeAudio'nun önceki FreeRadio eklentisinden verileri yeniden içe aktarmasına neden olmaz.
 
@@ -1262,20 +1277,20 @@ Ayarlar'dan **Bildirimleri sessize al** seçeneği açıldığında NVDA aşağ�
 
 - Yeni istasyon çalmaya başladığında istasyon adı
 - Oynatma durumu değişiklikleri: çal, duraklat, durdur
-- Obligato modu: başladı / durdu
-- Kayıt olayları: başladı, durdu, bitti (anlık, şarkı, her-şarkı ve zamanlanmış kayıtlar)
-- Parça değişimi anonsları — **Parça değişimlerini otomatik seslendir** seçeneği açık olsa bile
+- Sürekli fon modu: başladı / durdu
+- Kayıt olayları: başladı, durdu, bitti (anlık, şarkı, her-şarkı ve planlı kayıtlar)
+- Parça değişimi anonsları — **Parça değişince otomatik olarak duyur** seçeneği açık olsa bile
 - Bir istasyonun özel bir uyumluluk kipinde çalındığına dair bildirim (bkz. [Oynatma](#oynatma))
 
 Aşağıdakiler bu ayardan kasıtlı olarak **etkilenmez:** hata mesajları, favori geri bildirimleri (eklendi / zaten listede), müzik tanıma sonuçları ve güncelleme bildirimleri.
 
-Ayar NVDA Menüsü → Tercihler → Ayarlar → freeAudio bölümünden açılıp kapatılabileceği gibi atanmamış bir girdi hareketi aracılığıyla da anlık olarak değiştirilebilir (NVDA Menüsü → Tercihler → Girdi Hareketleri → freeAudio). Değiştirildiğinde NVDA, işlemi onaylamak için bir kez "Bildirimler sessize alındı" veya "Bildirimler açıldı" anonsunu yapar.
+Ayar NVDA Menüsü → Tercihler → Ayarlar → freeAudio bölümünden açılıp kapatılabileceği gibi atanmamış bir girdi hareketi aracılığıyla da anlık olarak değiştirilebilir (NVDA Menüsü → Tercihler → Girdi Hareketleri → freeAudio). Değiştirildiğinde NVDA, işlemi onaylamak için bir kez "Bildirimler sessize alındı" veya "Bildirimlerin sesi açıldı" anonsunu yapar.
 
 ## Otomatik Parça Bildirimi
 
-Ayarlar'dan **Parça değişimlerini otomatik seslendir** seçeneği açıldığında freeAudio, çalan istasyonun ICY metadata akışını arka planda yaklaşık her 5 saniyede bir kontrol eder. Parça bilgisi değiştiğinde yeni başlık NVDA tarafından otomatik olarak okunur; herhangi bir tuşa basmak gerekmez.
+Ayarlar'dan **Parça değişince otomatik olarak duyur** seçeneği açıldığında freeAudio, çalan istasyonun ICY meta verisi akışını arka planda yaklaşık her 5 saniyede bir kontrol eder. Parça bilgisi değiştiğinde yeni başlık NVDA tarafından otomatik olarak okunur; herhangi bir tuşa basmak gerekmez.
 
-İstasyon değiştirildiğinde yeni istasyonun ilk parça bilgisi bağlantı kurulur kurulmaz seslendirilir. ICY metadata yayınlamayan bir istasyona geçildiğinde sistem sessiz kalır ve bir önceki istasyonun parça bilgisi tekrar edilmez.
+İstasyon değiştirildiğinde yeni istasyonun ilk parça bilgisi bağlantı kurulur kurulmaz seslendirilir. ICY meta verisi yayınlamayan bir istasyona geçildiğinde sistem sessiz kalır ve bir önceki istasyonun parça bilgisi tekrar edilmez.
 
 Bu özellik varsayılan olarak kapalıdır; NVDA Menüsü → Tercihler → Ayarlar → freeAudio bölümünden açılıp kapatılabilir.
 
@@ -1285,9 +1300,9 @@ freeAudio, her şey için — internet radyosu, podcastler, sesli kitaplar ve m�
 
 BASS, sesi doğrudan Windows ses yığınına gönderir ve Windows ses mikseri üzerinde **pythonw.exe** adıyla bağımsız bir kaynak olarak görünür. Bu, freeAudio sesinin NVDA konuşmasından tamamen ayrı bir kanal üzerinde aktığı anlamına gelir: NVDA bir şeyler okurken radyo sesi kesilmez, karışmaz ve NVDA'nın kendi ses ayarlarından etkilenmez. Kullanıcı Windows Ses Mikseri'nden radyo ses düzeyini NVDA'dan bağımsız olarak ayarlayabilir. HTTP, HTTPS ve gömülü çoğu akış biçimini destekler.
 
-Podcast bölümleri, sesli kitap bölümleri ve müzik kutusu parçaları da BASS üzerinden çalınır; çünkü BASS, akışı indirme sürerken bile atlanabilir bir dosya olarak açabilir ve bu da hassas konum takibi, kademeli geri/ileri sarma, oynatma hızı, perde kaydırma ve devam etmeyi mümkün kılar. Ses yansıtma, zaman kaydırma ve podcast/sesli kitap/müzik kutusu atlama ile devam etme özelliklerinin tümü BASS'a bağımlıdır ve her zaman kullanılabilir.
+Podcast bölümleri, sesli kitap bölümleri ve müzik kutusu parçaları da BASS üzerinden çalınır; çünkü BASS, akışı indirme sürerken bile atlanabilir bir dosya olarak açabilir ve bu da hassas konum takibi, kademeli geri/ileri sarma, oynatma hızı, perde değişimi ve devam etmeyi mümkün kılar. Ses yansıtma, zaman kaydırma ve podcast/sesli kitap/müzik kutusu atlama ile devam etme özelliklerinin tümü BASS'a bağımlıdır ve her zaman kullanılabilir.
 
-**Uyumluluk kipi gerektiren HLS istasyonları:** birkaç HLS (`.m3u8`) istasyonu sesini BASS'in akıcı biçimde okuyamayacağı bir şekilde paketler — akışı sürekli yeniden açar ve bu, sürekli takılma gibi duyulur. Bunlar için (şu anda ABC Australia radyo akışları) freeAudio aynı sesi yeniden kodlamadan, yalnızca kendi bilgisayarınızda çalışan küçük bir sunucu aracılığıyla alışılmış bir düzende yeniden paketler ve onu çalar. Hiçbir şeyin yapılandırılması gerekmez. NVDA başladıktan sonra böyle bir istasyonu ilk kez çaldığınızda NVDA "Bu istasyon takılmayı önlemek için özel bir oynatma kipi kullanıyor." der. Bu duyuru **Bildirimleri sessize al** ayarını izler.
+**Uyumluluk kipi gerektiren HLS istasyonları:** birkaç HLS (`.m3u8`) istasyonu sesini BASS'in akıcı biçimde okuyamayacağı bir şekilde paketler — akışı sürekli yeniden açar ve bu, sürekli takılma gibi duyulur. Bunlar için (şu anda ABC Australia radyo akışları) freeAudio aynı sesi yeniden kodlamadan, yalnızca kendi bilgisayarınızda çalışan küçük bir sunucu aracılığıyla alışılmış bir düzende yeniden paketler ve onu çalar. Hiçbir şeyin yapılandırılması gerekmez. NVDA başladıktan sonra böyle bir istasyonu ilk kez çaldığınızda NVDA "Bu istasyon, takılmaları önlemek için özel bir oynatma modu kullanıyor." der. Bu duyuru **Bildirimleri sessize al** ayarını izler.
 
 ## Güncelleme Kontrolü
 
@@ -1295,14 +1310,14 @@ freeAudio, yeni sürüm olup olmadığını GitHub üzerinden otomatik olarak ko
 
 **Otomatik kontrol:** NVDA başladıktan 15 saniye sonra arka planda sessizce çalışır. Yeni bir sürüm bulunursa bildirim verilir; bulunamazsa herhangi bir mesaj gösterilmez.
 
-**Elle kontrol:** NVDA Araçlar → freeAudio → **Güncellemeleri Denetle...** menü öğesiyle istendiğinde tetiklenebilir. Bu yoldan başlatıldığında sürüm güncel olsa bile sonuç seslendirilir.
+**Elle kontrol:** NVDA Araçlar → freeAudio → **Güncellemeleri kontrol et...** menü öğesiyle istendiğinde tetiklenebilir. Bu yoldan başlatıldığında sürüm güncel olsa bile sonuç seslendirilir.
 
 **Güncelleme bulunduğunda:** Sürüm numarasını ve yüklü sürümünüzü gösteren bir iletişim kutusu açılır.
 
-- GitHub release'inde doğrudan indirilebilir bir `.nvda-addon` dosyası mevcutsa **İndir ve Kur** düğmesi gösterilir. Onaylandıktan sonra dosya arka planda indirilir, indirme başladığında NVDA bunu seslendirir ve ardından NVDA'nın kendi kurulum ekranı otomatik olarak açılır.
+- GitHub release'inde doğrudan indirilebilir bir `.nvda-addon` dosyası mevcutsa **Yükle** düğmesi gösterilir. Onaylandıktan sonra dosya arka planda indirilir, indirme başladığında NVDA bunu seslendirir ve ardından NVDA'nın kendi kurulum ekranı otomatik olarak açılır.
 - Doğrudan indirme bağlantısı mevcut değilse **Sayfayı Aç** düğmesi gösterilir ve GitHub release sayfası varsayılan tarayıcıda açılır.
 
-**Otomatik kontrolü devre dışı bırakmak için:** NVDA Menüsü → Tercihler → Ayarlar → freeAudio bölümünden **Başlangıçta güncellemeleri otomatik denetle** seçeneği kapatılabilir.
+**Otomatik kontrolü devre dışı bırakmak için:** NVDA Menüsü → Tercihler → Ayarlar → freeAudio bölümünden **Başlangıçta güncellemeleri otomatik olarak kontrol et** seçeneği kapatılabilir.
 
 ## Teşekkürler ve Katkıda Bulunanlar
 

@@ -40,6 +40,7 @@ del _tr
 
 from . import _notify, _speak_on_demand, _format_duration, _sapi5_speak
 from .radioPlayer import _is_seekable_media
+from .playbackCoreMixin import _is_unsplit_book, _virtual_part_count, _virtual_part_index
 
 log = logging.getLogger(__name__)
 
@@ -175,7 +176,7 @@ class TrackInfoMixin:
 	def _list_position_text(self):
 		"""Position of the playing item in the list that F3/F4 moves through:
 		the station list (for a favourite, its category), the podcast's
-		episodes, the audio book library, the jukebox folder's tracks.
+		episodes, the audio book's parts, the jukebox folder's tracks.
 		Matches the _nav_* lookups in playbackCoreMixin."""
 		station = self._player.get_current_station() or {}
 		kind = station.get("media_kind")
@@ -199,10 +200,20 @@ class TrackInfoMixin:
 				if number is not None and numbers:
 					return "%d / %d" % (number, max(numbers))
 		elif kind == "audiobook":
-			books = self._nav_audiobook_books()
-			url = station.get("getem_detail_url")
-			idx = next((i for i, t in enumerate(books) if t[2].detail_url == url), -1)
-			total = len(books)
+			if _is_unsplit_book(station):
+				# One file: its 30-minute parts.
+				state = self._virtual_part_position()
+				if state is None:
+					return ""
+				idx = _virtual_part_index(state[0])
+				total = _virtual_part_count(state[1])
+				if total <= 1:
+					return ""
+			else:
+				idx = station.get("getem_chapter_index")
+				total = station.get("audiobook_chapter_count") or 0
+				if not isinstance(idx, int):
+					return ""
 		elif kind == "jukebox":
 			folder = station.get("jukebox_folder_path")
 			if not folder:

@@ -27,6 +27,7 @@ from . import archive_audiobooks
 from . import jukebox
 from . import bookmarks
 from . import bookmarkUI
+from .playbackCoreMixin import _is_unsplit_book
 import urllib.parse
 import urllib.request
 from gui import nvdaControls
@@ -5000,26 +5001,23 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 					return
 
 		# --- Unique shortcuts to the Audio Books tab ---
-		# A book is a single source even though it's split into parts -
-		# see GetemBook.last_chapter_index - so F3/F4 (and Ctrl+Left/
-		# Ctrl+Right on the library list) here switch BOOKS, the reverse
-		# of the Podcast tab above (where F3/F4 is the finer-grained
-		# "episode" switch and Shift+F3/F4 is the coarser "feed" switch):
-		# on this tab the part is the finer-grained unit, so it's the one
-		# that moves to the Shift-modified keys instead.
+		# Same convention as the Podcasts and Jukebox tabs: F3/F4 (and
+		# Ctrl+Left/Ctrl+Right on the library list) move between the parts of
+		# a book, Shift+F3/F4 between books. A single-file book is moved
+		# through in 30-minute parts.
 		if self._is_tab("audiobooks"):
 			focused = wx.Window.FindFocus()
 			if key == wx.WXK_F3 and event.ShiftDown():
-				self._play_prev_getem_chapter()
-				return
-			if key == wx.WXK_F4 and event.ShiftDown():
-				self._play_next_getem_chapter()
-				return
-			if key == wx.WXK_F3:
 				self._play_prev_getem_book()
 				return
-			if key == wx.WXK_F4:
+			if key == wx.WXK_F4 and event.ShiftDown():
 				self._play_next_getem_book()
+				return
+			if key == wx.WXK_F3:
+				self._play_prev_getem_chapter()
+				return
+			if key == wx.WXK_F4:
+				self._play_next_getem_chapter()
 				return
 			# Search-result list: while one of its books is the item being
 			# previewed, Left/Right seek, Shift+Left/Right transpose and
@@ -5039,10 +5037,10 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 					return
 			if focused in self._tab_listboxes(self._getem_library_ctrl, "_getem_bookmarks"):
 				if key == wx.WXK_LEFT and event.ControlDown():
-					self._play_prev_getem_book()
+					self._play_prev_getem_chapter()
 					return
 				if key == wx.WXK_RIGHT and event.ControlDown():
-					self._play_next_getem_book()
+					self._play_next_getem_chapter()
 					return
 				# Shift+Left/Right: pitch transpose, like the global
 				# Shift+Win+J/K commands - see _transpose_like_global().
@@ -8874,18 +8872,17 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 	def _play_prev_getem_book(self):
 		"""Plays the previous audio book in the library, resuming wherever
 		it was last left off - the book-level equivalent of
-		_play_prev_getem_chapter(), and the primary F3 action on this tab
-		since a book (not a part) is the source the listener thinks in
-		terms of - see GetemBook.last_chapter_index. Operates on whichever
+		_play_prev_getem_chapter(), the Shift+F3 action on this tab -
+		see GetemBook.last_chapter_index. Operates on whichever
 		source *book* actually came from - see _merged_library_books()."""
 		books = self._merged_library_books()
 		if not books:
-			# Translators: Spoken when F3 (previous book) is pressed with no books in the audio-book library.
+			# Translators: Spoken when Shift+F3 (previous book) is pressed with no books in the audio-book library.
 			ui.message(_("Library is empty"))
 			return
 		idx = self._getem_current_book_index(books)
 		if idx <= 0:
-			# Translators: Spoken when F3 (previous book) is pressed while already on the first book.
+			# Translators: Spoken when Shift+F3 (previous book) is pressed while already on the first book.
 			ui.message(_("Already at first book"))
 			return
 		new_idx = idx - 1
@@ -8897,17 +8894,17 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 	def _play_next_getem_book(self):
 		"""Plays the next audio book in the library, resuming wherever it
 		was last left off - the book-level equivalent of
-		_play_next_getem_chapter(), and the primary F4 action on this tab.
+		_play_next_getem_chapter(), the Shift+F4 action on this tab.
 		Operates on whichever source is currently selected - see
 		_merged_library_books()."""
 		books = self._merged_library_books()
 		if not books:
-			# Translators: Spoken when F4 (next book) is pressed with no books in the audio-book library.
+			# Translators: Spoken when Shift+F4 (next book) is pressed with no books in the audio-book library.
 			ui.message(_("Library is empty"))
 			return
 		idx = self._getem_current_book_index(books)
 		if idx >= len(books) - 1:
-			# Translators: Spoken when F4 (next book) is pressed while already on the last book.
+			# Translators: Spoken when Shift+F4 (next book) is pressed while already on the last book.
 			ui.message(_("Already at last book"))
 			return
 		new_idx = idx + 1
@@ -8930,22 +8927,46 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 		self._getem_library_ctrl.SetFocus()
 		self._on_getem_library_selected(None)
 
-	def _play_prev_getem_chapter(self):
-		"""Plays the previous part of whichever audio book is currently
-		loaded - the equivalent of _play_prev_episode() on the Podcasts tab."""
+	def _getem_part_target(self, direction):
+		"""(book, part index) that previous/next part should act on, or None
+		when the key has already been dealt with here."""
+		current = (self._player.get_current_station() or {}) if self._player.has_media() else {}
+		if current.get("media_kind") == "audiobook":
+			if _is_unsplit_book(current):
+				if self._plugin:
+					self._plugin._step_virtual_part(current, direction)
+				return None
+			self._sync_getem_now_playing_from_player()
 		playing = getattr(self, "_getem_now_playing", None)
-		if not playing:
+		if playing and len(playing[0].chapters) > 1:
+			return playing
+		# Nothing to step through yet: act on the book selected in the library.
+		book = self._selected_library_book()
+		if book is None:
+			# Translators: Spoken when F3 or F4 is pressed with no books in the audio-book library.
+			ui.message(_("Library is empty"))
+			return None
+		if len(book.chapters) <= 1:
+			self._play_getem_book(book)
+			return None
+		return book, min(max(book.last_chapter_index, 0), len(book.chapters) - 1)
+
+	def _play_prev_getem_chapter(self):
+		"""F3: the previous part of the audio book - the equivalent of
+		_play_prev_episode() on the Podcasts tab."""
+		target = self._getem_part_target(-1)
+		if not target:
 			return
-		book, idx = playing
+		book, idx = target
 		if idx <= 0:
-			# Translators: Spoken when Shift+F3 (previous part) is pressed while already on the first part of a book.
+			# Translators: Spoken when F3 (previous part) is pressed while already on the first part of a book.
 			ui.message(_("Already at first part"))
 			return
 		self._focus_getem_library_row(book)
 		self._start_getem_chapter(book, idx - 1)
 
 	def _play_next_getem_chapter(self, auto=False):
-		"""Plays the next part of whichever audio book is currently loaded.
+		"""F4: the next part of the audio book.
 
 		*auto* is True when called from _on_playback_finished() right after
 		a part played to the end on its own, rather than from a user key
@@ -8953,16 +8974,16 @@ class RadioDialog(FavoriteCategoryUI, wx.Dialog):
 		expected outcome (not a mistake to report as "already at last
 		part"), so a softer "book finished" message is given instead, and
 		focus is left where it is since the user didn't ask for this."""
-		playing = getattr(self, "_getem_now_playing", None)
-		if not playing:
+		target = getattr(self, "_getem_now_playing", None) if auto else self._getem_part_target(1)
+		if not target:
 			return
-		book, idx = playing
+		book, idx = target
 		if idx >= len(book.chapters) - 1:
 			if auto:
-				# Translators: Spoken when Shift+F4 (next part) is pressed on the last part of a book, meaning the whole book is now finished; %s is the book title.
+				# Translators: Spoken when the last part of a book has played to its end; %s is the book title.
 				ui.message(_("Finished: %s") % book.title)
 			else:
-				# Translators: Spoken when Shift+F4 (next part) is pressed and there is no next part at all (single-part work).
+				# Translators: Spoken when F4 (next part) is pressed on the last part of a book.
 				ui.message(_("Already at last part"))
 			return
 		if not auto:

@@ -68,10 +68,10 @@ Some of these shortcuts overlap with ones Windows itself uses. If you'd rather k
 | `Ctrl+Win+S` | Stop | Fully stops the current station and resets the player. If [saving the time-shift buffer](#saving-the-buffer-when-you-switch-station-or-stop) is turned on in Settings, the station's buffer is saved to the recordings folder first. |
 | `Ctrl+Win+→` | Next favourite | Moves to the next station in the favourites list. Wraps around to the beginning at the end of the list. |
 | `Ctrl+Win+←` | Previous favourite | Moves to the previous station in the favourites list. Jumps to the end when at the beginning. |
-| `Ctrl+Win+F3` | Previous item | The Station Browser's `F3` key, available with the window closed. What it does depends on what is playing: **radio** — previous station; **podcast** — previous episode; **audio book** — previous book; **jukebox** — previous track in the folder. Announces "Already at first …" at the start of a list. If nothing is playing, the key is passed through unchanged. See [Skipping Items With the Station Browser Closed](#skipping-items-with-the-station-browser-closed). |
-| `Ctrl+Win+F4` | Next item | The Station Browser's `F4` key, available with the window closed: next station, podcast episode, audio book or jukebox track, depending on what is playing. |
-| `Ctrl+Win+Shift+F3` | Previous feed / part / entry | The Station Browser's `Shift+F3` key, available with the window closed: **radio** — previous station (same as `Ctrl+Win+F3`); **podcast** — previous subscribed podcast; **audio book** — previous part of the book; **jukebox** — previous jukebox entry (file or folder). |
-| `Ctrl+Win+Shift+F4` | Next feed / part / entry | The Station Browser's `Shift+F4` key, available with the window closed: next station, subscribed podcast, audio book part or jukebox entry, depending on what is playing. |
+| `Ctrl+Win+F3` | Previous item | The Station Browser's `F3` key, available with the window closed. What it does depends on what is playing: **radio** — previous station; **podcast** — previous episode; **audio book** — previous part; **jukebox** — previous track in the folder. Announces "Already at first …" at the start of a list. If nothing is playing, the key is passed through unchanged. See [Skipping Items With the Station Browser Closed](#skipping-items-with-the-station-browser-closed). |
+| `Ctrl+Win+F4` | Next item | The Station Browser's `F4` key, available with the window closed: next station, podcast episode, audio book part or jukebox track, depending on what is playing. |
+| `Ctrl+Win+Shift+F3` | Previous feed / book / entry | The Station Browser's `Shift+F3` key, available with the window closed: **radio** — previous station (same as `Ctrl+Win+F3`); **podcast** — previous subscribed podcast; **audio book** — previous book; **jukebox** — previous jukebox entry (file or folder). |
+| `Ctrl+Win+Shift+F4` | Next feed / book / entry | The Station Browser's `Shift+F4` key, available with the window closed: next station, subscribed podcast, audio book or jukebox entry, depending on what is playing. |
 | `Ctrl+Win+↑` | Volume up | Increases volume by 5; maximum 200. |
 | `Ctrl+Win+↓` | Volume down | Decreases volume by 5; minimum 0. |
 | `Ctrl+Win+V` | Add to favourites / Download the Media | Adds the currently playing station to the favourites list or downloads the currently playing podcast episode or audio book. Announces if the station is already in the list or if the media was already downloaded. Not applicable when a jukebox track is playing: freeAudio tells you the shortcut is only for stations, podcasts or audio books. |
@@ -108,7 +108,7 @@ Inside the Station Browser, `F3`, `F4`, `Shift+F3` and `Shift+F4` do different t
 |---|---|---|
 | Radio station | Previous / next station in the list it was last started from (All Stations results or Favourites), wrapping around at the ends. If the station is not in that list, the favourites list is used. | Same as without `Shift`. |
 | Podcast episode | Previous / next episode of the same feed. | Previous / next subscribed podcast. Because there is no list to highlight a feed in, its first listed episode is played. |
-| Audio book | Previous / next book in your library, resuming at the part you last listened to. | Previous / next part of the current book. |
+| Audio book | Previous / next part of the current book (a single-file book is moved through in [30-minute parts](#moving-between-parts-and-books)). | Previous / next book in your library, resuming at the part you last listened to. |
 | Jukebox track | Previous / next track of the folder being played. | Previous / next entry in the Jukebox list; a folder resumes from where it was last left off. |
 
 A few things to know:
@@ -148,7 +148,7 @@ The layer has no default key combination. Assign one to **Toggle the freeAudio c
 | `V` | Stop the playing item, and nothing else: recordings keep running, no question is asked, nothing is announced and the list you were playing from is kept. See [After Stopping With V](#after-stopping-with-v). |
 | `Shift+V` | Fade out and stop, like `V`: the volume falls to silence over about two seconds, playback stops, and the volume is restored |
 | `B` or `Numpad6` | Next item (same as `Ctrl+Win+F4`) |
-| `Numpad1` / `Numpad3` | Jump 10 items back / forward, within the list that is playing: stations, podcast episodes, audio books or jukebox tracks. The jump stops at the first or last item and says so. |
+| `Numpad1` / `Numpad3` | Jump 10 items back / forward, within the list that is playing: stations, podcast episodes, audio book parts or jukebox tracks. The jump stops at the first or last item and says so. |
 | `←` / `→` | Seek back / forward (same as `Ctrl+Win+J` / `Ctrl+Win+K`) |
 | `Alt+←` / `Alt+→` or `Numpad/` / `Numpad*` | Fine seek back / forward, 1 second |
 | `Ctrl+←` / `Ctrl+→` | Previous / next item (same as `F3` / `F4`) |
@@ -164,7 +164,7 @@ Seeking is not available on a stopped item. Pause and resume stay on `C`, `Space
 
 ### Playing an Item by Number
 
-Type a number with the digit keys `1` to `0` (the row above the letters, not the numpad). NVDA says each digit as you type it; after a short pause the item with that number is played, counting from 1. Which list it counts in depends on what is playing, the same as `Numpad1` / `Numpad3`: **radio** — the station list it was started from; **podcast** — the episode with that number, as numbered in the feed (for a feed whose episodes are not numbered, the position in the list); **audio book** — the books in your library; **jukebox** — the tracks of the folder. For example, with a podcast playing, typing `1` `2` plays episode 12. A number that does not exist is announced ("No item 12", or "No episode 12" for a podcast) and nothing changes. Hold `Shift` while typing a digit of the digit row, or tap `Shift` as described below, to pick a group-level item instead: with a **podcast** playing, the number of a subscribed podcast, whose first listed episode is played; with the **jukebox**, the number of an entry in the main jukebox list (a folder resumes where you last left it); with an **audio book**, the number of a part of the book that is playing. Radio has no groups, so `Shift` makes no difference there. Up to five digits can be typed, and turning the layer off before the pause ends cancels the number.
+Type a number with the digit keys `1` to `0` (the row above the letters, not the numpad). NVDA says each digit as you type it; after a short pause the item with that number is played, counting from 1. Which list it counts in depends on what is playing, the same as `Numpad1` / `Numpad3`: **radio** — the station list it was started from; **podcast** — the episode with that number, as numbered in the feed (for a feed whose episodes are not numbered, the position in the list); **audio book** — the parts of the playing book (see [Moving Between Parts and Books](#moving-between-parts-and-books)); **jukebox** — the tracks of the folder. For example, with a podcast playing, typing `1` `2` plays episode 12. A number that does not exist is announced ("No item 12", or "No episode 12" for a podcast) and nothing changes. Hold `Shift` while typing a digit of the digit row, or tap `Shift` as described below, to pick a group-level item instead: with a **podcast** playing, the number of a subscribed podcast, whose first listed episode is played; with the **jukebox**, the number of an entry in the main jukebox list (a folder resumes where you last left it); with an **audio book**, the number of a book in your library. Radio has no groups, so `Shift` makes no difference there. Up to five digits can be typed, and turning the layer off before the pause ends cancels the number.
 
 **Typing with the keypad:** press `NumLock` and NVDA says "Number entry". The keypad digits, `Numpad0` to `Numpad9` (`Insert` counts as 0 when NumLock is off), then type a number like the digit row, until the number is played. `NumLock` again, `Esc` or turning the layer off ends it without playing, and it also ends by itself after about four seconds without a digit, so the keypad keys never stay stuck as digits. The `NumLock` key does not reach Windows in the layer, so the real NumLock state does not change, and NVDA's own "NumLock on / off" announcement is suppressed there.
 
@@ -187,7 +187,7 @@ These are the command-layer equivalents of the Station Browser shortcuts. Withou
 | `F1` | Open the help |
 | `F2` | Announce what is playing |
 | `F3` / `F4` | Previous / next item |
-| `Shift+F3` / `Shift+F4` | Previous / next feed, part or entry. For podcasts, starts the first episode of the new feed and refreshes it first if its episode list has not been loaded. |
+| `Shift+F3` / `Shift+F4` | Previous / next feed, book or entry. For podcasts, starts the first episode of the new feed and refreshes it first if its episode list has not been loaded. |
 | `F5` / `F6` | Volume down / up |
 | `F7` | Pause / resume |
 | `F8` | Stop freeAudio completely, like `Ctrl+Win+S` (use `V` to stop only the playing item) |
@@ -218,7 +218,7 @@ These are the command-layer equivalents of the Station Browser shortcuts. Withou
 | `Alt+J` / `Alt+K` | `Ctrl+Win+Alt+J` / `K` | Fine rewind / forward (1 second) |
 | `Shift+J` / `Shift+K` | `Ctrl+Win+Shift+J` / `K` | Playback speed down / up |
 | `Ctrl+J` / `Ctrl+K` | `Shift+Win+J` / `K` | Transpose down / up |
-| `S` / `D` or `Numpad7` / `Numpad9` | `Ctrl+Win+Shift+F3` / `F4` | Previous / next feed, part or entry, like `Shift+F3` / `Shift+F4` in the window |
+| `S` / `D` or `Numpad7` / `Numpad9` | `Ctrl+Win+Shift+F3` / `F4` | Previous / next feed, book or entry, like `Shift+F3` / `Shift+F4` in the window |
 | `Ctrl+Page Up` / `Ctrl+Page Down` | `Ctrl+Win+Page Up` / `Page Down` | Previous / next favourite category |
 
 Pressing `F2`, `I` / `Numpad5` or `P` twice in a row does what the double press does with the normal shortcut, and the layer turns itself off at the second press. A third press within a moment still counts as part of the same multi-press (for example `Ctrl+Win+P` pressed three times).
@@ -280,10 +280,10 @@ The following keys work only while the Station Browser window is active.
 |---|---|---|
 | `F1` | Help guide | Opens the add-on's help file in the default browser. The guide for the active NVDA language is searched first; if not found, the default guide is opened. |
 | `F2` | What's playing | Announces the currently playing station and track name. Press twice to show details such as country, genre and bitrate in a dialog. Press three times to copy the current track info (ICY metadata) to the clipboard if available; if no metadata is present, starts Shazam music recognition instead. Press four times to force music recognition in case of wrong ICY metadata. While a recording is running, its name is announced as well. |
-| `F3` | Previous item | On All Stations or Favourites tabs: moves to the previous station and starts playing immediately. On Podcasts tab: moves to the previous episode in the episode list and plays it. On Audio Books tab: moves to the previous book and starts playing it. On Jukebox tab: moves to the previous track in the selected jukebox item and plays it; in a folder, the following tracks keep starting automatically. The global equivalent is `Ctrl+Win+F3` — see [Skipping Items With the Station Browser Closed](#skipping-items-with-the-station-browser-closed). |
-| `F4` | Next item | On All Stations or Favourites tabs: moves to the next station and starts playing immediately. On Podcasts tab: moves to the next episode and plays it. On Audio Books tab: moves to the next book and starts playing it. On Jukebox tab: moves to the next track in the selected jukebox item and plays it; in a folder, the following tracks keep starting automatically. The global equivalent is `Ctrl+Win+F4`. |
-| `Shift+F3` | Previous feed / part / item | On Podcasts tab: moves up one feed in the subscriptions list. On Audio Books tab: moves to the previous part of the currently playing book. On Jukebox tab: moves up one jukebox entry (file or folder) in the main list. The global equivalent is `Ctrl+Win+Shift+F3`, which also plays the entry. |
-| `Shift+F4` | Next feed / part / item | On Podcasts tab: moves down one feed in the subscriptions list. On Audio Books tab: moves to the next part of the currently playing book. On Jukebox tab: moves down one jukebox entry in the main list. The global equivalent is `Ctrl+Win+Shift+F4`, which also plays the entry. |
+| `F3` | Previous item | On All Stations or Favourites tabs: moves to the previous station and starts playing immediately. On Podcasts tab: moves to the previous episode in the episode list and plays it. On Audio Books tab: moves to the previous part of the book. On Jukebox tab: moves to the previous track in the selected jukebox item and plays it; in a folder, the following tracks keep starting automatically. The global equivalent is `Ctrl+Win+F3` — see [Skipping Items With the Station Browser Closed](#skipping-items-with-the-station-browser-closed). |
+| `F4` | Next item | On All Stations or Favourites tabs: moves to the next station and starts playing immediately. On Podcasts tab: moves to the next episode and plays it. On Audio Books tab: moves to the next part of the book. On Jukebox tab: moves to the next track in the selected jukebox item and plays it; in a folder, the following tracks keep starting automatically. The global equivalent is `Ctrl+Win+F4`. |
+| `Shift+F3` | Previous feed / book / item | On Podcasts tab: moves up one feed in the subscriptions list. On Audio Books tab: moves to the previous book and starts playing it. On Jukebox tab: moves up one jukebox entry (file or folder) in the main list. The global equivalent is `Ctrl+Win+Shift+F3`, which also plays the entry. |
+| `Shift+F4` | Next feed / book / item | On Podcasts tab: moves down one feed in the subscriptions list. On Audio Books tab: moves to the next book and starts playing it. On Jukebox tab: moves down one jukebox entry in the main list. The global equivalent is `Ctrl+Win+Shift+F4`, which also plays the entry. |
 | `F5` | Volume down | Decreases volume by 5 (minimum 0). |
 | `F6` | Volume up | Increases volume by 5 (maximum 200). |
 | `F7` | Pause / resume | Pauses if a station is playing; resumes if paused and media is loaded. |
@@ -304,8 +304,8 @@ The following keys work only while the Station Browser window is active.
 | `Page Down` | Playback speed down | On the Podcasts, Audio Books or Jukebox item lists and their bookmark lists: decreases playback speed, the same as the global `Ctrl+Win+Shift+J` command. |
 | `Alt+→` | Fine seek forward (1 second) | In any tab of the Station Browser, while something is loaded: seeks forward by exactly 1 second, the same as the global `Ctrl+Win+Alt+K` command. See [Fine Seeking (1 Second)](#fine-seeking-1-second). |
 | `Alt+←` | Fine seek backward (1 second) | In any tab of the Station Browser, while something is loaded: seeks backward by exactly 1 second, the same as the global `Ctrl+Win+Alt+J` command. |
-| `Ctrl+→` | Next episode / book / track | On Podcasts tab: moves to the next episode and plays it. On Audio Books tab (library list focused): moves to the next book. On Jukebox tab (either the entries list or the tracks list focused): moves to the next track in the selected jukebox item and plays it. |
-| `Ctrl+←` | Previous episode / book / track | On Podcasts tab: moves to the previous episode and plays it. On Audio Books tab: moves to the previous book. On Jukebox tab: moves to the previous track in the selected jukebox item and plays it. |
+| `Ctrl+→` | Next episode / part / track | On Podcasts tab: moves to the next episode and plays it. On Audio Books tab (library or bookmark list focused): moves to the next part of the book. On Jukebox tab (either the entries list or the tracks list focused): moves to the next track in the selected jukebox item and plays it. |
+| `Ctrl+←` | Previous episode / part / track | On Podcasts tab: moves to the previous episode and plays it. On Audio Books tab (library or bookmark list focused): moves to the previous part of the book. On Jukebox tab: moves to the previous track in the selected jukebox item and plays it. |
 | `Enter` | Play / Add | On a station or episode list: starts playing the selected item immediately. On the Jukebox tab's search results: adds the selected file to the jukebox. On the Jukebox tab's entries or tracks list: plays the focused item directly. On the All Stations and Favourites lists, `Shift+Enter` announces the track the focused station is currently broadcasting, without starting playback. |
 | `Space` | Play / Pause / Preview | Pauses if something is playing; otherwise starts playing the selected item. On the Jukebox tab's search results: toggles preview (play/stop) of the selected file. On the Jukebox tab's entries or tracks list: pauses if playing, otherwise plays the focused item. |
 | `Ctrl+Tab` | Next tab | Switches to the next tab (All Stations → Favourites → Recording → Timer → Liked Songs → Podcasts → Audio Books → Jukebox → Equalizer). |
@@ -947,9 +947,7 @@ Selecting a result shows its details — author, narrator, publisher, format and
 Books you've added appear in the **Library** list, showing title, author and format. Selecting one shows its details below.
 
 - Press `Enter` or `Space` to play the selected book. If nothing is loaded, `Space` starts it; if something is already playing, `Space` pauses it instead, matching the rest of the player.
-- Use `F3` / `F4` on the Audio Books tab to move to the previous / next **book** in your library and start playing it. `Ctrl+←` / `Ctrl+→` do the same while the library list is focused.
-- Use `Shift+F3` / `Shift+F4` to move between **parts** of the currently playing book instead — the reverse of the Podcasts tab, where F3/F4 move between episodes and Shift+F3/F4 move between feeds. This is because a book is a single library entry even when it has several parts, so the finer-grained "part" navigation sits on the Shift-modified keys here.
-- With the Station Browser closed, `Ctrl+Win+F3` / `Ctrl+Win+F4` (previous / next book) and `Ctrl+Win+Shift+F3` / `Ctrl+Win+Shift+F4` (previous / next part) do the same thing — see [Skipping Items With the Station Browser Closed](#skipping-items-with-the-station-browser-closed).
+- Use `F3` / `F4` to move between **parts** of a book and `Shift+F3` / `Shift+F4` to move between **books** — see [Moving Between Parts and Books](#moving-between-parts-and-books) below.
 
 **Context menu for library entries:** Right-click a book, or select it and press the Applications key / `Shift+F10`, to open a menu with:
 
@@ -960,6 +958,23 @@ Books you've added appear in the **Library** list, showing title, author and for
 - **Remove from the Library** — delete the book from your library.
 
 You can also mark several books at once and remove them all together — see [Marking and Removing Multiple Items](#marking-and-removing-multiple-items) under Favourites.
+
+### Moving Between Parts and Books
+
+Audio books follow the same pattern as the Podcasts and Jukebox tabs: the plain keys move within the current book, and the `Shift` versions move between books.
+
+| Where | Previous / next part | Previous / next book |
+|---|---|---|
+| Audio Books tab | `F3` / `F4`, or `Ctrl+←` / `Ctrl+→` on the library or bookmark list | `Shift+F3` / `Shift+F4` |
+| Station Browser closed | `Ctrl+Win+F3` / `Ctrl+Win+F4` | `Ctrl+Win+Shift+F3` / `Ctrl+Win+Shift+F4` |
+| [Command layer](#command-layer) | `Z` / `B` | `S` / `D` |
+
+**Books made of a single file** have no real parts, so freeAudio moves through them in **30-minute parts**. For example, a 2-hour 10-minute book has 5 parts, the last one 10 minutes long.
+
+- Moving to a part jumps to that point in the file, and NVDA announces the part number, for example "Part 3 / 5". The Station Info announcement (`Ctrl+Win+I`) also ends with this position.
+- "Previous part" goes back to the start of the current part if you are more than 5 seconds into it; otherwise it goes to the part before.
+- In the command layer, a typed number plays that part, and `Numpad1` / `Numpad3` jump 10 parts.
+- If the jump fails, for instance because that point has not been downloaded yet, NVDA says "Could not jump to that part". Try again a little later.
 
 ### Playback and Resuming
 
@@ -1133,7 +1148,7 @@ Each of the Podcasts, Audio Books and Jukebox tabs has a **Bookmarks** list righ
 
 Each row shows the bookmark's name and position. A **[text]** or **[voice note]** marker is added when the bookmark has a text note or a voice note, and **(marked)** when you have marked it with `.`. The list follows the selection above it and is also refreshed when you add a bookmark with `Ctrl+Win+F12` while the window is open.
 
-While a bookmark list has focus, the playback keys of the tab above it also work there: `←` / `→` seek, `Shift+←` / `Shift+→` transpose, `Page Up` / `Page Down` change the playback speed, `Ctrl+←` / `Ctrl+→` switch to the previous or next episode, book or track, and `Alt+←` / `Alt+→` seek by 1 second.
+While a bookmark list has focus, the playback keys of the tab above it also work there: `←` / `→` seek, `Shift+←` / `Shift+→` transpose, `Page Up` / `Page Down` change the playback speed, `Ctrl+←` / `Ctrl+→` switch to the previous or next episode, book part or track, and `Alt+←` / `Alt+→` seek by 1 second.
 
 | Key | Action |
 |---|---|

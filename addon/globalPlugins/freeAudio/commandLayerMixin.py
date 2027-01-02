@@ -59,6 +59,7 @@ import scriptHandler
 import ui
 import wx
 from scriptHandler import script
+from .playbackCoreMixin import _is_unsplit_book, _virtual_part_count, _virtual_part_index
 
 addonHandler.initTranslation()
 # Same fallback the dialog uses when ngettext was not injected.
@@ -205,7 +206,7 @@ def _build_commands():
 	]
 	# 1..9, 0: type an item number; after a short pause that item is played.
 	# With Shift held the number picks a group-level item instead (a podcast,
-	# a jukebox entry, a part of the audio book). Tapping Shift alone while
+	# a jukebox entry, an audio book). Tapping Shift alone while
 	# a number is being typed does the same (see _cl_shift_tap).
 	for digit in "1234567890":
 		cmds.append(("kb:" + digit, "_cl_digit:" + digit, False))
@@ -808,9 +809,9 @@ class CommandLayerMixin:
 					self._nav_podcast_episode(station, direction)
 			elif kind == "audiobook":
 				if group:
-					self._nav_audiobook_part(station, direction)
-				else:
 					self._nav_audiobook_book(station, direction)
+				else:
+					self._nav_audiobook_part(station, direction)
 			elif kind == "jukebox":
 				if group:
 					self._nav_jukebox_entry(station, direction)
@@ -963,7 +964,7 @@ class CommandLayerMixin:
 	@staticmethod
 	def _cl_say_number_kind(group):
 		if group:
-			# Translators: Spoken in the command layer's number entry when Shift is tapped and the number being typed will pick a group-level item (a podcast, a jukebox entry, a part of the audio book).
+			# Translators: Spoken in the command layer's number entry when Shift is tapped and the number being typed will pick a group-level item (a podcast, a jukebox entry, an audio book).
 			_notify(_("Group number"))
 		else:
 			# Translators: Spoken in the command layer's number entry when Shift is tapped again and the number being typed will pick an item of the current list.
@@ -1015,12 +1016,12 @@ class CommandLayerMixin:
 
 		delta moves relative to the current item; number (1-based) plays
 		that item of the list. The list depends on what is playing: the
-		current station list, the podcast's episodes, the audio book
-		library, or the jukebox folder's tracks.
+		current station list, the podcast's episodes, the audio book's
+		parts, or the jukebox folder's tracks.
 
 		With group=True (Shift held while typing the number) the number
 		picks a group-level item instead: the Nth subscribed podcast, the
-		Nth jukebox entry, or the Nth part of the playing audio book.
+		Nth jukebox entry, or the Nth audio book of the library.
 		Radio has no groups, so it behaves as without Shift.
 		"""
 		station = self._cl_station()
@@ -1033,15 +1034,7 @@ class CommandLayerMixin:
 			elif kind == "jukebox":
 				self._cl_move_jukebox(station, delta, number)
 			elif kind == "audiobook":
-				dialog = self._cl_dialog()
-				if dialog is None:
-					return
-				books = dialog._merged_library_books()
-				new = self._cl_target(dialog._getem_current_book_index(books), delta, len(books), number)
-				if new is not None:
-					dialog._getem_library_ctrl.SetSelection(new)
-					dialog._on_getem_library_selected(None)
-					dialog._play_getem_book(books[new])
+				self._cl_move_audiobook_part(station, delta, number)
 			else:
 				stations = self._stations
 				new = self._cl_target(self._current_index, delta, len(stations), number)
@@ -1299,7 +1292,7 @@ class CommandLayerMixin:
 			dialog._play_jukebox_track(tracks[0])
 
 	def _cl_play_group_number(self, kind, station, number):
-		"""Shift+digits: the Nth podcast, jukebox entry or audio book part."""
+		"""Shift+digits: the Nth podcast, jukebox entry or audio book."""
 		dialog = self._cl_dialog()
 		if dialog is None:
 			return
@@ -1318,18 +1311,48 @@ class CommandLayerMixin:
 				return
 			self._cl_play_jukebox_entry(dialog, entries[new])
 		elif kind == "audiobook":
-			detail_url = station.get("getem_detail_url")
-			book = next(
-				(b for b in dialog._merged_library_books() if b.detail_url == detail_url),
-				None,
-			) if detail_url else None
-			if book is None:
-				# Translators: Spoken when the command layer's 10-item jump has no list to move in.
-				ui.message(_("Nothing to jump to"))
+			books = dialog._merged_library_books()
+			new = self._cl_target(-1, 0, len(books), number)
+			if new is None:
 				return
-			new = self._cl_target(-1, 0, len(book.chapters), number)
+			dialog._getem_library_ctrl.SetSelection(new)
+			dialog._on_getem_library_selected(None)
+			dialog._play_getem_book(books[new])
+
+	def _cl_move_audiobook_part(self, station, delta, number):
+		"""Move within the parts of the playing audio book. A single-file
+		book is moved through in 30-minute parts."""
+		if _is_unsplit_book(station):
+			if not self._player.has_media():
+				self._play_station(station)
+				return
+			state = self._virtual_part_position()
+			if state is None or not _virtual_part_count(state[1]):
+				# Translators: Spoken when part navigation is used while the audio book is still loading.
+				ui.message(_("The book is not ready yet"))
+				return
+			position, length = state
+			new = self._cl_target(
+				_virtual_part_index(position), delta, _virtual_part_count(length), number)
 			if new is not None:
-				dialog._start_getem_chapter(book, new)
+				self._seek_to_virtual_part(new, position, length)
+			return
+		dialog = self._cl_dialog()
+		if dialog is None:
+			return
+		detail_url = station.get("getem_detail_url")
+		book = next(
+			(b for b in dialog._merged_library_books() if b.detail_url == detail_url),
+			None,
+		) if detail_url else None
+		if book is None:
+			# Translators: Spoken when the command layer's 10-item jump has no list to move in.
+			ui.message(_("Nothing to jump to"))
+			return
+		new = self._cl_target(
+			station.get("getem_chapter_index"), delta, len(book.chapters), number)
+		if new is not None:
+			dialog._start_getem_chapter(book, new)
 
 	def _cl_move_podcast_feed(self, station, delta):
 		"""Play the previous/next subscribed podcast's first episode."""

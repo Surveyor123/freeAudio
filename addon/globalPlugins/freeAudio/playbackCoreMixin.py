@@ -84,6 +84,35 @@ def _looks_like_podcast_episode_url(url):
 		return False
 
 
+# An audio book made of a single file is navigated as parts of this length.
+_VIRTUAL_PART_SECONDS = 1800
+# Seeking lands on a frame boundary, which can be slightly before the target.
+_VIRTUAL_PART_SLACK = 3.0
+# "Previous" goes to the start of the current part when further into it than this.
+_VIRTUAL_PART_RESTART = 5.0
+
+
+def _is_unsplit_book(station):
+	"""True for an audio book that consists of one file only."""
+	try:
+		return (station.get("media_kind") == "audiobook"
+		        and int(station.get("audiobook_chapter_count") or 0) == 1)
+	except (AttributeError, TypeError, ValueError):
+		return False
+
+
+def _virtual_part_index(position):
+	return int((position + _VIRTUAL_PART_SLACK) // _VIRTUAL_PART_SECONDS)
+
+
+def _virtual_part_count(length):
+	"""Number of virtual parts, or 0 when the length is not known. A tail of
+	a few seconds does not count as a part of its own."""
+	if length <= 0:
+		return 0
+	return max(1, int((length - _VIRTUAL_PART_SLACK) // _VIRTUAL_PART_SECONDS) + 1)
+
+
 class PlaybackCoreMixin:
 	"""Pause/resume, stop, next/prev station, and the shared station-playing
 	pipeline (_play_station / _start_playing / _on_station_selected /
@@ -679,8 +708,11 @@ class PlaybackCoreMixin:
 	#   ---------------  ----------------------  ----------------------
 	#   radio station    previous / next station same as F3 / F4
 	#   podcast          previous / next episode previous / next feed
-	#   audio book       previous / next book    previous / next part
+	#   audio book       previous / next part    previous / next book
 	#   jukebox          previous / next track   previous / next entry
+	#
+	# An audio book made of a single file has no real parts, so it is
+	# navigated as 30-minute parts (seeking within the file).
 	#
 	# Everything goes through _play_station() with the same station-dict
 	# fields the window / the auto-advance code use (jukebox_folder_path,
@@ -725,9 +757,9 @@ class PlaybackCoreMixin:
 					self._nav_podcast_episode(station, direction)
 			elif kind == "audiobook":
 				if group:
-					self._nav_audiobook_part(station, direction)
-				else:
 					self._nav_audiobook_book(station, direction)
+				else:
+					self._nav_audiobook_part(station, direction)
 			elif kind == "jukebox":
 				if group:
 					self._nav_jukebox_entry(station, direction)
@@ -929,7 +961,60 @@ class PlaybackCoreMixin:
 		# The headless path may have had to fetch the part list first.
 		wx.CallLater(2000, self._nav_sync_dialog_audiobook, book.detail_url)
 
+	def _virtual_part_position(self):
+		"""(position, length) of the playing file, or None while there is
+		nothing to seek in (stopped, or the item is still being started)."""
+		if self._pending_station or not self._player.has_media():
+			return None
+		ok, position, length = self._player.get_playback_position()
+		return (position, length) if ok else None
+
+	def _seek_to_virtual_part(self, index, position, length):
+		target = index * _VIRTUAL_PART_SECONDS
+		ok, new_position = self._player.seek_relative(target - position)
+		if not ok or abs(new_position - target) > 60:
+			# Translators: Spoken when jumping to another 30-minute part of an audio book fails, for example because that point has not been downloaded yet.
+			_notify(_("Could not jump to that part"))
+			return
+		total = _virtual_part_count(length)
+		if total:
+			# Translators: Spoken after jumping to a 30-minute part of an audio book; %(part)d is the part number, %(total)d the number of parts.
+			_notify(_("Part %(part)d / %(total)d") % {"part": index + 1, "total": total})
+		else:
+			# Translators: Same as above when the number of parts is not known; %d is the part number.
+			_notify(_("Part %d") % (index + 1))
+
+	def _step_virtual_part(self, station, direction):
+		"""Previous/next 30-minute part of a single-file audio book."""
+		if not self._player.has_media():
+			# Stopped with V in the command layer: start the book again.
+			self._play_station(station)
+			return
+		state = self._virtual_part_position()
+		if state is None:
+			# Translators: Spoken when part navigation is used while the audio book is still loading.
+			_notify(_("The book is not ready yet"))
+			return
+		position, length = state
+		index = _virtual_part_index(position)
+		if direction < 0:
+			if position - index * _VIRTUAL_PART_SECONDS <= _VIRTUAL_PART_RESTART:
+				index -= 1
+			if index < 0:
+				_notify(_("Already at first part"))
+				return
+		else:
+			index += 1
+			total = _virtual_part_count(length)
+			if total and index >= total:
+				_notify(_("Already at last part"))
+				return
+		self._seek_to_virtual_part(index, position, length)
+
 	def _nav_audiobook_part(self, station, direction):
+		if _is_unsplit_book(station):
+			self._step_virtual_part(station, direction)
+			return
 		if self._advance_getem_chapter_headless(station, direction):
 			self._nav_sync_dialog_audiobook(station.get("getem_detail_url"))
 			return
@@ -1001,7 +1086,7 @@ class PlaybackCoreMixin:
 
 	@script(
 		# Translators: Name of an NVDA command; same as F3 in the freeAudio window, but works while the window is closed.
-		description=_("Previous station, podcast episode, audio book or jukebox track (F3 in the freeAudio window)"),
+		description=_("Previous station, podcast episode, audio book part or jukebox track (F3 in the freeAudio window)"),
 		category=_("freeAudio"),
 		gesture="kb:control+windows+f3",
 	)
@@ -1010,7 +1095,7 @@ class PlaybackCoreMixin:
 
 	@script(
 		# Translators: Name of an NVDA command; same as F4 in the freeAudio window, but works while the window is closed.
-		description=_("Next station, podcast episode, audio book or jukebox track (F4 in the freeAudio window)"),
+		description=_("Next station, podcast episode, audio book part or jukebox track (F4 in the freeAudio window)"),
 		category=_("freeAudio"),
 		gesture="kb:control+windows+f4",
 	)
@@ -1019,7 +1104,7 @@ class PlaybackCoreMixin:
 
 	@script(
 		# Translators: Name of an NVDA command; same as Shift+F3 in the freeAudio window, but works while the window is closed.
-		description=_("Previous podcast feed, audio book part or jukebox entry (Shift+F3 in the freeAudio window)"),
+		description=_("Previous podcast feed, audio book or jukebox entry (Shift+F3 in the freeAudio window)"),
 		category=_("freeAudio"),
 		gesture="kb:control+windows+shift+f3",
 	)
@@ -1028,7 +1113,7 @@ class PlaybackCoreMixin:
 
 	@script(
 		# Translators: Name of an NVDA command; same as Shift+F4 in the freeAudio window, but works while the window is closed.
-		description=_("Next podcast feed, audio book part or jukebox entry (Shift+F4 in the freeAudio window)"),
+		description=_("Next podcast feed, audio book or jukebox entry (Shift+F4 in the freeAudio window)"),
 		category=_("freeAudio"),
 		gesture="kb:control+windows+shift+f4",
 	)
